@@ -51,6 +51,10 @@ Tlania salvo que se excluyan las recomendaciones.
 - Para personalizar ese archivo, quite su línea marcadora: a partir de ahí una actualización no lo
   reescribe.
 - La ruta `/mail/` la publica `/etc/apache2/conf-available/zz-tlania-webmail.conf`.
+- El complemento de Roundcube `tlania_webmail` (en `/usr/share/roundcube/plugins/tlania_webmail`)
+  pone sobre el formulario de acceso el aviso «Inicie sesión con su cuenta de correo (por ejemplo,
+  usuario@dominio). No es el usuario de la consola de Tlania.» y aplica los colores de Tlania. Llega
+  con los paquetes de la próxima versión; en la 0.1.0-alpha.4 el formulario no tiene el aviso.
 - Los inicios de sesión fallidos los vigila la jaula de fail2ban `roundcube-auth` (5 intentos,
   baneo de 12 horas).
 
