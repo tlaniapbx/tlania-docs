@@ -93,4 +93,4 @@ apt install tlania-framework=<versión>       # apt pide confirmar el cambio a u
 ```
 
 Más detalle (cómo llega un arreglo a `tlania-13-testing`, núcleo con DAHDI):
-[política de actualizaciones](../release/updates.md).
+[política de actualizaciones](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/release/updates.md).
