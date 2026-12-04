@@ -2,9 +2,9 @@
  * SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
- * Print stylesheet of the Tlania manual (tools/manual-pdf). Palette and type are the ones of the Tlania
- * web theme (tania3, "MesoFuturismo Policromatico"): see THEME.md. Light variant for paper, dark
- * obsidian for the cover.
+ * Hoja de estilo de impresión del manual de Tlania (tools/manual-pdf). La paleta y la tipografía son las del
+ * tema web de Tlania (tania3, "MesoFuturismo Policromático"): véase THEME.md. Variante clara para el papel,
+ * obsidiana oscura para la portada.
  */
 
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url(assets/fonts/inter-latin-6ab57b.woff2) format('woff2'); }
@@ -78,7 +78,7 @@ body {
   overflow-wrap: break-word;
 }
 
-/* ---------- cover ---------- */
+/* ---------- portada ---------- */
 .cover {
   page: cover;
   width: 210mm;
@@ -122,7 +122,7 @@ body {
 }
 .cover .meta .note { display: block; color: #a3b6b2; font: 400 9pt 'Inter', 'DejaVu Sans', sans-serif; margin-top: 2mm; }
 
-/* ---------- table of contents ---------- */
+/* ---------- índice ---------- */
 .toc { break-before: page; string-set: chapter 'Contenido'; }
 .toc h1.toc-title {
   font: 700 26pt/1.1 'Space Grotesk', 'DejaVu Sans', sans-serif; color: var(--primary);
@@ -139,7 +139,7 @@ body {
 .toc .num { display: inline-block; min-width: 8mm; color: var(--primary); font-weight: 700; }
 .toc li.sec .num { min-width: 11mm; color: var(--text-3); font-weight: 500; }
 
-/* ---------- chapters ---------- */
+/* ---------- capítulos ---------- */
 section.chapter { break-before: page; }
 section.chapter > .opener {
   margin: 0 0 7mm;
@@ -191,7 +191,7 @@ hr { border: 0; border-top: .8pt solid var(--border); margin: 6mm 0; }
 
 code, pre, kbd, samp { font-family: 'IBM Plex Mono', 'DejaVu Sans Mono', monospace; font-weight: 500; }
 code { font-size: 8.6pt; background: var(--raised); border: .4pt solid var(--border); border-radius: 1mm; padding: 0 1mm; overflow-wrap: anywhere; hyphens: none; }
-/* in a table cell the narrowest layout would otherwise break names such as branches letter by letter */
+/* en una celda de tabla, la maquetación más estrecha partiría letra por letra nombres como los de las ramas */
 td code, th code { overflow-wrap: break-word; word-break: normal; }
 pre, .codehilite {
   background: var(--raised);
