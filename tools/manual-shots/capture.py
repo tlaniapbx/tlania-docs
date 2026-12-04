@@ -1,10 +1,10 @@
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Browser side of tools/manual-shots: Playwright driving the system Chromium.
+"""Lado del navegador de tools/manual-shots: Playwright maneja el Chromium del sistema.
 
-Playwright for Python is used with the Chromium that the system provides (executable_path), so no
-browser is downloaded. The password is read from a file and typed into the login form; it is never
-printed, logged or written to a spec or a sidecar.
+Se usa Playwright para Python con el Chromium que trae el sistema (executable_path), así que no se
+descarga ningún navegador. La contraseña se lee de un archivo y se escribe en el formulario de ingreso;
+nunca se imprime, se registra ni se escribe en una especificación o en un registro JSON.
 """
 import io
 from pathlib import Path
@@ -15,9 +15,9 @@ import annotate
 
 VIEWPORT = {"width": 1366, "height": 900}
 
-# Rewrites the page before the picture so addresses and secrets never reach the pixels: IPv4, MAC
-# addresses, long digit runs (phone numbers) in text nodes and in input values, and the length of any
-# password field. Returns how many replacements it made.
+# Reescribe la página antes de la imagen para que direcciones y secretos nunca lleguen a los píxeles:
+# IPv4, direcciones MAC y series largas de dígitos (números de teléfono) en nodos de texto y en valores
+# de campos, y la longitud de cualquier campo de contraseña. Devuelve cuántos reemplazos hizo.
 REDACT_JS = r"""() => {
   const rules = [
     [/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, 'x.x.x.x'],
@@ -89,26 +89,26 @@ class Session:
         typed = self.pw_file.read_text(encoding="utf-8").rstrip("\r\n")
         self.page.goto(self.base + "/", wait_until="load")
         if self.page.locator("#input_user").count() == 0:
-            return  # already in
+            return  # ya hay sesión iniciada
         self.page.fill("#input_user", self.user)
         self.page.fill("#input_pass", typed)
         self.page.click("button[name=submit_login]")
         self.page.wait_for_load_state("load")
         if self.page.locator("#input_user").count() > 0:
-            raise LoginError("login failed: the form was shown again after sending the credentials")
+            raise LoginError("falló el inicio de sesión (login): el formulario volvió a aparecer tras enviar las credenciales")
 
-    # ---- one page -------------------------------------------------------------------------
+    # ---- una página -------------------------------------------------------------------------
     def _scope(self, spec):
         frame = spec.get("frame")
         return self.page.frame_locator(frame) if frame else self.page
 
     def prepare(self, spec):
-        """Open the page, wait, run the actions and redact. Returns the number of redactions."""
+        """Abre la página, espera, ejecuta las acciones y oculta los datos. Devuelve el número de ocultaciones."""
         self.page.goto(self.base + spec["url"], wait_until="load")
         wait = spec.get("wait") or {}
         scope = self._scope(spec)
         if spec.get("frame_goto"):
-            # open another page inside the iframe (the PBX modules live in an iframe of the main page)
+            # abre otra página dentro del iframe (los módulos de la PBX viven en un iframe de la página principal)
             handle = self.page.locator(spec["frame"]).first
             handle.wait_for(state="attached", timeout=15000)
             inner = handle.element_handle().content_frame()
@@ -118,7 +118,7 @@ class Session:
         else:
             try:
                 self.page.wait_for_load_state(wait.get("state", "networkidle"), timeout=8000)
-            except Exception:  # noqa: BLE001  a long poll is fine, the picture is taken anyway
+            except Exception:  # noqa: BLE001  una consulta larga no importa, la imagen se toma igual
                 pass
         for action in spec["actions"]:
             (kind, arg), = action.items()
@@ -139,7 +139,7 @@ class Session:
         for fr in self.page.frames:
             try:
                 count += int(fr.evaluate(REDACT_JS))
-            except Exception:  # noqa: BLE001  a detached or cross-origin frame has nothing to redact
+            except Exception:  # noqa: BLE001  un marco desconectado o de otro origen no tiene nada que ocultar
                 pass
         return count
 
@@ -147,23 +147,23 @@ class Session:
         loc = self._scope(spec).locator(selector)
         n = loc.count()
         if n == 0:
-            raise CheckError(f"selector not found: {selector}")
+            raise CheckError(f"no se encontró el selector: {selector}")
         el = loc.first
         if not el.is_visible():
-            raise CheckError(f"selector is not visible: {selector}")
+            raise CheckError(f"el selector no está visible: {selector}")
         box = el.bounding_box()
         if not box:
-            raise CheckError(f"selector has no box: {selector}")
+            raise CheckError(f"el selector no tiene recuadro: {selector}")
         x, y, w, h = box["x"], box["y"], box["width"], box["height"]
         if full_page:
             sx, sy = self.page.evaluate("[window.scrollX, window.scrollY]")
             x, y = x + sx, y + sy
         elif x < 0 or y < 0 or x + w > VIEWPORT["width"] + 1 or y + h > VIEWPORT["height"] + 1:
-            raise CheckError(f"selector is outside the viewport (use full_page or scroll_to): {selector}")
+            raise CheckError(f"el selector queda fuera del viewport (use full_page o scroll_to): {selector}")
         return (x, y, w, h)
 
     def resolve(self, spec):
-        """Boxes and masks of the page as pixel rectangles; raises CheckError listing every problem."""
+        """Recuadros y máscaras de la página como rectángulos en píxeles; lanza CheckError con la lista de problemas."""
         full = bool(spec.get("full_page"))
         problems, boxes, masks = [], [], []
         for b in spec["boxes"]:
@@ -186,13 +186,13 @@ class Session:
         return boxes, masks
 
     def _bbox_any(self, spec, selector, full):
-        """A mask may sit partly outside the viewport: only existence and a box are required."""
+        """Una máscara puede quedar en parte fuera del viewport: solo se exige que exista y tenga recuadro."""
         loc = self._scope(spec).locator(selector)
         if loc.count() == 0:
-            raise CheckError(f"selector not found: {selector}")
+            raise CheckError(f"no se encontró el selector: {selector}")
         box = loc.first.bounding_box()
         if not box:
-            raise CheckError(f"selector has no box: {selector}")
+            raise CheckError(f"el selector no tiene recuadro: {selector}")
         x, y = box["x"], box["y"]
         if full:
             sx, sy = self.page.evaluate("[window.scrollX, window.scrollY]")

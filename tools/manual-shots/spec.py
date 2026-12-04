@@ -1,12 +1,12 @@
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Page specs of tools/manual-shots: one JSON or YAML file per page.
+"""Especificaciones de página de tools/manual-shots: un archivo JSON o YAML por página.
 
-Fields: id (file stem, "NN-slug"), area (folder), title, url (path on the site, no host),
-menu (informative path), wait ({selector} or {state}), actions, frame (selector of an iframe), frame_goto
-(a path to open inside that iframe before the picture), full_page,
-boxes ([{selector, label}]), masks ([{selector|region, mode}]), viewport is fixed by the tool.
-Actions: {click: sel}, {fill: [sel, text]}, {select: [sel, value]}, {press: key}, {wait_ms: n}, {scroll_to: sel}.
+Campos: id (nombre del archivo sin extensión, "NN-slug"), area (carpeta), title, url (ruta en el sitio, sin
+host), menu (ruta informativa), wait ({selector} o {state}), actions, frame (selector de un iframe), frame_goto
+(una ruta que se abre dentro de ese iframe antes de la imagen), full_page,
+boxes ([{selector, label}]), masks ([{selector|region, mode}]); el viewport lo fija la herramienta.
+Acciones: {click: sel}, {fill: [sel, texto]}, {select: [sel, valor]}, {press: tecla}, {wait_ms: n}, {scroll_to: sel}.
 """
 import json
 import re
@@ -30,41 +30,41 @@ def load(path):
         try:
             import yaml
         except ImportError as exc:  # pragma: no cover
-            raise SpecError(f"{path.name}: PyYAML is needed for YAML specs") from exc
+            raise SpecError(f"{path.name}: se necesita PyYAML para las especificaciones YAML") from exc
         data = yaml.safe_load(text)
     return validate(data, path.name)
 
 
 def validate(data, name="spec"):
     if not isinstance(data, dict):
-        raise SpecError(f"{name}: a spec is a mapping")
+        raise SpecError(f"{name}: una especificación debe ser un mapeo (objeto)")
     for key in ("id", "area", "url"):
         if not data.get(key):
-            raise SpecError(f"{name}: missing {key}")
+            raise SpecError(f"{name}: falta {key}")
     if not ID_RE.match(data["id"]):
-        raise SpecError(f"{name}: id {data['id']!r} must look like 02-dashboard")
+        raise SpecError(f"{name}: el id {data['id']!r} debe tener la forma 02-dashboard")
     if not AREA_RE.match(data["area"]):
-        raise SpecError(f"{name}: area {data['area']!r} must be lowercase letters, digits and dashes")
+        raise SpecError(f"{name}: el área {data['area']!r} solo admite minúsculas, dígitos y guiones")
     if "://" in data["url"] or not data["url"].startswith("/"):
-        raise SpecError(f"{name}: url must be a path starting with / (no host)")
+        raise SpecError(f"{name}: url debe ser una ruta que empiece con / (sin host)")
     spec = dict(data)
     spec.setdefault("title", data["id"])
     spec["boxes"] = list(data.get("boxes") or [])
     spec["masks"] = list(data.get("masks") or [])
     spec["actions"] = list(data.get("actions") or [])
     if spec.get("frame_goto") and not spec.get("frame"):
-        raise SpecError(f"{name}: frame_goto needs frame")
+        raise SpecError(f"{name}: frame_goto necesita frame")
     if spec.get("frame_goto") and not str(spec["frame_goto"]).startswith("/"):
-        raise SpecError(f"{name}: frame_goto must be a path starting with / (no host)")
+        raise SpecError(f"{name}: frame_goto debe ser una ruta que empiece con / (sin host)")
     for b in spec["boxes"]:
         if not isinstance(b, dict) or not b.get("selector"):
-            raise SpecError(f"{name}: every box needs a selector")
+            raise SpecError(f"{name}: cada recuadro necesita un selector")
     for m in spec["masks"]:
         if not isinstance(m, dict) or not (m.get("selector") or m.get("region")):
-            raise SpecError(f"{name}: every mask needs a selector or a region")
+            raise SpecError(f"{name}: cada máscara necesita un selector o una región")
         if m.get("mode", "fill") not in ("fill", "blur"):
-            raise SpecError(f"{name}: mask mode must be fill or blur")
+            raise SpecError(f"{name}: el modo de la máscara debe ser fill o blur")
     for a in spec["actions"]:
         if not isinstance(a, dict) or len(a) != 1 or next(iter(a)) not in ACTIONS:
-            raise SpecError(f"{name}: an action is one of {sorted(ACTIONS)}")
+            raise SpecError(f"{name}: una acción debe ser una de {sorted(ACTIONS)}")
     return spec

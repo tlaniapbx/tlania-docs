@@ -4,25 +4,25 @@ SPDX-License-Identifier: GPL-3.0-or-later
 -->
 # manual-shots
 
-Screenshots of the Tlania web interface for the illustrated manual: one spec per page, red numbered boxes over the elements the text explains, masks, and a JSON record next to each picture.
+Capturas de pantalla de la interfaz web de Tlania para el manual ilustrado: una especificación por página, recuadros rojos numerados sobre los elementos que explica el texto, máscaras y un registro JSON junto a cada imagen.
 
-## Browser choice
+## Navegador elegido
 
-Playwright for Python drives the Chromium that the system provides (`executable_path=/usr/bin/chromium`); no browser is downloaded. `python -I` ignores user site-packages, so the lab uses a virtual environment outside the repository: `python3 -m venv ~/tlania-lab/venv-shots && ~/tlania-lab/venv-shots/bin/pip install playwright pyyaml pillow`.
+Playwright para Python maneja el Chromium que trae el sistema (`executable_path=/usr/bin/chromium`); no se descarga ningún navegador. `python -I` ignora los site-packages del usuario, así que el laboratorio usa un entorno virtual fuera del repositorio: `python3 -m venv ~/tlania-lab/venv-shots && ~/tlania-lab/venv-shots/bin/pip install playwright pyyaml pillow`.
 
-## Use
+## Uso
 
 ```sh
-export MANUAL_SHOTS_URL=https://<host>            # site address (never written to a file)
-export MANUAL_SHOTS_PW_FILE=<file with the admin password>
+export MANUAL_SHOTS_URL=https://<host>            # dirección del sitio (nunca se escribe en un archivo)
+export MANUAL_SHOTS_PW_FILE=<archivo con la contraseña del administrador>
 PY=~/tlania-lab/venv-shots/bin/python
-$PY -I tools/manual-shots/shots.py check   tools/manual-shots/specs/<area>/*.json   # selectors exist and are visible
-$PY -I tools/manual-shots/shots.py capture tools/manual-shots/specs/<area>/*.json   # writes docs/manual/img/ui/<area>/
-$PY -I tools/manual-shots/shots.py crawl   --json <file>                            # menu map, only GET navigation
+$PY -I tools/manual-shots/shots.py check   tools/manual-shots/specs/<area>/*.json   # los selectores existen y son visibles
+$PY -I tools/manual-shots/shots.py capture tools/manual-shots/specs/<area>/*.json   # escribe docs/manual/img/ui/<area>/
+$PY -I tools/manual-shots/shots.py crawl   --json <archivo>                         # mapa de menús, solo navegación GET
 bash tests/docs/manual_shots_test.sh
 ```
 
-## Spec (JSON or YAML)
+## Especificación (JSON o YAML)
 
 ```json
 {"id": "02-dashboard", "area": "sistema", "title": "Dashboard", "url": "/index.php?menu=sysdash",
@@ -33,12 +33,12 @@ bash tests/docs/manual_shots_test.sh
  "full_page": false}
 ```
 
-- `id` is `NN-slug`; the picture is `docs/manual/img/ui/<area>/<id>.png` and the record `<id>.json`.
-- `url` is a path, never a host. The PBX pages live in an iframe: use `"url": "/index.php?menu=pbxadmin", "frame": "iframe#myframe", "frame_goto": "/admin/config.php?display=extensions"` and write the selectors as seen inside the frame.
-- Boxes are numbered in the order of the list; the red badge sits as high above the top-left corner of the box as the picture allows (inside it only when the box touches the top of the picture). Add the numbered explanation to the manual page in that same order.
-- Actions: `click`, `fill [selector, text]`, `select [selector, value]`, `press`, `wait_ms`, `scroll_to`. Never submit a form that places a call or changes the system without a snapshot.
-- The viewport is fixed at 1366x900; an element outside it needs `full_page` or `scroll_to`.
+- `id` tiene la forma `NN-slug`; la imagen es `docs/manual/img/ui/<area>/<id>.png` y el registro `<id>.json`.
+- `url` es una ruta, nunca un host. Las páginas de la PBX están dentro de un iframe: use `"url": "/index.php?menu=pbxadmin", "frame": "iframe#myframe", "frame_goto": "/admin/config.php?display=extensions"` y escriba los selectores tal como se ven dentro del marco.
+- Los recuadros se numeran en el orden de la lista; la insignia roja se coloca tan arriba de la esquina superior izquierda del recuadro como lo permita la imagen (dentro de él solo cuando el recuadro toca el borde superior de la imagen). Agregue la explicación numerada a la página del manual en ese mismo orden.
+- Acciones: `click`, `fill [selector, texto]`, `select [selector, valor]`, `press`, `wait_ms`, `scroll_to`. Nunca envíe un formulario que haga una llamada o cambie el sistema sin una instantánea previa.
+- El viewport está fijo en 1366x900; un elemento fuera de él necesita `full_page` o `scroll_to`.
 
-## Privacy
+## Privacidad
 
-Before the picture is taken the page is rewritten: IPv4 addresses, MAC addresses and runs of 10 or more digits (phone numbers) in text and in field values become `x.x.x.x`, `xx:xx:xx:xx:xx:xx` and `##########`, and password fields show a fixed number of dots. Masks add solid or mosaic rectangles over what the rules cannot know (serial numbers, names). Pictures are saved without any PNG text chunk, EXIF, time or color profile. The record holds paths only.
+Antes de tomar la imagen se reescribe la página: las direcciones IPv4, las direcciones MAC y las series de 10 o más dígitos (números de teléfono) en el texto y en los valores de los campos pasan a `x.x.x.x`, `xx:xx:xx:xx:xx:xx` y `##########`, y los campos de contraseña muestran un número fijo de puntos. Las máscaras agregan rectángulos sólidos o de mosaico sobre lo que las reglas no pueden conocer (números de serie, nombres). Las imágenes se guardan sin bloques de texto PNG, EXIF, hora ni perfil de color. El registro solo contiene rutas.

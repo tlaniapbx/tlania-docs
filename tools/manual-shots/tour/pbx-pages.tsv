@@ -1,5 +1,5 @@
-# PBX module pages of the training manual, in the order they are taught. Read by form_tour.py --pages.
-# slug	query (config.php?display=...)	title	chapter
+# Páginas de módulos de la PBX de la guía de capacitación, en el orden en que se enseñan. Las lee form_tour.py --pages.
+# slug	consulta (config.php?display=...)	título	capítulo
 index	index	Estado del sistema	01-primeros-pasos
 extensions-pjsip	extensions&tech_hardware=pjsip_generic	Nueva extensión PJSIP	02-extensiones
 extensions-webrtc	extensions&tech_hardware=webrtcpjsip_generic	Nueva extensión WebRTC	02-extensiones

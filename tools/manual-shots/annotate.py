@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Image side of tools/manual-shots: numbered red boxes, masks, metadata-free PNG, sidecar record.
+"""Lado de la imagen de tools/manual-shots: recuadros rojos numerados, máscaras, PNG sin metadatos y registro JSON.
 
-Pure Pillow, no browser. A box is (x, y, width, height) in pixels of the final picture.
+Solo Pillow, sin navegador. Un recuadro es (x, y, ancho, alto) en píxeles de la imagen final.
 """
 from pathlib import Path
 
@@ -19,27 +19,27 @@ MOSAIC_BLOCK = 12
 def _font(size=16):
     try:
         return ImageFont.load_default(size=size)
-    except TypeError:  # Pillow older than 10.1 has a fixed bitmap font only
+    except TypeError:  # Pillow anterior a 10.1 solo tiene una fuente de mapa de bits fija
         return ImageFont.load_default()
 
 
 def draw_boxes(img, boxes):
-    """Return a copy of img with a red frame per box and a numbered badge (1, 2, ...) at its top-left corner:
-    as high above the box as the picture allows (inside it only when the box touches the top)."""
+    """Devuelve una copia de img con un marco rojo por recuadro y una insignia numerada (1, 2, ...) en su esquina
+    superior izquierda: tan arriba del recuadro como lo permita la imagen (dentro solo cuando toca el borde superior)."""
     out = img.convert("RGB").copy()
     draw = ImageDraw.Draw(out)
     font = _font(16)
     for number, (x, y, w, h) in enumerate(boxes, start=1):
         x, y, w, h = int(round(x)), int(round(y)), int(round(w)), int(round(h))
         w, h = max(w, 1), max(h, 1)
-        # a tiny element (a checkbox, an icon) still gets a visible frame: grow the box around its center
+        # un elemento diminuto (una casilla, un icono) también recibe un marco visible: el recuadro crece desde su centro
         min_side = 2 * FRAME_WIDTH + 2
         if w < min_side:
             x, w = x - (min_side - w) // 2, min_side
         if h < min_side:
             y, h = y - (min_side - h) // 2, min_side
         for i in range(FRAME_WIDTH):
-            # a box thinner than twice the frame (a radio button, a 1 px control) gets a thinner frame, never an error
+            # un recuadro más delgado que el doble del marco (un botón de opción, un control de 1 px) recibe un marco más fino, nunca un error
             if w - 1 - i < i or h - 1 - i < i:
                 break
             draw.rectangle([x + i, y + i, x + w - 1 - i, y + h - 1 - i], outline=RED)
@@ -48,7 +48,7 @@ def draw_boxes(img, boxes):
         tw, th = right - left, bottom - top
         bw = max(BADGE_MIN, tw + 12)
         bh = BADGE_MIN
-        # as high above the top-left corner as the picture allows, so the content under the box stays readable
+        # tan arriba de la esquina superior izquierda como lo permita la imagen, para que el contenido bajo el recuadro se siga leyendo
         by = max(0, y - bh)
         draw.rounded_rectangle([x, by, x + bw - 1, by + bh - 1], radius=5, fill=RED)
         draw.text((x + (bw - tw) / 2 - left, by + (bh - th) / 2 - top), text, font=font, fill=WHITE)
@@ -56,7 +56,7 @@ def draw_boxes(img, boxes):
 
 
 def apply_mask(img, box, mode="fill"):
-    """Return a copy of img with box hidden: "fill" is one solid color, "blur" is a coarse mosaic."""
+    """Devuelve una copia de img con el recuadro oculto: "fill" es un color sólido, "blur" es un mosaico grueso."""
     out = img.convert("RGB").copy()
     x, y, w, h = (int(round(v)) for v in box)
     x0, y0 = max(0, x), max(0, y)
@@ -70,12 +70,12 @@ def apply_mask(img, box, mode="fill"):
         small = region.resize((max(1, (x1 - x0) // MOSAIC_BLOCK), max(1, (y1 - y0) // MOSAIC_BLOCK)), Image.BOX)
         out.paste(small.resize(region.size, Image.NEAREST), (x0, y0))
     else:
-        raise ValueError(f"unknown mask mode {mode!r} (fill or blur)")
+        raise ValueError(f"modo de máscara desconocido {mode!r} (fill o blur)")
     return out
 
 
 def save_clean(img, path):
-    """Save img as PNG holding pixels only: no text chunks, EXIF, time, color profile or resolution."""
+    """Guarda img como PNG solo con píxeles: sin bloques de texto, EXIF, hora, perfil de color ni resolución."""
     rgb = img.convert("RGB")
     clean = Image.frombytes("RGB", rgb.size, rgb.tobytes())
     Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -83,7 +83,7 @@ def save_clean(img, path):
 
 
 def sidecar(page_id, area, title, boxes, redactions, size):
-    """The JSON record next to a picture: what each number means, so the manual text can be checked against it."""
+    """El registro JSON junto a una imagen: qué significa cada número, para contrastar con él el texto del manual."""
     return {
         "id": page_id,
         "area": area,

@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Build docs/manual/ui/INFORME-PRUEBAS.md, the short report of the web interface test, from the files
-of the test: the map (map.json), the manual pages (ui/NN-*.md), the result tables (ui/pruebas/*.md), the
-failures register (via failures_register.py) and the repair list (REPARACIONES.md).
+"""Genera docs/manual/ui/INFORME-PRUEBAS.md, el informe breve de la prueba de la interfaz web, a partir de los
+archivos de la prueba: el mapa (map.json), las páginas del manual (ui/NN-*.md), las tablas de resultados
+(ui/pruebas/*.md), el registro de fallas (mediante failures_register.py) y la lista de reparaciones
+(REPARACIONES.md).
 
-  python3 -I tools/manual-shots/test_report.py --write    # regenerate the report
-  python3 -I tools/manual-shots/test_report.py --verify   # the report is up to date with its sources
+  python3 -I tools/manual-shots/test_report.py --write    # regenera el informe
+  python3 -I tools/manual-shots/test_report.py --verify   # el informe está al día con sus fuentes
 
-The block between <!-- pdf:start --> and <!-- pdf:end --> is written by hand after the PDF is built
-(its numbers depend on the PDF) and is kept as it is on --write and ignored on --verify.
+El bloque entre <!-- pdf:start --> y <!-- pdf:end --> se escribe a mano después de construir el PDF (sus
+cifras dependen del PDF); --write lo conserva tal cual y --verify lo ignora.
 """
 import importlib.util
 import json
@@ -46,7 +47,7 @@ def result_class(text):
         return "falla"
     if t.startswith(("no prob", "no se prob")):
         return "sin probar"
-    raise SystemExit("unknown result %r" % text)
+    raise SystemExit("resultado desconocido %r" % text)
 
 
 def test_counts():
@@ -74,7 +75,7 @@ def commits_and_branches():
     item = re.compile(r"^- \*\*(tla[\w-]+)\*\* · `(fix/[^`]+)` · commits ((?:`[0-9a-f]{7,8}`(?:, )?)+):", re.M)
     found = item.findall(text)
     commits = sum(len(re.findall(r"`[0-9a-f]{7,8}`", c)) for _, _, c in found)
-    # a branch already merged into main of its repository ends its line with **En `main`.**
+    # una rama ya fusionada a main de su repositorio termina su línea con **En `main`.**
     merged = len(re.findall(r"^- \*\*tla.*\*\*En `main`\.\*\*\s*$", text, re.M))
     return len(found), commits, len({repo for repo, _, _ in found}), merged
 
@@ -169,11 +170,11 @@ def main(argv):
     text = build(m.group(0) if m else None)
     if mode == "--write":
         TARGET.write_text(text, encoding="utf-8")
-        print("wrote %s" % TARGET.relative_to(ROOT))
+        print("escrito %s" % TARGET.relative_to(ROOT))
         return 0
     strip = lambda s: PDF_BLOCK.sub("", s)
     if not TARGET.exists() or strip(TARGET.read_text(encoding="utf-8")) != strip(text):
-        print("INFORME-PRUEBAS.md is not up to date: run --write")
+        print("INFORME-PRUEBAS.md no está al día: ejecute --write")
         return 1
     print("ok")
     return 0
