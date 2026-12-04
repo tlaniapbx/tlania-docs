@@ -14,9 +14,9 @@
       "selector": "tr:has([name=\"pagenbr\"]) > td:nth-child(2)",
       "label": "Extensión de Voceo",
       "box": [
-        608,
+        532,
         466,
-        500,
+        424,
         48
       ]
     },
@@ -25,9 +25,9 @@
       "selector": "tr:has([name=\"description\"]) > td:nth-child(2)",
       "label": "Descripción del Grupo",
       "box": [
-        608,
+        532,
         514,
-        500,
+        424,
         48
       ]
     },

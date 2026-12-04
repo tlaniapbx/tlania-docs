@@ -17,8 +17,10 @@ configuración.
 ![Tarjetas analógicas (DAHDI), parte 1](../img/pbx/dahdi-01.png)
 
 La ventana dice que **DAHDI está desactivado para escribir configuraciones** y advierte que, si se
-habilita, la página **sobrescribirá** (reemplazará) los archivos de configuración de la tarjeta. Tiene
-dos botones:
+habilita, la página **sobrescribirá** (reemplazará) los archivos de configuración de la tarjeta.
+También avisa que el módulo necesita el paquete `tlania-dahdi` (los controladores de la tarjeta) y
+que ese paquete usa `chan_dahdi.conf` y `system.conf`, los mismos archivos que habilitar la escritura
+reemplazaría. Tiene dos botones:
 
 - **Habilitar**: permite que esta página escriba su propia configuración de la tarjeta.
 - **Deshabilitar**: deja todo como está y solo le muestra la información.

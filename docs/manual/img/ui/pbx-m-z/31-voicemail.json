@@ -14,9 +14,9 @@
       "selector": "tr:has([name=\"del_msgs\"]) > td:nth-child(2)",
       "label": "Cantidad de Mensajes",
       "box": [
-        541,
-        507,
-        159,
+        405,
+        531,
+        109,
         42
       ]
     },
@@ -25,9 +25,9 @@
       "selector": "tr:has([name=\"del_names\"]) > td:nth-child(2)",
       "label": "Nombres Grabados",
       "box": [
-        541,
-        549,
-        159,
+        405,
+        573,
+        109,
         42
       ]
     },
@@ -36,9 +36,9 @@
       "selector": "tr:has([name=\"del_unavail\"]) > td:nth-child(2)",
       "label": "Saludos de No Disponible",
       "box": [
-        541,
-        591,
-        159,
+        405,
+        615,
+        109,
         42
       ]
     },
@@ -47,9 +47,9 @@
       "selector": "tr:has([name=\"del_busy\"]) > td:nth-child(2)",
       "label": "Saludos de Ocupado",
       "box": [
-        541,
-        634,
-        159,
+        405,
+        658,
+        109,
         42
       ]
     },
@@ -58,9 +58,9 @@
       "selector": "tr:has([name=\"del_temp\"]) > td:nth-child(2)",
       "label": "Saludos Temporales",
       "box": [
-        541,
-        676,
-        159,
+        405,
+        700,
+        109,
         42
       ]
     },
@@ -70,7 +70,7 @@
       "label": "Enviar",
       "box": [
         1020,
-        781,
+        805,
         65,
         30
       ]
@@ -81,7 +81,7 @@
       "label": "Restaurar",
       "box": [
         1098,
-        781,
+        805,
         84,
         30
       ]

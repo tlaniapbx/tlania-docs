@@ -47,7 +47,9 @@ Cada span tiene un enlace *Configuración de Span* con sus parámetros.
 1. **Tabla de dispositivos.** Dispositivo, capacidad, usado, tipo y acción de cada unidad **externa** (memoria USB o tarjeta microSD), con botones para formatear y montar.
 
 > **Nota.** No lista los discos internos. En un equipo sin unidades externas la tabla sale vacía con
-> «Ningún registro coincide con el criterio de filtrado seleccionado»; no es un error (falla SIS-008).
+> «No hay unidades externas conectadas. Aquí solo se listan unidades USB y microSD.», como en la
+> imagen. Con la alpha.4 dice «Ningún registro coincide con el criterio de filtrado seleccionado»; no
+> es un error (falla SIS-008).
 > Formatear borra todo lo que tenga la unidad.
 
 ## Canal Beta

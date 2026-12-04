@@ -14,7 +14,7 @@
       "selector": "[name=backup_total]",
       "label": "Selecciona todas las opciones",
       "box": [
-        98,
+        104,
         352,
         13,
         13
@@ -25,7 +25,7 @@
       "selector": "[name=as_config_files]",
       "label": "Respalda los archivos de configuración de Asterisk",
       "box": [
-        109,
+        115,
         767,
         13,
         13
@@ -36,7 +36,7 @@
       "selector": "text=Procesar",
       "label": "Crea el respaldo con lo elegido",
       "box": [
-        98,
+        104,
         283,
         92,
         48
@@ -47,7 +47,7 @@
       "selector": "text=Cancelar",
       "label": "Vuelve a la lista sin crear nada",
       "box": [
-        194,
+        200,
         283,
         92,
         48

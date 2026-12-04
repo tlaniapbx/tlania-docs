@@ -14,10 +14,10 @@
       "selector": "[name=name]",
       "label": "Usuario",
       "box": [
-        176,
-        106,
-        161,
-        26
+        250,
+        186,
+        217,
+        46
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "[name=extension]",
       "label": "Extensión que se asocia al usuario",
       "box": [
-        110,
-        321,
-        98,
-        24
+        159,
+        468,
+        128,
+        46
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "[name=group]",
       "label": "Grupo del usuario",
       "box": [
-        176,
-        200,
-        103,
-        24
+        250,
+        318,
+        134,
+        46
       ]
     }
   ],

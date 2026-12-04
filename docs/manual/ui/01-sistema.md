@@ -129,7 +129,7 @@ Crea, descarga, programa, sube, restaura y elimina respaldos de la configuració
 1. **Crear un respaldo...** Abre la lista de componentes que se pueden respaldar (siguiente figura).
 2. **Respaldo automático.** Elige la frecuencia (Desactivado, Diario, Semanal o Mensual); el botón de al lado guarda la programación.
 3. **Borrar backups más antiguos que.** Borra automáticamente los respaldos con más de 1, 7, 30, 60, 120 o 365 días.
-4. **Upload.** Sube un respaldo desde el equipo del usuario para poder restaurarlo.
+4. **Subir.** Sube un respaldo desde el equipo del usuario para poder restaurarlo.
 5. **Lista de respaldos.** Nombre, fecha y acciones de cada archivo: descargar y restaurar; la casilla de la izquierda con **Eliminar** borra los marcados.
 
 ![Componentes del respaldo](../img/ui/sistema/23-respaldo-componentes.png)
@@ -149,7 +149,7 @@ Administra las unidades externas que se pueden usar para guardar las grabaciones
 
 1. **Tabla de dispositivos.** Dispositivo, capacidad, usado, tipo y acción de cada unidad de almacenamiento externa (USB o tarjeta microSD), con botones para formatear y montar.
 
-Esta pantalla no lista los discos internos: en un servidor sin unidades externas la tabla aparece vacía con el mensaje «Ningún registro coincide con el criterio de filtrado seleccionado».
+Esta pantalla no lista los discos internos: en un servidor sin unidades externas la tabla aparece vacía con el mensaje «No hay unidades externas conectadas. Aquí solo se listan unidades USB y microSD.».
 
 ## Red
 
@@ -267,7 +267,7 @@ Define a qué menús y pantallas puede entrar cada grupo.
 ![Permisos de grupo](../img/ui/sistema/15-permisos-de-grupo.png)
 
 1. **Mostrar Filtro.** Elige el grupo cuyos permisos se ven.
-2. **Recursos.** Cada fila es un menú o una pantalla, con cuántas opciones tiene disponibles y habilitadas; la casilla decide si el grupo puede entrar. *Guardar selección como accesible*, arriba, aplica los cambios.
+2. **Recursos.** Cada fila es un menú principal, con cuántas opciones tiene disponibles y habilitadas; el botón **+** de su izquierda despliega sus pantallas, y la casilla de cada una decide si el grupo puede entrar. *Guardar selección como accesible*, arriba, aplica los cambios.
 
 ## Preferencias
 

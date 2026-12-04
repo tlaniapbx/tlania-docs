@@ -14,9 +14,9 @@
       "selector": "tr:has([name=\"extdisplay\"]) > td:nth-child(2)",
       "label": "Nombre de la categoría",
       "box": [
-        608,
+        532,
         466,
-        500,
+        424,
         48
       ]
     },

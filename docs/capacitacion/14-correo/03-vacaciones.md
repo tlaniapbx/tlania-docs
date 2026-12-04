@@ -21,7 +21,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 7. **Texto.** Lo que dice la respuesta.
 
 > **Nota.** Con la alpha.4, el enlace para escoger otra cuenta se ve con el texto recortado (falla
-> COR-002), pero funciona.
+> COR-002, reparada para la siguiente versión; la imagen ya lo muestra completo), pero funciona.
 
 ---
 

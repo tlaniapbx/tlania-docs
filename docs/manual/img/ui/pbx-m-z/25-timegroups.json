@@ -14,9 +14,9 @@
       "selector": "tr:has([name=\"description\"]) > td:nth-child(2)",
       "label": "Descripción",
       "box": [
-        608,
+        532,
         474,
-        500,
+        424,
         48
       ]
     },

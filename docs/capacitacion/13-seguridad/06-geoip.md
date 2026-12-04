@@ -14,20 +14,23 @@ del servicio MaxMind.
 
 ![Clave de GeoIP](../../manual/img/ui/seguridad/14-geoip-clave.png)
 
-1. **License Key de MaxMind.** Se obtiene gratis en el sitio de MaxMind. Si queda vacía, la página muestra «Error de Validación: Clave de licencia no válida».
+1. **Clave de licencia obtenida en maxmind.com.** Se obtiene gratis en el sitio de MaxMind. Si queda vacía, la página muestra «Error de Validación: Clave de licencia no válida».
 2. **Guarda la clave.**
 
-> **Nota.** Falla SEG-004: parte del texto de esta página está mezclado con inglés y tiene erratas.
-> No afecta el funcionamiento.
+> **Nota.** Con la alpha.4 parte del texto de esta página está mezclado con inglés y tiene erratas
+> (falla SEG-004, reparada para la siguiente versión; la imagen ya muestra el texto corregido). No
+> afecta el funcionamiento.
 
 ## Mapa de GeoIP
 
 ![Mapa de GeoIP](../../manual/img/ui/seguridad/15-geoip-mapa.png)
 
-1. **La página no muestra ningún mapa.** Sin la clave de GeoIP el panel sale vacío.
+1. **Sin datos GeoIP no hay mapa.** La página avisa que faltan los datos de países y que se
+   descargan al guardar la clave de MaxMind en **GeoIP KEY**; el enlace **Abrir GeoIP KEY** lleva a esa
+   página.
 
-> **Nota.** Falla SEG-006: la página no avisa que falta la clave. Primero guarde la clave y luego
-> vuelva a abrir el mapa.
+> **Nota.** Con la alpha.4 la página no avisa que falta la clave: el panel sale vacío (falla SEG-006,
+> reparada para la siguiente versión). Primero guarde la clave y luego vuelva a abrir el mapa.
 
 ---
 

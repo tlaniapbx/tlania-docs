@@ -21,9 +21,9 @@ página lo avisa.
 
 Cuando hay datos, la tabla muestra fecha, tarifa aplicada, valor, origen, destino, duración y costo.
 
-> **Nota.** El aviso de «sin troncales» nombra un menú que no existe (*Reportes › Tarifación ›
-> Configuración*). El menú correcto es **Reportes › Facturación › Configuración de Facturación**
-> (falla REP-007).
+> **Nota.** Con la alpha.4 el aviso de «sin troncales» nombra un menú que no existe (*Reportes ›
+> Tarifación › Configuración*). El menú correcto es **Reportes › Facturación › Configuración de
+> Facturación**, como ya dice el aviso de la imagen (falla REP-007, reparada para la siguiente versión).
 
 ## Si algo falla
 

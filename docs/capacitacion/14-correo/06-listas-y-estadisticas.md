@@ -27,8 +27,10 @@ versión. La página solo muestra un aviso.
 1. **Por día.** Cuántos correos llegaron cada día.
 2. **Por mes.** Cuántos llegaron cada mes.
 
-> **Nota.** En la central de prueba, con pocos correos, las dos gráficas decían «Nada que mostrar
-> todavía» (falla COR-004, en revisión).
+> **Nota.** Las gráficas necesitan historial. Mientras no lo hay, cada una explica cuándo aparecerán
+> los datos, como en la imagen: la de día se actualiza cada 6 horas y necesita dos actualizaciones
+> (unas 13 horas); la de mes, los días 1 y 16 de cada mes. Con la alpha.4 solo decían «Nada que
+> mostrar todavía» (COR-004).
 
 ---
 

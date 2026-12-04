@@ -14,9 +14,9 @@
       "selector": "tr:has([name=\"account\"]) > td:nth-child(2)",
       "label": "Número de cola",
       "box": [
-        479,
+        408,
         466,
-        629,
+        548,
         48
       ]
     },
@@ -25,9 +25,9 @@
       "selector": "tr:has([name=\"name\"]) > td:nth-child(2)",
       "label": "Nombre de la cola",
       "box": [
-        479,
+        408,
         514,
-        629,
+        548,
         48
       ]
     },
@@ -36,9 +36,9 @@
       "selector": "tr:has([name=\"password\"]) > td:nth-child(2)",
       "label": "Contraseña de la cola",
       "box": [
-        479,
+        408,
         562,
-        629,
+        548,
         48
       ]
     },
@@ -47,9 +47,9 @@
       "selector": "tr:has([name=\"togglehint\"]) > td:nth-child(2)",
       "label": "Generar Hints de Dispositivo",
       "box": [
-        479,
+        408,
         610,
-        629,
+        548,
         40
       ]
     },
@@ -58,9 +58,9 @@
       "selector": "tr:has([name=\"callconfirm\"]) > td:nth-child(2)",
       "label": "Confirmar Llamada",
       "box": [
-        479,
+        408,
         650,
-        629,
+        548,
         40
       ]
     },

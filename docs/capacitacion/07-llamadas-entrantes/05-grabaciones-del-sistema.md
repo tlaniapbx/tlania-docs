@@ -22,7 +22,7 @@ Entre a **PBX › Configuración PBX › Administración › Grabaciones del sis
 
 1. **Subir grabación.** Pulse esta pestaña. Las otras dos sirven para grabar con el micrófono de la
    computadora o desde un teléfono.
-2. **Enviar.** Pulse **Seleccionar archivo**, elija el audio en su computadora y pulse **Enviar**.
+2. **Enviar.** Pulse **Escoja un archivo...**, elija el audio en su computadora y pulse **Enviar**.
 
 ### Paso 2. Dele un nombre
 

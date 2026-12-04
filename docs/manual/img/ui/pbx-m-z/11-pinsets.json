@@ -14,9 +14,9 @@
       "selector": "tr:has([name=\"addtocdr\"]) > td:nth-child(2)",
       "label": "Registrar en CDR?:",
       "box": [
-        608,
+        532,
         514,
-        500,
+        424,
         54
       ]
     },
@@ -25,9 +25,9 @@
       "selector": "tr:has([name=\"passwords\"]) > td:nth-child(2)",
       "label": "Lista de PIN:",
       "box": [
-        608,
+        532,
         568,
-        500,
+        424,
         136
       ]
     },

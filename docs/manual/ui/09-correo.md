@@ -124,7 +124,7 @@ La página solo muestra el aviso y una tabla vacía; no se puede crear ni cambia
 
 Menú *Correo Electrónico > Estadísticas*. Gráficas del correo entrante por día y por mes.
 
-En la prueba, con un mensaje entregado, ambas gráficas decían *Nada que mostrar todavía*; el servidor no tenía aún historial suficiente.
+Las gráficas necesitan historial. Mientras no lo hay, cada una explica cuándo aparecerán los datos: la de día, *Aún no hay datos suficientes: esta gráfica se actualiza cada 6 horas y necesita dos actualizaciones (unas 13 horas)*; la de mes, que se actualiza los días 1 y 16 de cada mes y también necesita dos actualizaciones.
 
 ![Estadísticas del correo.](../img/ui/correo/11-estadisticas.png)
 

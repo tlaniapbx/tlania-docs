@@ -18,11 +18,11 @@ cambios de troncales o de rutas.
 1. **Crear un respaldo...** Abre la lista de componentes que se pueden respaldar (siguiente figura).
 2. **Respaldo automático.** Elige la frecuencia (Desactivado, Diario, Semanal o Mensual); el botón de al lado guarda la programación.
 3. **Borrar backups más antiguos que.** Borra solos los respaldos con más de 1, 7, 30, 60, 120 o 365 días, para no llenar el disco.
-4. **Upload.** Sube a la central un respaldo guardado en su computadora, para poder restaurarlo.
+4. **Subir.** Sube a la central un respaldo guardado en su computadora, para poder restaurarlo.
 5. **Lista de respaldos.** Nombre, fecha y acciones de cada archivo: descargar y restaurar. La casilla de la izquierda junto con **Eliminar** borra los respaldos marcados.
 
-> **Nota.** En esta versión los botones *Upload* y el de respaldo automático pueden verse encimados
-> (falla SIS-003). También hay un botón *Respaldo FTP* para enviar los respaldos a otro servidor.
+> **Nota.** Con la alpha.4 el botón se llama *Upload* y puede verse encimado con el de respaldo
+> automático (falla SIS-003, reparada para la siguiente versión). También hay un botón *Respaldo FTP* para enviar los respaldos a otro servidor.
 
 ## Paso a paso: crear un respaldo
 
@@ -43,8 +43,9 @@ está en el paso 3: pulse **Procesar** una sola vez.
 4. **Cancelar.** Vuelve a la lista sin crear nada.
 
 > **Nota.** Si pulsa **Procesar** sin marcar nada aparece «Hecho» pero no se crea ningún archivo
-> (falla SIS-006): marque al menos un componente. La lista ofrece además componentes de productos que
-> Tlania no incluye, como SugarCRM o VtigerCRM (falla SIS-007); ignórelos.
+> (falla SIS-006): marque al menos un componente. Con la alpha.4 la lista ofrece además componentes de
+> productos que Tlania no incluye, como SugarCRM o VtigerCRM (falla SIS-007, reparada para la
+> siguiente versión; las imágenes ya no los muestran); ignórelos.
 
 ### Paso 3. Marcar todo y procesar
 
@@ -80,7 +81,7 @@ de llamadas. Si el respaldo es de otra versión de Tlania, consulte primero a so
 ### Paso 1. Elegir el respaldo
 
 En la lista, pulse **Restaurar** en la fila del respaldo elegido. Si el archivo está en su
-computadora, súbalo antes con **Upload**.
+computadora, súbalo antes con **Subir** (**Upload** en la alpha.4).
 
 ### Paso 2. Marcar qué restaurar
 
