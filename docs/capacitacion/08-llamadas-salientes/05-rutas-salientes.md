@@ -17,6 +17,11 @@ El paso a paso para crear la ruta «Celulares_y_nacionales» está en la secció
 > coincide con el número marcado es la que se usa. Una ruta con un patrón muy amplio (por ejemplo,
 > solo un punto) colocada arriba «se come» las llamadas de las rutas de abajo.
 
+> **Importante.** El **Nombre de Ruta** no admite espacios ni acentos: solo letras sin acento,
+> números, guion (`-`) y guion bajo (`_`). Si escribe «Celulares y nacionales», aparece «El nombre
+> de la ruta no es válido, inténtelo de nuevo» y la ruta no se guarda. Separe las palabras con guion
+> bajo, por ejemplo «Celulares_y_nacionales».
+
 ## Las opciones de la pantalla
 
 ![Rutas salientes, parte 1](../img/pbx/routing-01.png)
