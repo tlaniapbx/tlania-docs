@@ -14,11 +14,11 @@
 #    como uno. La primera línea de cada comando es su llave.
 # 2. TRACE.md tiene una sección "## <nombre de archivo de la página>" cuya tabla tiene una fila con esa llave como
 #    tramo `...` en su primera celda ("\|" dentro de un tramo se lee como "|").
-# Exit 0 cuando todo comando está trazado, 1 en otro caso, 2 por un error de uso.
+# Sale con 0 cuando todo comando está trazado, con 1 en otro caso y con 2 por un error de uso.
 d=$(cd "$(dirname "$0")/../.." && pwd)
 dir=${1:-$d/docs/manual}
 trace=$dir/TRACE.md
-[ -r "$trace" ] || { echo "manual_trace_test: cannot read $trace" >&2; exit 2; }
+[ -r "$trace" ] || { echo "manual_trace_test: no se puede leer $trace" >&2; exit 2; }
 
 # page<TAB>tramo para cada tramo `...` en la primera celda de una fila de tabla de TRACE.md
 trace_spans() {
@@ -69,10 +69,10 @@ for f in "$dir"/*.md; do
         if grep -qxF -- "$page"$'\t'"$c" <<< "$spans"; then
             echo "ok   - $page: $c"; P=$((P + 1))
         else
-            echo "FAIL - $page: no TRACE.md row for: $c"; F=$((F + 1))
+            echo "FAIL - $page: no hay fila en TRACE.md para: $c"; F=$((F + 1))
         fi
     done < <(page_commands "$f")
 done
-echo "manual_trace_test: commands $((P + F)), traced $P, untraced $F"
-[ "$P" -gt 0 ] || { echo "FAIL - no command found under $dir"; exit 1; }
+echo "manual_trace_test: comandos $((P + F)), trazados $P, sin trazar $F"
+[ "$P" -gt 0 ] || { echo "FAIL - no se encontró ningún comando en $dir"; exit 1; }
 [ "$F" -eq 0 ]

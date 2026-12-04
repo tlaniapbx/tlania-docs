@@ -1,11 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""manual_shots_test.py: tools/manual-shots.
+"""manual_shots_test.py: pruebas de tools/manual-shots.
 
-The pure image tests (boxes, masks, metadata) need Pillow only. The capture tests drive Chromium with
-Playwright against a static fixture served on 127.0.0.1; they are skipped, with a message, when
-Playwright or Chromium is not available (MANUAL_SHOTS_CHROMIUM, default /usr/bin/chromium).
-Run: <python with Pillow, PyYAML, Playwright> -I tests/docs/manual_shots_test.py
+Las pruebas de imagen pura (recuadros, máscaras, metadatos) solo necesitan Pillow. Las pruebas de captura
+manejan Chromium con Playwright contra un sitio de prueba estático servido en 127.0.0.1; se omiten, con un
+mensaje, cuando Playwright o Chromium no están disponibles (MANUAL_SHOTS_CHROMIUM, por omisión /usr/bin/chromium).
+Ejecución: <python con Pillow, PyYAML, Playwright> -I tests/docs/manual_shots_test.py
 """
 import hashlib
 import json
@@ -34,7 +34,7 @@ try:
 except ImportError:
     HAVE_BROWSER = False
 
-PASSWORD = "fx-" + secrets.token_hex(8)  # random per run: no password-like literal in the repository
+PASSWORD = "fx-" + secrets.token_hex(8)  # aleatoria en cada ejecución: ningún literal parecido a una contraseña en el repositorio
 
 
 def chunks(path):
@@ -60,48 +60,48 @@ class AnnotateTests(unittest.TestCase):
     def test_boxes_are_numbered_in_order_with_red_frame_and_badge(self):
         img = Image.new("RGB", (400, 300), "white")
         out = self.a.draw_boxes(img, [(10, 40, 100, 50), (200, 120, 80, 60)])
-        # frame pixel on the left edge of box 1, interior untouched
+        # píxel del marco en el borde izquierdo del recuadro 1, interior intacto
         self.assertTrue(red(out.getpixel((10, 65))))
         self.assertEqual(out.getpixel((60, 65)), (255, 255, 255))
-        # badge of box 1 is at its top-left corner, badge of box 2 at its own corner
+        # la insignia del recuadro 1 está en su esquina superior izquierda y la del recuadro 2 en la suya
         for (x, y) in ((10, 40), (200, 120)):
             region = [out.getpixel((x + dx, y + dy)) for dx in range(0, 18) for dy in range(-26, 16)]
-            self.assertGreater(sum(1 for p in region if red(p)), 60, f"no red badge near {x},{y}")
+            self.assertGreater(sum(1 for p in region if red(p)), 60, f"no hay insignia roja cerca de {x},{y}")
             self.assertGreater(sum(1 for p in region if p[0] > 235 and p[1] > 235 and p[2] > 235), 8,
-                               f"no white numeral near {x},{y}")
-        self.assertEqual(img.getpixel((10, 65)), (255, 255, 255), "the input image must not be modified")
+                               f"no hay numeral blanco cerca de {x},{y}")
+        self.assertEqual(img.getpixel((10, 65)), (255, 255, 255), "la imagen de entrada no debe modificarse")
 
     def test_badge_sits_above_the_box_when_there_is_room_and_inside_when_not(self):
         img = Image.new("RGB", (400, 300), "white")
         out = self.a.draw_boxes(img, [(10, 60, 100, 50), (200, 5, 80, 60)])
-        # room above: the badge is outside the box, so the pixel just inside the frame stays white
-        self.assertTrue(red(out.getpixel((15, 50))), "badge of box 1 should sit above its top-left corner")
-        self.assertEqual(out.getpixel((20, 75)), (255, 255, 255), "the content under box 1 must stay visible")
-        # no room above (box 2 starts at y=5): the badge falls back inside the box
-        self.assertTrue(red(out.getpixel((205, 10))), "badge of box 2 should sit inside the top-left corner")
+        # hay espacio arriba: la insignia queda fuera del recuadro, así que el píxel justo dentro del marco sigue blanco
+        self.assertTrue(red(out.getpixel((15, 50))), "la insignia del recuadro 1 debería quedar sobre su esquina superior izquierda")
+        self.assertEqual(out.getpixel((20, 75)), (255, 255, 255), "el contenido bajo el recuadro 1 debe seguir visible")
+        # no hay espacio arriba (el recuadro 2 empieza en y=5): la insignia pasa a quedar dentro del recuadro
+        self.assertTrue(red(out.getpixel((205, 10))), "la insignia del recuadro 2 debería quedar dentro de la esquina superior izquierda")
 
     def test_a_box_smaller_than_the_frame_does_not_crash(self):
-        # a radio button or a hidden-ish control can be 1 or 2 pixels wide: the frame must shrink, not raise
+        # un botón de opción o un control casi oculto puede medir 1 o 2 píxeles de ancho: el marco debe encogerse, no fallar
         img = Image.new("RGB", (300, 200), (20, 20, 20))
         out = self.a.draw_boxes(img, [(50, 50, 2, 2), (100, 100, 1, 1), (150, 150, 0, 10)])
         self.assertEqual(out.size, (300, 200))
 
     def test_tiny_boxes_still_get_a_frame_and_a_badge(self):
-        """A checkbox or an icon can be only a few pixels wide: the frame must not make Pillow raise."""
+        """Una casilla o un icono puede medir solo unos pocos píxeles de ancho: el marco no debe hacer fallar a Pillow."""
         img = Image.new("RGB", (300, 200), (30, 40, 50))
         out = self.a.draw_boxes(img, [(50, 60, 3, 3), (100, 80, 0, 0), (150, 90, 5, 40)])
         red = self.a.RED
         for cx, cy in ((51, 61), (100, 80), (152, 110)):
             near = [out.getpixel((x, y)) for x in range(cx - 6, cx + 7) for y in range(cy - 6, cy + 7)
                     if 0 <= x < 300 and 0 <= y < 200]
-            self.assertIn(red, near, "a red frame pixel is expected near (%d, %d)" % (cx, cy))
+            self.assertIn(red, near, "se espera un píxel rojo del marco cerca de (%d, %d)" % (cx, cy))
 
     def test_numerals_differ_between_boxes(self):
         img = Image.new("RGB", (400, 300), "white")
         out = self.a.draw_boxes(img, [(10, 40, 100, 50), (10, 140, 100, 50)])
         def badge(y):
             return [out.getpixel((10 + dx, y + dy)) for dx in range(0, 20) for dy in range(-24, 0)]
-        self.assertNotEqual(badge(40), badge(140), "badge 1 and badge 2 must show different numerals")
+        self.assertNotEqual(badge(40), badge(140), "las insignias 1 y 2 deben mostrar numerales distintos")
 
     def test_fill_mask_is_uniform_and_leaves_the_rest(self):
         img = Image.new("RGB", (200, 100), "white")
@@ -218,7 +218,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, FIXTURE_LOGIN)
 
 
-@unittest.skipUnless(HAVE_BROWSER, "Playwright or Chromium not available: capture tests skipped")
+@unittest.skipUnless(HAVE_BROWSER, "Playwright o Chromium no disponible: se omiten las pruebas de captura")
 class CaptureTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -278,13 +278,13 @@ class CaptureTests(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             png, js = out / "demo" / "01-demo.png", out / "demo" / "01-demo.json"
             img = Image.open(png).convert("RGB")
-            self.assertEqual(img.size, (1366, 900), "viewport only, no browser chrome")
+            self.assertEqual(img.size, (1366, 900), "solo el viewport, sin el marco del navegador")
             side = json.loads(js.read_text())
             self.assertEqual([b["number"] for b in side["boxes"]], [1, 2])
             self.assertEqual([b["label"] for b in side["boxes"]], ["Guardar los cambios", "Mostrar el panel"])
             b1 = side["boxes"][0]["box"]
             self.assertLessEqual(abs(b1[0] - 100) + abs(b1[1] - 200) + abs(b1[2] - 150) + abs(b1[3] - 40), 4)
-            # red frame on the left edge of box 1 and badge pixels at its corner
+            # marco rojo en el borde izquierdo del recuadro 1 y píxeles de la insignia en su esquina
             self.assertTrue(red(img.getpixel((100, 225))))
             badge = [img.getpixel((100 + dx, 200 + dy)) for dx in range(18) for dy in range(-26, 0)]
             self.assertGreater(sum(1 for p in badge if red(p)), 60)
@@ -305,9 +305,9 @@ class CaptureTests(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             img = Image.open(out / "demo" / "01-demo.png").convert("RGB")
             vals = {img.getpixel((x, y)) for x in range(110, 390, 7) for y in range(410, 450, 5)}
-            self.assertEqual(len(vals), 1, "masked area must be one color")
+            self.assertEqual(len(vals), 1, "el área enmascarada debe ser de un solo color")
             side = json.loads((out / "demo" / "01-demo.json").read_text())
-            self.assertGreaterEqual(side["redactions"], 5, side)  # ip, mac, phone, input ip, password
+            self.assertGreaterEqual(side["redactions"], 5, side)  # ip, mac, teléfono, ip en un campo, contraseña
             blob = (out / "demo" / "01-demo.json").read_text()
             for secret in ("192.0.2.77", "00:11:22:33:44:55", "1234567890", "203.0.113.9", "hunter2", PASSWORD):
                 self.assertNotIn(secret, blob)
@@ -366,7 +366,7 @@ class CaptureTests(unittest.TestCase):
             r = self.run_tool(["capture", sp, "--out", str(out)])
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             side = json.loads((out / "demo" / "01-demo.json").read_text())
-            self.assertEqual(side["boxes"][0]["box"][:2], [90, 180])  # frame at 50,80 + button at 40,100
+            self.assertEqual(side["boxes"][0]["box"][:2], [90, 180])  # marco en 50,80 + botón en 40,100
             self.assertEqual(side["frame_goto"], "/inner.html?x=2")
             img = Image.open(out / "demo" / "01-demo.png").convert("RGB")
             self.assertTrue(red(img.getpixel((90, 205))))

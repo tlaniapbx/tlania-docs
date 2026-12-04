@@ -1,14 +1,14 @@
 version = 1
 
-# REUSE.toml: covers only files that carry no SPDX license tag (and no .license sidecar).
-# precedence = "closest": a tag inside a file always wins; this file never overrides a file header.
-# These annotations come unchanged from tlania-distro/REUSE.toml, where these files lived until they
-# moved to this repository (evidence: tlania-distro docs/legal/PROVENANCE.md and
-# reports/license-audit/). LicenseRef-Tlania-Unresolved = license not determined; no license is granted
-# or implied. No license is assigned to a file only because of a repository-level label.
+# REUSE.toml: cubre solo los archivos que no llevan etiqueta SPDX de licencia (ni archivo auxiliar .license).
+# precedence = "closest": una etiqueta dentro de un archivo siempre gana; este archivo nunca anula una cabecera.
+# Estas anotaciones vienen sin cambios de tlania-distro/REUSE.toml, donde estaban estos archivos hasta que
+# pasaron a este repositorio (evidencia: tlania-distro docs/legal/PROVENANCE.md y
+# reports/license-audit/). LicenseRef-Tlania-Unresolved = licencia no determinada; no se otorga ni se
+# implica ninguna licencia. A ningún archivo se le asigna una licencia solo por una etiqueta del repositorio.
 
-# files without header or tag: license not determined; holder not asserted per file (see COPYRIGHT.md,
-# incident register reports/license-audit/unresolved-licenses.csv, UL-047)
+# archivos sin cabecera ni etiqueta: licencia no determinada; titular no afirmado por archivo (véase COPYRIGHT.md,
+# registro de incidentes reports/license-audit/unresolved-licenses.csv, UL-047)
 [[annotations]]
 path = [
   "docs/manual/01-requisitos.md",
@@ -32,58 +32,58 @@ precedence = "closest"
 SPDX-FileCopyrightText = "NOASSERTION"
 SPDX-License-Identifier = "LicenseRef-Tlania-Unresolved"
 
-# tools/manual-pdf: fonts of the Tlania web theme, byte-identical to
-# tlania-framework themes/tania3/fonts/tania/ (SIL Open Font License 1.1, see tools/manual-pdf/THEME.md)
+# tools/manual-pdf: fuentes del tema web de Tlania, idénticas byte a byte a
+# tlania-framework themes/tania3/fonts/tania/ (SIL Open Font License 1.1, véase tools/manual-pdf/THEME.md)
 [[annotations]]
 path = "tools/manual-pdf/assets/fonts/*.woff2"
 precedence = "closest"
 SPDX-FileCopyrightText = ["The Inter Project Authors", "The Space Grotesk Project Authors", "IBM Corp."]
 SPDX-License-Identifier = "OFL-1.1"
 
-# fixture manual of tests/manual-pdf: written for the test, no third-party content
+# manual de prueba de tests/manual-pdf: escrito para la prueba, sin contenido de terceros
 [[annotations]]
 path = "tests/manual-pdf/fixture/**"
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
-# docs/manual/Tlania-manual.pdf is built from the pages of docs/manual (their license is not determined, see
-# above) with the Tlania web theme: it embeds subsets of the OFL-1.1 fonts and the wordmark of tlania-branding
-# (GPL-2.0-or-later)
+# docs/manual/Tlania-manual.pdf se construye a partir de las páginas de docs/manual (su licencia no está
+# determinada, véase arriba) con el tema web de Tlania: incrusta subconjuntos de las fuentes OFL-1.1 y el
+# logotipo de texto de tlania-branding (GPL-2.0-or-later)
 [[annotations]]
 path = "docs/manual/Tlania-manual.pdf"
 precedence = "closest"
 SPDX-FileCopyrightText = "NOASSERTION"
 SPDX-License-Identifier = "LicenseRef-Tlania-Unresolved AND OFL-1.1 AND GPL-2.0-or-later"
 
-# Illustrated manual: screenshots of the Tlania web interface made by
-# tools/manual-shots with their JSON records, and the page specs that produce them. Tlania-original work.
+# Manual ilustrado: capturas de pantalla de la interfaz web de Tlania hechas con
+# tools/manual-shots, con sus registros JSON y las especificaciones de página que las producen. Obra original de Tlania.
 [[annotations]]
 path = ["docs/manual/img/ui/**", "tools/manual-shots/specs/**", "tools/manual-shots/menu-descriptions.json", "tools/manual-shots/pbx-descriptions.json", "docs/manual/ui/map.json", "docs/manual/ui/fallas/gestion.json"]
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
-# Training guide: screenshots of the Tlania web interface and form tours
-# made by tools/manual-shots (form_tour.py, console_boxes.py), their JSON records and the specs and page
-# lists that produce them. Tlania-original work.
+# Guía de capacitación: capturas de pantalla de la interfaz web de Tlania y recorridos de formularios
+# hechos con tools/manual-shots (form_tour.py, console_boxes.py), sus registros JSON y las especificaciones y
+# listas de páginas que los producen. Obra original de Tlania.
 [[annotations]]
 path = ["docs/capacitacion/img/pbx/**", "docs/capacitacion/img/web/**", "docs/capacitacion/img/primer-arranque/**", "docs/capacitacion/img/pasos/**", "tools/manual-shots/specs-capacitacion/**", "tools/manual-shots/tour/**"]
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
-# Screenshots of the Debian installer (debian-installer, GPL-2.0-or-later) during a Tlania install, with
-# the numbered boxes of tools/manual-shots/console_boxes.py.
+# Capturas de pantalla del instalador de Debian (debian-installer, GPL-2.0-or-later) durante una instalación de
+# Tlania, con los recuadros numerados de tools/manual-shots/console_boxes.py.
 [[annotations]]
 path = "docs/capacitacion/img/instalacion/**"
 precedence = "closest"
 SPDX-FileCopyrightText = ["2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>", "NOASSERTION"]
 SPDX-License-Identifier = "GPL-3.0-or-later AND GPL-2.0-or-later"
 
-# docs/capacitacion/Tlania-capacitacion.pdf is built from the pages of docs/capacitacion and the figures above
-# (and figures of docs/manual/img/ui) with the Tlania web theme: it embeds subsets of the OFL-1.1 fonts and the
-# wordmark of tlania-branding (GPL-2.0-or-later).
+# docs/capacitacion/Tlania-capacitacion.pdf se construye a partir de las páginas de docs/capacitacion y las
+# figuras de arriba (y figuras de docs/manual/img/ui) con el tema web de Tlania: incrusta subconjuntos de las
+# fuentes OFL-1.1 y el logotipo de texto de tlania-branding (GPL-2.0-or-later).
 [[annotations]]
 path = "docs/capacitacion/Tlania-capacitacion.pdf"
 precedence = "closest"
