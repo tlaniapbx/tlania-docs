@@ -55,7 +55,6 @@
  "weakpasswords": "Detecta extensiones con contraseñas débiles.",
  "printextensions": "Imprime la distribución de extensiones de la central.",
  "asteriskinfo": "Información sobre Asterisk: versión, canales, módulos y configuración cargada.",
- "phpinfo": "Informe de PHP: versión, módulos y valores de configuración.",
  "phpagiconf": "Configuración de PHPAGI para los scripts AGI.",
  "managersettings": "Configuración de Asterisk Manager (AMI): usuarios y permisos.",
  "iaxsettings": "Configuración global de IAX.",

@@ -48,7 +48,6 @@ weakpasswords	Informes	Detección de contraseñas débiles
 index	Informes	Estado del sistema de TlaniaPBX
 printextensions	Informes	Imprimir extensiones
 asteriskinfo	Informes	Información sobre Asterisk
-phpinfo	Informes	Informe PHP
 voicemail	Configuración	Administración de Buzones de Voz
 phpagiconf	Configuración	Configuración  PHPAGI
 managersettings	Configuración	Configuración Asterisk Manager

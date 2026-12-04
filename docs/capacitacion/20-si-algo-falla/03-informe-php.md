@@ -2,24 +2,21 @@
 SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
-# Informe PHP
+# Informe PHP (retirado)
 
-**Para qué sirve.** Muestra los datos técnicos del programa con el que funciona la página de
-administración (PHP): su versión y su configuración. Solo para el técnico, y normalmente solo cuando
-soporte lo pide.
+**Qué era.** Una página que mostraba los datos técnicos de PHP, el programa con el que funciona la página
+de administración: su versión, su configuración y las rutas y variables internas del equipo.
 
-**Dónde está.** PBX › Configuración PBX › Informes › Informe PHP.
+**Por qué ya no está.** Se quitó del menú por seguridad: mostraba detalles internos del equipo que no
+deben quedar a la vista. El cambio llega con los paquetes de la próxima versión, que se planea como 0.1.0-beta.1.
 
-## Las opciones de la pantalla
+**Si su central todavía la tiene.** En 0.1.0-alpha.4 aparece en PBX › Configuración PBX › Informes ›
+Informe PHP. No la necesita para el trabajo diario.
 
-![Informe PHP, parte 1](../img/pbx/phpinfo-01.png)
+![Informe PHP en 0.1.0-alpha.4](../img/pbx/phpinfo-01.png)
 
-Arriba aparece la versión de PHP. Debajo hay una tabla larga con dos columnas: el nombre de cada dato
-(por ejemplo **System**, **Build Date**, **Server API** o **Loaded Configuration File**) y su valor. La
-página no tiene nada que llenar ni botones que pulsar.
-
-> **Importante.** Esta página muestra detalles internos del equipo, como su nombre en la red. No la
-> comparta fuera de la empresa; si soporte la necesita, envíesela solo a ellos.
+> **Importante.** No comparta el contenido de esa página fuera de la empresa. Si soporte pide datos de
+> PHP, ellos le dirán qué comando ejecutar en la consola.
 
 ---
 

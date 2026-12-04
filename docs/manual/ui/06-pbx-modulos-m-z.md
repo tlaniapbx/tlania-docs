@@ -151,15 +151,9 @@ En Tlania los módulos se actualizan con `apt`: la página lo indica y no ofrece
 
 **Prueba.** Se abrió y se guardó sin cambios: funciona. Los valores de ejemplo de la captura (correo y nombre del servidor) son los de fábrica.
 
-## Informe PHP
+## Informe PHP (retirado)
 
-*Módulo `phpinfo`, código de `tlaniaPBX/phpinfo`.* Informe de PHP: versión, módulos y valores de configuración.
-
-![Informe PHP](../img/ui/pbx-m-z/10-phpinfo.png)
-
-1. **Versión de PHP.** Elemento de la página.
-
-**Prueba.** Solo lectura: se abre y muestra la versión de PHP 8.4 y sus módulos.
+*Módulo `phpinfo`, código de `tlaniaPBX/phpinfo`.* Se quitó del menú de Configuración PBX por seguridad: mostraba, en inglés, las rutas y las variables internas del servidor (falla PBZ-018; decisión del responsable del proyecto del 2026-12-04). El módulo ya no declara elemento de menú y la dirección `display=phpinfo` responde que no hay acceso. El cambio llega con los paquetes de la próxima versión; en 0.1.0-alpha.4 la página todavía aparece en **Informes**: si la abre, no comparta su contenido fuera de la empresa.
 
 ## Conjunto de PIN
 

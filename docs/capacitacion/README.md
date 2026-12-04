@@ -9,7 +9,8 @@ telefónica (PBX) desde el navegador. Está pensada para quien administra la cen
 sin ser especialista en telefonía.
 
 > **Versión alfa.** Tlania 0.1.0-alpha.4 es una versión de prueba. Úsela en un equipo de pruebas;
-> los comentarios y los reportes de errores son bienvenidos.
+> los comentarios y los reportes de errores son bienvenidos. La próxima versión se planea como
+> 0.1.0-beta.1, cuando terminen las correcciones.
 
 Si es la primera vez que la usa, empiece por [Antes de empezar](00-antes-de-empezar/00-antes-de-empezar.md):
 explica cómo leer las imágenes con **recuadros rojos numerados**, qué necesita tener listo y las
@@ -249,7 +250,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 
 - [Información de Asterisk](20-si-algo-falla/01-informacion-de-asterisk.md)
 - [Registros de Asterisk](20-si-algo-falla/02-registros-de-asterisk.md)
-- [Informe PHP](20-si-algo-falla/03-informe-php.md)
+- [Informe PHP (retirado)](20-si-algo-falla/03-informe-php.md)
 - [El teléfono no suena o no puede llamar](20-si-algo-falla/04-el-telefono-no-funciona.md)
 - [No salen las llamadas a la calle](20-si-algo-falla/05-no-salen-llamadas.md)
 - [Llaman de fuera y nadie contesta](20-si-algo-falla/06-llaman-y-nadie-contesta.md)
