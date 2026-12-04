@@ -12,14 +12,14 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **83** fallas (68 reparadas en rama, 7 reparadas en parte, 6 abiertas, 2 no reproducibles).
+Total: **83** fallas (73 reparadas en rama, 2 reparadas en parte, 6 abiertas, 2 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|
 | Transversal | 6 | 5 | 0 | 1 | 0 |
-| Sistema | 12 | 8 | 3 | 1 | 0 |
-| Mi extensión | 2 | 1 | 1 | 0 | 0 |
+| Sistema | 12 | 11 | 0 | 1 | 0 |
+| Mi extensión | 2 | 2 | 0 | 0 | 0 |
 | Extras | 2 | 0 | 0 | 1 | 1 |
 | Menú PBX | 4 | 4 | 0 | 0 | 0 |
 | Módulos PBX a-l | 14 | 12 | 1 | 1 | 0 |
@@ -27,14 +27,14 @@ SEG-000 solo remite a F-001 y no se cuenta dos veces.
 | Reportes | 11 | 10 | 1 | 0 | 0 |
 | Agenda | 3 | 3 | 0 | 0 | 0 |
 | Correo | 4 | 4 | 0 | 0 | 0 |
-| Seguridad | 12 | 9 | 1 | 1 | 1 |
-| **Total** | **83** | **68** | **7** | **6** | **2** |
+| Seguridad | 12 | 10 | 0 | 1 | 1 |
+| **Total** | **83** | **73** | **2** | **6** | **2** |
 
 | Gravedad | Total | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|
 | Alta | 7 | 5 | 1 | 1 | 0 |
 | Media | 23 | 20 | 0 | 3 | 0 |
-| Baja | 53 | 43 | 6 | 2 | 2 |
+| Baja | 53 | 48 | 1 | 2 | 2 |
 
 ## Para la próxima ISO
 
@@ -51,21 +51,12 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 ### tlania-framework
 
-- **MIE-002** (baja): `index.php?menu=userlist&action=edit_userExtension&rawmode=yes` — Terminar el tema oscuro de la ventana (tablas, títulos y botón); corrección en curso.
-- **REP-005** (baja): Todas las páginas con selector de fecha — Decidir si el campo de fecha debe mostrar el mes en español («dic»): unos 144 módulos leen hoy el mes en inglés.
+- **REP-005** (baja): Todas las páginas con selector de fecha — Decidir si el campo de fecha debe mostrar el mes en español («dic»): unos 144 módulos leen hoy el mes en inglés; decide el responsable del proyecto.
 - **SIS-009** (baja): `/help/` (botón *Ayuda*) — Regenerar la ayuda con capturas nuevas; este manual puede ser la base.
-- **SIS-010** (baja): `index.php?menu=dashboard`; `index.php?menu=group_permission` — Comprobar en la central los botones de Permisos de Grupo (PR #23 de tlania-framework) y decidir si `libphp-simplepie` va como Recommends.
 
 ### tlania-security
 
 - **SEG-005** (media): Fail2Ban > Administrador — Documentarlo en el manual y valorar que el primer arranque pida una red de confianza.
-- **SEG-004** (baja): Definir puertos, IPs bloqueadas, GeoIP KEY — Traducir la confirmación para desbloquear una IP; corrección en curso.
-
-### tlania-system
-
-- **SIS-002** (baja): `index.php?menu=hardware_detector` — Que el título «Estado de puertos» no salga cortado; corrección en curso.
-- **SIS-004** (baja): `index.php?menu=ping` — Que el resultado siga el tema de Tlania y no la preferencia del sistema operativo; corrección en curso.
-- **SIS-010** (baja): `index.php?menu=dashboard`; `index.php?menu=group_permission` — Comprobar en la central los botones de Permisos de Grupo (PR #23 de tlania-framework) y decidir si `libphp-simplepie` va como Recommends.
 
 ### tlaniaPBX
 
@@ -164,7 +155,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Fondos translúcidos que sirven para el tema claro y el oscuro, y tamaño de letra con unidad.
 - **Estado:** corregida en rama `fix/ui-hardware-dark-panels` de tlania-system (ed4f8aa), con prueba `tests/hardware_detector_theme_test.sh`
 
-#### SIS-002 · baja · Reparada en parte
+#### SIS-002 · baja · Reparada en rama
 
 - **Página:** `index.php?menu=hardware_detector`
 - **Repositorio:** tlania-system
@@ -174,7 +165,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [04-detector-hardware.png](../img/ui/sistema/04-detector-hardware.png)
 - **Causa:** Altura y ancho fijos de la leyenda en `listPorts.tpl` (no investigado a fondo).
 - **Reparación:** Quitar la altura fija o dejar que el panel crezca.
-- **Estado:** Reparada en parte en la rama `fix/system-ui-pending` de `tlania-system` (commit `6280e40`, PR #15), con la prueba `tests/hardware_detector_theme_test.sh`. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04. El título «Estado de puertos» sigue cortado; corrección en curso.
+- **Estado:** Reparada en la rama `fix/system-ui-pending` de `tlania-system` (commits `6280e40` y `5e6c4d4`, PR #15), con la prueba `tests/hardware_detector_theme_test.sh`: la leyenda y el título «Estado de puertos» caben en su panel (ancho de la leyenda). Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
 #### SIS-003 · baja · Reparada en rama
 
@@ -188,7 +179,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Revisar el CSS de la barra del módulo.
 - **Estado:** Reparada en la rama `fix/system-ui-pending` de `tlania-system` (commit `40d0f60`, PR #15), con la prueba `tests/backup_form_test.php`. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
-#### SIS-004 · baja · Reparada en parte
+#### SIS-004 · baja · Reparada en rama
 
 - **Página:** `index.php?menu=ping`
 - **Repositorio:** tlania-system
@@ -198,7 +189,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [28-ping-resultado.png](../img/ui/sistema/28-ping-resultado.png)
 - **Causa:** `modules/ping/generate.php` devuelve una página sin tema (no investigado).
 - **Reparación:** Aplicar los estilos del tema al marco.
-- **Estado:** Reparada en parte en la rama `fix/system-ui-pending` de `tlania-system` (commit `0d1c3ab`, PR #15), con la prueba `tests/system_ui_test.php`. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04. El resultado sigue la preferencia clara u oscura del sistema operativo en vez del tema de Tlania; corrección en curso.
+- **Estado:** Reparada en la rama `fix/system-ui-pending` de `tlania-system` (commits `0d1c3ab` y `7d401a3`, PR #15), con la prueba `tests/system_ui_test.php`: el marco del resultado sigue el tema de Tlania. Al comprobarlo salió que los bloques `<pre>` eran ilegibles en el tema claro; se repararon en la rama `fix/ui-pre-light-theme` de `tlania-framework` (commit `e63fbe0`, PR #24) y se comprobaron en las páginas de Ping y de la consola de Asterisk. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
 #### SIS-005 · baja · Reparada en rama
 
@@ -260,7 +251,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Regenerar la ayuda con capturas nuevas; este manual puede ser la base.
 - **Estado:** Abierta; necesita una decisión antes de repararla (revisada el 2026-12-04).
 
-#### SIS-010 · baja · Reparada en parte
+#### SIS-010 · baja · Reparada en rama
 
 - **Página:** `index.php?menu=dashboard`; `index.php?menu=group_permission`
 - **Repositorio:** tlania-system + tlania-framework
@@ -270,7 +261,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [01-dashboard.png](../img/ui/sistema/01-dashboard.png), [15-permisos-de-grupo.png](../img/ui/sistema/15-permisos-de-grupo.png)
 - **Causa:** Cadenas de idioma y CSS (no investigado).
 - **Reparación:** Corregir la cadena, ocultar o resolver el applet de noticias y unificar el estilo de las casillas.
-- **Estado:** Reparada en parte. «Último acceso» y el applet de noticias (sin SimplePie muestra un enlace a las versiones publicadas) están reparados en la rama `fix/system-ui-pending` de `tlania-system` (commit `0d1c3ab`, PR #15), con la prueba `tests/system_ui_test.php`; Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04. Instalar `libphp-simplepie` como *Recommends* es una decisión de empaquetado. Los botones para desplegar las filas de grupo de Permisos de Grupo están reparados en la rama `fix/ui-group-permission-checkboxes` de `tlania-framework` (commit `36c5a55`, PR #23), con la prueba `tests/group_permission_theme_test.sh`, pendiente de comprobar en la central de laboratorio.
+- **Estado:** Reparada en rama en sus tres partes. «Último acceso» y el applet de noticias (sin SimplePie muestra un enlace a las versiones publicadas) están reparados en la rama `fix/system-ui-pending` de `tlania-system` (commit `0d1c3ab`, PR #15), con la prueba `tests/system_ui_test.php`. Instalar `libphp-simplepie` como *Recommends* es una decisión de empaquetado. Los botones para desplegar las filas de grupo de Permisos de Grupo están reparados en la rama `fix/ui-group-permission-checkboxes` de `tlania-framework` (commit `36c5a55`, PR #23), con la prueba `tests/group_permission_theme_test.sh`: botones +/− con los colores del tema y las filas se despliegan y pliegan. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
 #### SIS-011 · alta · Reparada en rama
 
@@ -310,7 +301,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Guardar el identificador como cadena de dígitos.
 - **Estado:** corregida en rama `fix/ui-userextension-id` de tlania-framework (9586af0), con prueba `tests/userlist_userextension_test.php`; comprobada en la VM
 
-#### MIE-002 · baja · Reparada en parte
+#### MIE-002 · baja · Reparada en rama
 
 - **Página:** `index.php?menu=userlist&action=edit_userExtension&rawmode=yes`
 - **Repositorio:** tlania-framework
@@ -320,7 +311,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [02-formulario-extension.png](../img/ui/mi-extension/02-formulario-extension.png)
 - **Causa:** La plantilla `edit_userExtension.tpl` no carga la hoja de estilos del tema (no investigado).
 - **Reparación:** Cargar los estilos del tema en esa plantilla.
-- **Estado:** Reparada en parte en la rama `fix/ui-framework-dates-and-popups` de `tlania-framework` (commits `72b2a18`, `a1f513e` y `6d8cc2e`, PR #22), con las pruebas `tests/form_date_widget_i18n_test.php` y `tests/userlist_userextension_theme_test.php`: la ventana sigue el tema claro u oscuro. En el tema oscuro, las tablas, los títulos y el botón todavía no se ven bien; corrección en curso. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
+- **Estado:** Reparada en la rama `fix/ui-framework-dates-and-popups` de `tlania-framework` (commits `72b2a18`, `a1f513e`, `6d8cc2e` y `60dd418`, PR #22), con las pruebas `tests/form_date_widget_i18n_test.php` y `tests/userlist_userextension_theme_test.php`: la ventana va dentro del contenedor de contenido del tema y sigue el tema claro u oscuro; en los dos, «Guardar» ya no se superpone. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
 ### Extras
 
@@ -786,7 +777,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [12-vacaciones.png](../img/ui/correo/12-vacaciones.png)
 - **Causa:** `framework/html/libs/paloSantoForm.class.php` línea 515: formato `dd M yy` y el selector de fechas no tiene los nombres de mes en español.
 - **Reparación:** Cargar los nombres de mes del selector de fechas desde el idioma activo, o usar un formato numérico.
-- **Estado:** Reparada en parte en la rama `fix/ui-framework-dates-and-popups` de `tlania-framework` (commits `72b2a18`, `a1f513e` y `6d8cc2e`, PR #22), con las pruebas `tests/form_date_widget_i18n_test.php` y `tests/userlist_userextension_theme_test.php`: el calendario sale en español. El campo sigue escribiendo «01 Dec 2026» a propósito, porque unos 144 módulos leen el mes en inglés; mostrar «dic» necesita una decisión. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
+- **Estado:** Reparada en parte en la rama `fix/ui-framework-dates-and-popups` de `tlania-framework` (commits `72b2a18`, `a1f513e`, `6d8cc2e` y `6f42e40`, PR #22), con las pruebas `tests/form_date_widget_i18n_test.php` y `tests/userlist_userextension_theme_test.php`: el calendario sale en español y «Mayo» va con mayúscula. El campo sigue escribiendo «01 Dec 2026» a propósito, porque unos 144 módulos leen el mes en inglés; mostrar «dic» queda pendiente de la decisión del responsable del proyecto. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
 #### REP-006 · baja · Reparada en rama
 
@@ -998,7 +989,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Quitar esos desplazamientos y comprobar que el mensaje se ve con la página desplazada.
 - **Estado:** Reparada en la rama `fix/security-ui-pending` de `tlania-security` (commit `b6c4bc5`, PR #15), con las pruebas `tests/sec_rules_modal_test.sh` y `tests/sec_spanish_notices_test.php`. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
-#### SEG-004 · baja · Reparada en parte
+#### SEG-004 · baja · Reparada en rama
 
 - **Página:** Definir puertos, IPs bloqueadas, GeoIP KEY
 - **Repositorio:** tlania-security
@@ -1008,7 +999,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [14-geoip-clave.png](../img/ui/seguridad/14-geoip-clave.png)
 - **Causa:** Cadenas sin traducir o escritas a mano en el módulo.
 - **Reparación:** Añadirlas al archivo de idioma `es` y corregir las erratas.
-- **Estado:** Reparada en parte en la rama `fix/security-ui-pending` de `tlania-security` (commit `b6c4bc5`, PR #15), con las pruebas `tests/sec_rules_modal_test.sh` y `tests/sec_spanish_notices_test.php`. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04. La confirmación para desbloquear una IP sigue en inglés; corrección en curso.
+- **Estado:** Reparada en las ramas `fix/security-ui-pending` de `tlania-security` (commits `b6c4bc5`, `694b40e` y la fusión `fc75743` con la PR #14, PR #15), con las pruebas `tests/sec_rules_modal_test.sh` y `tests/sec_spanish_notices_test.php`: la confirmación para desbloquear dice «¿Seguro que desea desbloquear las direcciones marcadas?» y las de la lista blanca y de las reglas llevan «¿». Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
 #### SEG-005 · media · Abierta
 

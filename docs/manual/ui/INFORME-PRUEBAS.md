@@ -38,9 +38,9 @@ Hay **83** fallas registradas ([registro](FALLAS.md)):
 |---|---:|---:|---:|---:|---:|
 | Alta | 7 | 5 | 1 | 1 | 0 |
 | Media | 23 | 20 | 0 | 3 | 0 |
-| Baja | 53 | 43 | 6 | 2 | 2 |
+| Baja | 53 | 48 | 1 | 2 | 2 |
 
-Las **75** reparaciones están en **45 ramas** de 12 repositorios, con 79 commits: 10 ya fusionadas a `main` y 35 por fusionar ([ramas de reparación](REPARACIONES.md)).
+Las **75** reparaciones están en **46 ramas** de 12 repositorios, con 86 commits: 10 ya fusionadas a `main` y 36 por fusionar ([ramas de reparación](REPARACIONES.md)).
 
 ## Lo que no se pudo probar
 
@@ -53,7 +53,7 @@ Las **75** reparaciones están en **45 ramas** de 12 repositorios, con 79 commit
 
 ## Qué debe decidir el responsable
 
-1. **Fusionar las 35 ramas de reparación pendientes** a `main` de su repositorio, en el orden de [REPARACIONES.md](REPARACIONES.md). Hasta entonces la ISO no lleva lo que esas ramas reparan.
+1. **Fusionar las 36 ramas de reparación pendientes** a `main` de su repositorio, en el orden de [REPARACIONES.md](REPARACIONES.md). Hasta entonces la ISO no lleva lo que esas ramas reparan.
 2. **Revisar las solicitudes de cambios abiertas** (marcadas **PR** en [REPARACIONES.md](REPARACIONES.md)), con su integración continua, antes de fusionarlas.
 3. **Las decisiones abiertas de gravedad alta**: Tlania Meet abre la sala en servidores públicos de terceros (EXT-001) y falta decidir si la pantalla de DAHDI debe ofrecer escribir `chan_dahdi.conf` y `system.conf` (PBA-004, parte b; el aviso ya se reparó en rama). Las demás fallas abiertas están ordenadas por repositorio en la sección *Para la próxima ISO* del [registro](FALLAS.md).
 4. **La central de laboratorio** tiene copiados a mano los archivos corregidos para comprobar las reparaciones; no hay que tratarla como referencia de la ISO.
