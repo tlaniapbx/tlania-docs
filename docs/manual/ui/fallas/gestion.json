@@ -5,7 +5,13 @@
   "baja": "texto, ortografía o estética"
  },
  "estado_parcial": [
-  "PBA-004"
+  "MIE-002",
+  "PBA-004",
+  "REP-005",
+  "SEG-004",
+  "SIS-002",
+  "SIS-004",
+  "SIS-010"
  ],
  "ids": {
   "F-001": [
@@ -86,7 +92,7 @@
   ],
   "SIS-010": [
    "baja",
-   "tlania-system"
+   "tlania-system + tlania-framework"
   ],
   "SIS-011": [
    "alta",
@@ -346,8 +352,15 @@
   ]
  },
  "pendiente": {
-  "PBA-004": "Añadir a la ventana la advertencia sobre `tlania-dahdi` y decidir si el módulo debe ofrecer habilitar la escritura: hoy pulsar Habilitar sobrescribiría `chan_dahdi.conf` y `system.conf`.",
+  "PBA-004": "El texto de la ventana ya advierte de `tlania-dahdi` (PR #30 de tlaniaPBX); falta decidir si el módulo debe ofrecer habilitar la escritura: hoy pulsar Habilitar sobrescribiría `chan_dahdi.conf` y `system.conf`.",
   "F-003": "Elegir la vía (inyectar el tema de Tlania en header.php o fijar BRAND_CSS_ALT_MAINSTYLE y BRAND_IMAGE_TANGO_LEFT).",
-  "PBA-007": "Decidir la región de tonos por omisión: mx fijo o tomada del país de la instalación; la prueba dahdiconfig_default_language_test.php fija hoy us."
+  "PBA-007": "Decidir la región de tonos por omisión: mx fijo o tomada del país de la instalación; la prueba dahdiconfig_default_language_test.php fija hoy us.",
+  "REP-005": "Decidir si el campo de fecha debe mostrar el mes en español («dic»): unos 144 módulos leen hoy el mes en inglés.",
+  "MIE-002": "Terminar el tema oscuro de la ventana (tablas, títulos y botón); corrección en curso.",
+  "SIS-010": "Comprobar en la central los botones de Permisos de Grupo (PR #23 de tlania-framework) y decidir si `libphp-simplepie` va como Recommends.",
+  "SEG-004": "Traducir la confirmación para desbloquear una IP; corrección en curso.",
+  "SIS-002": "Que el título «Estado de puertos» no salga cortado; corrección en curso.",
+  "SIS-004": "Que el resultado siga el tema de Tlania y no la preferencia del sistema operativo; corrección en curso.",
+  "PBZ-004": "Medir la espera en `restart` y `sipsettings` y confirmar la causa; `weakpasswords` espera la respuesta del servidor."
  }
 }

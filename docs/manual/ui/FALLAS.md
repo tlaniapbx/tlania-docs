@@ -12,29 +12,29 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **83** fallas (42 reparadas en rama, 1 reparada en parte, 39 abiertas, 1 no reproducible).
+Total: **83** fallas (68 reparadas en rama, 7 reparadas en parte, 6 abiertas, 2 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|
 | Transversal | 6 | 5 | 0 | 1 | 0 |
-| Sistema | 12 | 3 | 0 | 9 | 0 |
-| Mi extensión | 2 | 1 | 0 | 1 | 0 |
-| Extras | 2 | 0 | 0 | 2 | 0 |
-| Menú PBX | 4 | 3 | 0 | 1 | 0 |
-| Módulos PBX a-l | 14 | 10 | 1 | 3 | 0 |
-| Módulos PBX m-z | 13 | 5 | 0 | 8 | 0 |
-| Reportes | 11 | 6 | 0 | 5 | 0 |
-| Agenda | 3 | 1 | 0 | 2 | 0 |
-| Correo | 4 | 2 | 0 | 2 | 0 |
-| Seguridad | 12 | 6 | 0 | 5 | 1 |
-| **Total** | **83** | **42** | **1** | **39** | **1** |
+| Sistema | 12 | 8 | 3 | 1 | 0 |
+| Mi extensión | 2 | 1 | 1 | 0 | 0 |
+| Extras | 2 | 0 | 0 | 1 | 1 |
+| Menú PBX | 4 | 4 | 0 | 0 | 0 |
+| Módulos PBX a-l | 14 | 12 | 1 | 1 | 0 |
+| Módulos PBX m-z | 13 | 12 | 0 | 1 | 0 |
+| Reportes | 11 | 10 | 1 | 0 | 0 |
+| Agenda | 3 | 3 | 0 | 0 | 0 |
+| Correo | 4 | 4 | 0 | 0 | 0 |
+| Seguridad | 12 | 9 | 1 | 1 | 1 |
+| **Total** | **83** | **68** | **7** | **6** | **2** |
 
 | Gravedad | Total | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|
-| Alta | 7 | 4 | 1 | 2 | 0 |
-| Media | 23 | 17 | 0 | 6 | 0 |
-| Baja | 53 | 21 | 0 | 31 | 1 |
+| Alta | 7 | 5 | 1 | 1 | 0 |
+| Media | 23 | 20 | 0 | 3 | 0 |
+| Baja | 53 | 43 | 6 | 2 | 2 |
 
 ## Para la próxima ISO
 
@@ -43,78 +43,36 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 ### Prioridad alta
 
 - **EXT-001** (tlania-extras): `index.php?menu=meet` — Permitir configurar la dirección de un MiroTalk propio, avisar al usuario y mantenerlo desactivado por defecto en instalaciones sin Internet.
-- **PBA-004** (tlaniaPBX): Config Hardware DAHDi (`display=dahdi`) — Añadir a la ventana la advertencia sobre `tlania-dahdi` y decidir si el módulo debe ofrecer habilitar la escritura: hoy pulsar Habilitar sobrescribiría `chan_dahdi.conf` y `system.conf`.
-- **PBZ-002** (tlaniaPBX): Todas las páginas del marco de la PBX — Incluir Font Awesome 4.7 y Noto Sans en `assets/` con su licencia y apuntar el encabezado a esos archivos; el test `no_external_endpoints_test.sh` ya existe.
-
-### tlania-agenda
-
-- **AGE-002** (baja): Libreta de Direcciones — Corregir la frase.
-- **AGE-003** (baja): Libreta de Direcciones — Enviar el filtro por GET o actualizar la dirección.
-
-### tlania-email_admin
-
-- **COR-002** (baja): Vacaciones — Quitar el contorno y el recorte del enlace.
-- **COR-004** (baja): Estadísticas — Investigar de dónde salen los datos y cuándo se actualizan.
-
-### tlania-endpointconfig2
-
-- **PBX-002** (baja): Configurador de Endpoint (`menu=endpoint_configurator`) — Añadir un indicador de carga.
+- **PBA-004** (tlaniaPBX): Config Hardware DAHDi (`display=dahdi`) — El texto de la ventana ya advierte de `tlania-dahdi` (PR #30 de tlaniaPBX); falta decidir si el módulo debe ofrecer habilitar la escritura: hoy pulsar Habilitar sobrescribiría `chan_dahdi.conf` y `system.conf`.
 
 ### tlania-extras
 
 - **EXT-001** (alta): `index.php?menu=meet` — Permitir configurar la dirección de un MiroTalk propio, avisar al usuario y mantenerlo desactivado por defecto en instalaciones sin Internet.
-- **EXT-002** (baja): `index.php?menu=meet` — Ajustar el diseño del formulario.
 
 ### tlania-framework
 
-- **MIE-002** (baja): `index.php?menu=userlist&action=edit_userExtension&rawmode=yes` — Cargar los estilos del tema en esa plantilla.
-- **REP-005** (baja): Todas las páginas con selector de fecha — Cargar los nombres de mes del selector de fechas desde el idioma activo, o usar un formato numérico.
+- **MIE-002** (baja): `index.php?menu=userlist&action=edit_userExtension&rawmode=yes` — Terminar el tema oscuro de la ventana (tablas, títulos y botón); corrección en curso.
+- **REP-005** (baja): Todas las páginas con selector de fecha — Decidir si el campo de fecha debe mostrar el mes en español («dic»): unos 144 módulos leen hoy el mes en inglés.
 - **SIS-009** (baja): `/help/` (botón *Ayuda*) — Regenerar la ayuda con capturas nuevas; este manual puede ser la base.
-
-### tlania-reports
-
-- **REP-003** (baja): Reporte CDR — Revisar el relleno izquierdo de `.dataTables_length` y `.dataTables_info`.
-- **REP-006** (baja): Reporte Gráfico — Limitar el alto del lienzo (por ejemplo `max-height` o la opción `maintainAspectRatio`).
-- **REP-007** (baja): Reporte de Facturación — Cambiar el texto del aviso y su traducción.
-- **REP-008** (baja): Facturación: Tarifas — Mostrar el motivo cuando la lista de troncales esté vacía y enlazar a *Configuración de Facturación*.
+- **SIS-010** (baja): `index.php?menu=dashboard`; `index.php?menu=group_permission` — Comprobar en la central los botones de Permisos de Grupo (PR #23 de tlania-framework) y decidir si `libphp-simplepie` va como Recommends.
 
 ### tlania-security
 
 - **SEG-005** (media): Fail2Ban > Administrador — Documentarlo en el manual y valorar que el primer arranque pida una red de confianza.
-- **SEG-003** (baja): Reglas del cortafuegos (mensajes) — Quitar esos desplazamientos y comprobar que el mensaje se ve con la página desplazada.
-- **SEG-004** (baja): Definir puertos, IPs bloqueadas, GeoIP KEY — Añadirlas al archivo de idioma `es` y corregir las erratas.
-- **SEG-006** (baja): Mapa GeoIP — Mostrar un aviso con el enlace a GeoIP KEY.
-- **SEG-007** (baja): Diálogo de reglas — Estilar `.chosen-container` y `.chosen-single` con los tokens.
-
-### tlania-storage
-
-- **SIS-008** (baja): `index.php?menu=storage` — Mensaje propio del módulo.
+- **SEG-004** (baja): Definir puertos, IPs bloqueadas, GeoIP KEY — Traducir la confirmación para desbloquear una IP; corrección en curso.
 
 ### tlania-system
 
-- **SIS-006** (media): `index.php?menu=backup_restore` — Validar la selección y mostrar «Elija al menos una opción».
-- **SIS-002** (baja): `index.php?menu=hardware_detector` — Quitar la altura fija o dejar que el panel crezca.
-- **SIS-003** (baja): `index.php?menu=backup_restore` — Revisar el CSS de la barra del módulo.
-- **SIS-004** (baja): `index.php?menu=ping` — Aplicar los estilos del tema al marco.
-- **SIS-005** (baja): `index.php?menu=shutdown` — Rediseñar la pantalla con los componentes del tema.
-- **SIS-007** (baja): `index.php?menu=backup_restore` — Quitar los componentes que no existen y comprobar que el respaldo no los pida.
-- **SIS-010** (baja): `index.php?menu=dashboard`; `index.php?menu=group_permission` — Corregir la cadena, ocultar o resolver el applet de noticias y unificar el estilo de las casillas.
+- **SIS-002** (baja): `index.php?menu=hardware_detector` — Que el título «Estado de puertos» no salga cortado; corrección en curso.
+- **SIS-004** (baja): `index.php?menu=ping` — Que el resultado siga el tema de Tlania y no la preferencia del sistema operativo; corrección en curso.
+- **SIS-010** (baja): `index.php?menu=dashboard`; `index.php?menu=group_permission` — Comprobar en la central los botones de Permisos de Grupo (PR #23 de tlania-framework) y decidir si `libphp-simplepie` va como Recommends.
 
 ### tlaniaPBX
 
-- **PBA-004** (alta): Config Hardware DAHDi (`display=dahdi`) — Añadir a la ventana la advertencia sobre `tlania-dahdi` y decidir si el módulo debe ofrecer habilitar la escritura: hoy pulsar Habilitar sobrescribiría `chan_dahdi.conf` y `system.conf`.
-- **PBZ-002** (alta): Todas las páginas del marco de la PBX — Incluir Font Awesome 4.7 y Noto Sans en `assets/` con su licencia y apuntar el encabezado a esos archivos; el test `no_external_endpoints_test.sh` ya existe.
+- **PBA-004** (alta): Config Hardware DAHDi (`display=dahdi`) — El texto de la ventana ya advierte de `tlania-dahdi` (PR #30 de tlaniaPBX); falta decidir si el módulo debe ofrecer habilitar la escritura: hoy pulsar Habilitar sobrescribiría `chan_dahdi.conf` y `system.conf`.
 - **F-003** (media): `/admin/config.php` abierto directamente (fuera del marco de Tlania) — Elegir la vía (inyectar el tema de Tlania en header.php o fijar BRAND_CSS_ALT_MAINSTYLE y BRAND_IMAGE_TANGO_LEFT).
 - **PBA-007** (media): Config Hardware DAHDi (`display=dahdi`), `/etc/dahdi/system.conf` — Decidir la región de tonos por omisión: mx fijo o tomada del país de la instalación; la prueba dahdiconfig_default_language_test.php fija hoy us.
-- **PBZ-001** (media): Cualquier módulo con lista a la derecha (`music`, `ringgroups`, `queues`, `parking`...) — Reservar margen derecho en el contenido mientras la lista está visible, o plegarla por debajo de 1500 px.
-- **PBZ-005** (media): `display=recordings`, pestaña Subir grabación — Comprobar a mano si un usuario puede subir un archivo; si no, mostrar el campo en la pestaña de subida.
-- **PBA-002** (baja): Configuración de extensiones (`display=extensionsettings`) — Mostrar un mensaje cuando la lista de extensiones esté vacía.
-- **PBA-003** (baja): Módulos con panel lateral (Lista de bloqueo, Extensiones y otros) — Plegar el panel por defecto por debajo de cierto ancho, o reservarle una columna.
-- **PBZ-003** (baja): `display=modules` — Añadir la traducción en el catálogo español y dejar que el test compare la cadena original.
-- **PBZ-004** (baja): `display=restart`, `sipsettings`, `weakpasswords` — Quitar la capa en cuanto el marco carga, y mover el análisis de contraseñas a una llamada aparte.
-- **PBZ-006** (baja): `display=managersettings` y otras — Corregir las cadenas en el catálogo español.
-- **PBZ-007** (baja): `display=trunks&tech=PJSIP` — Copiar el nombre al campo interno o mejorar el mensaje.
-- **PBZ-011** (baja): `display=trunks` (lista lateral) — Mostrar el nombre completo o recortarlo con «…» y un `title`.
+- **PBZ-004** (baja): `display=restart`, `sipsettings`, `weakpasswords` — Medir la espera en `restart` y `sipsettings` y confirmar la causa; `weakpasswords` espera la respuesta del servidor.
 
 ## Detalle de las fallas
 
@@ -154,7 +112,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Capturas de la guía de capacitación del 2026-12-03 (los pasos se rehicieron dentro del marco por esta razón).
 - **Causa:** El aspecto de Tlania se inyecta solo en el marco (`tlania-framework/framework/html/themes/tania3/js/tania.js:60-70` carga `tania-pbx.css`, que depende de `html[data-tlania-theme]`). Sin el marco, `tlaniaPBX/framework/amp_conf/htdocs/admin/views/header.php:46-51` carga `assets/css/mainstyle.css` (morado) porque `BRAND_CSS_ALT_MAINSTYLE` está vacío (`framework/initial_settings.csv:127`), y el logotipo es `BRAND_IMAGE_TANGO_LEFT = images/tango.png` (`initial_settings.csv:136`).
 - **Reparación:** Que `header.php` cargue `tania-fonts.css`, `tania-tokens.css` y `tania-pbx.css` y ponga `data-tlania-theme` cuando la página no está en el marco, o fijar `BRAND_CSS_ALT_MAINSTYLE` y `BRAND_IMAGE_TANGO_LEFT` a recursos de Tlania.
-- **Estado:** Abierta (media, imagen de marca). Necesita decidir cuál de las dos vías; toca `tlaniaPBX` y `tlania-framework`.
+- **Estado:** Abierta (media, imagen de marca). Necesita decidir cuál de las dos vías; toca `tlaniaPBX` y `tlania-framework` (revisada el 2026-12-04).
 
 #### F-004 · media · Reparada en rama
 
@@ -206,7 +164,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Fondos translúcidos que sirven para el tema claro y el oscuro, y tamaño de letra con unidad.
 - **Estado:** corregida en rama `fix/ui-hardware-dark-panels` de tlania-system (ed4f8aa), con prueba `tests/hardware_detector_theme_test.sh`
 
-#### SIS-002 · baja · Abierta
+#### SIS-002 · baja · Reparada en parte
 
 - **Página:** `index.php?menu=hardware_detector`
 - **Repositorio:** tlania-system
@@ -216,9 +174,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [04-detector-hardware.png](../img/ui/sistema/04-detector-hardware.png)
 - **Causa:** Altura y ancho fijos de la leyenda en `listPorts.tpl` (no investigado a fondo).
 - **Reparación:** Quitar la altura fija o dejar que el panel crezca.
-- **Estado:** abierta
+- **Estado:** Reparada en parte en la rama `fix/system-ui-pending` de `tlania-system` (commit `6280e40`, PR #15), con la prueba `tests/hardware_detector_theme_test.sh`. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04. El título «Estado de puertos» sigue cortado; corrección en curso.
 
-#### SIS-003 · baja · Abierta
+#### SIS-003 · baja · Reparada en rama
 
 - **Página:** `index.php?menu=backup_restore`
 - **Repositorio:** tlania-system
@@ -228,9 +186,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [06-respaldar-restaurar.png](../img/ui/sistema/06-respaldar-restaurar.png)
 - **Causa:** Hoja de estilos del módulo no adaptada al tema (no investigado).
 - **Reparación:** Revisar el CSS de la barra del módulo.
-- **Estado:** abierta
+- **Estado:** Reparada en la rama `fix/system-ui-pending` de `tlania-system` (commit `40d0f60`, PR #15), con la prueba `tests/backup_form_test.php`. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
-#### SIS-004 · baja · Abierta
+#### SIS-004 · baja · Reparada en parte
 
 - **Página:** `index.php?menu=ping`
 - **Repositorio:** tlania-system
@@ -240,9 +198,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [28-ping-resultado.png](../img/ui/sistema/28-ping-resultado.png)
 - **Causa:** `modules/ping/generate.php` devuelve una página sin tema (no investigado).
 - **Reparación:** Aplicar los estilos del tema al marco.
-- **Estado:** abierta
+- **Estado:** Reparada en parte en la rama `fix/system-ui-pending` de `tlania-system` (commit `0d1c3ab`, PR #15), con la prueba `tests/system_ui_test.php`. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04. El resultado sigue la preferencia clara u oscura del sistema operativo en vez del tema de Tlania; corrección en curso.
 
-#### SIS-005 · baja · Abierta
+#### SIS-005 · baja · Reparada en rama
 
 - **Página:** `index.php?menu=shutdown`
 - **Repositorio:** tlania-system
@@ -252,9 +210,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [03-apagar.png](../img/ui/sistema/03-apagar.png)
 - **Causa:** Plantilla heredada (no investigado).
 - **Reparación:** Rediseñar la pantalla con los componentes del tema.
-- **Estado:** abierta
+- **Estado:** Reparada en la rama `fix/system-ui-pending` de `tlania-system` (commit `0d1c3ab`, PR #15), con la prueba `tests/system_ui_test.php`: las opciones salen como tarjetas del tema antes del botón. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
-#### SIS-006 · media · Abierta
+#### SIS-006 · media · Reparada en rama
 
 - **Página:** `index.php?menu=backup_restore`
 - **Repositorio:** tlania-system
@@ -264,21 +222,21 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [23-respaldo-componentes.png](../img/ui/sistema/23-respaldo-componentes.png)
 - **Causa:** `process_backup()` en `modules/backup_restore/index.php` no comprueba que haya componentes marcados.
 - **Reparación:** Validar la selección y mostrar «Elija al menos una opción».
-- **Estado:** abierta
+- **Estado:** Reparada en la rama `fix/system-ui-pending` de `tlania-system` (commit `40d0f60`, PR #15), con la prueba `tests/backup_form_test.php`: sin componentes marcados pide elegir una opción. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
-#### SIS-007 · baja · Abierta
+#### SIS-007 · baja · Reparada en rama
 
 - **Página:** `index.php?menu=backup_restore`
 - **Repositorio:** tlania-system
 - **Pasos:** Pulsar *Crear un respaldo...*.
 - **Observado:** La lista ofrece componentes de productos que Tlania no incluye: Call Center CE Database, Asterisk Call Center Stats Database, FOP2 User Settings, Base de Datos SugarCRM, Base de Datos VtigerCRM y EOP.
-- **Esperado:** Solo componentes que existen en Tlania.
+- **Esperado:** Solo componentes que existen en Tlania. Corrección del 2026-12-04: EOP sí existe, porque su base `eop_db` es `control_panel_design.db`, que Tlania instala.
 - **Evidencia:** [23-respaldo-componentes.png](../img/ui/sistema/23-respaldo-componentes.png)
 - **Causa:** Lista heredada de versiones anteriores (`Array_Options()`).
 - **Reparación:** Quitar los componentes que no existen y comprobar que el respaldo no los pida.
-- **Estado:** abierta
+- **Estado:** Reparada en la rama `fix/system-ui-pending` de `tlania-system` (commit `40d0f60`, PR #15), con la prueba `tests/backup_form_test.php`: ya no se ofrecen Call Center, Asternic, FOP2, SugarCRM, vtiger ni A2Billing. EOP se conserva a propósito: su base `eop_db` es `control_panel_design.db`, que Tlania instala, así que este registro se equivocaba al incluirla. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
-#### SIS-008 · baja · Abierta
+#### SIS-008 · baja · Reparada en rama
 
 - **Página:** `index.php?menu=storage`
 - **Repositorio:** tlania-storage
@@ -288,7 +246,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [07-almacenamiento.png](../img/ui/sistema/07-almacenamiento.png)
 - **Causa:** El módulo usa el mensaje genérico de la tabla.
 - **Reparación:** Mensaje propio del módulo.
-- **Estado:** abierta
+- **Estado:** Reparada en la rama `fix/storage-empty-table-message` de `tlania-storage` (commit `d88bc76`, PR #8), con la prueba `tests/storage_test.php`. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
 #### SIS-009 · baja · Abierta
 
@@ -300,19 +258,19 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [31-ayuda.png](../img/ui/sistema/31-ayuda.png)
 - **Causa:** Contenido de ayuda heredado de Issabel.
 - **Reparación:** Regenerar la ayuda con capturas nuevas; este manual puede ser la base.
-- **Estado:** abierta
+- **Estado:** Abierta; necesita una decisión antes de repararla (revisada el 2026-12-04).
 
-#### SIS-010 · baja · Abierta
+#### SIS-010 · baja · Reparada en parte
 
 - **Página:** `index.php?menu=dashboard`; `index.php?menu=group_permission`
-- **Repositorio:** tlania-system
+- **Repositorio:** tlania-system + tlania-framework
 - **Pasos:** Abrir las pantallas.
 - **Observado:** En el Dashboard se lee «Ultimo acceso» sin acento y el applet *Anuncios* dice «No está instalado el soporte de noticias (SimplePie)» en una instalación nueva. En Permisos de Grupo las casillas de las filas de grupo son cuadrados blancos grandes distintos de las demás.
 - **Esperado:** Texto correcto y estilo uniforme.
 - **Evidencia:** [01-dashboard.png](../img/ui/sistema/01-dashboard.png), [15-permisos-de-grupo.png](../img/ui/sistema/15-permisos-de-grupo.png)
 - **Causa:** Cadenas de idioma y CSS (no investigado).
 - **Reparación:** Corregir la cadena, ocultar o resolver el applet de noticias y unificar el estilo de las casillas.
-- **Estado:** abierta
+- **Estado:** Reparada en parte. «Último acceso» y el applet de noticias (sin SimplePie muestra un enlace a las versiones publicadas) están reparados en la rama `fix/system-ui-pending` de `tlania-system` (commit `0d1c3ab`, PR #15), con la prueba `tests/system_ui_test.php`; Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04. Instalar `libphp-simplepie` como *Recommends* es una decisión de empaquetado. Los botones para desplegar las filas de grupo de Permisos de Grupo están reparados en la rama `fix/ui-group-permission-checkboxes` de `tlania-framework` (commit `36c5a55`, PR #23), con la prueba `tests/group_permission_theme_test.sh`, pendiente de comprobar en la central de laboratorio.
 
 #### SIS-011 · alta · Reparada en rama
 
@@ -352,7 +310,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Guardar el identificador como cadena de dígitos.
 - **Estado:** corregida en rama `fix/ui-userextension-id` de tlania-framework (9586af0), con prueba `tests/userlist_userextension_test.php`; comprobada en la VM
 
-#### MIE-002 · baja · Abierta
+#### MIE-002 · baja · Reparada en parte
 
 - **Página:** `index.php?menu=userlist&action=edit_userExtension&rawmode=yes`
 - **Repositorio:** tlania-framework
@@ -362,7 +320,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [02-formulario-extension.png](../img/ui/mi-extension/02-formulario-extension.png)
 - **Causa:** La plantilla `edit_userExtension.tpl` no carga la hoja de estilos del tema (no investigado).
 - **Reparación:** Cargar los estilos del tema en esa plantilla.
-- **Estado:** abierta
+- **Estado:** Reparada en parte en la rama `fix/ui-framework-dates-and-popups` de `tlania-framework` (commits `72b2a18`, `a1f513e` y `6d8cc2e`, PR #22), con las pruebas `tests/form_date_widget_i18n_test.php` y `tests/userlist_userextension_theme_test.php`: la ventana sigue el tema claro u oscuro. En el tema oscuro, las tablas, los títulos y el botón todavía no se ven bien; corrección en curso. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
 ### Extras
 
@@ -376,9 +334,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [01-tlania-meet.png](../img/ui/extras/01-tlania-meet.png)
 - **Causa:** El módulo apunta a servidores públicos (*Powered by MiroTalk*).
 - **Reparación:** Permitir configurar la dirección de un MiroTalk propio, avisar al usuario y mantenerlo desactivado por defecto en instalaciones sin Internet.
-- **Estado:** abierta
+- **Estado:** Abierta; necesita una decisión antes de repararla (revisada el 2026-12-04).
 
-#### EXT-002 · baja · Abierta
+#### EXT-002 · baja · No reproducible
 
 - **Página:** `index.php?menu=meet`
 - **Repositorio:** tlania-extras
@@ -388,7 +346,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [01-tlania-meet.png](../img/ui/extras/01-tlania-meet.png)
 - **Causa:** CSS del módulo (no investigado).
 - **Reparación:** Ajustar el diseño del formulario.
-- **Estado:** abierta
+- **Estado:** No reproducible: revisado el 2026-12-04, en la imagen de evidencia lo que tapa las etiquetas son los números de la anotación, no los campos.
 
 ### Menú PBX
 
@@ -404,7 +362,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Pasar esas cadenas por el sistema de traducción del panel.
 - **Estado:** **Reparada** en la rama `fix/ui-control-panel-spanish` de `tlania-control-panel` (commit `635eb7f`), con la prueba nueva `tests/panel_spanish_test.php`, que falla sobre `main` y pasa en la rama. También quedaron en español «Line1/Line2», «Queue», «Agents», «Answered», «Abandoned» y las áreas 4 a 9. Verificada en la central de laboratorio con una llamada 103 → 105. Verificada de nuevo el 2026-12-04 en la segunda central de laboratorio (VM 110, alpha.4 reinstalada desde la ISO, con paquetes de laboratorio `+lab1`).
 
-#### PBX-002 · baja · Abierta
+#### PBX-002 · baja · Reparada en rama
 
 - **Página:** Configurador de Endpoint (`menu=endpoint_configurator`)
 - **Repositorio:** tlania-endpointconfig2
@@ -414,7 +372,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [06-configurador-de-endpoint.png](../img/ui/pbx-menu/06-configurador-de-endpoint.png).
 - **Causa:** No verificada: la tabla se pinta tras cargar la aplicación del cliente.
 - **Reparación:** Añadir un indicador de carga.
-- **Estado:** Abierta (cosmética). Para la próxima ISO.
+- **Estado:** Reparada en la rama `fix/endpoint-loading-indicator` de `tlania-endpointconfig2` (commits `1d5a9eb` y `b12289b`, PR #9), con la prueba `tests/web_loading_test.php`. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
 #### PBX-003 · baja · Reparada en rama
 
@@ -454,7 +412,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Eliminar el bloque muerto.
 - **Estado:** Reparada en `tlaniaPBX`, rama `fix/ui-pbx-a-l`, commit `175f3bbc`, con la prueba `tests/dahdiconfig_analog_view_test.php`. Verificada en la VM 205: 0 avisos al recargar.
 
-#### PBA-002 · baja · Abierta
+#### PBA-002 · baja · Reparada en rama
 
 - **Página:** Configuración de extensiones (`display=extensionsettings`)
 - **Repositorio:** tlaniaPBX
@@ -464,9 +422,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [34-extensionsettings.png](../img/ui/pbx-a-l/34-extensionsettings.png) (vacía) y `38-extensionsettings-con-extensiones.png` (con datos).
 - **Causa:** `extensionsettings/page.extensionsettings.php` construye la tabla dentro del bucle de extensiones del módulo `core`; sin extensiones no escribe nada.
 - **Reparación:** Mostrar un mensaje cuando la lista de extensiones esté vacía.
-- **Estado:** Abierta (baja). Para la próxima ISO.
+- **Estado:** Reparada en la rama `fix/pbx-admin-layout` de `tlaniaPBX` (commit `66b11dd4`, PR #31), con la prueba `tests/extensionsettings_empty_test.php`: sin extensiones, la página dice «Todavía no hay extensiones.». Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
-#### PBA-003 · baja · Abierta
+#### PBA-003 · baja · Reparada en rama
 
 - **Página:** Módulos con panel lateral (Lista de bloqueo, Extensiones y otros)
 - **Repositorio:** tlaniaPBX
@@ -476,7 +434,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [07-blacklist.png](../img/ui/pbx-a-l/07-blacklist.png), `37-extensions-edit.png`.
 - **Causa:** No verificada: la hoja de estilos que posiciona `nav.rnav` no se revisó.
 - **Reparación:** Plegar el panel por defecto por debajo de cierto ancho, o reservarle una columna.
-- **Estado:** Abierta (baja, ergonomía). Para la próxima ISO.
+- **Estado:** Reparada en la rama `fix/pbx-admin-layout` de `tlaniaPBX` (commit `827944c4`, PR #31), con la prueba `tests/rnav_layout_test.php`: el contenido reserva el ancho del panel y el panel se sigue plegando. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
 #### PBA-004 · alta · Reparada en parte
 
@@ -488,7 +446,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [04-dahdi.png](../img/ui/pbx-a-l/04-dahdi.png).
 - **Causa:** (a) `dahdiconfig/i18n/es_ES/LC_MESSAGES/dahdiconfig.po:373`. (b) Texto de `dahdiconfig/page.dahdi.php:186`, heredado.
 - **Reparación:** (a) Corregir la tilde. (b) Añadir a la ventana la advertencia sobre `tlania-dahdi` y decidir si el módulo debe ofrecer habilitar la escritura en Tlania.
-- **Estado:** (a) Reparada en `tlaniaPBX`, rama `fix/ui-pbx-a-l`, commit `151ab064`, con la prueba `tests/dahdiconfig_es_catalog_test.php`. (b) Abierta (media: riesgo de sobrescribir la configuración al pulsar Habilitar); documentado en el manual.
+- **Estado:** (a) Reparada en `tlaniaPBX`, rama `fix/ui-pbx-a-l`, commit `151ab064`, con la prueba `tests/dahdiconfig_es_catalog_test.php`. (b) El texto está reparado en la rama `fix/pbx-trunk-list-and-texts` de `tlaniaPBX` (commit `a8c0e426`, PR #30, apilada sobre `fix/pbx-trunk-form-secret`, PR #29), con la prueba `tests/pbx_es_texts_test.php`: la ventana advierte de `tlania-dahdi` y de DKMS; Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04. Sigue pendiente decidir si el módulo debe ofrecer habilitar la escritura.
 
 #### PBA-005 · media · Reparada en rama
 
@@ -524,7 +482,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Central de laboratorio alpha.4 con TDM410P (2026-12-03). Se cambió a mano a `mx` y se aplicó con `dahdi_cfg`; la tarjeta siguió en `OK`.
 - **Causa:** El valor por omisión es `us` en `dahdiconfig/includes/dahdi_cards.class.php:39-41` y `dahdiconfig/install.php:36` y `:292`; la prueba `framework/tests/dahdiconfig_default_language_test.php:88` lo fija a propósito. La opción `mx` ya existe en la pantalla (`views/dahdi_system_settings.php:47`).
 - **Reparación:** Decidir el valor por omisión: `mx` fijo, o tomarlo del país elegido en la instalación o el primer arranque. En sistemas existentes hay que actualizar la fila `tone_region` de `dahdi_advanced`. Mientras tanto, la guía explica cómo cambiarlo.
-- **Estado:** Abierta (media). Decisión de producto pendiente: no se cambió el valor por omisión.
+- **Estado:** Abierta (media). Decisión de producto pendiente: no se cambió el valor por omisión (revisada el 2026-12-04).
 
 #### PBA-008 · baja · Reparada en rama
 
@@ -612,7 +570,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 ### Módulos PBX m-z
 
-#### PBZ-001 · media · Abierta
+#### PBZ-001 · media · Reparada en rama
 
 - **Página:** Cualquier módulo con lista a la derecha (`music`, `ringgroups`, `queues`, `parking`...)
 - **Repositorio:** tlaniaPBX
@@ -622,9 +580,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [05-music.png](../img/ui/pbx-m-z/05-music.png), `19-ringgroups.png`
 - **Causa:** `nav.rnav` va pegado a la derecha sobre un contenido que ocupa todo el ancho; el tema no reserva margen.
 - **Reparación:** Reservar margen derecho en el contenido mientras la lista está visible, o plegarla por debajo de 1500 px.
-- **Estado:** abierta
+- **Estado:** Reparada en la rama `fix/pbx-admin-layout` de `tlaniaPBX` (commit `827944c4`, PR #31), con la prueba `tests/rnav_layout_test.php`: el contenido reserva el ancho del panel y el panel se sigue plegando. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
-#### PBZ-002 · alta · Abierta
+#### PBZ-002 · alta · Reparada en rama
 
 - **Página:** Todas las páginas del marco de la PBX
 - **Repositorio:** tlaniaPBX
@@ -634,9 +592,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Peticiones de red de la prueba de borrado (no hay imagen).
 - **Causa:** `framework/amp_conf/htdocs/admin/views/header.php:43` y `:54-56`.
 - **Reparación:** Incluir Font Awesome 4.7 y Noto Sans en `assets/` con su licencia y apuntar el encabezado a esos archivos; el test `no_external_endpoints_test.sh` ya existe.
-- **Estado:** abierta
+- **Estado:** Reparada en la rama `fix/pbx-admin-layout` de `tlaniaPBX` (commit `c97ca7a4`, PR #31), con las pruebas `tests/admin_header_local_assets_test.php` y `tests/no_external_endpoints_test.sh`: ninguna petición a Internet; Font Awesome se carga de los archivos locales y se quitó Noto Sans, porque el tema usa sus propias fuentes locales. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
-#### PBZ-003 · baja · Abierta
+#### PBZ-003 · baja · Reparada en rama
 
 - **Página:** `display=modules`
 - **Repositorio:** tlaniaPBX
@@ -646,7 +604,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [04-modules.png](../img/ui/pbx-m-z/04-modules.png)
 - **Causa:** `framework/amp_conf/htdocs/admin/page.modules.php:1235`: la cadena no tiene traducción al español en `i18n`; `framework/tests/module_repo_offline_test.php:117` fija la cadena en inglés.
 - **Reparación:** Añadir la traducción en el catálogo español y dejar que el test compare la cadena original.
-- **Estado:** abierta
+- **Estado:** Reparada en la rama `fix/pbx-trunk-list-and-texts` de `tlaniaPBX` (commit `a8c0e426`, PR #30, apilada sobre `fix/pbx-trunk-form-secret`, PR #29), con la prueba `tests/pbx_es_texts_test.php`: el aviso de los módulos actualizados con apt sale en español. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
 #### PBZ-004 · baja · Abierta
 
@@ -658,9 +616,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Capturas hechas con espera: `18-restart.png`, `22-sipsettings.png`, `32-weakpasswords.png`.
 - **Causa:** La capa de carga del tema se mantiene hasta que acaba la carga de la página, incluidas peticiones lentas.
 - **Reparación:** Quitar la capa en cuanto el marco carga, y mover el análisis de contraseñas a una llamada aparte.
-- **Estado:** abierta
+- **Estado:** Abierta, sin causa confirmada (revisada el 2026-12-04): `weakpasswords` espera la respuesta del servidor; falta medir `restart` y `sipsettings`.
 
-#### PBZ-005 · media · Abierta
+#### PBZ-005 · media · Reparada en rama
 
 - **Página:** `display=recordings`, pestaña Subir grabación
 - **Repositorio:** tlaniaPBX
@@ -670,9 +628,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen: no se pudo reproducir con certeza.
 - **Causa:** Sin determinar: el campo `rname` está en otra pestaña.
 - **Reparación:** Comprobar a mano si un usuario puede subir un archivo; si no, mostrar el campo en la pestaña de subida.
-- **Estado:** abierta (sin confirmar)
+- **Estado:** Reparada en la rama `fix/pbx-admin-layout` de `tlaniaPBX` (commits `f858b929` y `ebb91e3a`, PR #31), con la prueba `tests/recordings_upload_name_test.php`. Causa: la subida va en dos pasos y el nombre que se tomaba del archivo se borraba en el segundo; ahora se conserva y se escapa, y el aviso de subida también se escapa. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
-#### PBZ-006 · baja · Abierta
+#### PBZ-006 · baja · Reparada en rama
 
 - **Página:** `display=managersettings` y otras
 - **Repositorio:** tlaniaPBX
@@ -682,9 +640,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [01-managersettings.png](../img/ui/pbx-m-z/01-managersettings.png)
 - **Causa:** Catálogos de traducción heredados.
 - **Reparación:** Corregir las cadenas en el catálogo español.
-- **Estado:** abierta
+- **Estado:** Reparada en la rama `fix/pbx-trunk-list-and-texts` de `tlaniaPBX` (commit `a8c0e426`, PR #30, apilada sobre `fix/pbx-trunk-form-secret`, PR #29), con la prueba `tests/pbx_es_texts_test.php`: erratas corregidas en el catálogo español. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
-#### PBZ-007 · baja · Abierta
+#### PBZ-007 · baja · Reparada en rama
 
 - **Página:** `display=trunks&tech=PJSIP`
 - **Repositorio:** tlaniaPBX
@@ -694,7 +652,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [27-trunks.png](../img/ui/pbx-m-z/27-trunks.png)
 - **Causa:** `core/page.trunks.php:2027` y `:2040`: `warnInvalid(theForm.channelid, msgInvalidTrunkName)` también para PJSIP.
 - **Reparación:** Copiar el nombre al campo interno o mejorar el mensaje.
-- **Estado:** abierta
+- **Estado:** Reparada en la rama `fix/pbx-trunk-list-and-texts` de `tlaniaPBX` (commit `904b8831`, PR #30, apilada sobre `fix/pbx-trunk-form-secret`, PR #29), con la prueba `tests/trunk_pjsip_name_and_list_test.php`: el aviso nombra el campo del nombre interno. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
 #### PBZ-008 · media · Reparada en rama
 
@@ -732,7 +690,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Agregar «¿» en la traducción.
 - **Estado:** Reparada en la rama `fix/pbx-trunk-form-secret` de `tlaniaPBX` (commits `8ddbc344` y `a2198034`, PR #29), con las pruebas nuevas `tests/trunk_form_secret_test.php` y `tests/trunk_route_es_catalog_test.php`. Verificada en la segunda central de laboratorio (VM 110): «¿Desea continuar?».
 
-#### PBZ-011 · baja · Abierta
+#### PBZ-011 · baja · Reparada en rama
 
 - **Página:** `display=trunks` (lista lateral)
 - **Repositorio:** tlaniaPBX
@@ -742,7 +700,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Segunda central de laboratorio (VM 110, alpha.4, 2026-12-04); sin imagen.
 - **Causa:** Sin investigar: la lista lateral de troncales recorta el nombre.
 - **Reparación:** Mostrar el nombre completo o recortarlo con «…» y un `title`.
-- **Estado:** abierta
+- **Estado:** Reparada en la rama `fix/pbx-trunk-list-and-texts` de `tlaniaPBX` (commit `904b8831`, PR #30, apilada sobre `fix/pbx-trunk-form-secret`, PR #29), con la prueba `tests/trunk_pjsip_name_and_list_test.php`: la lista muestra el nombre completo de la troncal. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
 #### PBZ-012 · baja · Reparada en rama
 
@@ -794,7 +752,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Pasar los textos desde la plantilla, como ya se hace con el mensaje de confirmación.
 - **Estado:** **Corregida** en tlania-reports, rama `fix/ui-cdr-i18n`, commit `e89837d`, con prueba `tests/cdr_toolbar_i18n_test.php`; comprobada en la VM.
 
-#### REP-003 · baja · Abierta
+#### REP-003 · baja · Reparada en rama
 
 - **Página:** Reporte CDR
 - **Repositorio:** tlania-reports
@@ -804,7 +762,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [02-cdr-resultados.png](../img/ui/reportes/02-cdr-resultados.png)
 - **Causa:** Hoja de estilos de DataTables del módulo (`modules/cdrreport/themes/default/css/1_datatables.min.css`) frente a `tania.css` línea 431: el contenedor recorta su primer carácter.
 - **Reparación:** Revisar el relleno izquierdo de `.dataTables_length` y `.dataTables_info`.
-- **Estado:** Abierta.
+- **Estado:** Reparada como REP-011, de la que es duplicada: rama `fix/ui-cdr-length-clip` de `tlania-reports` (commit `f29da5f`, PR #12). Revisado el 2026-12-04.
 
 #### REP-004 · media · Reparada en rama
 
@@ -818,7 +776,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Sobrescribirla en `tania.css` con los colores del tema y `position: static`.
 - **Estado:** **Corregida** en tlania-framework, rama `fix/ui-filter-button`, commit `c085a7b`, con prueba; comprobada en el navegador.
 
-#### REP-005 · baja · Abierta
+#### REP-005 · baja · Reparada en parte
 
 - **Página:** Todas las páginas con selector de fecha
 - **Repositorio:** tlania-framework
@@ -828,9 +786,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [12-vacaciones.png](../img/ui/correo/12-vacaciones.png)
 - **Causa:** `framework/html/libs/paloSantoForm.class.php` línea 515: formato `dd M yy` y el selector de fechas no tiene los nombres de mes en español.
 - **Reparación:** Cargar los nombres de mes del selector de fechas desde el idioma activo, o usar un formato numérico.
-- **Estado:** Abierta.
+- **Estado:** Reparada en parte en la rama `fix/ui-framework-dates-and-popups` de `tlania-framework` (commits `72b2a18`, `a1f513e` y `6d8cc2e`, PR #22), con las pruebas `tests/form_date_widget_i18n_test.php` y `tests/userlist_userextension_theme_test.php`: el calendario sale en español. El campo sigue escribiendo «01 Dec 2026» a propósito, porque unos 144 módulos leen el mes en inglés; mostrar «dic» necesita una decisión. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
-#### REP-006 · baja · Abierta
+#### REP-006 · baja · Reparada en rama
 
 - **Página:** Reporte Gráfico
 - **Repositorio:** tlania-reports
@@ -840,9 +798,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [ev-rep-006.png](../img/ui/reportes/ev-rep-006.png)
 - **Causa:** El lienzo de la gráfica toma el ancho completo del contenedor sin altura máxima.
 - **Reparación:** Limitar el alto del lienzo (por ejemplo `max-height` o la opción `maintainAspectRatio`).
-- **Estado:** Abierta.
+- **Estado:** Reparada en la rama `fix/reports-pending-ui` de `tlania-reports` (commit `30e528c`, PR #13), con la prueba `tests/r3_graphs_test.php`. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
-#### REP-007 · baja · Abierta
+#### REP-007 · baja · Reparada en rama
 
 - **Página:** Reporte de Facturación
 - **Repositorio:** tlania-reports
@@ -852,9 +810,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [09-reporte-de-facturacion.png](../img/ui/reportes/09-reporte-de-facturacion.png)
 - **Causa:** Texto del aviso en el módulo `billing_report` de tlania-reports con el nombre antiguo del menú.
 - **Reparación:** Cambiar el texto del aviso y su traducción.
-- **Estado:** Abierta.
+- **Estado:** Reparada en la rama `fix/reports-pending-ui` de `tlania-reports` (commit `30e528c`, PR #13), con la prueba `tests/r3_billing_test.php`. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
-#### REP-008 · baja · Abierta
+#### REP-008 · baja · Reparada en rama
 
 - **Página:** Facturación: Tarifas
 - **Repositorio:** tlania-reports
@@ -864,7 +822,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [08-tarifas.png](../img/ui/reportes/08-tarifas.png)
 - **Causa:** Validación del formulario sin un caso específico para «no hay troncales habilitadas».
 - **Reparación:** Mostrar el motivo cuando la lista de troncales esté vacía y enlazar a *Configuración de Facturación*.
-- **Estado:** Abierta.
+- **Estado:** Reparada en la rama `fix/reports-pending-ui` de `tlania-reports` (commit `30e528c`, PR #13), con la prueba `tests/r3_rates_test.php`. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
 #### REP-009 · baja · Reparada en rama
 
@@ -916,7 +874,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Pasar los nombres de meses y días y los textos de los botones desde el archivo de idioma, y traducir el aviso.
 - **Estado:** **Reparada** en la rama `fix/agenda-calendar-spanish` de `tlania-agenda` (commit `427cca9`), con la prueba nueva `tests/calendar_spanish_test.php`, que falla sobre `main` y pasa en la rama. Verificada en la central de laboratorio: calendario grande y pequeño en español y aviso «¿Seguro que desea eliminar este evento?». Verificada de nuevo el 2026-12-04 en la segunda central de laboratorio (VM 110, alpha.4 reinstalada desde la ISO, con paquetes de laboratorio `+lab1`).
 
-#### AGE-002 · baja · Abierta
+#### AGE-002 · baja · Reparada en rama
 
 - **Página:** Libreta de Direcciones
 - **Repositorio:** tlania-agenda
@@ -926,9 +884,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Texto del aviso.
 - **Causa:** `modules/address_book/lang/es.lang` línea 27.
 - **Reparación:** Corregir la frase.
-- **Estado:** Abierta.
+- **Estado:** Reparada en la rama `fix/agenda-address-book-ui` de `tlania-agenda` (commit `db97393`, PR #9), con la prueba `tests/gui_fixes_test.php`. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
-#### AGE-003 · baja · Abierta
+#### AGE-003 · baja · Reparada en rama
 
 - **Página:** Libreta de Direcciones
 - **Repositorio:** tlania-agenda
@@ -938,7 +896,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Observación en pantalla.
 - **Causa:** El formulario se envía por POST con el valor externo mientras la dirección conserva el valor anterior.
 - **Reparación:** Enviar el filtro por GET o actualizar la dirección. Solo es estético.
-- **Estado:** Abierta.
+- **Estado:** Reparada en la rama `fix/agenda-address-book-ui` de `tlania-agenda` (commit `db97393`, PR #9), con la prueba `tests/gui_fixes_test.php`. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
 ### Correo
 
@@ -954,7 +912,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Quitar el nombre del sistema del aviso.
 - **Estado:** **Corregida** en tlania-email_admin, rama `fix/ui-email-list-message`, commit `19c208d`, con prueba `tests/email_list_message_test.php`. La función sigue sin estar disponible (Mailman no está empaquetado).
 
-#### COR-002 · baja · Abierta
+#### COR-002 · baja · Reparada en rama
 
 - **Página:** Vacaciones
 - **Repositorio:** tlania-email_admin
@@ -964,7 +922,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [12-vacaciones.png](../img/ui/correo/12-vacaciones.png)
 - **Causa:** Estilo del enlace `#getEmails` dentro de la celda del formulario.
 - **Reparación:** Quitar el contorno y el recorte del enlace.
-- **Estado:** Abierta.
+- **Estado:** Reparada en la rama `fix/email-ui-pending` de `tlania-email_admin` (commit `c825df2`, PR #9), con la prueba `tests/e4_vacations_test.php`. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
 #### COR-003 · baja · Reparada en rama
 
@@ -978,7 +936,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Corregir la palabra.
 - **Estado:** **Corregida** en tlania-email_admin, rama `fix/ui-vacations-typo`, commit `d592153`, con prueba `tests/vacations_message_test.php`.
 
-#### COR-004 · baja · Abierta
+#### COR-004 · baja · Reparada en rama
 
 - **Página:** Estadísticas
 - **Repositorio:** tlania-email_admin
@@ -988,7 +946,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [11-estadisticas.png](../img/ui/correo/11-estadisticas.png)
 - **Causa:** No investigada: puede que las estadísticas se calculen a partir de un registro que se procesa más tarde.
 - **Reparación:** Investigar de dónde salen los datos y cuándo se actualizan.
-- **Estado:** Abierta (por investigar).
+- **Estado:** Reparada en la rama `fix/email-ui-pending` de `tlania-email_admin` (commit `c825df2`, PR #9), con la prueba `tests/e4_modules_test.php`. No era un defecto: el temporizador horario necesita muestras antes de dibujar. Ahora las gráficas vacías explican cuándo aparecerán los datos. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
 ### Seguridad
 
@@ -1028,7 +986,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Mover cada diálogo al `body` al abrirlo (`tlania-shell.js`), darle estilos propios fuera de `.main-content` y quitar el desplazamiento por `scrollTop` en `sec_rules`.
 - **Estado:** **reparado en rama** `fix/ui-theme-modal-content` (tlania-framework, ae1de5d) y `fix/ui-sec-rules-modal-top` (tlania-security, 567311c). Los dos cambios van juntos. Verificado con clics reales: crear, editar, cancelar, activar y borrar
 
-#### SEG-003 · baja · Abierta
+#### SEG-003 · baja · Reparada en rama
 
 - **Página:** Reglas del cortafuegos (mensajes)
 - **Repositorio:** tlania-security
@@ -1038,9 +996,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** 
 - **Causa:** `sec_rules/themes/default/js/javascript.js` usa `toastr[...](...).css('top', $(window).scrollTop())` en 11 lugares: el mismo truco que SEG-002.
 - **Reparación:** Quitar esos desplazamientos y comprobar que el mensaje se ve con la página desplazada.
-- **Estado:** abierta (sospecha, no verificada)
+- **Estado:** Reparada en la rama `fix/security-ui-pending` de `tlania-security` (commit `b6c4bc5`, PR #15), con las pruebas `tests/sec_rules_modal_test.sh` y `tests/sec_spanish_notices_test.php`. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
-#### SEG-004 · baja · Abierta
+#### SEG-004 · baja · Reparada en parte
 
 - **Página:** Definir puertos, IPs bloqueadas, GeoIP KEY
 - **Repositorio:** tlania-security
@@ -1050,7 +1008,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [14-geoip-clave.png](../img/ui/seguridad/14-geoip-clave.png)
 - **Causa:** Cadenas sin traducir o escritas a mano en el módulo.
 - **Reparación:** Añadirlas al archivo de idioma `es` y corregir las erratas.
-- **Estado:** abierta
+- **Estado:** Reparada en parte en la rama `fix/security-ui-pending` de `tlania-security` (commit `b6c4bc5`, PR #15), con las pruebas `tests/sec_rules_modal_test.sh` y `tests/sec_spanish_notices_test.php`. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04. La confirmación para desbloquear una IP sigue en inglés; corrección en curso.
 
 #### SEG-005 · media · Abierta
 
@@ -1062,9 +1020,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [16-fail2ban-administrador.png](../img/ui/seguridad/16-fail2ban-administrador.png)
 - **Causa:** Valor por defecto del módulo.
 - **Reparación:** Documentarlo en el manual y valorar que el primer arranque pida una red de confianza.
-- **Estado:** abierta (decisión de diseño)
+- **Estado:** Abierta (decisión de diseño pendiente; revisada el 2026-12-04).
 
-#### SEG-006 · baja · Abierta
+#### SEG-006 · baja · Reparada en rama
 
 - **Página:** Mapa GeoIP
 - **Repositorio:** tlania-security
@@ -1074,9 +1032,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [15-geoip-mapa.png](../img/ui/seguridad/15-geoip-mapa.png)
 - **Causa:** La página no comprueba que exista la base de datos de GeoIP.
 - **Reparación:** Mostrar un aviso con el enlace a GeoIP KEY.
-- **Estado:** abierta
+- **Estado:** Reparada en la rama `fix/security-ui-pending` de `tlania-security` (commit `b6c4bc5`, PR #15), con las pruebas `tests/sec_rules_modal_test.sh` y `tests/sec_spanish_notices_test.php`: sin la base de datos de GeoIP la página muestra un aviso. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
-#### SEG-007 · baja · Abierta
+#### SEG-007 · baja · Reparada en rama
 
 - **Página:** Diálogo de reglas
 - **Repositorio:** tlania-security
@@ -1086,7 +1044,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [06-regla-nueva.png](../img/ui/seguridad/06-regla-nueva.png)
 - **Causa:** El estilo de Chosen no usa los tokens del tema.
 - **Reparación:** Estilar `.chosen-container` y `.chosen-single` con los tokens.
-- **Estado:** abierta
+- **Estado:** Reparada en la rama `fix/security-ui-pending` de `tlania-security` (commit `b6c4bc5`, PR #15), con las pruebas `tests/sec_rules_modal_test.sh` y `tests/sec_spanish_notices_test.php`: los desplegables de Chosen usan los colores del tema. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04.
 
 #### SEG-008 · baja · No reproducible
 
