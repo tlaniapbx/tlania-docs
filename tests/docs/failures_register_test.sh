@@ -51,13 +51,17 @@ out=$(run "$W/a" --check); rc=$?
 [ "$rc" = 0 ] && grep -q 'ok: 5 filas, 2 imágenes de evidencia encontradas' <<< "$out" && ok "un árbol de prueba correcto pasa --check y cuenta sus imágenes de evidencia (también con prefijos ../../)" || bad "revisión del árbol de prueba rc=$rc: $out"
 run "$W/a" --write >/dev/null; f="$W/a/docs/manual/ui/FALLAS.md"
 grep -q 'Total: \*\*4\*\* fallas' "$f" && ok "SEG-000 es una remisión: no se cuenta dos veces (4 de 5 filas)" || bad "línea del total: $(grep -m1 Total "$f")"
-grep -q '| \*\*Total\*\* | \*\*4\*\* | \*\*2\*\* | \*\*0\*\* | \*\*1\*\* | \*\*1\*\* |' "$f" && ok "los estados se clasifican: 2 reparadas, 1 abierta, 1 no reproducible" || bad "fila del total: $(grep -m1 'Total\*\* |' "$f")"
+grep -q '| \*\*Total\*\* | \*\*4\*\* | \*\*0\*\* | \*\*2\*\* | \*\*0\*\* | \*\*1\*\* | \*\*1\*\* |' "$f" && ok "los estados se clasifican: 0 en main, 2 reparadas, 1 abierta, 1 no reproducible" || bad "fila del total: $(grep -m1 'Total\*\* |' "$f")"
 grep -q '^#### SIS-001 · media · Reparada en rama' "$f" && grep -q '^### tlania-system' "$f" && ok "cada falla tiene su bloque y las abiertas se agrupan por repositorio" || bad "faltan bloques o grupos"
 grep -q 'regex `a|b`' "$f" && ok "una barra vertical escapada dentro de una celda se queda dentro de la celda" || bad "se perdió la barra vertical escapada"
 grep -q '\[01-a.png\](../img/ui/sistema/01-a.png)' "$f" && ok "las imágenes de evidencia pasan a enlaces que se resuelven desde docs/manual/ui" || bad "enlace de evidencia"
 grep -q '\*\*Evidencia:\*\* \[01-a.png\]' "$f" && ! grep -q '`\[01-a.png\]' "$f" && ok "una ruta entre comillas invertidas pasa a un enlace simple, no a un enlace dentro de código" || bad "enlace de evidencia dentro de código: $(grep -m1 Evidencia "$f")"
 run "$W/a" --verify >/dev/null && ok "--verify pasa justo después de --write" || bad "--verify después de --write"
 echo "edited" >> "$f"; run "$W/a" --verify >/dev/null; [ $? = 1 ] && ok "--verify falla cuando FALLAS.md se editó a mano" || bad "--verify no falló"
+
+mk "$W/m"; sed -i 's/(abc1234) |$/(abc1234). **En `main`**: [tlania-system #1](https:\/\/example.invalid\/1). |/' "$W/m/docs/manual/ui/fallas/sistema.md"
+run "$W/m" --write >/dev/null; f="$W/m/docs/manual/ui/FALLAS.md"
+grep -q '^#### SIS-001 · media · En `main`' "$f" && grep -q '| \*\*Total\*\* | \*\*4\*\* | \*\*1\*\* | \*\*1\*\* | \*\*0\*\* | \*\*1\*\* | \*\*1\*\* |' "$f" && ok "una falla marcada En main se cuenta aparte de las reparadas en rama" || bad "En main: $(grep -m1 'Total\*\* |' "$f")"
 
 mk "$W/b"; rm "$W/b/docs/manual/img/ui/sistema/01-a.png"
 out=$(run "$W/b" --check); [ $? = 1 ] && grep -q 'SIS-001: falta la imagen de evidencia' <<< "$out" && ok "una imagen de evidencia que falta hace fallar --check y nombra la falla" || bad "imagen faltante: $out"

@@ -58,7 +58,6 @@
  "billing_report": "Reporte de costo de llamadas según las tarifas definidas.",
  "dest_distribution": "Distribución de llamadas y costo por destino.",
  "billing_setup": "Configura los parámetros generales de la facturación.",
- "meet": "Tlania Meet: videoconferencia integrada y su configuración.",
  "myex_config": "Ajustes personales de la extensión del usuario: desvíos, no molestar y contraseña de voz.",
  "sec_accessaudit": "Auditoría de accesos a la interfaz web y a la central.",
  "sec_weak_keys": "Detecta extensiones y usuarios con contraseñas débiles.",

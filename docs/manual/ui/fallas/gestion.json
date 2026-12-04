@@ -4,10 +4,7 @@
   "media": "función degradada o contenido ilegible que afecta al uso",
   "baja": "texto, ortografía o estética"
  },
- "estado_parcial": [
-  "PBA-004",
-  "REP-005"
- ],
+ "estado_parcial": [],
  "ids": {
   "F-001": [
    "alta",
@@ -347,10 +344,6 @@
   ]
  },
  "pendiente": {
-  "PBA-004": "El texto de la ventana ya advierte de `tlania-dahdi` (PR #30 de tlaniaPBX); falta decidir si el módulo debe ofrecer habilitar la escritura: hoy pulsar Habilitar sobrescribiría `chan_dahdi.conf` y `system.conf`.",
-  "F-003": "Elegir la vía (inyectar el tema de Tlania en header.php o fijar BRAND_CSS_ALT_MAINSTYLE y BRAND_IMAGE_TANGO_LEFT).",
-  "PBA-007": "Decidir la región de tonos por omisión: mx fijo o tomada del país de la instalación; la prueba dahdiconfig_default_language_test.php fija hoy us.",
-  "REP-005": "Decidir si el campo de fecha debe mostrar el mes en español («dic»): unos 144 módulos leen hoy el mes en inglés; decide el responsable del proyecto.",
   "PBZ-004": "Medir la espera en `restart` y `sipsettings` y confirmar la causa; `weakpasswords` espera la respuesta del servidor."
  }
 }

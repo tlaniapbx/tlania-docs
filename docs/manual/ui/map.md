@@ -4,7 +4,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 -->
 # Mapa de la interfaz web de Tlania
 
-Recorrido del 2026-12-02 sobre la ISO con DAHDI: 8 menús, 76 páginas de menú y 69 páginas de módulos de la PBX. Las rutas son relativas al sitio. La descripción es inicial: cada área la confirma al probar su página y la corrige en su página del manual. La columna «A revisar» marca las páginas que el recorrido encontró sin encabezado o sin formularios ni tablas.
+Recorrido del 2026-12-02 sobre la ISO con DAHDI: 7 menús, 75 páginas de menú y 69 páginas de módulos de la PBX. Las rutas son relativas al sitio. La descripción es inicial: cada área la confirma al probar su página y la corrige en su página del manual. La columna «A revisar» marca las páginas que el recorrido encontró sin encabezado o sin formularios ni tablas.
 
 ## Sistema
 
@@ -134,14 +134,6 @@ Página de la categoría: `index.php?menu=cdrreport`
 | Reporte de Facturación | `index.php?menu=billing_report` | tlania-reports | Reporte de costo de llamadas según las tarifas definidas. |  |
 | Distribución de Destinos | `index.php?menu=dest_distribution` | tlania-reports | Distribución de llamadas y costo por destino. |  |
 | Configuración de Facturación | `index.php?menu=billing_setup` | tlania-reports | Configura los parámetros generales de la facturación. |  |
-
-## Extras
-
-Página de la categoría: `index.php?menu=meet`
-
-| Página | Ruta | Repositorio | Descripción | A revisar |
-|---|---|---|---|---|
-| Tlania Meet | `index.php?menu=meet` | tlania-extras | Tlania Meet: videoconferencia integrada y su configuración. |  |
 
 ## Mi extensión
 

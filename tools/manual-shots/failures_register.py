@@ -35,10 +35,10 @@ AREAS = [  # nombre de archivo, nombre que se muestra
 ]
 FIELDS = ["id", "area", "pagina", "pasos", "observado", "esperado", "evidencia", "causa", "propuesta", "estado"]
 POINTERS = {"SEG-000": "F-001"}  # una fila que solo remite a otra no se cuenta dos veces
-STATES = ["reparada", "parcial", "abierta", "no reproducible"]
-STATE_LABEL = {"reparada": "Reparada en rama", "parcial": "Reparada en parte", "abierta": "Abierta",
+STATES = ["main", "reparada", "parcial", "abierta", "no reproducible"]
+STATE_LABEL = {"main": "En `main`", "reparada": "Reparada en rama", "parcial": "Reparada en parte", "abierta": "Abierta",
                "no reproducible": "No reproducible"}
-STATE_COUNT = {"reparada": ("reparada en rama", "reparadas en rama"), "parcial": ("reparada en parte", "reparadas en parte"),
+STATE_COUNT = {"main": ("en `main`", "en `main`"), "reparada": ("reparada en rama", "reparadas en rama"), "parcial": ("reparada en parte", "reparadas en parte"),
                "abierta": ("abierta", "abiertas"), "no reproducible": ("no reproducible", "no reproducibles")}
 SEVERITIES = ["alta", "media", "baja"]
 ROW = re.compile(r"^\| (F|[A-Z]{2,3})-\d+ ")
@@ -74,6 +74,8 @@ def classify(row, gestion):
         return "parcial"
     if "no reproducible" in low:
         return "no reproducible"
+    if "en `main`" in low:
+        return "main"
     if re.search(r"repar|corregid", low) and not low.lstrip("*( ").startswith("abierta"):
         return "reparada"
     return "abierta"
@@ -141,7 +143,9 @@ def build(rows, gestion):
       "Cada falla lleva los pasos para reproducirla, lo observado, lo esperado, la imagen de evidencia, la causa "
       "(con archivo y línea cuando se conoce), la reparación y su estado. Este archivo se genera con "
       "`tools/manual-shots/failures_register.py` a partir de `fallas/*.md` y `fallas/gestion.json`; no se edita a mano.\n")
-    w("**Estados.** *Reparada en rama*: la corrección existe, tiene prueba y se comprobó en la central de laboratorio, "
+    w("**Estados.** *En `main`*: la corrección está fusionada en `main` de su repositorio (con el enlace a su solicitud de "
+      "cambios cuando la tiene) y entra en la ISO cuando se generen los paquetes y se reconstruya. "
+      "*Reparada en rama*: la corrección existe, tiene prueba y se comprobó en la central de laboratorio, "
       "pero no estará en la ISO hasta que la rama se fusione a `main` (véase `REPARACIONES.md`). *Reparada en parte*: "
       "una parte está reparada y otra sigue abierta. *Abierta*: documentada para la próxima ISO. "
       "*No reproducible*: se vio una vez y no se pudo repetir.\n")
@@ -154,8 +158,8 @@ def build(rows, gestion):
         parts.append("%d %s" % (n, STATE_COUNT[st][0 if n == 1 else 1]))
     w("Total: **%d** fallas (%s)." % (len(counted), ", ".join(parts)))
     w("SEG-000 solo remite a F-001 y no se cuenta dos veces.\n")
-    w("| Área | Total | Reparadas en rama | En parte | Abiertas | No reproducibles |")
-    w("|---|---:|---:|---:|---:|---:|")
+    w("| Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |")
+    w("|---|---:|---:|---:|---:|---:|---:|")
     for slug, name in AREAS:
         sel = [r for r in counted if r["archivo"] == slug]
         if not sel:
@@ -164,8 +168,8 @@ def build(rows, gestion):
         w("| %s | %s |" % (name, " | ".join(cells)))
     w("| **Total** | **%d** | %s |" % (len(counted), " | ".join("**%d**" % count(lambda r, s=s: r["estado_norm"] == s) for s in STATES)))
     w("")
-    w("| Gravedad | Total | Reparadas en rama | En parte | Abiertas | No reproducibles |")
-    w("|---|---:|---:|---:|---:|---:|")
+    w("| Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |")
+    w("|---|---:|---:|---:|---:|---:|---:|")
     for sev in SEVERITIES:
         sel = [r for r in counted if r["gravedad"] == sev]
         cells = [str(len(sel))] + [str(sum(1 for r in sel if r["estado_norm"] == s)) for s in STATES]

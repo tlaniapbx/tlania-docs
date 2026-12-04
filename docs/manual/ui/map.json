@@ -800,29 +800,6 @@
    ]
   },
   {
-   "name": "Extras",
-   "head": "index.php?menu=meet",
-   "groups": [
-    {
-     "eyebrow": null,
-     "pages": [
-      {
-       "menu": "meet",
-       "name": "Tlania Meet",
-       "href": "index.php?menu=meet",
-       "owner": "tlania-extras",
-       "description": "Tlania Meet: videoconferencia integrada y su configuración.",
-       "heading": "Tlania Meet",
-       "forms": 3,
-       "tables": 0,
-       "ms": 934,
-       "check": []
-      }
-     ]
-    }
-   ]
-  },
-  {
    "name": "Mi extensión",
    "head": "index.php?menu=myex_config",
    "groups": [
@@ -1893,8 +1870,8 @@
   }
  ],
  "counts": {
-  "menus": 8,
-  "pages": 76,
+  "menus": 7,
+  "pages": 75,
   "pbx_modules": 69
  }
 }

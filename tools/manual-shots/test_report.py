@@ -24,7 +24,7 @@ UI = ROOT / "docs" / "manual" / "ui"
 IMG = ROOT / "docs" / "manual" / "img" / "ui"
 TARGET = UI / "INFORME-PRUEBAS.md"
 PDF_BLOCK = re.compile(r"<!-- pdf:start -->.*?<!-- pdf:end -->", re.S)
-AREAS = [("sistema", "Sistema"), ("mi-extension", "Mi extensión"), ("extras", "Extras"), ("pbx-menu", "Menú PBX"),
+AREAS = [("sistema", "Sistema"), ("mi-extension", "Mi extensión"), ("pbx-menu", "Menú PBX"),
          ("pbx-a-l", "Módulos PBX a-l"), ("pbx-m-z", "Módulos PBX m-z"), ("reportes", "Reportes"),
          ("agenda", "Agenda"), ("correo", "Correo"), ("seguridad", "Seguridad")]
 RESULTS = ["funciona", "con nota", "falla", "sin probar"]
@@ -125,16 +125,16 @@ def build(old_pdf_block):
     w("El detalle por función está en `pruebas/<área>.md`. «Falla» incluye las que ya están reparadas en una rama.\n")
     w("## Fallas\n")
     w("Hay **%d** fallas registradas ([registro](FALLAS.md)):\n" % len(counted))
-    w("| Gravedad | Total | Reparadas en rama | En parte | Abiertas | No reproducibles |")
-    w("|---|---:|---:|---:|---:|---:|")
+    w("| Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |")
+    w("|---|---:|---:|---:|---:|---:|---:|")
     for sev in fr.SEVERITIES:
         sel = [r for r in counted if r["gravedad"] == sev]
         cells = [str(len(sel))] + [str(sum(1 for r in sel if r["estado_norm"] == s)) for s in fr.STATES]
         w("| %s | %s |" % (sev.capitalize(), " | ".join(cells)))
     w("")
-    w("Las **%d** reparaciones están en **%d ramas** de %d repositorios, con %d commits: %s "
+    w("Hay **%d** fallas resueltas o reparadas. Las ramas de reparación son **%d**, de %d repositorios, con %d commits: %s "
       "([ramas de reparación](REPARACIONES.md)).\n" % (
-          sum(1 for r in counted if r["estado_norm"] in ("reparada", "parcial")), nbranches, nrepos, ncommits,
+          sum(1 for r in counted if r["estado_norm"] in ("main", "reparada", "parcial")), nbranches, nrepos, ncommits,
           "ninguna fusionada todavía" if not nmerged else "%d ya fusionadas a `main` y %d por fusionar" % (nmerged, nbranches - nmerged)))
     w("## Lo que no se pudo probar\n")
     w("%d de las %d filas de prueba quedaron sin probar, siempre con el motivo escrito en su fila. Los motivos se repiten:\n" % (tot["sin probar"], all_rows))
@@ -146,12 +146,14 @@ def build(old_pdf_block):
     w("- **Lo que exige datos que la central de prueba no tenía:** buzones de voz con mensajes, teléfonos para reiniciar, "
       "extensión asociada al administrador (Llamadas Perdidas y Resumen salieron vacías).\n")
     w("## Qué debe decidir el responsable\n")
-    w("1. **Fusionar las %d ramas de reparación pendientes** a `main` de su repositorio, en el orden de [REPARACIONES.md](REPARACIONES.md). "
-      "Hasta entonces la ISO no lleva lo que esas ramas reparan." % (nbranches - nmerged))
-    w("2. **Revisar las solicitudes de cambios abiertas** (marcadas **PR** en [REPARACIONES.md](REPARACIONES.md)), con su integración continua, antes de fusionarlas.")
-    w("3. **Las decisiones abiertas de gravedad alta**: Tlania Meet abre la sala en servidores públicos de terceros (EXT-001) y "
-      "falta decidir si la pantalla de DAHDI debe ofrecer escribir `chan_dahdi.conf` y `system.conf` (PBA-004, parte b; el aviso ya "
-      "se reparó en rama). Las demás fallas abiertas están ordenadas por repositorio en la sección *Para la próxima ISO* del [registro](FALLAS.md).")
+    npend = nbranches - nmerged
+    w("1. **Revisar y fusionar %s** a `main` de su repositorio (marcada%s **En revisión** en "
+      "[REPARACIONES.md](REPARACIONES.md)), con su integración continua." % (
+          "la rama de reparación pendiente" if npend == 1 else "las %d ramas de reparación pendientes" % npend, "" if npend == 1 else "s"))
+    w("2. **Generar los paquetes y reconstruir la ISO**: hasta entonces la ISO no lleva lo que las ramas fusionadas reparan.")
+    w("3. **Las decisiones de gravedad alta ya se tomaron** (véase *Decisiones del responsable del proyecto* en "
+      "[REPARACIONES.md](REPARACIONES.md)): Tlania Meet se retiró (EXT-001) y la pantalla de DAHDI sigue ofreciendo escribir su "
+      "configuración (PBA-004). Las fallas abiertas están ordenadas por repositorio en la sección *Para la próxima ISO* del [registro](FALLAS.md).")
     w("4. **La central de laboratorio** tiene copiados a mano los archivos corregidos para comprobar las reparaciones; no hay que "
       "tratarla como referencia de la ISO.\n")
     w("## Cómo reconstruir el manual\n")
