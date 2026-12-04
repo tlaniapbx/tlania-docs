@@ -4,7 +4,7 @@
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
 # docs-tests.sh: ejecuta las pruebas de tlania-docs que no necesitan una central de laboratorio
-# (tests/docs, tests/manual-pdf) y ShellCheck sobre los scripts del repositorio.
+# (tests/docs/*_test.sh, tests/manual-pdf/*_test.sh; los *_test.py los lanzan sus .sh) y ShellCheck sobre los scripts del repositorio.
 #   bash .github/ci/docs-tests.sh                 ejecuta las pruebas
 #   bash .github/ci/docs-tests.sh --install       instala las herramientas (apt-get) y ejecuta
 #   bash .github/ci/docs-tests.sh --install-only  solo instala (lo usa el workflow docs)
@@ -45,7 +45,6 @@ run() { # <nombre> <orden...>
 
 shopt -s nullglob
 for t in tests/docs/*_test.sh tests/manual-pdf/*_test.sh; do run "$t" bash "$t"; done
-for t in tests/docs/*_test.py; do run "$t" python3 -I "$t"; done
 shopt -u nullglob
 
 mapfile -t scripts < <(git ls-files '*.sh')
