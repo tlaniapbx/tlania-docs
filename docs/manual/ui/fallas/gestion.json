@@ -352,31 +352,31 @@
   ],
   "REP-012": [
    "media",
-   "tlania-reports"
+   "tlania-framework"
   ],
   "PBZ-015": [
    "media",
-   "tlaniaPBX"
+   "tlania-framework"
   ],
   "F-007": [
    "media",
-   "tlaniaPBX + tlania-distro"
+   "tlaniaPBX"
   ],
   "F-008": [
    "media",
-   "tlaniaPBX"
+   "tlania-asterisk"
   ],
   "F-009": [
    "baja",
-   "tlania-distro + tlaniaPBX"
+   "tlaniaPBX"
   ],
   "F-010": [
    "baja",
-   "tlania-distro + tlania-asterisk"
+   "tlaniaPBX"
   ],
   "F-011": [
    "baja",
-   "tlania-distro + tlania-asterisk"
+   "tlaniaPBX"
   ],
   "PBZ-016": [
    "baja",
@@ -384,11 +384,11 @@
   ],
   "F-012": [
    "baja",
-   "tlania-framework + tlania-distro"
+   "tlania-firstboot"
   ],
   "F-013": [
    "baja",
-   "tlaniaPBX"
+   "tlania-pbx"
   ],
   "PBA-015": [
    "baja",
@@ -404,7 +404,7 @@
   ],
   "PBA-017": [
    "baja",
-   "tlaniaPBX + tlania-email_admin"
+   "tlaniaPBX + tlania-email_admin + tlania-security"
   ],
   "PBA-018": [
    "baja",
@@ -412,11 +412,11 @@
   ],
   "SIS-013": [
    "baja",
-   "tlania-system + tlania-email_admin"
+   "tlania-framework"
   ],
   "PBA-019": [
    "baja",
-   "tlaniaPBX"
+   "tlania-framework"
   ],
   "PBZ-018": [
    "baja",
@@ -432,7 +432,7 @@
   ],
   "AGE-004": [
    "baja",
-   "tlania-agenda"
+   "tlania-agenda + tlania-framework"
   ],
   "SIS-014": [
    "baja",
@@ -445,6 +445,10 @@
   "PBX-006": [
    "baja",
    "tlania-pbx"
+  ],
+  "SEG-014": [
+   "baja",
+   "tlania-security"
   ]
  },
  "pendiente": {
