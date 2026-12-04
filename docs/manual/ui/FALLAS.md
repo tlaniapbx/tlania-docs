@@ -12,29 +12,29 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **110** fallas (94 en `main`, 12 reparadas en rama, 0 reparadas en parte, 2 abiertas, 2 no reproducibles).
+Total: **110** fallas (106 en `main`, 0 reparadas en rama, 0 reparadas en parte, 2 abiertas, 2 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
-| Transversal | 13 | 12 | 1 | 0 | 0 | 0 |
-| Sistema | 14 | 12 | 2 | 0 | 0 | 0 |
+| Transversal | 13 | 13 | 0 | 0 | 0 | 0 |
+| Sistema | 14 | 14 | 0 | 0 | 0 | 0 |
 | Mi extensión | 2 | 2 | 0 | 0 | 0 | 0 |
 | Extras | 2 | 1 | 0 | 0 | 0 | 1 |
-| Menú PBX | 6 | 4 | 2 | 0 | 0 | 0 |
-| Módulos PBX a-l | 20 | 18 | 2 | 0 | 0 | 0 |
-| Módulos PBX m-z | 18 | 16 | 1 | 0 | 1 | 0 |
-| Reportes | 12 | 11 | 1 | 0 | 0 | 0 |
-| Agenda | 4 | 3 | 1 | 0 | 0 | 0 |
-| Correo | 5 | 4 | 1 | 0 | 0 | 0 |
-| Seguridad | 14 | 11 | 1 | 0 | 1 | 1 |
-| **Total** | **110** | **94** | **12** | **0** | **2** | **2** |
+| Menú PBX | 6 | 6 | 0 | 0 | 0 | 0 |
+| Módulos PBX a-l | 20 | 20 | 0 | 0 | 0 | 0 |
+| Módulos PBX m-z | 18 | 17 | 0 | 0 | 1 | 0 |
+| Reportes | 12 | 12 | 0 | 0 | 0 | 0 |
+| Agenda | 4 | 4 | 0 | 0 | 0 | 0 |
+| Correo | 5 | 5 | 0 | 0 | 0 | 0 |
+| Seguridad | 14 | 12 | 0 | 0 | 1 | 1 |
+| **Total** | **110** | **106** | **0** | **0** | **2** | **2** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 7 | 7 | 0 | 0 | 0 | 0 |
-| Media | 29 | 26 | 3 | 0 | 0 | 0 |
-| Baja | 74 | 61 | 9 | 0 | 2 | 2 |
+| Media | 29 | 29 | 0 | 0 | 0 | 0 |
+| Baja | 74 | 70 | 0 | 0 | 2 | 2 |
 
 ## Para la próxima ISO
 
@@ -188,7 +188,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Confirmar el uso de cada módulo; cargar los necesarios y poner `noload` a los demás.
 - **Estado:** Reparada en la rama `fix/asterisk-config-noise` de `tlaniaPBX` (commit `fc160780`): `noload` en `modules.conf` para los 19 módulos que Tlania no usa y que siempre rechazaban cargar, y para `res_config_sqlite3` y `res_config_ldap`; `app_festival` y `pbx_dundi` siguen igual y arrancan cuando el administrador crea su archivo. Prueba: `framework/tests/asterisk_config_noise_test.php`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04: de 21 módulos «Not Running» quedan 2 (`app_festival` y `pbx_dundi`, a propósito). **En `main`**: [tlaniaPBX #40](https://github.com/tlaniapbx/tlaniaPBX/pull/40).
 
-#### F-012 · baja · Reparada en rama
+#### F-012 · baja · En `main`
 
 - **Página:** Apache: certificado y nombre del servidor (`/var/log/apache2/error.log`) (QA-011)
 - **Repositorio:** tlania-firstboot
@@ -198,7 +198,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Rastreo de QA de la segunda central de laboratorio (VM 110, 2026-12-04); sin imagen. `/var/log/apache2/error.log`.
 - **Causa:** El certificado autofirmado no incluye el nombre que usa `tlania-ssl.conf`.
 - **Reparación:** Generar el certificado con el nombre del servidor o ajustar `ServerName`.
-- **Estado:** Reparada en la rama `fix/qa-dec04-cert-name` de `tlania-firstboot` (commit `0135a200`): el certificado autofirmado nombra también el nombre completo del equipo en `subjectAltName` (`DNS:tlania,DNS:tlania.localdomain`); un certificado que ya existe no se toca. Prueba: `tests/self_signed_test.sh`. **En revisión**: [tlania-firstboot #13](https://github.com/tlaniapbx/tlania-firstboot/pull/13).
+- **Estado:** Reparada en la rama `fix/qa-dec04-cert-name` de `tlania-firstboot` (commit `0135a200`): el certificado autofirmado nombra también el nombre completo del equipo en `subjectAltName` (`DNS:tlania,DNS:tlania.localdomain`); un certificado que ya existe no se toca. Prueba: `tests/self_signed_test.sh`. **En `main`**: [tlania-firstboot #13](https://github.com/tlaniapbx/tlania-firstboot/pull/13).
 
 #### F-013 · baja · En `main`
 
@@ -358,7 +358,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Usar la forma de Debian: `127.0.0.1` solo para `localhost` y `127.0.1.1 <nombre completo> <nombre corto>`, reemplazando la línea `127.0.1.1` que ya exista.
 - **Estado:** corregida en rama `fix/system-network-fqdn` de tlania-system (51ace09), con prueba en `tests/network_dhcp_test.php`. Verificado en la central: `hostname -f` da `tlania.localdomain`; Asterisk y Postfix siguen activos. Verificada de nuevo el 2026-12-04 en la segunda central de laboratorio (VM 110, alpha.4 reinstalada desde la ISO, con paquetes de laboratorio `+lab1`): se guardaron los parámetros de red sin cambios, la red siguió activa y `hostname -f` respondió `tlania.localdomain`. Efectos secundarios observados: `hostname` pasó a dar el nombre completo, `/etc/hosts` ganó `localhost.localdomain` y la búsqueda de DNS quedó en `localdomain`. **En `main`**: [tlania-system #14](https://github.com/tlaniapbx/tlania-system/pull/14).
 
-#### SIS-013 · baja · Reparada en rama
+#### SIS-013 · baja · En `main`
 
 - **Página:** Canal Beta (`menu=betachannel`) y Antispam (`menu=antispam`), tema claro (QA-018)
 - **Repositorio:** tlania-framework
@@ -368,9 +368,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [qa-018-canalbeta-claro.png](../img/ui/sistema/fallas/qa-018-canalbeta-claro.png), [qa-018-antispam-claro.png](../img/ui/sistema/fallas/qa-018-antispam-claro.png). Después: [qa-018-canalbeta-claro-despues.png](../img/ui/sistema/fallas/qa-018-canalbeta-claro-despues.png), [qa-018-antispam-claro-despues.png](../img/ui/sistema/fallas/qa-018-antispam-claro-despues.png)
 - **Causa:** El estilo `onoff-switch` fija texto blanco sobre fondo claro en el tema claro.
 - **Reparación:** Dar a la etiqueta un color del tema con contraste suficiente.
-- **Estado:** Reparada en la rama `fix/qa-dec04-ui` de `tlania-framework` (commit `7f3e6175`): en el tema claro la etiqueta del interruptor usa `--tl-text`. Prueba: `tests/theme_light_contrast_test.php`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En revisión**: [tlania-framework #31](https://github.com/tlaniapbx/tlania-framework/pull/31).
+- **Estado:** Reparada en la rama `fix/qa-dec04-ui` de `tlania-framework` (commit `7f3e6175`): en el tema claro la etiqueta del interruptor usa `--tl-text`. Prueba: `tests/theme_light_contrast_test.php`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En `main`**: [tlania-framework #31](https://github.com/tlaniapbx/tlania-framework/pull/31).
 
-#### SIS-014 · baja · Reparada en rama
+#### SIS-014 · baja · En `main`
 
 - **Página:** Respaldar/Restaurar > Crear un respaldo (`menu=backup_restore`) (QA-024)
 - **Repositorio:** tlania-system
@@ -380,7 +380,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [qa-024-respaldo-cuadricula.png](../img/ui/sistema/fallas/qa-024-respaldo-cuadricula.png). Después: [qa-024-respaldo-cuadricula-despues.png](../img/ui/sistema/fallas/qa-024-respaldo-cuadricula-despues.png)
 - **Causa:** Cuadros de alturas distintas en una cuadrícula sin alineación fija.
 - **Reparación:** Alinear la cuadrícula con la misma altura por fila, separar las casillas del borde y dar títulos distintos.
-- **Estado:** Reparada en la rama `fix/qa-dec04-ui` de `tlania-system` (commit `aa08ec1a`): los seis cuadros van en una cuadrícula de tres columnas sin alturas fijas, con margen interior, y el segundo grupo se llama «Agenda, conferencias y EOP». Prueba: `tests/backup_form_test.php`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En revisión**: [tlania-system #23](https://github.com/tlaniapbx/tlania-system/pull/23).
+- **Estado:** Reparada en la rama `fix/qa-dec04-ui` de `tlania-system` (commit `aa08ec1a`): los seis cuadros van en una cuadrícula de tres columnas sin alturas fijas, con margen interior, y el segundo grupo se llama «Agenda, conferencias y EOP». Prueba: `tests/backup_form_test.php`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En `main`**: [tlania-system #23](https://github.com/tlaniapbx/tlania-system/pull/23).
 
 ### Mi extensión
 
@@ -484,7 +484,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Pasar a JavaScript las etiquetas traducidas, enviar un arreglo vacío, traducir el campo y el mes, y ajustar el CSS de los controles.
 - **Estado:** Reparada en la rama `fix/ui-monitoring-legend-spanish` de `tlania-pbx` (commits `59179e7` y `12263f6`, PR #12, apilada sobre la PR #11), con la prueba nueva `tests/monitoring_legend_es_test.sh`. Verificada en la segunda central de laboratorio (VM 110). **En `main`**: [tlania-pbx #12](https://github.com/tlaniapbx/tlania-pbx/pull/12).
 
-#### PBX-005 · baja · Reparada en rama
+#### PBX-005 · baja · En `main`
 
 - **Página:** Festival (`menu=festival`) (QA-025)
 - **Repositorio:** tlania-pbx
@@ -494,9 +494,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [qa-025-festival-aviso.png](../img/ui/pbx-menu/fallas/qa-025-festival-aviso.png). Después: [qa-025-festival-aviso-despues.png](../img/ui/pbx-menu/fallas/qa-025-festival-aviso-despues.png)
 - **Causa:** Dos cadenas unidas sin signo de puntuación.
 - **Reparación:** Agregar el punto.
-- **Estado:** Reparada en la rama `fix/festival-notice-period` de `tlania-pbx` (commit `a4773577`): el aviso de la página y el de la respuesta AJAX unen las dos frases con punto. Prueba: `tests/modules_test.php`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En revisión**: [tlania-pbx #15](https://github.com/tlaniapbx/tlania-pbx/pull/15).
+- **Estado:** Reparada en la rama `fix/festival-notice-period` de `tlania-pbx` (commit `a4773577`): el aviso de la página y el de la respuesta AJAX unen las dos frases con punto. Prueba: `tests/modules_test.php`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En `main`**: [tlania-pbx #15](https://github.com/tlaniapbx/tlania-pbx/pull/15).
 
-#### PBX-006 · baja · Reparada en rama
+#### PBX-006 · baja · En `main`
 
 - **Página:** Conferencia > Nueva Conferencia (`menu=conference`) (QA-026)
 - **Repositorio:** tlania-pbx
@@ -506,7 +506,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [qa-026-conferencia-opciones.png](../img/ui/pbx-menu/fallas/qa-026-conferencia-opciones.png). Después: [qa-026-conferencia-opciones-despues.png](../img/ui/pbx-menu/fallas/qa-026-conferencia-opciones-despues.png)
 - **Causa:** Las casillas comparten una celda estrecha de la tabla.
 - **Reparación:** Dar a la celda más ancho o apilar las casillas.
-- **Estado:** Reparada en la rama `fix/qa-dec04-ui` de `tlania-pbx` (commit `6e41e205`): cada casilla va con su texto en una etiqueta que no se parte, separada por un margen; el texto también marca la casilla. Prueba: `tests/conference_test.php`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En revisión**: [tlania-pbx #17](https://github.com/tlaniapbx/tlania-pbx/pull/17).
+- **Estado:** Reparada en la rama `fix/qa-dec04-ui` de `tlania-pbx` (commit `6e41e205`): cada casilla va con su texto en una etiqueta que no se parte, separada por un margen; el texto también marca la casilla. Prueba: `tests/conference_test.php`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En `main`**: [tlania-pbx #17](https://github.com/tlaniapbx/tlania-pbx/pull/17).
 
 ### Módulos PBX a-l
 
@@ -702,7 +702,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Traducir el botón y sustituir la lista por los estados de México o por un campo libre.
 - **Estado:** Reparada en la rama `fix/pbx-qa-ui` de `tlaniaPBX` (commit `ba50488a`): botón traducido y los 32 estados de México al principio de la lista; los códigos de EE. UU. y Australia se conservan para los registros que ya existen. Prueba: `tests/pbx_qa_ui_test.php`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En `main`**: [tlaniaPBX #37](https://github.com/tlaniapbx/tlaniaPBX/pull/37).
 
-#### PBA-017 · baja · Reparada en rama
+#### PBA-017 · baja · En `main`
 
 - **Página:** Varias páginas PBX: `dynroute`, `daynight`, `cidlookup`, `asteriskinfo`; Antispam, SMTP Remoto y Configuraciones Avanzadas (QA-016)
 - **Repositorio:** tlaniaPBX + tlania-email_admin + tlania-security
@@ -712,7 +712,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [qa-016-dynroute-choose.png](../img/ui/pbx-a-l/fallas/qa-016-dynroute-choose.png), [qa-016-daynight-form.png](../img/ui/pbx-a-l/fallas/qa-016-daynight-form.png), [qa-016-cidlookup-callerid.png](../img/ui/pbx-a-l/fallas/qa-016-cidlookup-callerid.png), [qa-016-antispam-on.png](../img/ui/pbx-a-l/fallas/qa-016-antispam-on.png). Después: [qa-016-antispam-despues.png](../img/ui/pbx-a-l/fallas/qa-016-antispam-despues.png)
 - **Causa:** Cadenas sin traducir en los catálogos de esos módulos y en el interruptor `onoff-switch` de tlania-email_admin.
 - **Reparación:** Traducir las cadenas; el interruptor debe decir «Sí/No» o usar un texto localizado.
-- **Estado:** Reparada en tres ramas: `fix/pbx-qa-ui` de `tlaniaPBX` (commit `ba50488a`: `dynroute`, `daynight`, `cidlookup` y `asteriskinfo`, con la prueba `tests/pbx_qa_ui_test.php`), `fix/qa-dec04-ui` de `tlania-email_admin` (commit `db1976bb`: interruptores «Sí/No» de Antispam y SMTP Remoto, con `tests/onoff_labels_spanish_test.php`) y `fix/qa-dec04-ui` de `tlania-security` (commit `508c86cf`: interruptores de Configuraciones Avanzadas, con `tests/sec_onoff_labels_test.php`). Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. [tlaniaPBX #37](https://github.com/tlaniapbx/tlaniaPBX/pull/37) ya está fusionada en main; **en revisión**: [tlania-email_admin #12](https://github.com/tlaniapbx/tlania-email_admin/pull/12), [tlania-security #21](https://github.com/tlaniapbx/tlania-security/pull/21).
+- **Estado:** Reparada en tres ramas: `fix/pbx-qa-ui` de `tlaniaPBX` (commit `ba50488a`: `dynroute`, `daynight`, `cidlookup` y `asteriskinfo`, con la prueba `tests/pbx_qa_ui_test.php`), `fix/qa-dec04-ui` de `tlania-email_admin` (commit `db1976bb`: interruptores «Sí/No» de Antispam y SMTP Remoto, con `tests/onoff_labels_spanish_test.php`) y `fix/qa-dec04-ui` de `tlania-security` (commit `508c86cf`: interruptores de Configuraciones Avanzadas, con `tests/sec_onoff_labels_test.php`). Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En `main`**: [tlaniaPBX #37](https://github.com/tlaniapbx/tlaniaPBX/pull/37), [tlania-email_admin #12](https://github.com/tlaniapbx/tlania-email_admin/pull/12), [tlania-security #21](https://github.com/tlaniapbx/tlania-security/pull/21).
 
 #### PBA-018 · baja · En `main`
 
@@ -726,7 +726,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Traducirlos al mostrarlos o sembrarlos en español.
 - **Estado:** Reparada en la rama `fix/pbx-qa-ui` de `tlaniaPBX` (commit `ba50488a`): la lista y la edición muestran la descripción guardada traducida. Prueba: `tests/pbx_qa_ui_test.php`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En `main`**: [tlaniaPBX #37](https://github.com/tlaniapbx/tlaniaPBX/pull/37).
 
-#### PBA-019 · baja · Reparada en rama
+#### PBA-019 · baja · En `main`
 
 - **Página:** Configuraciones avanzadas (`display=advancedsettings`), tema claro (QA-019)
 - **Repositorio:** tlania-framework
@@ -736,7 +736,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [qa-019-advancedsettings-claro.png](../img/ui/pbx-a-l/fallas/qa-019-advancedsettings-claro.png). Después: [qa-019-advancedsettings-claro-despues.png](../img/ui/pbx-a-l/fallas/qa-019-advancedsettings-claro-despues.png)
 - **Causa:** Estilo del botón en `tania-pbx.css` sin variante para el tema claro.
 - **Reparación:** Usar tokens del tema claro para el texto del botón.
-- **Estado:** Reparada en la rama `fix/pbx-light-button-contrast` de `tlania-framework` (commit `99d225f7`): los botones claros de las páginas PBX usan `--tl-link` (5.35:1 en el tema claro). Prueba: `tests/theme_light_button_contrast_test.sh`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En revisión**: [tlania-framework #29](https://github.com/tlaniapbx/tlania-framework/pull/29).
+- **Estado:** Reparada en la rama `fix/pbx-light-button-contrast` de `tlania-framework` (commit `99d225f7`): los botones claros de las páginas PBX usan `--tl-link` (5.35:1 en el tema claro). Prueba: `tests/theme_light_button_contrast_test.sh`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En `main`**: [tlania-framework #29](https://github.com/tlaniapbx/tlania-framework/pull/29).
 
 #### PBA-020 · baja · En `main`
 
@@ -920,7 +920,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Traducir las cadenas del módulo al catálogo `es_ES`.
 - **Estado:** Reparada en la rama `fix/pbx-qa-ui` de `tlaniaPBX` (commits `ba50488a` y `a9fb1b17`): las plantillas usan `__()` y `_dgettext()` de la PBX en lugar del gettext de PHP, y `superfecta.po` trae el español de las descripciones de las fuentes. Prueba: `tests/pbx_qa_ui_test.php`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En `main`**: [tlaniaPBX #37](https://github.com/tlaniapbx/tlaniaPBX/pull/37).
 
-#### PBZ-015 · media · Reparada en rama
+#### PBZ-015 · media · En `main`
 
 - **Página:** Líneas troncales (`display=trunks`), tema claro (QA-004)
 - **Repositorio:** tlania-framework
@@ -930,7 +930,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [qa-004-troncales-claro-botones.png](../img/ui/pbx-m-z/fallas/qa-004-troncales-claro-botones.png). Después: [qa-004-troncales-claro-despues.png](../img/ui/pbx-m-z/fallas/qa-004-troncales-claro-despues.png)
 - **Causa:** Estilo de los botones en `tania-pbx.css` (o en el tema del marco) sin variante para el tema claro.
 - **Reparación:** Definir el color del texto de esos botones con tokens del tema claro.
-- **Estado:** Reparada en la rama `fix/pbx-light-button-contrast` de `tlania-framework` (commit `99d225f7`): los botones claros de las páginas PBX usan `--tl-link` (5.35:1 en el tema claro; el oscuro no cambia). Prueba: `tests/theme_light_button_contrast_test.sh`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En revisión**: [tlania-framework #29](https://github.com/tlaniapbx/tlania-framework/pull/29).
+- **Estado:** Reparada en la rama `fix/pbx-light-button-contrast` de `tlania-framework` (commit `99d225f7`): los botones claros de las páginas PBX usan `--tl-link` (5.35:1 en el tema claro; el oscuro no cambia). Prueba: `tests/theme_light_button_contrast_test.sh`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En `main`**: [tlania-framework #29](https://github.com/tlaniapbx/tlania-framework/pull/29).
 
 #### PBZ-016 · baja · En `main`
 
@@ -1102,7 +1102,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Quitar el margen negativo de esas filas en el módulo.
 - **Estado:** Reparada en la rama `fix/ui-cdr-length-clip` de `tlania-reports` (commit `f29da5f`, PR #12, apilada sobre `fix/ui-cdr-chart-dark`, PR #10), con la prueba nueva `tests/cdr_length_clip_test.php`. Verificada en la segunda central de laboratorio (VM 110). **En `main`**: [tlania-reports #12](https://github.com/tlaniapbx/tlania-reports/pull/12), [tlania-reports #10](https://github.com/tlaniapbx/tlania-reports/pull/10).
 
-#### REP-012 · media · Reparada en rama
+#### REP-012 · media · En `main`
 
 - **Página:** Resumen (`menu=summary_by_extension`), tema claro (QA-003)
 - **Repositorio:** tlania-framework
@@ -1112,7 +1112,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [qa-003-resumen-claro-encabezados.png](../img/ui/reportes/fallas/qa-003-resumen-claro-encabezados.png). Después: [qa-003-resumen-claro-despues.png](../img/ui/reportes/fallas/qa-003-resumen-claro-despues.png)
 - **Causa:** Los estilos `link_summary_on/off` fijan el color del texto en blanco sin considerar el tema.
 - **Reparación:** Dar a esos encabezados colores del tema (tokens) con contraste mínimo de 4.5:1.
-- **Estado:** Reparada en la rama `fix/qa-dec04-ui` de `tlania-framework` (commit `7f3e6175`): en el tema claro los encabezados ordenables usan `--tl-text` y `--tl-gold-text`. Prueba: `tests/theme_light_contrast_test.php`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En revisión**: [tlania-framework #31](https://github.com/tlaniapbx/tlania-framework/pull/31).
+- **Estado:** Reparada en la rama `fix/qa-dec04-ui` de `tlania-framework` (commit `7f3e6175`): en el tema claro los encabezados ordenables usan `--tl-text` y `--tl-gold-text`. Prueba: `tests/theme_light_contrast_test.php`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En `main`**: [tlania-framework #31](https://github.com/tlaniapbx/tlania-framework/pull/31).
 
 ### Agenda
 
@@ -1152,7 +1152,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Enviar el filtro por GET o actualizar la dirección. Solo es estético.
 - **Estado:** Reparada en la rama `fix/agenda-address-book-ui` de `tlania-agenda` (commit `db97393`, PR #9), con la prueba `tests/gui_fixes_test.php`. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04. **En `main`**: [tlania-agenda #9](https://github.com/tlaniapbx/tlania-agenda/pull/9).
 
-#### AGE-004 · baja · Reparada en rama
+#### AGE-004 · baja · En `main`
 
 - **Página:** Calendario > Crear Nuevo Evento (`menu=calendar`) (QA-023)
 - **Repositorio:** tlania-agenda + tlania-framework
@@ -1162,7 +1162,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [qa-023-calendario-dialogo.png](../img/ui/agenda/fallas/qa-023-calendario-dialogo.png). Después: [qa-023-calendario-dialogo-despues.png](../img/ui/agenda/fallas/qa-023-calendario-dialogo-despues.png)
 - **Causa:** Bootstrap pinta el diálogo de blanco y el tema no lo sobrescribe en este módulo (ver SEG-001).
 - **Reparación:** Aplicar los estilos de diálogo del tema y traducir «Close»/«Next».
-- **Estado:** Reparada en dos ramas: `fix/qa-dec04-ui` de `tlania-agenda` (commit `564d8426`: «Cerrar», «Anterior» y «Siguiente» traducidos, con la prueba `tests/calendar_spanish_test.php`) y `fix/qa-dec04-ui` de `tlania-framework` (commit `7f3e6175`: los botones de jQuery UI 1.12+ toman los colores del tema, con `tests/theme_light_contrast_test.php`). Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En revisión**: [tlania-agenda #13](https://github.com/tlaniapbx/tlania-agenda/pull/13), [tlania-framework #31](https://github.com/tlaniapbx/tlania-framework/pull/31).
+- **Estado:** Reparada en dos ramas: `fix/qa-dec04-ui` de `tlania-agenda` (commit `564d8426`: «Cerrar», «Anterior» y «Siguiente» traducidos, con la prueba `tests/calendar_spanish_test.php`) y `fix/qa-dec04-ui` de `tlania-framework` (commit `7f3e6175`: los botones de jQuery UI 1.12+ toman los colores del tema, con `tests/theme_light_contrast_test.php`). Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En `main`**: [tlania-agenda #13](https://github.com/tlaniapbx/tlania-agenda/pull/13), [tlania-framework #31](https://github.com/tlaniapbx/tlania-framework/pull/31).
 
 ### Correo
 
@@ -1214,7 +1214,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Investigar de dónde salen los datos y cuándo se actualizan.
 - **Estado:** Reparada en la rama `fix/email-ui-pending` de `tlania-email_admin` (commit `c825df2`, PR #9), con la prueba `tests/e4_modules_test.php`. No era un defecto: el temporizador horario necesita muestras antes de dibujar. Ahora las gráficas vacías explican cuándo aparecerán los datos. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04. **En `main`**: [tlania-email_admin #9](https://github.com/tlaniapbx/tlania-email_admin/pull/9).
 
-#### COR-005 · baja · Reparada en rama
+#### COR-005 · baja · En `main`
 
 - **Página:** Webmail (`menu=webmail`) (QA-022)
 - **Repositorio:** tlania-email_admin
@@ -1224,7 +1224,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [qa-022-webmail-oscuro.png](../img/ui/correo/fallas/qa-022-webmail-oscuro.png). Después: [qa-022-webmail-oscuro-despues.png](../img/ui/correo/fallas/qa-022-webmail-oscuro-despues.png)
 - **Causa:** Roundcube se muestra en un marco con su propio tema.
 - **Reparación:** Aplicar un tema de Roundcube acorde con Tlania y valorar el inicio de sesión único.
-- **Estado:** Reparada por decisión del responsable del proyecto (2026-12-04): «Aviso y tema Tlania (Recomendado)». En la rama `fix/qa-dec04-ui` de `tlania-email_admin` (commits `b8418520` y `bad101d5`), el complemento de Roundcube `tlania_webmail` pone sobre el formulario el aviso «Inicie sesión con su cuenta de correo (por ejemplo, usuario@dominio). No es el usuario de la consola de Tlania.» y aplica los colores de Tlania en los dos temas (contraste de 4.5:1 o más). El inicio de sesión único queda fuera. Prueba: `tests/webmail_tlania_plugin_test.php`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En revisión**: [tlania-email_admin #12](https://github.com/tlaniapbx/tlania-email_admin/pull/12).
+- **Estado:** Reparada por decisión del responsable del proyecto (2026-12-04): «Aviso y tema Tlania (Recomendado)». En la rama `fix/qa-dec04-ui` de `tlania-email_admin` (commits `b8418520` y `bad101d5`), el complemento de Roundcube `tlania_webmail` pone sobre el formulario el aviso «Inicie sesión con su cuenta de correo (por ejemplo, usuario@dominio). No es el usuario de la consola de Tlania.» y aplica los colores de Tlania en los dos temas (contraste de 4.5:1 o más). El inicio de sesión único queda fuera. Prueba: `tests/webmail_tlania_plugin_test.php`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. **En `main`**: [tlania-email_admin #12](https://github.com/tlaniapbx/tlania-email_admin/pull/12).
 
 ### Seguridad
 
@@ -1384,7 +1384,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Pasar la nota por `_tr()` y agregarla a `es.lang` y `en.lang`.
 - **Estado:** Reparada en la rama `fix/security-geoip-note-spanish` de `tlania-security` (commit `9a0d08d`, PR #14, apilada sobre la PR #11), con la comprobación nueva en `tests/fb_banned_spanish_test.php`. Verificada en la segunda central de laboratorio (VM 110). **En `main`**: [tlania-security #14](https://github.com/tlaniapbx/tlania-security/pull/14).
 
-#### SEG-013 · media · Reparada en rama
+#### SEG-013 · media · En `main`
 
 - **Página:** Auditoría (`menu=sec_accessaudit`) (QA-002)
 - **Repositorio:** tlania-security
@@ -1394,7 +1394,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [qa-002-auditoria-ingles.png](../img/ui/seguridad/fallas/qa-002-auditoria-ingles.png). Después: [qa-002-auditoria-despues.png](../img/ui/seguridad/fallas/qa-002-auditoria-despues.png)
 - **Causa:** Sin confirmar: las cadenas las genera el registro de acceso; si las produce `acl`, el responsable es `tlania-framework`.
 - **Reparación:** Traducir los tipos y los mensajes de auditoría.
-- **Estado:** Reparada en la rama `fix/qa-dec04-ui` de `tlania-security` (commit `9069e73a`): la página traduce al mostrarlos el tipo y los mensajes conocidos; `audit.log` no cambia, porque Fail2Ban lo lee en inglés. Prueba: `tests/sec_accessaudit_spanish_test.php`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. Queda la fecha en inglés: SEG-014. **En revisión**: [tlania-security #21](https://github.com/tlaniapbx/tlania-security/pull/21).
+- **Estado:** Reparada en la rama `fix/qa-dec04-ui` de `tlania-security` (commit `9069e73a`): la página traduce al mostrarlos el tipo y los mensajes conocidos; `audit.log` no cambia, porque Fail2Ban lo lee en inglés. Prueba: `tests/sec_accessaudit_spanish_test.php`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. Queda la fecha en inglés: SEG-014. **En `main`**: [tlania-security #21](https://github.com/tlaniapbx/tlania-security/pull/21).
 
 #### SEG-014 · baja · Abierta
 

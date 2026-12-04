@@ -36,10 +36,10 @@ Hay **110** fallas registradas ([registro](FALLAS.md)):
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 7 | 7 | 0 | 0 | 0 | 0 |
-| Media | 29 | 26 | 3 | 0 | 0 | 0 |
-| Baja | 74 | 61 | 9 | 0 | 2 | 2 |
+| Media | 29 | 29 | 0 | 0 | 0 | 0 |
+| Baja | 74 | 70 | 0 | 0 | 2 | 2 |
 
-Hay **106** fallas resueltas o reparadas. Las ramas de reparación son **65**, de 14 repositorios, con 113 commits: 56 ya fusionadas a `main` y 9 por fusionar ([ramas de reparación](REPARACIONES.md)).
+Hay **106** fallas resueltas o reparadas. Las ramas de reparación son **65**, de 14 repositorios, con 113 commits: las 65 ya fusionadas a `main` ([ramas de reparación](REPARACIONES.md)).
 
 ## Lo que no se pudo probar
 
@@ -52,7 +52,7 @@ Hay **106** fallas resueltas o reparadas. Las ramas de reparación son **65**, d
 
 ## Qué debe decidir el responsable
 
-1. **Revisar y fusionar las 9 ramas de reparación pendientes** a `main` de su repositorio (marcadas **En revisión** en [REPARACIONES.md](REPARACIONES.md)), con su integración continua.
+1. **Las ramas de reparación ya están fusionadas** en `main` de su repositorio (véase [REPARACIONES.md](REPARACIONES.md)); las solicitudes de cambios que siguen abiertas están marcadas **En revisión** allí.
 2. **Generar los paquetes y reconstruir la ISO**: hasta entonces la ISO no lleva lo que las ramas fusionadas reparan.
 3. **Las decisiones de gravedad alta ya se tomaron** (véase *Decisiones del responsable del proyecto* en [REPARACIONES.md](REPARACIONES.md)): Tlania Meet se retiró (EXT-001) y la pantalla de DAHDI sigue ofreciendo escribir su configuración (PBA-004). Las fallas abiertas están ordenadas por repositorio en la sección *Para la próxima ISO* del [registro](FALLAS.md).
 4. **La central de laboratorio** tiene copiados a mano los archivos corregidos para comprobar las reparaciones; no hay que tratarla como referencia de la ISO.
