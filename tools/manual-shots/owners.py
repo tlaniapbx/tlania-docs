@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""owners.py: which repository owns each page of the web interface.
+"""owners.py: qué repositorio es dueño de cada página de la interfaz web.
 
-  python3 -I tools/manual-shots/owners.py --workspace <dir with the Tlania clones> --json <file>
+  python3 -I tools/manual-shots/owners.py --workspace <carpeta con los clones de Tlania> --json <archivo>
 
-Menu pages (index.php?menu=<id>) live in <repo>/modules/<id> (or <repo>/framework/html/modules/<id>);
-PBX pages (config.php?display=<id>) are the menu items declared in the module.xml of a tlaniaPBX module.
+Las páginas de menú (index.php?menu=<id>) están en <repo>/modules/<id> (o <repo>/framework/html/modules/<id>);
+las páginas de la PBX (config.php?display=<id>) son los elementos de menú declarados en el module.xml de un
+módulo de tlaniaPBX.
 """
 import argparse
 import json
@@ -44,7 +45,7 @@ def scan(workspace):
                 for item in ITEM_RE.findall(block):
                     pbx.setdefault(item, f"tlaniaPBX/{mod.name}")
     if (pb / "framework" / "amp_conf" / "htdocs" / "admin").is_dir():
-        for item in ("modules", "index"):  # pages of the PBX framework itself, not of a module
+        for item in ("modules", "index"):  # páginas del propio framework de la PBX, no de un módulo
             pbx.setdefault(item, "tlaniaPBX/framework")
     return {"menu": menu, "pbx": pbx}
 
@@ -56,7 +57,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     out = scan(a.workspace)
     Path(a.json).write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"owners: {len(out['menu'])} menu ids, {len(out['pbx'])} PBX displays -> {a.json}")
+    print(f"owners: {len(out['menu'])} ids de menú, {len(out['pbx'])} pantallas de la PBX -> {a.json}")
     return 0
 
 

@@ -1,18 +1,19 @@
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Form tour of the PBX modules for the training manual: every field of a form, numbered.
+"""Recorrido de formularios de los módulos de la PBX para la guía de capacitación: cada campo de un formulario, numerado.
 
-For each module page (TlaniaPBX `config.php?display=...`) the whole page is captured, split into
-strips no taller than STRIP_MAX pixels between two rows, and every form row (label + control) gets a
-numbered red box. Next to the pictures, <slug>.json lists per strip the number, the section, the label
-and the help text that TlaniaPBX itself shows in the "?" tooltip of that field, so the manual explains
-each number from the product's own help.
+De cada página de módulo (TlaniaPBX `config.php?display=...`) se captura la página completa, se divide en
+franjas de no más de STRIP_MAX píxeles de alto, cortadas entre dos filas, y cada fila del formulario
+(etiqueta + control) recibe un recuadro rojo numerado. Junto a las imágenes, <slug>.json lista por franja el
+número, la sección, la etiqueta y el texto de ayuda que el propio TlaniaPBX muestra en la ayuda emergente
+"?" de ese campo, para que el manual explique cada número con la ayuda del propio producto.
 
-    form_tour.py --out DIR [--pages FILE] [display ...]
+    form_tour.py --out DIR [--pages ARCHIVO] [display ...]
 
-MANUAL_SHOTS_URL and MANUAL_SHOTS_PW_FILE as for shots.py. A page is "display" or "display&extra=1"
-(an extra query, e.g. a form that only shows after choosing a device type). --pages reads one per line
-("slug<TAB>query<TAB>title<TAB>chapter"). Only GET navigation: nothing is submitted, nothing changes on the system.
+MANUAL_SHOTS_URL, MANUAL_SHOTS_PW_FILE y MANUAL_SHOTS_CHROMIUM, como en shots.py. Una página es "display" o
+"display&extra=1" (una consulta adicional, p. ej. un formulario que solo aparece tras elegir un tipo de
+dispositivo). --pages lee una por línea ("slug<TAB>consulta<TAB>título<TAB>capítulo"). Solo navegación GET:
+no se envía nada y nada cambia en el sistema.
 """
 import argparse
 import io
@@ -27,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import annotate  # noqa: E402
 from capture import REDACT_JS, Session  # noqa: E402
 
-STRIP_MAX = 860      # tallest strip, so a picture fits a PDF page with its caption
+STRIP_MAX = 860      # franja más alta, para que una imagen quepa en una página del PDF con su pie
 MARGIN = 14
 
 ROWS_JS = r"""() => {
@@ -40,7 +41,7 @@ ROWS_JS = r"""() => {
   for (const tr of document.querySelectorAll('tr')) {
     if (!visible(tr)) continue;
     if (!tr.querySelector('input:not([type=hidden]), select, textarea, .chosen-container')) continue;
-    if (tr.querySelector('tr')) continue;               // an outer layout row: its inner rows count
+    if (tr.querySelector('tr')) continue;               // una fila externa de maquetación: cuentan sus filas internas
     const cells = tr.querySelectorAll(':scope > td, :scope > th');
     if (!cells.length) continue;
     const first = cells[0];
@@ -64,7 +65,7 @@ ROWS_JS = r"""() => {
 
 
 def strips(rows, max_h=STRIP_MAX):
-    """Group rows (sorted by y) into strips: each strip's span stays within max_h when it can."""
+    """Agrupa las filas (ordenadas por y) en franjas: el alto de cada franja no pasa de max_h cuando se puede."""
     groups, cur = [], []
     for r in rows:
         top = cur[0]["box"][1] if cur else r["box"][1]
@@ -78,11 +79,11 @@ def strips(rows, max_h=STRIP_MAX):
     return groups
 
 
-GUTTER = 44          # left margin that holds the numbers, so no badge covers a label
+GUTTER = 44          # margen izquierdo que lleva los números, para que ninguna insignia tape una etiqueta
 
 
 def draw_tour(img, boxes):
-    """Red frame per box; its number in a red badge in a left gutter, centered on the box."""
+    """Marco rojo por recuadro; su número en una insignia roja en el margen izquierdo, centrada en el recuadro."""
     from PIL import ImageDraw
     out = Image.new("RGB", (img.width + GUTTER, img.height), (255, 255, 255))
     out.paste(img, (GUTTER, 0))
@@ -104,7 +105,7 @@ def draw_tour(img, boxes):
 
 
 THEME_JS = r"""(base) => new Promise((done) => {
-  // the same theme the Tlania shell puts on the PBX iframe (tlania-shell.js): attribute + three sheets
+  // el mismo tema que el shell de Tlania pone en el iframe de la PBX (tlania-shell.js): atributo + tres hojas
   document.documentElement.setAttribute('data-tlania-theme', 'dark');
   const sheets = ['tania-fonts.css', 'tania-tokens.css', 'tania-pbx.css'];
   let left = sheets.length;
@@ -118,14 +119,14 @@ THEME_JS = r"""(base) => new Promise((done) => {
 
 
 def tour(sess, slug, query, title, out, chapter=""):
-    """Open the module page alone (the whole form in one page), give it the Tlania theme the shell gives
-    the PBX iframe, and capture it full height."""
+    """Abre la página del módulo sola (todo el formulario en una página), le aplica el tema de Tlania que el
+    shell da al iframe de la PBX y la captura a toda su altura."""
     base = sess.base
     page = sess.page
     page.goto(base + "/admin/config.php?display=" + query, wait_until="load")
     try:
         page.wait_for_load_state("networkidle", timeout=8000)
-    except Exception:  # noqa: BLE001  a long poll is fine
+    except Exception:  # noqa: BLE001  una consulta larga no importa
         pass
     page.evaluate(THEME_JS, base)
     page.wait_for_timeout(600)
@@ -136,7 +137,7 @@ def tour(sess, slug, query, title, out, chapter=""):
     shot = Image.open(io.BytesIO(page.screenshot(full_page=True, type="png"))).convert("RGB")
     record = {"slug": slug, "chapter": chapter, "query": query, "title": title or info["title"], "page_title": info["title"],
               "strips": []}
-    if not rows:  # a page without a form (a report, a status page): one picture of the top
+    if not rows:  # una página sin formulario (un reporte, una página de estado): una imagen de la parte de arriba
         img = shot.crop((0, 0, shot.width, min(shot.height, STRIP_MAX + 40)))
         name = f"{slug}-01.png"
         annotate.save_clean(img, out / name)
@@ -171,17 +172,18 @@ def main(argv=None):
     pages += [(d.split("&")[0], d, "", "") for d in a.display]
     base, pw = os.environ.get("MANUAL_SHOTS_URL"), os.environ.get("MANUAL_SHOTS_PW_FILE")
     if not base or not pw:
-        p.error("MANUAL_SHOTS_URL and MANUAL_SHOTS_PW_FILE are required")
+        p.error("se requieren MANUAL_SHOTS_URL y MANUAL_SHOTS_PW_FILE")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     failed = 0
-    with Session(base, os.environ.get("MANUAL_SHOTS_USER", "admin"), pw) as sess:
+    chromium = os.environ.get("MANUAL_SHOTS_CHROMIUM", "/usr/bin/chromium")
+    with Session(base, os.environ.get("MANUAL_SHOTS_USER", "admin"), pw, chromium) as sess:
         for slug, query, title, chapter in pages:
             try:
                 rec = tour(sess, slug, query, title, out, chapter)
                 n = sum(len(s["items"]) for s in rec["strips"])
-                print(f"ok {slug}: {len(rec['strips'])} strip(s), {n} field(s) — {rec['page_title']}")
-            except Exception as exc:  # noqa: BLE001  report and go on with the other pages
+                print(f"ok {slug}: {len(rec['strips'])} franja(s), {n} campo(s) — {rec['page_title']}")
+            except Exception as exc:  # noqa: BLE001  se informa y se sigue con las demás páginas
                 failed += 1
                 print(f"FAIL {slug}: {exc}")
     return 1 if failed else 0

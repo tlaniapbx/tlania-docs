@@ -8,6 +8,10 @@ de un Issabel y mantenerla al día.
 > publica solo en el canal de pruebas (`tlania-13-testing`). Úsela en laboratorio o en equipos de
 > prueba; los comentarios y reportes de errores son bienvenidos.
 
+> **Sobre la versión.** La versión publicada es la 0.1.0-alpha.3; la próxima versión publicada la
+> reemplaza. La [guía de capacitación](../capacitacion/README.md) y las imágenes de la interfaz web
+> se tomaron de una compilación de prueba de la 0.1.0-alpha.4, que aún no se publica.
+
 Tlania se distribuye con paquetes de Debian 13; Tlania no es Debian ni está respaldada por el
 proyecto Debian.
 
@@ -42,7 +46,7 @@ proyecto Debian.
 | 14 | [Actualizaciones con `apt`](14-actualizaciones.md) | Canales, firma y política de actualización |
 | 15 | [Límites conocidos](15-limites-conocidos.md) | Qué no incluye o no se ha probado en esta alfa |
 
-No hay página 5: los números se conservan para que los enlaces no cambien.
+No hay página 5: la página 5 (instalación remota con RDP) era del instalador de AlmaLinux y se retiró al pasar a Debian 13; los números se conservan para que los enlaces no cambien.
 
 ## Guía de capacitación
 
@@ -63,7 +67,7 @@ fallas.
 |---|---|
 | [Menú Sistema](ui/01-sistema.md) | La cabecera común, Dashboard, applets, apagar, detector de hardware, respaldos, almacenamiento, red (parámetros, DHCP y ping), usuarios, grupos, permisos, idioma, fecha y hora, temas y moneda |
 | [Mi extensión](ui/02-mi-extension.md) | Ajustes personales de la extensión de quien entró |
-| [Extras](ui/03-extras.md) | Tlania Meet |
+| [Extras](ui/03-extras.md) | Meet no se incluye en esta versión |
 | [Menú PBX](ui/04-pbx-menu.md) | Configuración PBX, panel del operador, correo de voz, grabaciones, conferencia, configurador de endpoint, lotes y QR, y las herramientas (CLI de Asterisk, editor de archivos, Festival) |
 | [Módulos de la PBX, de la A a la L](ui/05-pbx-modulos-a-l.md) | Extensiones, IVR, rutas entrantes, conferencias, DAHDI y los demás módulos de la a a la l |
 | [Módulos de la PBX, de la M a la Z](ui/06-pbx-modulos-m-z.md) | Colas, troncales, rutas salientes, buzones de voz y los demás módulos de la m a la z |
@@ -91,9 +95,10 @@ bash tools/manual-pdf/build.sh --check
 
 La primera vez necesita red para instalar sus dependencias de Python en un entorno propio.
 
-Notas de la versión: [`../release/notes-0.1.0-alpha.md`](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/release/notes-0.1.0-alpha.md).
-Política de actualizaciones: [`../release/updates.md`](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/release/updates.md). Licencias y marcas:
-[`../../LEGAL.md`](https://github.com/tlaniapbx/tlania-distro/blob/main/LEGAL.md).
+Más documentos, en el repositorio tlania-distro:
+[notas de la versión 0.1.0 alfa](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/release/notes-0.1.0-alpha.md),
+[política de actualizaciones](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/release/updates.md) y
+[licencias y marcas](https://github.com/tlaniapbx/tlania-distro/blob/main/LEGAL.md).
 
 ## Convenciones
 

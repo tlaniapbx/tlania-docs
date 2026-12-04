@@ -27,17 +27,17 @@ jobs:
     env:
       DEBIAN_FRONTEND: noninteractive
     steps:
-      - name: Tools
+      - name: Herramientas
         run: |
           apt-get -qq update
           apt-get -y -qq install --no-install-recommends ca-certificates git
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Packages
+      - name: Paquetes
         shell: bash
         run: bash .github/ci/docs-tests.sh --install-only
-      - name: Tests and ShellCheck
+      - name: Pruebas y ShellCheck
         shell: bash
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
@@ -51,7 +51,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: gitleaks (whole history, reviewed allowlist in .gitleaks.toml)
+      - name: gitleaks (todo el historial, lista de permitidos revisada en .gitleaks.toml)
         shell: bash
         run: |
           set -euo pipefail

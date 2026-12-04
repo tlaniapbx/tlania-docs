@@ -14,9 +14,9 @@
       "selector": "tr:has([name=\"displayname\"]) > td:nth-child(2)",
       "label": "Nombre de la condición horaria",
       "box": [
-        608,
+        532,
         466,
-        500,
+        424,
         48
       ]
     },
@@ -25,9 +25,9 @@
       "selector": "tr:has([name=\"time\"]) > td:nth-child(2)",
       "label": "Grupo horario",
       "box": [
-        608,
+        532,
         514,
-        500,
+        424,
         42
       ]
     },
@@ -36,7 +36,7 @@
       "selector": "#mainformsubmit",
       "label": "Enviar",
       "box": [
-        1022,
+        1020,
         801,
         65,
         30
@@ -47,9 +47,9 @@
       "selector": "#mainformreset",
       "label": "Restaurar",
       "box": [
-        1100,
+        1098,
         801,
-        83,
+        84,
         30
       ]
     },

@@ -14,8 +14,8 @@
       "selector": "[name=backup]",
       "label": "Crea un respaldo ahora",
       "box": [
-        101,
-        294,
+        109,
+        300,
         172,
         31
       ]
@@ -25,8 +25,8 @@
       "selector": "select[name=time]",
       "label": "Frecuencia del respaldo automático",
       "box": [
-        644,
-        291,
+        640,
+        292,
         123,
         46
       ]
@@ -36,8 +36,8 @@
       "selector": "select[name=deltime]",
       "label": "Antigüedad a partir de la cual se borran respaldos",
       "box": [
-        98,
-        355,
+        106,
+        348,
         123,
         46
       ]
@@ -47,8 +47,8 @@
       "selector": "[name=upload_backup_file]",
       "label": "Sube un respaldo para restaurarlo",
       "box": [
-        557,
-        291,
+        565,
+        302,
         342,
         26
       ]
@@ -59,7 +59,7 @@
       "label": "Lista de respaldos disponibles",
       "box": [
         98,
-        411,
+        403,
         1165,
         61
       ]

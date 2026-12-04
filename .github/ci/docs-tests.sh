@@ -17,7 +17,7 @@ case ${1:-} in
     '') install=0 ;;
     --install) install=1 ;;
     --install-only) install=2 ;;
-    *) echo "usage: $0 [--install|--install-only]" >&2; exit 2 ;;
+    *) echo "uso: $0 [--install|--install-only]" >&2; exit 2 ;;
 esac
 if [ "$install" != 0 ]; then
     # shellcheck disable=SC2086  # la lista de paquetes se separa a propósito
@@ -49,11 +49,11 @@ shopt -u nullglob
 
 mapfile -t scripts < <(git ls-files '*.sh')
 if command -v shellcheck > /dev/null; then
-    run "shellcheck (${#scripts[@]} files)" shellcheck -x -S warning "${scripts[@]}"
+    run "shellcheck (${#scripts[@]} archivos)" shellcheck -x -S warning "${scripts[@]}"
 else
-    echo "SKIP shellcheck: not installed"
+    echo "SKIP shellcheck: no está instalado"
 fi
 
-[ "$fail" = 0 ] || printf 'failed: %s\n' "${failed[@]}"
+[ "$fail" = 0 ] || printf 'falló: %s\n' "${failed[@]}"
 echo "tests: pass=$pass fail=$fail"
 [ "$fail" = 0 ]

@@ -14,9 +14,9 @@
       "selector": "tr:has([name=\"description\"]) > td:nth-child(2)",
       "label": "Descripción",
       "box": [
-        608,
+        532,
         466,
-        500,
+        424,
         48
       ]
     },
@@ -25,9 +25,9 @@
       "selector": "tr:has([name=\"qlog_uniqueid\"]) > td:nth-child(2)",
       "label": "Uniqueid",
       "box": [
-        608,
+        532,
         514,
-        500,
+        424,
         48
       ]
     },
@@ -36,9 +36,9 @@
       "selector": "tr:has([name=\"qlog_queue\"]) > td:nth-child(2)",
       "label": "Cola",
       "box": [
-        608,
+        532,
         562,
-        500,
+        424,
         48
       ]
     },
@@ -47,9 +47,9 @@
       "selector": "tr:has([name=\"qlog_agent\"]) > td:nth-child(2)",
       "label": "Agente",
       "box": [
-        608,
+        532,
         610,
-        500,
+        424,
         48
       ]
     },
@@ -58,9 +58,9 @@
       "selector": "tr:has([name=\"qlog_event\"]) > td:nth-child(2)",
       "label": "Evento",
       "box": [
-        608,
+        532,
         658,
-        500,
+        424,
         48
       ]
     },
@@ -69,7 +69,7 @@
       "selector": "#mainformsubmit",
       "label": "Enviar",
       "box": [
-        1022,
+        1020,
         794,
         65,
         30
@@ -80,9 +80,9 @@
       "selector": "#mainformreset",
       "label": "Restaurar",
       "box": [
-        1100,
+        1098,
         794,
-        83,
+        84,
         30
       ]
     },

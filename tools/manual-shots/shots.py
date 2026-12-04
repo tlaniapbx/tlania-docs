@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""shots.py: spec-driven screenshots of the Tlania web interface for the illustrated manual.
+"""shots.py: capturas de pantalla de la interfaz web de Tlania para el manual ilustrado, guiadas por especificaciones.
 
-  <python with Pillow, PyYAML and Playwright> -I tools/manual-shots/shots.py check   SPEC...
+  <python con Pillow, PyYAML y Playwright> -I tools/manual-shots/shots.py check   SPEC...
   <python ...> -I tools/manual-shots/shots.py capture SPEC... [--out DIR]
-  <python ...> -I tools/manual-shots/shots.py crawl   --json FILE
+  <python ...> -I tools/manual-shots/shots.py crawl   --json ARCHIVO
 
-Environment (nothing about the site is stored in a repository file):
-  MANUAL_SHOTS_URL      base address of the site, for example https://host
-  MANUAL_SHOTS_PW_FILE  file that holds the admin password (one line); never printed
-  MANUAL_SHOTS_USER     user, default admin
-  MANUAL_SHOTS_CHROMIUM browser, default /usr/bin/chromium
-`check` opens every page and fails when a selector is missing, hidden or outside the picture; it writes
-nothing. `capture` writes docs/manual/img/ui/<area>/<id>.png and <id>.json (default --out).
-Exit: 0 ok, 1 a spec or selector problem, 2 usage or login error.
+Entorno (nada del sitio se guarda en un archivo del repositorio):
+  MANUAL_SHOTS_URL      dirección base del sitio, por ejemplo https://host
+  MANUAL_SHOTS_PW_FILE  archivo con la contraseña del administrador (una línea); nunca se imprime
+  MANUAL_SHOTS_USER     usuario, por omisión admin
+  MANUAL_SHOTS_CHROMIUM navegador, por omisión /usr/bin/chromium
+`check` abre cada página y falla cuando un selector falta, está oculto o queda fuera de la imagen; no
+escribe nada. `capture` escribe docs/manual/img/ui/<area>/<id>.png y <id>.json (--out por omisión).
+Salida: 0 correcto, 1 problema de especificación o de selector, 2 error de uso o de inicio de sesión.
 """
 import argparse
 import os
@@ -32,7 +32,7 @@ DEFAULT_OUT = ROOT / "docs" / "manual" / "img" / "ui"
 def env_or_die(name):
     value = os.environ.get(name)
     if not value:
-        print(f"shots: {name} is not set", file=sys.stderr)
+        print(f"shots: {name} no está definida", file=sys.stderr)
         sys.exit(2)
     return value
 
@@ -45,7 +45,7 @@ def main(argv=None):
         p.add_argument("specs", nargs="+")
         p.add_argument("--out", default=str(DEFAULT_OUT))
     pc = sub.add_parser("crawl")
-    pc.add_argument("--json", required=True, help="where to write the menu map (JSON)")
+    pc.add_argument("--json", required=True, help="dónde escribir el mapa de menús (JSON)")
     args = ap.parse_args(argv)
 
     base = env_or_die("MANUAL_SHOTS_URL")
@@ -53,7 +53,7 @@ def main(argv=None):
     user = os.environ.get("MANUAL_SHOTS_USER", "admin")
     chromium = os.environ.get("MANUAL_SHOTS_CHROMIUM", "/usr/bin/chromium")
 
-    import capture  # imported late: it needs Playwright
+    import capture  # se importa tarde: necesita Playwright
 
     specs, bad = [], 0
     if args.cmd in ("check", "capture"):
@@ -78,7 +78,7 @@ def main(argv=None):
                     else:
                         png = s.capture(sp, args.out)
                         print(f"OK   {sp['id']} -> {png.relative_to(Path(args.out)) if Path(args.out) in png.parents else png}")
-                except Exception as exc:  # noqa: BLE001  CheckError or a browser timeout: report it, go on
+                except Exception as exc:  # noqa: BLE001  CheckError o un tiempo de espera del navegador: se informa y se sigue
                     first = str(exc).splitlines()[0] if str(exc) else type(exc).__name__
                     print(f"FAIL {sp['id']}: {first}")
                     bad += 1

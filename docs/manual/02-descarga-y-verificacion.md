@@ -13,6 +13,9 @@ no use la imagen.
 3. Compruebe la huella de la clave, la firma y la suma (abajo).
 4. Grabe la ISO en una memoria USB o conéctela a la máquina virtual.
 
+> **Nota.** La 0.1.0-alpha.3 es la única versión publicada; la próxima versión publicada la reemplaza.
+> La guía de capacitación se probó con una compilación de prueba de la 0.1.0-alpha.4.
+
 ## La clave de Tlania
 
 La misma clave firma la lista de sumas de la ISO, el repositorio de paquetes y los paquetes de

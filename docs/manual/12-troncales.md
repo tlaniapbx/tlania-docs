@@ -26,6 +26,8 @@ Valores de ejemplo (reemplácelos por los suyos):
 3. Pasarela: entrantes de la línea a la cuenta 2.
 4. Tlania: ruta entrante para `<DID>` y ruta saliente por la troncal de salida.
 5. Probar con la prueba de eco (`*43`) en ambos sentidos.
+6. Pasarela: tonos de ocupado y desconexión, para que Tlania cuelgue cuando cuelga la otra persona
+   ([sección 6](#6-colgado-de-la-línea-analógica)).
 
 ## 1. Troncal de entrada (la pasarela se registra)
 
@@ -125,6 +127,52 @@ asterisk -rx "channel originate PJSIP/trunk2/sip:<número>@<IP-de-la-pasarela>:5
 
 El teléfono llamado debe oír las instrucciones y su propia voz. Una llamada entrante al `<DID>`
 con destino `*43` prueba el otro sentido.
+
+## 6. Colgado de la línea analógica
+
+En una línea FXO la compañía no envía una señal de colgado: cuando la otra persona cuelga, la
+línea solo manda el tono de ocupado (Telmex, México: 480 + 620 Hz). Si la pasarela no lo reconoce,
+el canal `PJSIP/trunk2-…` sigue abierto en Tlania hasta que se cuelga del lado de la oficina.
+
+Configure solo lo de la cuenta y el puerto de Tlania (aquí, cuenta 2): los demás puertos pueden
+ser de otra central. Los tonos y la desconexión de la página FXO (`config_o8.htm`) valen para
+todos los puertos; acuérdelos con quien administra esa otra central.
+
+**Call Progress Tones.** En el firmware 1.4.1.5 la cadencia `c=on/off` va en **unidades de 10 ms**,
+no en milisegundos: `c=500/500` son 5 s sonando y 5 s en silencio, y la pasarela nunca reconoce el
+tono. Conserve las frecuencias y los volúmenes y cambie solo la cadencia:
+
+| Código | Cadencia probada |
+|---|---|
+| `P3001` (tono de llamada, *Ringback*) | `c=200/400` |
+| `P3002` (ocupado, *Busy*) | `c=50/50` |
+| `P3003` (reorden, *Reorder*) | `c=25/25` |
+
+Ejemplo: `f1=480@<volumen>,f2=620@<volumen>,c=50/50;`. Si omite `f2`, la pasarela conserva la
+frecuencia anterior; para quitarla escriba `f2=0@<volumen>`.
+
+**Desconexión:**
+
+| Campo | Código | Valor |
+|---|---|---|
+| Enable Tone Disconnect | `P3605` | `Yes` |
+| Current Disconnect | `P3603` / `P3604` | `Yes`, 100 ms |
+| Polarity Reversal | `P3606` | `No` |
+| Call Supervision | `P3629` | `No` |
+| Silence Suppression | `P3402` | `Yes` |
+| Silence Timeout | `P3202` | 60 s |
+
+Los cambios valen hasta reiniciar la pasarela.
+
+**Prueba.** Llame a un teléfono externo, conteste, hable y cuelgue del lado externo. Tlania debe
+cerrar el canal sola en segundos:
+
+```sh
+asterisk -rx "core show channels"    # PJSIP/trunk2-… desaparece tras colgar del lado externo
+```
+
+Resultado en el laboratorio (2026-12-04): al colgar la otra persona, el canal se cerró solo unos
+11 s después de contestar; la prueba de eco se oyó clara en ambos sentidos, sin cortes.
 
 ## Equivalencias chan_sip → PJSIP
 

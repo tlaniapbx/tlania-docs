@@ -1,12 +1,13 @@
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Numbered red boxes on text-console screens (Debian installer, first boot dialogs).
+"""Recuadros rojos numerados sobre pantallas de consola de texto (instalador de Debian, diálogos del primer arranque).
 
-    console_boxes.py IN.png OUT.png
+    console_boxes.py ENTRADA.png SALIDA.png
 
-The installer and the first boot dialogs draw the active element (the chosen option, the button that
-Enter presses) as a solid block of one color, and the dialog as a gray panel. Box 1 is the dialog;
-then each active element (a highlighted option, an input field), at most four. Prints the boxes as JSON. Pure Pillow, no browser.
+El instalador y los diálogos del primer arranque dibujan el elemento activo (la opción elegida, el botón que
+pulsa Enter) como un bloque sólido de un solo color, y el diálogo como un panel gris. El recuadro 1 es el
+diálogo; después, cada elemento activo (una opción resaltada, un campo de entrada), cuatro como máximo.
+Imprime los recuadros en JSON. Solo Pillow, sin navegador.
 """
 import json
 import sys
@@ -18,8 +19,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import annotate  # noqa: E402
 
 PANEL = (170, 170, 170)
-ACTIVE = [(170, 0, 0), (0, 0, 0)]   # d-i highlight (red) and whiptail/dialog highlight (black)
-MIN_RUN = 40                          # a highlight row is a run at least this long; text never is
+ACTIVE = [(170, 0, 0), (0, 0, 0)]   # resaltado de d-i (rojo) y de whiptail/dialog (negro)
+MIN_RUN = 40                          # una fila resaltada es una serie al menos así de larga; el texto nunca lo es
 
 
 def bbox_of(img, color, region=None):
@@ -35,8 +36,8 @@ def bbox_of(img, color, region=None):
 
 
 def bands(img, colors, region, min_h=8):
-    """Solid bands of any of `colors` inside region: rows holding a run of MIN_RUN pixels or more,
-    grouped into contiguous bands at least min_h rows high. Returns boxes, top to bottom."""
+    """Bandas sólidas de cualquiera de `colors` dentro de region: filas con una serie de MIN_RUN píxeles o más,
+    agrupadas en bandas contiguas de al menos min_h filas de alto. Devuelve recuadros, de arriba abajo."""
     px = img.load()
     rx0, ry0, rx1, ry1 = region
     found = []

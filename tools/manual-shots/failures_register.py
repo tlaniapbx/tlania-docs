@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Build docs/manual/ui/FALLAS.md, the single register of failures, from docs/manual/ui/fallas/*.md.
+"""Genera docs/manual/ui/FALLAS.md, el registro único de fallas, a partir de docs/manual/ui/fallas/*.md.
 
-Each area file keeps the rows written by its unit; severity and owning repository live in
-docs/manual/ui/fallas/gestion.json. The register has a summary, the list "Para la próxima ISO"
-grouped by repository, and one block per failure.
+Cada archivo de área guarda las filas que escribió su equipo; la gravedad y el repositorio responsable están
+en docs/manual/ui/fallas/gestion.json. El registro tiene un resumen, la lista "Para la próxima ISO"
+agrupada por repositorio y un bloque por falla.
 
-  python3 -I tools/manual-shots/failures_register.py --write    # regenerate FALLAS.md
-  python3 -I tools/manual-shots/failures_register.py --check    # ids, severity, owners, evidence links
-  python3 -I tools/manual-shots/failures_register.py --verify   # FALLAS.md is up to date with its sources
+  python3 -I tools/manual-shots/failures_register.py --write    # regenera FALLAS.md
+  python3 -I tools/manual-shots/failures_register.py --check    # ids, gravedad, responsables, enlaces de evidencia
+  python3 -I tools/manual-shots/failures_register.py --verify   # FALLAS.md está al día con sus fuentes
 """
 import json
 import re
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 UI = ROOT / "docs" / "manual" / "ui"
 MANUAL = ROOT / "docs" / "manual"
 
-AREAS = [  # file slug, name shown
+AREAS = [  # nombre de archivo, nombre que se muestra
     ("transversales", "Transversal"),
     ("sistema", "Sistema"),
     ("mi-extension", "Mi extensión"),
@@ -34,11 +34,11 @@ AREAS = [  # file slug, name shown
     ("seguridad", "Seguridad"),
 ]
 FIELDS = ["id", "area", "pagina", "pasos", "observado", "esperado", "evidencia", "causa", "propuesta", "estado"]
-POINTERS = {"SEG-000": "F-001"}  # a row that only points to another one is not counted twice
-STATES = ["reparada", "parcial", "abierta", "no reproducible"]
-STATE_LABEL = {"reparada": "Reparada en rama", "parcial": "Reparada en parte", "abierta": "Abierta",
+POINTERS = {"SEG-000": "F-001"}  # una fila que solo remite a otra no se cuenta dos veces
+STATES = ["main", "reparada", "parcial", "abierta", "no reproducible"]
+STATE_LABEL = {"main": "En `main`", "reparada": "Reparada en rama", "parcial": "Reparada en parte", "abierta": "Abierta",
                "no reproducible": "No reproducible"}
-STATE_COUNT = {"reparada": ("reparada en rama", "reparadas en rama"), "parcial": ("reparada en parte", "reparadas en parte"),
+STATE_COUNT = {"main": ("en `main`", "en `main`"), "reparada": ("reparada en rama", "reparadas en rama"), "parcial": ("reparada en parte", "reparadas en parte"),
                "abierta": ("abierta", "abiertas"), "no reproducible": ("no reproducible", "no reproducibles")}
 SEVERITIES = ["alta", "media", "baja"]
 ROW = re.compile(r"^\| (F|[A-Z]{2,3})-\d+ ")
@@ -60,7 +60,7 @@ def load_rows():
             if ROW.match(line):
                 cells = split_row(line)
                 if len(cells) != len(FIELDS):
-                    raise SystemExit("%s: row with %d cells, expected %d: %s" % (path.name, len(cells), len(FIELDS), cells[0]))
+                    raise SystemExit("%s: fila con %d celdas, se esperaban %d: %s" % (path.name, len(cells), len(FIELDS), cells[0]))
                 row = dict(zip(FIELDS, cells))
                 row["archivo"] = slug
                 row["area_nombre"] = name
@@ -74,6 +74,8 @@ def classify(row, gestion):
         return "parcial"
     if "no reproducible" in low:
         return "no reproducible"
+    if "en `main`" in low:
+        return "main"
     if re.search(r"repar|corregid", low) and not low.lstrip("*( ").startswith("abierta"):
         return "reparada"
     return "abierta"
@@ -87,19 +89,19 @@ def check(rows, gestion):
     errors = []
     ids = [r["id"] for r in rows]
     for i in sorted({x for x in ids if ids.count(x) > 1}):
-        errors.append("duplicated id %s" % i)
+        errors.append("id repetido %s" % i)
     for r in rows:
         meta = gestion["ids"].get(r["id"])
         if not meta:
-            errors.append("%s: no severity/repository in gestion.json" % r["id"])
+            errors.append("%s: sin gravedad/repositorio en gestion.json" % r["id"])
         elif meta[0] not in SEVERITIES:
-            errors.append("%s: unknown severity %r" % (r["id"], meta[0]))
+            errors.append("%s: gravedad desconocida %r" % (r["id"], meta[0]))
         for rel in evidence_paths(r):
             if not (MANUAL / rel).is_file():
-                errors.append("%s: evidence image missing: %s" % (r["id"], rel))
+                errors.append("%s: falta la imagen de evidencia: %s" % (r["id"], rel))
     for i in gestion["ids"]:
         if i not in ids:
-            errors.append("gestion.json has %s but no row defines it" % i)
+            errors.append("gestion.json tiene %s pero ninguna fila lo define" % i)
     return errors
 
 
@@ -115,7 +117,7 @@ def first_sentence(text, limit=170):
 
 
 def link_evidence(text):
-    """Turn each image path into a link; a path written in backticks loses them, so the link is not shown as code."""
+    """Convierte cada ruta de imagen en un enlace; una ruta entre comillas invertidas las pierde, para que el enlace no se muestre como código."""
     link = lambda m: "[%s](../%s)" % (Path(m.group(1)).name, m.group(1))
     text = re.sub(r"`" + EVIDENCE.pattern + r"`", link, text)
     return EVIDENCE.sub(lambda m: m.group(0) if m.string[max(0, m.start() - 2):m.start()] == "](" else link(m), text)
@@ -137,11 +139,13 @@ def build(rows, gestion):
       "SPDX-License-Identifier: GPL-3.0-or-later\n-->")
     # REUSE-IgnoreEnd
     w("# Registro de fallas de la interfaz web\n")
-    w("Fallas encontradas al probar la interfaz web de Tlania en la ISO con DAHDI (central de laboratorio 205). "
+    w("Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la central de laboratorio 205, con tarjeta DAHDI, y desde el 2026-12-04 también en una segunda central sin tarjeta, con una troncal SIP hacia una pasarela. "
       "Cada falla lleva los pasos para reproducirla, lo observado, lo esperado, la imagen de evidencia, la causa "
       "(con archivo y línea cuando se conoce), la reparación y su estado. Este archivo se genera con "
       "`tools/manual-shots/failures_register.py` a partir de `fallas/*.md` y `fallas/gestion.json`; no se edita a mano.\n")
-    w("**Estados.** *Reparada en rama*: la corrección existe, tiene prueba y se comprobó en la central de laboratorio, "
+    w("**Estados.** *En `main`*: la corrección está fusionada en `main` de su repositorio (con el enlace a su solicitud de "
+      "cambios cuando la tiene) y entra en la ISO cuando se generen los paquetes y se reconstruya. "
+      "*Reparada en rama*: la corrección existe, tiene prueba y se comprobó en la central de laboratorio, "
       "pero no estará en la ISO hasta que la rama se fusione a `main` (véase `REPARACIONES.md`). *Reparada en parte*: "
       "una parte está reparada y otra sigue abierta. *Abierta*: documentada para la próxima ISO. "
       "*No reproducible*: se vio una vez y no se pudo repetir.\n")
@@ -154,8 +158,8 @@ def build(rows, gestion):
         parts.append("%d %s" % (n, STATE_COUNT[st][0 if n == 1 else 1]))
     w("Total: **%d** fallas (%s)." % (len(counted), ", ".join(parts)))
     w("SEG-000 solo remite a F-001 y no se cuenta dos veces.\n")
-    w("| Área | Total | Reparadas en rama | En parte | Abiertas | No reproducibles |")
-    w("|---|---:|---:|---:|---:|---:|")
+    w("| Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |")
+    w("|---|---:|---:|---:|---:|---:|---:|")
     for slug, name in AREAS:
         sel = [r for r in counted if r["archivo"] == slug]
         if not sel:
@@ -164,8 +168,8 @@ def build(rows, gestion):
         w("| %s | %s |" % (name, " | ".join(cells)))
     w("| **Total** | **%d** | %s |" % (len(counted), " | ".join("**%d**" % count(lambda r, s=s: r["estado_norm"] == s) for s in STATES)))
     w("")
-    w("| Gravedad | Total | Reparadas en rama | En parte | Abiertas | No reproducibles |")
-    w("|---|---:|---:|---:|---:|---:|")
+    w("| Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |")
+    w("|---|---:|---:|---:|---:|---:|---:|")
     for sev in SEVERITIES:
         sel = [r for r in counted if r["gravedad"] == sev]
         cells = [str(len(sel))] + [str(sum(1 for r in sel if r["estado_norm"] == s)) for s in STATES]
@@ -228,13 +232,13 @@ def main(argv):
     target = UI / "FALLAS.md"
     if mode == "--write":
         target.write_text(text, encoding="utf-8")
-        print("wrote %s: %d rows" % (target.relative_to(ROOT), len(rows)))
+        print("escrito %s: %d filas" % (target.relative_to(ROOT), len(rows)))
         return 0
     if mode == "--verify":
         if not target.exists() or target.read_text(encoding="utf-8") != text:
-            print("FALLAS.md is not up to date: run --write")
+            print("FALLAS.md no está al día: ejecute --write")
             return 1
-    print("ok: %d rows, %d evidence images resolve" % (len(rows), sum(len(evidence_paths(r)) for r in rows)))
+    print("ok: %d filas, %d imágenes de evidencia encontradas" % (len(rows), sum(len(evidence_paths(r)) for r in rows)))
     return 0
 
 

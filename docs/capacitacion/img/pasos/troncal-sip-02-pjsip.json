@@ -1,0 +1,103 @@
+{
+  "id": "troncal-sip-02-pjsip",
+  "area": "pasos",
+  "title": "Configuración PJSIP de la troncal",
+  "image": "pasos/troncal-sip-02-pjsip.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 7,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has(#pjsip_channelid)",
+      "label": "Nombre de la línea troncal",
+      "box": [
+        108,
+        389,
+        848,
+        48
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:has(#pjsip_username)",
+      "label": "Usuario",
+      "box": [
+        108,
+        437,
+        848,
+        48
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "tr:has(input[name=pjsip_secret])",
+      "label": "Contraseña",
+      "box": [
+        108,
+        485,
+        848,
+        48
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "tr:has(#pjsip_authentication)",
+      "label": "Autenticación",
+      "box": [
+        108,
+        533,
+        848,
+        42
+      ]
+    },
+    {
+      "number": 5,
+      "selector": "tr:has(#pjsip_registration)",
+      "label": "Registro",
+      "box": [
+        108,
+        575,
+        848,
+        42
+      ]
+    },
+    {
+      "number": 6,
+      "selector": "tr:has(#pjsip_server)",
+      "label": "Servidor SIP",
+      "box": [
+        108,
+        617,
+        848,
+        48
+      ]
+    },
+    {
+      "number": 7,
+      "selector": "tr:has(#pjsip_port)",
+      "label": "Puerto Servidor SIP",
+      "box": [
+        108,
+        665,
+        848,
+        48
+      ]
+    },
+    {
+      "number": 8,
+      "selector": "#mainformsubmit",
+      "label": "Enviar",
+      "box": [
+        1020,
+        794,
+        65,
+        30
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=trunks&tech=pjsip"
+}

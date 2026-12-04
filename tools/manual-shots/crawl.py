@@ -1,10 +1,10 @@
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Menu crawl of tools/manual-shots: reads the navigation of the web interface and opens every page once.
+"""Recorrido de menús de tools/manual-shots: lee la navegación de la interfaz web y abre cada página una vez.
 
-Only links of the menu are followed (GET navigation); nothing is clicked, filled or submitted. For every
-page it records the status, title, heading, PHP and JavaScript errors and the time to load. The output
-holds paths only, never the address of the site.
+Solo se siguen los enlaces del menú (navegación GET); no se pulsa, llena ni envía nada. De cada página
+registra el estado, el título, el encabezado, los errores de PHP y de JavaScript y el tiempo de carga. La
+salida solo contiene rutas, nunca la dirección del sitio.
 """
 import json
 import re
@@ -35,7 +35,7 @@ PHP_ERR = re.compile(r"(Fatal error|Parse error|Warning:|Notice:|Deprecated:|Unc
 
 
 def norm(href):
-    """Path and query only: an absolute link is cut to its path so no host is ever recorded."""
+    """Solo ruta y consulta: un enlace absoluto se recorta a su ruta para que nunca se registre un host."""
     p = urlparse(href)
     out = p.path.lstrip("/") or "index.php"
     return out + (("?" + p.query) if p.query else "")
@@ -50,7 +50,7 @@ MODULE_LINKS_JS = r"""() => [...document.querySelectorAll('a[href*="display="]')
 
 
 def crawl_pbx(session, messages):
-    """The PBX pages are an iframe of index.php?menu=pbxadmin: open every config.php?display=... in it."""
+    """Las páginas de la PBX son un iframe de index.php?menu=pbxadmin: abre en él cada config.php?display=..."""
     page = session.page
     page.goto(session.base + "/index.php?menu=pbxadmin", wait_until="load")
     page.wait_for_timeout(2500)
@@ -72,7 +72,7 @@ def crawl_pbx(session, messages):
             frame.goto(session.base + path, wait_until="domcontentloaded", timeout=20000)
             try:
                 frame.wait_for_load_state("load", timeout=6000)
-            except Exception:  # noqa: BLE001  a page that never reports load is still read
+            except Exception:  # noqa: BLE001  una página que nunca avisa que cargó se lee igual
                 pass
             info = frame.evaluate(PAGE_JS)
             note = "navigation ok"
@@ -137,5 +137,5 @@ def run(session, json_path):
     Path(json_path).write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     bad = [p for p in pages if p["php_errors"] or (p["status"] or 0) >= 400 or p["session_lost"] or p["note"] != "navigation ok"]
     bad += [p for p in pbx if p["php_errors"] or p["note"] != "navigation ok"]
-    print(f"crawl: {len(tree)} menus, {len(pages)} pages, {len(pbx)} PBX module pages, {len(bad)} with a problem -> {json_path}")
+    print(f"crawl: {len(tree)} menús, {len(pages)} páginas, {len(pbx)} páginas de módulos de la PBX, {len(bad)} con algún problema -> {json_path}")
     return 0

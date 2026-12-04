@@ -24,5 +24,5 @@ Si el usuario ya tiene una extensión asociada, esta pantalla muestra sus ajuste
 2. **Extensión.** Lista de las extensiones de la PBX; al guardar, queda asociada al usuario.
 3. **Grupo.** El grupo del usuario.
 
-Este formulario se abre en una ventana aparte, sin el tema de Tlania (fondo blanco; falla MIE-002). Hasta esta versión el enlace abría la lista de usuarios y no el formulario (falla MIE-001, corregida en la rama indicada en [`fallas/mi-extension.md`](fallas/mi-extension.md)).
+Este formulario se abre en una ventana aparte que sigue el tema claro u oscuro de Tlania; en la versión 0.1.0-alpha.4 salía sin el tema, con fondo blanco (falla MIE-002). Hasta esta versión el enlace abría la lista de usuarios y no el formulario (falla MIE-001, corregida en la rama indicada en [`fallas/mi-extension.md`](fallas/mi-extension.md)).
 

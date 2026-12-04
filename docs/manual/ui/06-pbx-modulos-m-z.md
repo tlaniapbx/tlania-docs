@@ -16,9 +16,9 @@ Cuando se guarda un cambio aparece el botón **Aplicar Cambios** en la barra sup
 
 ![Configuración Asterisk Manager](../img/ui/pbx-m-z/01-managersettings.png)
 
-1. **Web Habilitada.** Puede hacer que AMI esté disponible via http/https si el servidor http de Asterisk está habilitado en http.conf
+1. **Web Habilitada.** Puede hacer que AMI esté disponible vía HTTP/HTTPS si el servidor HTTP de Asterisk está habilitado en http.conf
 2. **Mostrar Conexiones.** Si se habilita, toda conexión a AMI mostrará un mensaje en la consola de Asterisk
-3. **Fechar Eventos.** Agrega un header on el Epoch unix en los eventos (pero no en las respuestas a acciones)
+3. **Fechar Eventos.** Agrega a los eventos una marca de tiempo Unix (Epoch), pero no a las respuestas a acciones
 4. **Variables de Canal.** Lista separada por comas de las variables de canal a mostrar en eventos AMI
 5. **Otras configuraciones.** Si lo desea puede agregar cualquier configuración posible de Manager que sea valida en la sección General de manager.conf. No se hará control de errores sobre lo que escriba, así que sea cuidadoso.
 6. **Enviar.** Guarda el formulario. Los cambios quedan pendientes hasta pulsar **Aplicar Cambios** en la barra superior.

@@ -1,0 +1,26 @@
+{
+  "id": "dahdi-01-deshabilitar",
+  "area": "pasos",
+  "title": "Ventana de escrituras de DAHDI",
+  "image": "pasos/dahdi-01-deshabilitar.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "text=Deshabilitar",
+      "label": "1",
+      "box": [
+        677,
+        770,
+        153,
+        38
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=dahdi"
+}

@@ -59,8 +59,15 @@ en los conjuntos `f2b_v4` y `f2b_v6` de la tabla `inet tlania`.
 
 | Jaulas de Tlania | Valores por defecto |
 |---|---|
-| `asterisk`, `asterisk-ami` (log `/var/log/asterisk/messages`), `tlania-gui` (interfaz web), `sshd`, `postfix`, `postfix-sasl`, las jaulas `apache-*` y, si el webmail está instalado, `roundcube-auth` | 5 intentos, baneo de 12 horas (43200 s); `127.0.0.1` y `::1` nunca se banean |
+| `asterisk`, `asterisk-ami` (log `/var/log/asterisk/messages`), `tlania-gui` (interfaz web), `sshd`, `postfix`, `postfix-sasl`, las jaulas `apache-*` y, si el webmail está instalado, `roundcube-auth` | 5 intentos, baneo de 12 horas (43200 s); nunca se banean `127.0.0.1`, `::1` y las redes privadas IPv4 (RFC 1918) de las interfaces del equipo |
 
+- **Red local en la lista blanca de fábrica:** al instalar o actualizar (`postinst`, en cada
+  `configure`), `fb_client localnets` agrega a `ignoreip` las redes privadas IPv4 (10/8, 172.16/12,
+  192.168/16) a las que está conectado el equipo, por ejemplo `192.168.x.0/24`, en
+  `/etc/fail2ban/jail.d/tlania.conf` y en la tabla de jaulas que muestra la interfaz. Solo cambia
+  las listas que siguen en el valor de fábrica (`127.0.0.1 ::1`); las que el administrador cambió
+  se conservan, y no agrega direcciones públicas ni IPv6. Si deja una lista exactamente en
+  `127.0.0.1 ::1`, la siguiente actualización vuelve a agregar la red local.
 - La interfaz web cambia las jaulas solo a través de un ayudante que valida los valores; el
   archivo lo gestiona `ucf`, así que una actualización conserva sus cambios.
 - **Lista blanca:** los teléfonos y equipos de confianza van en **Seguridad → Cortafuegos → Lista

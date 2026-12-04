@@ -4,19 +4,12 @@ SPDX-License-Identifier: GPL-3.0-or-later
 -->
 # Interfaz web: Extras
 
-El menú **Extras** contiene las aplicaciones adicionales de Tlania. En esta versión tiene una: **Tlania Meet**.
-Resultados de las pruebas en [`pruebas/extras.md`](pruebas/extras.md) y problemas en [`fallas/extras.md`](fallas/extras.md).
+**Meet no se incluye en esta versión.** La videoconferencia **Tlania Meet** se quitó de Tlania y el
+menú **Extras** ya no aparece. El paquete `tlania-extras` quedó como paquete de transición: al
+actualizar una instalación anterior, quita el menú; `tlania-release` ya no depende de él. La ISO no
+lleva `tlania-extras`; el paquete solo se publica en el repositorio APT de Tlania, para las
+instalaciones que se actualizan.
 
-## Tlania Meet
-
-Videoconferencia integrada, basada en MiroTalk (*Powered by MiroTalk*).
-
-![Tlania Meet](../img/ui/extras/01-tlania-meet.png)
-
-1. **Enviar emails de invitación a.** Direcciones de correo, separadas por comas, a las que se envía el enlace de la sala.
-2. **Iniciar.** Crea una sala de videoconferencia y la abre en una ventana nueva.
-3. **Id de Conferencia.** El identificador de una sala existente.
-4. **Unirse.** Entra a esa sala.
-
-**Importante:** la sala se crea en un servicio público de MiroTalk en Internet, no en el servidor de Tlania. Hace falta conexión a Internet y los datos de la reunión pasan por ese tercero (falla EXT-001).
-
+Las fallas que se registraron de Meet (EXT-001 y EXT-002) siguen en [`fallas/extras.md`](fallas/extras.md),
+solo como historial. EXT-001 se resolvió retirando el módulo, por decisión del responsable del
+proyecto.

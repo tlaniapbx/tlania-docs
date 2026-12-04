@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""mapdoc.py: builds docs/manual/ui/map.json and map.md (Spanish) from a crawl, descriptions and owners.
+"""mapdoc.py: genera docs/manual/ui/map.json y map.md a partir de un recorrido, las descripciones y los dueños.
 
   python3 -I tools/manual-shots/mapdoc.py --crawl crawl.json --owners owners.json \\
       --out-json docs/manual/ui/map.json --out-md docs/manual/ui/map.md
-Descriptions: tools/manual-shots/menu-descriptions.json and pbx-descriptions.json (id -> one line).
-The output holds relative paths only, never the address of the site.
+Descripciones: tools/manual-shots/menu-descriptions.json y pbx-descriptions.json (id -> una línea).
+La salida solo contiene rutas relativas, nunca la dirección del sitio.
 """
 import argparse
 import json
@@ -21,7 +21,7 @@ def _pbx_href(p):
 
 
 def needs_check(p):
-    """A page the area test must look at first: no heading, or no form and no table."""
+    """Una página que la prueba del área debe revisar primero: sin encabezado, o sin formulario ni tabla."""
     why = []
     if not p.get("heading"):
         why.append("sin encabezado")
@@ -113,7 +113,7 @@ def main(argv=None):
     Path(a.out_json).write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     Path(a.out_md).write_text(render(data), encoding="utf-8")
     c = data["counts"]
-    print(f"mapdoc: {c['menus']} menus, {c['pages']} pages, {c['pbx_modules']} PBX modules")
+    print(f"mapdoc: {c['menus']} menús, {c['pages']} páginas, {c['pbx_modules']} módulos de la PBX")
     return 0
 
 

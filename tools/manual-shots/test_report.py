@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Build docs/manual/ui/INFORME-PRUEBAS.md, the short report of the web interface test, from the files
-of the test: the map (map.json), the manual pages (ui/NN-*.md), the result tables (ui/pruebas/*.md), the
-failures register (via failures_register.py) and the repair list (REPARACIONES.md).
+"""Genera docs/manual/ui/INFORME-PRUEBAS.md, el informe breve de la prueba de la interfaz web, a partir de los
+archivos de la prueba: el mapa (map.json), las páginas del manual (ui/NN-*.md), las tablas de resultados
+(ui/pruebas/*.md), el registro de fallas (mediante failures_register.py) y la lista de reparaciones
+(REPARACIONES.md).
 
-  python3 -I tools/manual-shots/test_report.py --write    # regenerate the report
-  python3 -I tools/manual-shots/test_report.py --verify   # the report is up to date with its sources
+  python3 -I tools/manual-shots/test_report.py --write    # regenera el informe
+  python3 -I tools/manual-shots/test_report.py --verify   # el informe está al día con sus fuentes
 
-The block between <!-- pdf:start --> and <!-- pdf:end --> is written by hand after the PDF is built
-(its numbers depend on the PDF) and is kept as it is on --write and ignored on --verify.
+El bloque entre <!-- pdf:start --> y <!-- pdf:end --> se escribe a mano después de construir el PDF (sus
+cifras dependen del PDF); --write lo conserva tal cual y --verify lo ignora.
 """
 import importlib.util
 import json
@@ -23,7 +24,7 @@ UI = ROOT / "docs" / "manual" / "ui"
 IMG = ROOT / "docs" / "manual" / "img" / "ui"
 TARGET = UI / "INFORME-PRUEBAS.md"
 PDF_BLOCK = re.compile(r"<!-- pdf:start -->.*?<!-- pdf:end -->", re.S)
-AREAS = [("sistema", "Sistema"), ("mi-extension", "Mi extensión"), ("extras", "Extras"), ("pbx-menu", "Menú PBX"),
+AREAS = [("sistema", "Sistema"), ("mi-extension", "Mi extensión"), ("pbx-menu", "Menú PBX"),
          ("pbx-a-l", "Módulos PBX a-l"), ("pbx-m-z", "Módulos PBX m-z"), ("reportes", "Reportes"),
          ("agenda", "Agenda"), ("correo", "Correo"), ("seguridad", "Seguridad")]
 RESULTS = ["funciona", "con nota", "falla", "sin probar"]
@@ -46,7 +47,7 @@ def result_class(text):
         return "falla"
     if t.startswith(("no prob", "no se prob")):
         return "sin probar"
-    raise SystemExit("unknown result %r" % text)
+    raise SystemExit("resultado desconocido %r" % text)
 
 
 def test_counts():
@@ -74,7 +75,9 @@ def commits_and_branches():
     item = re.compile(r"^- \*\*(tla[\w-]+)\*\* · `(fix/[^`]+)` · commits ((?:`[0-9a-f]{7,8}`(?:, )?)+):", re.M)
     found = item.findall(text)
     commits = sum(len(re.findall(r"`[0-9a-f]{7,8}`", c)) for _, _, c in found)
-    return len(found), commits, len({repo for repo, _, _ in found})
+    # una rama ya fusionada a main de su repositorio termina su línea con **En `main`.**
+    merged = len(re.findall(r"^- \*\*tla.*\*\*En `main`\.\*\*\s*$", text, re.M))
+    return len(found), commits, len({repo for repo, _, _ in found}), merged
 
 
 def build(old_pdf_block):
@@ -91,7 +94,7 @@ def build(old_pdf_block):
     figs = figure_counts()
     pngs = len(list(IMG.rglob("*.png")))
     sidecars = len(list(IMG.rglob("*.json")))
-    nbranches, ncommits, nrepos = commits_and_branches()
+    nbranches, ncommits, nrepos, nmerged = commits_and_branches()
 
     tot = {k: sum(t[k] for t in tests.values()) for k in RESULTS}
     all_rows = sum(tot.values())
@@ -122,16 +125,19 @@ def build(old_pdf_block):
     w("El detalle por función está en `pruebas/<área>.md`. «Falla» incluye las que ya están reparadas en una rama.\n")
     w("## Fallas\n")
     w("Hay **%d** fallas registradas ([registro](FALLAS.md)):\n" % len(counted))
-    w("| Gravedad | Total | Reparadas en rama | En parte | Abiertas | No reproducibles |")
-    w("|---|---:|---:|---:|---:|---:|")
+    w("| Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |")
+    w("|---|---:|---:|---:|---:|---:|---:|")
     for sev in fr.SEVERITIES:
         sel = [r for r in counted if r["gravedad"] == sev]
         cells = [str(len(sel))] + [str(sum(1 for r in sel if r["estado_norm"] == s)) for s in fr.STATES]
         w("| %s | %s |" % (sev.capitalize(), " | ".join(cells)))
     w("")
-    w("Las **%d** reparaciones están en **%d ramas** de %d repositorios, con %d commits, ninguna fusionada todavía "
+    w("Hay **%d** fallas resueltas o reparadas. Las ramas de reparación son **%d**, de %d repositorios, con %d commits: %s "
       "([ramas de reparación](REPARACIONES.md)).\n" % (
-          sum(1 for r in counted if r["estado_norm"] in ("reparada", "parcial")), nbranches, nrepos, ncommits))
+          sum(1 for r in counted if r["estado_norm"] in ("main", "reparada", "parcial")), nbranches, nrepos, ncommits,
+          "ninguna fusionada todavía" if not nmerged else
+          "las %d ya fusionadas a `main`" % nmerged if nmerged == nbranches else
+          "%d ya fusionadas a `main` y %d por fusionar" % (nmerged, nbranches - nmerged)))
     w("## Lo que no se pudo probar\n")
     w("%d de las %d filas de prueba quedaron sin probar, siempre con el motivo escrito en su fila. Los motivos se repiten:\n" % (tot["sin probar"], all_rows))
     w("- **Acciones que cortan la central o la dejan inservible:** apagar o reiniciar el servidor, cambiar la dirección de red, "
@@ -142,13 +148,18 @@ def build(old_pdf_block):
     w("- **Lo que exige datos que la central de prueba no tenía:** buzones de voz con mensajes, teléfonos para reiniciar, "
       "extensión asociada al administrador (Llamadas Perdidas y Resumen salieron vacías).\n")
     w("## Qué debe decidir el responsable\n")
-    w("1. **Fusionar las ramas de reparación** a `main` de su repositorio, en el orden de [REPARACIONES.md](REPARACIONES.md): "
-      "las dos ramas de SEG-002 (`tlania-framework` y `tlania-security`) van juntas. Hasta entonces la ISO no lleva ninguna de las %d reparaciones." % (
-          sum(1 for r in counted if r["estado_norm"] in ("reparada", "parcial"))))
-    w("2. **Qué repositorios subir:** las ramas están en %d repositorios locales; subirlas genera ejecuciones de integración continua que hay que revisar." % nrepos)
-    w("3. **Las fallas abiertas de gravedad alta**, que no tienen rama: Tlania Meet abre la sala en servidores públicos de terceros (EXT-001), "
-      "la pantalla de DAHDI puede sobrescribir `chan_dahdi.conf` y `system.conf` (PBA-004, parte b) y la interfaz de la PBX pide fuentes e iconos "
-      "a Internet (PBZ-002). Ordenadas por repositorio en la sección *Para la próxima ISO* del [registro](FALLAS.md).")
+    npend = nbranches - nmerged
+    if npend:
+        w("1. **Revisar y fusionar %s** a `main` de su repositorio (marcada%s **En revisión** en "
+          "[REPARACIONES.md](REPARACIONES.md)), con su integración continua." % (
+              "la rama de reparación pendiente" if npend == 1 else "las %d ramas de reparación pendientes" % npend, "" if npend == 1 else "s"))
+    else:
+        w("1. **Las ramas de reparación ya están fusionadas** en `main` de su repositorio (véase "
+          "[REPARACIONES.md](REPARACIONES.md)); las solicitudes de cambios que siguen abiertas están marcadas **En revisión** allí.")
+    w("2. **Generar los paquetes y reconstruir la ISO**: hasta entonces la ISO no lleva lo que las ramas fusionadas reparan.")
+    w("3. **Las decisiones de gravedad alta ya se tomaron** (véase *Decisiones del responsable del proyecto* en "
+      "[REPARACIONES.md](REPARACIONES.md)): Tlania Meet se retiró (EXT-001) y la pantalla de DAHDI sigue ofreciendo escribir su "
+      "configuración (PBA-004). Las fallas abiertas están ordenadas por repositorio en la sección *Para la próxima ISO* del [registro](FALLAS.md).")
     w("4. **La central de laboratorio** tiene copiados a mano los archivos corregidos para comprobar las reparaciones; no hay que "
       "tratarla como referencia de la ISO.\n")
     w("## Cómo reconstruir el manual\n")
@@ -167,11 +178,11 @@ def main(argv):
     text = build(m.group(0) if m else None)
     if mode == "--write":
         TARGET.write_text(text, encoding="utf-8")
-        print("wrote %s" % TARGET.relative_to(ROOT))
+        print("escrito %s" % TARGET.relative_to(ROOT))
         return 0
     strip = lambda s: PDF_BLOCK.sub("", s)
     if not TARGET.exists() or strip(TARGET.read_text(encoding="utf-8")) != strip(text):
-        print("INFORME-PRUEBAS.md is not up to date: run --write")
+        print("INFORME-PRUEBAS.md no está al día: ejecute --write")
         return 1
     print("ok")
     return 0

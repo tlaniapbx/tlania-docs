@@ -14,9 +14,9 @@
       "selector": "tr:has([name=\"account\"]) > td:nth-child(2)",
       "label": "Número",
       "box": [
-        608,
+        532,
         466,
-        500,
+        424,
         48
       ]
     },
@@ -25,9 +25,9 @@
       "selector": "tr:has([name=\"description\"]) > td:nth-child(2)",
       "label": "Descripción",
       "box": [
-        608,
+        532,
         514,
-        500,
+        424,
         48
       ]
     },
@@ -36,9 +36,9 @@
       "selector": "tr:has([name=\"audio_label\"]) > td:nth-child(2)",
       "label": "Etiqueta de Audio",
       "box": [
-        608,
+        532,
         562,
-        500,
+        424,
         42
       ]
     },
@@ -47,9 +47,9 @@
       "selector": "tr:has([name=\"password\"]) > td:nth-child(2)",
       "label": "Clave opcional",
       "box": [
-        608,
+        532,
         604,
-        500,
+        424,
         48
       ]
     },
@@ -58,9 +58,9 @@
       "selector": "tr:has([name=\"vmblast_list[]\"]) > td:nth-child(2)",
       "label": "Lista de buzones de voz",
       "box": [
-        608,
+        532,
         652,
-        500,
+        424,
         56
       ]
     },
@@ -69,7 +69,7 @@
       "selector": "#mainformsubmit",
       "label": "Enviar",
       "box": [
-        1022,
+        1020,
         724,
         65,
         30
@@ -80,9 +80,9 @@
       "selector": "#mainformreset",
       "label": "Restaurar",
       "box": [
-        1100,
+        1098,
         724,
-        83,
+        84,
         30
       ]
     },

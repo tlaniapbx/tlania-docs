@@ -4,9 +4,7 @@
   "media": "función degradada o contenido ilegible que afecta al uso",
   "baja": "texto, ortografía o estética"
  },
- "estado_parcial": [
-  "PBA-004"
- ],
+ "estado_parcial": [],
  "ids": {
   "F-001": [
    "alta",
@@ -86,6 +84,14 @@
   ],
   "SIS-010": [
    "baja",
+   "tlania-system + tlania-framework"
+  ],
+  "SIS-011": [
+   "alta",
+   "tlania-system"
+  ],
+  "SIS-012": [
+   "media",
    "tlania-system"
   ],
   "MIE-001": [
@@ -164,6 +170,10 @@
    "baja",
    "tlaniaPBX"
   ],
+  "PBZ-008": [
+   "media",
+   "tlania-framework"
+  ],
   "REP-001": [
    "media",
    "tlania-framework"
@@ -223,9 +233,117 @@
   "COR-004": [
    "baja",
    "tlania-email_admin"
+  ],
+  "F-002": [
+   "media",
+   "tlania-framework"
+  ],
+  "F-003": [
+   "media",
+   "tlaniaPBX"
+  ],
+  "F-004": [
+   "media",
+   "tlania-framework"
+  ],
+  "F-005": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBA-007": [
+   "media",
+   "tlaniaPBX"
+  ],
+  "PBA-008": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBA-009": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBA-010": [
+   "media",
+   "tlaniaPBX"
+  ],
+  "PBA-011": [
+   "baja",
+   "tlania-framework"
+  ],
+  "PBX-003": [
+   "baja",
+   "tlania-pbx"
+  ],
+  "PBA-012": [
+   "media",
+   "tlaniaPBX"
+  ],
+  "PBA-013": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBA-014": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "REP-009": [
+   "baja",
+   "tlania-reports"
+  ],
+  "SEG-009": [
+   "baja",
+   "tlania-security"
+  ],
+  "SEG-010": [
+   "media",
+   "tlania-security"
+  ],
+  "SEG-011": [
+   "media",
+   "tlania-security"
+  ],
+  "F-006": [
+   "alta",
+   "tlania-distro"
+  ],
+  "PBX-004": [
+   "baja",
+   "tlania-pbx"
+  ],
+  "REP-010": [
+   "baja",
+   "tlania-reports"
+  ],
+  "SEG-012": [
+   "baja",
+   "tlania-security"
+  ],
+  "PBZ-009": [
+   "media",
+   "tlaniaPBX"
+  ],
+  "PBZ-010": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBZ-011": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBZ-012": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBZ-013": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "REP-011": [
+   "baja",
+   "tlania-reports"
   ]
  },
  "pendiente": {
-  "PBA-004": "Añadir a la ventana la advertencia sobre `tlania-dahdi` y decidir si el módulo debe ofrecer habilitar la escritura: hoy pulsar Habilitar sobrescribiría `chan_dahdi.conf` y `system.conf`."
+  "PBZ-004": "Medir la espera en `restart` y `sipsettings` y confirmar la causa; `weakpasswords` espera la respuesta del servidor."
  }
 }

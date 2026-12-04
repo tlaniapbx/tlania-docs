@@ -12,7 +12,7 @@
      "number": 1,
      "section": "Opciones generales",
      "label": "Web Habilitada",
-     "help": "Puede hacer que AMI esté disponible via http/https si el servidor http de Asterisk está habilitado en http.conf"
+     "help": "Puede hacer que AMI esté disponible vía HTTP/HTTPS si el servidor HTTP de Asterisk está habilitado en http.conf"
     },
     {
      "number": 2,
@@ -24,7 +24,7 @@
      "number": 3,
      "section": "Opciones generales",
      "label": "Fechar Eventos",
-     "help": "Agrega un header on el Epoch unix en los eventos (pero no en las respuestas a acciones)"
+     "help": "Agrega a los eventos una marca de tiempo Unix (Epoch), pero no a las respuestas a acciones"
     },
     {
      "number": 4,

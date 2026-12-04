@@ -10,9 +10,10 @@ direcciones MAC y los números largos de las imágenes están tapados a propósi
 función está en [`pruebas/sistema.md`](pruebas/sistema.md) y los problemas encontrados en
 [`fallas/sistema.md`](fallas/sistema.md).
 
-Las pruebas se hicieron sobre la ISO de la alpha.3 con DAHDI, instalada en una máquina virtual, con el usuario `admin`
-y con un usuario de prueba para lo que cambia ajustes personales. Donde una pantalla se ve mejor que en esa ISO es
-porque la imagen incluye una corrección que entra en la ISO siguiente; la lista de fallas lo indica.
+Las pruebas se hicieron el 2026-12-02 sobre la ISO de la alpha.3 con DAHDI, instalada en una máquina virtual, con el
+usuario `admin` y con un usuario de prueba para lo que cambia ajustes personales. Las imágenes se volvieron a tomar el
+2026-12-03 y el 2026-12-04 en una compilación de prueba de la alpha.4. Donde una pantalla se ve mejor que en la ISO de
+la alpha.3 es porque la imagen incluye una corrección que entra en la ISO siguiente; la lista de fallas lo indica.
 
 ## La cabecera, común a todas las pantallas
 
@@ -56,7 +57,7 @@ notificaciones y el menú del usuario.
 1. **Índice de la ayuda.** Árbol con las categorías del menú.
 2. **Texto de ayuda.** Explica la pantalla desde la que se abrió el botón *Ayuda*.
 
-La ayuda se abre en una ventana aparte. En esta versión su índice está en inglés y las imágenes son de versiones anteriores del producto (falla SIS-009).
+La ayuda se abre en una ventana aparte. La ayuda de todos los módulos está en español y sus imágenes son capturas de Tlania (corrige la falla SIS-009). La captura de esta página puede ser anterior a ese cambio.
 
 ## Dashboard
 
@@ -128,7 +129,7 @@ Crea, descarga, programa, sube, restaura y elimina respaldos de la configuració
 1. **Crear un respaldo...** Abre la lista de componentes que se pueden respaldar (siguiente figura).
 2. **Respaldo automático.** Elige la frecuencia (Desactivado, Diario, Semanal o Mensual); el botón de al lado guarda la programación.
 3. **Borrar backups más antiguos que.** Borra automáticamente los respaldos con más de 1, 7, 30, 60, 120 o 365 días.
-4. **Upload.** Sube un respaldo desde el equipo del usuario para poder restaurarlo.
+4. **Subir.** Sube un respaldo desde el equipo del usuario para poder restaurarlo.
 5. **Lista de respaldos.** Nombre, fecha y acciones de cada archivo: descargar y restaurar; la casilla de la izquierda con **Eliminar** borra los marcados.
 
 ![Componentes del respaldo](../img/ui/sistema/23-respaldo-componentes.png)
@@ -148,7 +149,7 @@ Administra las unidades externas que se pueden usar para guardar las grabaciones
 
 1. **Tabla de dispositivos.** Dispositivo, capacidad, usado, tipo y acción de cada unidad de almacenamiento externa (USB o tarjeta microSD), con botones para formatear y montar.
 
-Esta pantalla no lista los discos internos: en un servidor sin unidades externas la tabla aparece vacía con el mensaje «Ningún registro coincide con el criterio de filtrado seleccionado».
+Esta pantalla no lista los discos internos: en un servidor sin unidades externas la tabla aparece vacía con el mensaje «No hay unidades externas conectadas. Aquí solo se listan unidades USB y microSD.».
 
 ## Red
 
@@ -266,7 +267,7 @@ Define a qué menús y pantallas puede entrar cada grupo.
 ![Permisos de grupo](../img/ui/sistema/15-permisos-de-grupo.png)
 
 1. **Mostrar Filtro.** Elige el grupo cuyos permisos se ven.
-2. **Recursos.** Cada fila es un menú o una pantalla, con cuántas opciones tiene disponibles y habilitadas; la casilla decide si el grupo puede entrar. *Guardar selección como accesible*, arriba, aplica los cambios.
+2. **Recursos.** Cada fila es un menú principal, con cuántas opciones tiene disponibles y habilitadas; el botón **+** de su izquierda despliega sus pantallas, y la casilla de cada una decide si el grupo puede entrar. *Guardar selección como accesible*, arriba, aplica los cambios.
 
 ## Preferencias
 

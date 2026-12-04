@@ -18,16 +18,29 @@ esta versión.
 | XMPP (prosody) tras un arranque sin red | Si el equipo arranca sin red, prosody usa los servidores raíz de DNS (root hints) para resolver nombres hasta que se reinicia, porque lee la configuración de DNS una sola vez al iniciar. Afecta solo a las consultas de servidor a servidor. Cuando la red esté disponible, reinícielo con `sudo systemctl restart prosody` |
 | Sin actualización en sitio | No hay actualización en sitio desde Issabel: los datos pasan con exportación e importación a un Tlania nuevo; el sistema antiguo solo se lee ([Migración](07-migracion-desde-issabel.md)) |
 | Entre compilaciones alpha | No se promete otra ruta de actualización que `apt full-upgrade`; una compilación alpha puede exigir reinstalar ([Actualizaciones](14-actualizaciones.md)) |
+| API REST (`pbxapi`) | Las escrituras (crear extensiones, troncales o rutas entrantes) fallan en PHP 8 y una extensión puede quedar a medio crear. Configure desde la interfaz web ([fallas de la interfaz](ui/FALLAS.md), F-004). Reparado en la rama `fix/pbxapi-php8-writes` de `tlania-framework`, todavía no incluida en la ISO |
+| Aviso «intente más tarde» | Cuando no hay troncal libre se oye «todos los circuitos están ocupados» y después silencio: el plan de marcado pide `pls-try-call-later`, que no existe (F-005). Reparado en la rama `fix/pbx-busy-prompt-name` de `tlaniaPBX`, todavía no incluida en la ISO |
 | `apt-get update` antes de publicar el repositorio | Hasta que se publique el repositorio de Tlania con la primera versión no existe ninguna suite en `https://tlaniapbx.github.io/tlania-repo/debian`: `apt-get update` informa que falta el `Release` de `tlania-13-testing` y sale con error. Los paquetes de Debian se actualizan igual. Es lo esperado y se corrige solo al publicar; mientras tanto, la estrofa `tlania-13-testing` de `/etc/apt/sources.list.d/tlania.sources` se puede poner en `Enabled: no` y volver a `Enabled: yes` (o activarla desde **Sistema → Canal Beta**) después de la publicación ([Actualizaciones](14-actualizaciones.md)) |
+| Cambiar la clave desde el menú del usuario | En la ventana «Cambiar clave de Tlania» el botón **Actualizar** queda escondido bajo el borde inferior. Qué hacer: ponga el ratón sobre la ventana y gire la rueda hacia abajo hasta ver el botón. Con una clave actual incorrecta, el aviso sale bien ([fallas de la interfaz](ui/FALLAS.md), F-002). Reparado en la rama `fix/ui-change-password-dialog` de `tlania-framework`, todavía no incluida en la ISO |
+| Nombre de una ruta saliente con espacios | El **Nombre de Ruta** solo admite letras sin acento, números, guion (`-`) y guion bajo (`_`). Con un espacio o un acento aparece «El nombre de la ruta no es válido, inténtelo de nuevo» y la ruta no se guarda. Qué hacer: separe las palabras con guion bajo, por ejemplo `Celulares_y_nacionales` |
+| Tonos de la línea analógica | La instalación deja los tonos de Estados Unidos (zona `us`) en las tarjetas analógicas, aunque la central esté en México: el tono de marcar, el de ocupado y el de llamada en espera no son los de México. Las llamadas funcionan. Qué hacer: en `/etc/dahdi/system.conf` cambie `loadzone` y `defaultzone` a `mx` y aplique con `sudo dahdi_cfg -vv`; la tarjeta debe seguir en `OK` ([fallas de la interfaz](ui/FALLAS.md), PBA-007). Los tonos que genera la central (**Configuración avanzada › Tonos de indicación de país**) nacen en `mx` en las instalaciones nuevas; una central actualizada conserva su valor |
+| Idioma de Texto a Voz en un anuncio nuevo | Al crear un anuncio, **Texto a Voz › Idioma** propone inglés (`en-US`) y la voz lee el texto con pronunciación en inglés. Qué hacer: antes de pulsar **Enviar**, elija el español (`es-ES`) en esa lista ([fallas de la interfaz](ui/FALLAS.md), PBA-009). Reparado en la rama `fix/pbx-spanish-defaults` de `tlaniaPBX`, todavía no incluida en la ISO |
+| La llamada no se cuelga al usar una pasarela SIP | En una llamada que sale por una pasarela con líneas analógicas (probado con una Grandstream GXW4104), si la persona de fuera cuelga, la llamada puede seguir abierta en Tlania hasta que se cuelga del lado de la oficina. La línea de Telmex manda el ocupado en 480 + 620 Hz; la pasarela no lo reconoce si la cadencia de sus tonos está mal: en el firmware 1.4.1.5 `c=` va en unidades de 10 ms (`c=50/50`, no `c=500/500`). No es una falla de Tlania. Qué hacer: ajuste los tonos y la desconexión de la pasarela como en [Troncales, sección 6](12-troncales.md#6-colgado-de-la-línea-analógica); con esos valores, en el laboratorio el canal se cerró solo unos 11 s después de contestar, al colgar el destino (2026-12-04) |
 
 ## DAHDI en 0.1.0 alpha
 
-- **Experimental: una tarjeta probada, ninguna llamada.** La ISO instala `tlania-dahdi`, que trae
+- **Experimental: una tarjeta probada con una línea.** La ISO instala `tlania-dahdi`, que trae
   los controladores DAHDI (se compilan durante la instalación, sin conexión), sus herramientas y
   el módulo de Asterisk. En el laboratorio, una Digium TDM410 se detectó y sus cuatro puertos FXO
-  quedaron configurados, también después de reiniciar. No se conectó ninguna línea ni se hizo
-  ninguna llamada, y las tarjetas digitales (E1/T1) no se han probado: pruebe su línea con una
-  llamada antes de depender de ella.
+  quedaron configurados, también después de reiniciar. Con la alpha.4 se conectó una línea
+  analógica a un puerto: una llamada saliente a un celular, por una troncal DAHDI creada desde
+  la interfaz web, sonó en el teléfono de destino, y `fxotune` dejó los cuatro puertos con los
+  valores de fábrica, que eran los de menor eco. Las llamadas entrantes por la línea y las tarjetas
+  digitales (E1/T1) no se han probado: pruebe su línea con una llamada antes de depender de ella.
+- **La línea analógica no avisa cuándo contestan.** En cuanto termina de marcar, la central da la
+  llamada por contestada: el reporte de llamadas la marca como contestada y cuenta su duración
+  desde ese momento, aunque nadie conteste. Tómelo en cuenta si cobra o mide llamadas por la línea
+  analógica.
 - **No pulse Habilitar en *Config Hardware DAHDi*.** La ventana que abre ese módulo de la interfaz
   web ofrece habilitar la escritura de la configuración; si se acepta, sobrescribe
   `chan_dahdi.conf` y `system.conf`, de los que depende `tlania-dahdi`. Deje **Deshabilitar**.
@@ -52,12 +65,12 @@ esta versión.
 | Proveedor SIP por Internet | Sin probar |
 | Correo hacia Internet | Sin probar (falta un relay de salida) |
 | Migración desde Issabel 4 (CentOS 7) e Issabel 5 (Rocky Linux 8) | Mejor esfuerzo: la exportación se probó en contenedores; la importación desde esos sistemas no se ha ensayado ([Migración](07-migracion-desde-issabel.md#sistemas-de-origen)) |
-| Tarjetas DAHDI | Una tarjeta analógica detectada y configurada; llamadas y tarjetas digitales sin probar ([DAHDI en 0.1.0 alpha](#dahdi-en-010-alpha)) |
+| Tarjetas DAHDI | Una tarjeta analógica detectada y configurada; llamada saliente por una línea analógica probada; llamadas entrantes y tarjetas digitales sin probar ([DAHDI en 0.1.0 alpha](#dahdi-en-010-alpha)) |
 | Certificado de Let's Encrypt desde la interfaz web | Sin probar ([WebRTC](13-webrtc.md#certificado)) |
 | Grabación de la ISO en una memoria USB y arranque en un equipo físico | Sin probar; las pruebas de instalación se hicieron en máquinas virtuales |
 | Procesador físico x86-64-v1 | Sin probar: el nivel x86-64-v1 solo se probó con una CPU emulada; el procesador físico x86-64-v2 del laboratorio pasó la instalación y las baterías ([Requisitos](01-requisitos.md#cpu)) |
 | Instalación atendida desde la consola | Probada con la ISO de esta versión en máquinas virtuales (arranque UEFI). Si un diálogo del instalador falla, instale con el disco de respuestas ([Instalación desde la ISO](03-instalacion-iso.md)) |
-| Llamadas a la red telefónica pública | Sin probar (por una tarjeta DAHDI o por un proveedor SIP) |
+| Llamadas a la red telefónica pública | Saliente por una tarjeta DAHDI probada; entrante y por un proveedor SIP sin probar |
 
 <a id="validación-en-curso-en-el-laboratorio"></a>
 
@@ -87,6 +100,7 @@ las máquinas virtuales, no dentro de un contenedor ([AppArmor](10-apparmor.md))
 | Componente | Motivo |
 |---|---|
 | `callcenter`, `ai_assistant`, `addons`, `ledcontrol` | Fuera de alcance de esta versión |
+| Tlania Meet (paquete `tlania-extras`) | Retirado del proyecto: abría las salas de videoconferencia en servidores de terceros. La ISO no lleva `tlania-extras` y el metapaquete `tlania` no depende de él; el repositorio APT lo conserva como paquete de transición, que retira Meet al actualizar una central que lo tenía ([Extras](ui/03-extras.md)) |
 | Servicios en línea del proyecto original (registro, repositorio de módulos en línea, noticias) | Eliminados: Tlania no contacta servidores externos por su cuenta. Los módulos de la PBX se instalan y actualizan con `apt` |
 | Perfiles de AppArmor propios | Ninguno en esta alfa; AppArmor queda como lo distribuye Debian |
 

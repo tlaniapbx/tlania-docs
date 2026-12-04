@@ -1,0 +1,37 @@
+{
+  "id": "grab-01-subir",
+  "area": "pasos",
+  "title": "grab-01-subir",
+  "image": "pasos/grab-01-subir.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "li[data-tab='3']",
+      "label": "Subir grabación",
+      "box": [
+        653,
+        456,
+        273,
+        33
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "form[name=upload] input[type=button]",
+      "label": "Enviar",
+      "box": [
+        831,
+        603,
+        78,
+        40
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=recordings"
+}

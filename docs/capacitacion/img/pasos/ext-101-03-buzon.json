@@ -1,0 +1,37 @@
+{
+  "id": "ext-101-03-buzon",
+  "area": "pasos",
+  "title": "Buzón de voz",
+  "image": "pasos/ext-101-03-buzon.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 6,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has(#vm_chosen)",
+      "label": "Estado",
+      "box": [
+        108,
+        537,
+        848,
+        42
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:has(#vmpwd)",
+      "label": "Contraseña del buzón de voz",
+      "box": [
+        108,
+        579,
+        848,
+        48
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=extensions&tech_hardware=pjsip_generic"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "ext-101-02-numero-y-nombre",
+  "area": "pasos",
+  "title": "Número y nombre",
+  "image": "pasos/ext-101-02-numero-y-nombre.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 6,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has(#extension)",
+      "label": "Extensión del usuario",
+      "box": [
+        108,
+        474,
+        848,
+        48
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:has(#name)",
+      "label": "Nombre para mostrar",
+      "box": [
+        108,
+        522,
+        848,
+        48
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=extensions&tech_hardware=pjsip_generic"
+}

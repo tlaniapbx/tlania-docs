@@ -15,8 +15,8 @@
       "label": "Correo entrante por día",
       "box": [
         109,
-        366,
-        143,
+        538,
+        580,
         14
       ]
     },
@@ -26,8 +26,8 @@
       "label": "Correo entrante por mes",
       "box": [
         109,
-        414,
-        143,
+        600,
+        580,
         14
       ]
     }
