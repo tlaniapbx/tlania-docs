@@ -1,16 +1,18 @@
-# Manual de Tlania 0.1.0-alpha.3
+# Manual de Tlania 0.1.0-alpha.4
 
 Tlania es una central telefónica IP (PBX) de software libre, en español, con Asterisk 24 LTS sobre
 Debian 13 "trixie" amd64. Este manual explica cómo instalarla, ponerla en marcha, traer los datos
 de un Issabel y mantenerla al día.
 
-> **Versión alfa.** Tlania 0.1.0-alpha.3 es una prueba de concepto, no apta para producción. Se
-> publica solo en el canal de pruebas (`tlania-13-testing`). Úsela en laboratorio o en equipos de
+> **Versión alfa.** Tlania 0.1.0-alpha.4 (paquetes `0.1.0~alpha4`) es una prueba de concepto, no apta
+> para producción. Se publica solo en el canal de pruebas (`tlania-13-testing`). Úsela en laboratorio o en equipos de
 > prueba; los comentarios y reportes de errores son bienvenidos.
 
-> **Sobre la versión.** La versión publicada es la 0.1.0-alpha.3; la próxima versión publicada la
-> reemplaza. La [guía de capacitación](../capacitacion/README.md) y las imágenes de la interfaz web
-> se tomaron de una compilación de prueba de la 0.1.0-alpha.4, que aún no se publica.
+> **Sobre la versión.** Este manual describe la 0.1.0-alpha.4. La última ISO publicada en GitHub es
+> la 0.1.0-alpha.3; la [guía de capacitación](../capacitacion/README.md) y las imágenes de la interfaz
+> web se tomaron de una compilación de prueba de la 0.1.0-alpha.4. La próxima versión se planea como
+> **0.1.0-beta.1** y se publicará cuando terminen las correcciones; las beta y las candidatas (rc),
+> como las alfa, solo se publican en el canal de pruebas.
 
 Tlania se distribuye con paquetes de Debian 13; Tlania no es Debian ni está respaldada por el
 proyecto Debian.
