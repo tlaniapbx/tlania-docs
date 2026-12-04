@@ -186,7 +186,7 @@ solo cambie la parte `c=`):
 
 | Campo (código) | Cadencia | Qué significa |
 |---|---|---|
-| P3001 | `c=200/400` | 2 s sonando, 4 s en silencio |
+| P3001, tono de llamada (*Ringback*) | `c=200/400` | 2 s sonando, 4 s en silencio |
 | P3002, tono de ocupado (*Busy*) | `c=50/50` | medio segundo sonando, medio en silencio |
 | P3003, tono de reorden (*Reorder*) | `c=25/25` | un cuarto de segundo sonando, otro en silencio |
 

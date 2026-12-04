@@ -144,7 +144,7 @@ tono. Conserve las frecuencias y los volúmenes y cambie solo la cadencia:
 
 | Código | Cadencia probada |
 |---|---|
-| `P3001` | `c=200/400` |
+| `P3001` (tono de llamada, *Ringback*) | `c=200/400` |
 | `P3002` (ocupado, *Busy*) | `c=50/50` |
 | `P3003` (reorden, *Reorder*) | `c=25/25` |
 
