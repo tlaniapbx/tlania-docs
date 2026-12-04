@@ -26,11 +26,11 @@ PBX › Conectividad › Líneas troncales › **Añadir Troncal PJSIP**.
 
 | Dato | En el laboratorio |
 |---|---|
-| Dirección IP de la pasarela | `172.16.20.160` |
+| Dirección IP de la pasarela | la dirección IP de su pasarela, por ejemplo `192.0.2.20` |
 | Usuario y contraseña de la página de la pasarela | usuario `admin`; la contraseña se la da el técnico |
 | Cuenta y canal de la pasarela que va a usar | Account 2, canal 2 |
 | Usuario y contraseña SIP de la troncal | usuario `trunk2`; una contraseña larga que usted elige |
-| Dirección IP de su central | la dirección IP de su central, por ejemplo `192.168.1.10` |
+| Dirección IP de su central | la dirección IP de su central, por ejemplo `192.0.2.10` |
 
 ## Parte A: en la pasarela Grandstream
 
@@ -39,8 +39,8 @@ como aparecen en pantalla, con su explicación.
 
 ### Paso 1. Entre a la pasarela
 
-En el navegador escriba `http://172.16.20.160`. Esta pasarela solo pide la contraseña, no un
-usuario.
+En el navegador escriba la dirección de la pasarela, por ejemplo `http://192.0.2.20`. Esta
+pasarela solo pide la contraseña, no un usuario.
 
 ![Entrada a la pasarela](../img/pasos/gxw-01-acceso.png)
 
@@ -56,7 +56,7 @@ Entre a **Accounts** y, en el menú de la izquierda, abra **Account 2 › Genera
 1. **Account Active.** Si la cuenta está encendida. Elija **Yes** (sí).
 2. **Account Name.** Un nombre para reconocer la cuenta. Puede dejar el que tiene.
 3. **SIP Server.** A qué central se conecta la cuenta. Escriba la dirección IP de su central, por
-   ejemplo `192.168.1.10`.
+   ejemplo `192.0.2.10`.
 4. **Outbound Proxy.** Por dónde salen los mensajes de la cuenta. Escriba la misma dirección IP de
    su central. La pasarela solo acepta llamadas que llegan de este equipo.
 5. **Save.** Guarda los cambios de la cuenta. La pasarela avisa «They will take effect on next
