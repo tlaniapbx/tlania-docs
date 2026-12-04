@@ -234,7 +234,7 @@ Guarda la clave de licencia de MaxMind que usan las reglas por país y el mapa d
 
 ![Clave de GeoIP](../img/ui/seguridad/14-geoip-clave.png)
 
-1. **License Key de MaxMind.**
+1. **Clave de licencia obtenida en maxmind.com.**
 2. **Guarda la clave.**
 
 Obtén una clave gratuita en el sitio de MaxMind, pégala en (1) y pulsa Guardar (2). Si la clave está vacía, la página muestra *Error de Validación: Clave de licencia no válida*, como en la figura.
@@ -247,11 +247,11 @@ Mapa de los países desde los que llegan conexiones a la central.
 
 ![Mapa de GeoIP](../img/ui/seguridad/15-geoip-mapa.png)
 
-1. **La página no muestra ningún mapa.**
+1. **Sin datos GeoIP no hay mapa.** La página avisa *Datos GeoIP no instalados: las reglas por país no se aplican hasta que estén disponibles los datos GeoLite2 de países* y explica cómo obtenerlos: guardar la clave de licencia gratuita de MaxMind en *Seguridad > Cortafuegos > GeoIP KEY*, con un enlace a esa página.
 
 Abre la página después de guardar la clave de GeoIP.
 
-> **Nota.** En la prueba, sin la clave de GeoIP, la página muestra un panel vacío, sin mapa ni mensaje (ver SEG-006 en las fallas).
+> **Nota.** En la versión 0.1.0-alpha.4, sin la clave de GeoIP, la página mostraba un panel vacío, sin mapa ni mensaje (falla SEG-006, reparada).
 
 ## Administrador de Fail2Ban
 

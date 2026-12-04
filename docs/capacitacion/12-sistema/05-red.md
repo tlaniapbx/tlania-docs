@@ -114,7 +114,9 @@ respuesta; «Tracepath» muestra los saltos que da el aviso hasta llegar.
 1. **Destino.** Aquí, la propia máquina (los números están tapados en la imagen).
 2. **Resultados.** Respuestas, tiempos y el resumen de paquetes. Si dice que se perdió el 100 % de los paquetes, no hay conexión con ese equipo.
 
-> **Nota.** El resultado sale en un marco blanco aunque use el tema oscuro (falla SIS-004). Los datos son correctos.
+> **Nota.** Con la alpha.4 el resultado sale en un marco blanco aunque use el tema oscuro (falla SIS-004).
+> La corrección, que la imagen ya muestra, sigue el tema claro u oscuro del sistema operativo de su
+> computadora, no el de Tlania. Los datos son correctos en los dos casos.
 
 ## Cómo comprobar que funciona
 

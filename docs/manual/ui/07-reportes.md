@@ -119,7 +119,7 @@ Para crear una tarifa hace falta que exista al menos una **línea troncal habili
 
 Menú *Reportes > Facturación > Reporte de Facturación*. Calcula el costo de las llamadas del periodo aplicando las tarifas definidas. Solo considera las troncales habilitadas para facturación; sin ellas la página lo indica.
 
-Las columnas son: fecha, tarifa aplicada, valor de la tarifa, fuente, destino, canal de destino, código de cuenta, duración y costo, y al final un resumen de gastos. En la central de pruebas no había troncales habilitadas para facturación y la página lo avisa, remitiendo a *Reportes > Tarifación > Configuración* (el menú real se llama *Facturación*, falla REP-007).
+Las columnas son: fecha, tarifa aplicada, valor de la tarifa, fuente, destino, canal de destino, código de cuenta, duración y costo, y al final un resumen de gastos. En la central de pruebas no había troncales habilitadas para facturación y la página lo avisa, remitiendo a *Reportes > Facturación > Configuración de Facturación* (en la versión 0.1.0-alpha.4 el aviso nombraba el menú antiguo, *Reportes > Tarifación > Configuración*: falla REP-007, reparada).
 
 ![Reporte de facturación.](../img/ui/reportes/09-reporte-de-facturacion.png)
 

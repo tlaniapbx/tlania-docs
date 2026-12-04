@@ -24,8 +24,8 @@ vacaciones.
 
 
 
-Esta pantalla no tiene campos para llenar: solo muestra la tabla. En la imagen aparece vacía porque
-la central de ejemplo todavía no tenía extensiones; en su central verá una fila por extensión.
+Esta pantalla no tiene campos para llenar: solo muestra la tabla. En la imagen dice «Todavía no hay
+extensiones.» porque la central de ejemplo todavía no tenía extensiones; en su central verá una fila por extensión.
 
 ---
 

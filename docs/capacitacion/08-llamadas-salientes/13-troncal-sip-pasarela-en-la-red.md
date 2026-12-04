@@ -128,8 +128,8 @@ Pulse **Aplicar Cambios** en la barra superior. La troncal aparece en la lista d
 
 ![La troncal en la lista](../img/pasos/troncal-sip-03-aplicado.png)
 
-1. **Pasarela Grandstream.** La troncal nueva. La lista corta los nombres largos: se ve como
-   «Pasarela Grands (pjsip)».
+1. **Pasarela Grandstream.** La troncal nueva, con su nombre completo y su tecnología:
+   «Pasarela Grandstream (pjsip)».
 
 ### Paso 4. La ruta que usa la pasarela
 

@@ -21,8 +21,10 @@ En *Estado de Procesos* cada servicio tiene una flecha a la derecha para iniciar
 reiniciarlo. Detener un servicio corta el servicio que presta (por ejemplo, detener el servidor
 telefónico corta todas las llamadas).
 
-> **Nota.** En una instalación nueva el applet *Anuncios* puede decir que no está instalado el
-> soporte de noticias, y «Ultimo acceso» se lee sin acento (falla SIS-010). No afecta el funcionamiento.
+> **Nota.** Con la alpha.4, en una instalación nueva, el applet *Anuncios* dice que no está
+> instalado el soporte de noticias y «Ultimo acceso» se lee sin acento (falla SIS-010, reparada para
+> la siguiente versión). La imagen ya muestra la corrección: «Último acceso» y, en *Anuncios*, un
+> enlace a las versiones publicadas de Tlania. No afecta el funcionamiento.
 
 ## Paso a paso: elegir qué applets ve cada usuario
 

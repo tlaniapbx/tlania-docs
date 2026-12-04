@@ -62,7 +62,7 @@ Define a qué menús y pantallas puede entrar cada grupo.
 ![Permisos de grupo](../../manual/img/ui/sistema/15-permisos-de-grupo.png)
 
 1. **Mostrar Filtro.** Elige el grupo cuyos permisos se ven.
-2. **Recursos.** Cada fila es un menú o una pantalla, con cuántas opciones tiene disponibles y habilitadas; la casilla decide si el grupo puede entrar. *Guardar selección como accesible*, arriba, aplica los cambios.
+2. **Recursos.** Cada fila es un menú principal, con cuántas opciones tiene disponibles y habilitadas; el botón **+** de su izquierda despliega sus pantallas, y la casilla de cada una decide si el grupo puede entrar. *Guardar selección como accesible*, arriba, aplica los cambios.
 
 > **Importante.** Quitar permisos al grupo Administrador puede dejarlo sin acceso a pantallas
 > necesarias. Cambie los permisos de grupos de personal, no los del administrador.
