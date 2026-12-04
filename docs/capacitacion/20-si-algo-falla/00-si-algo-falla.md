@@ -25,7 +25,7 @@ cambian nada, así que puede abrirlas sin miedo y no hace falta pulsar **Aplicar
 
 1. [Información de Asterisk](01-informacion-de-asterisk.md)
 2. [Registros de Asterisk](02-registros-de-asterisk.md)
-3. [Informe PHP](03-informe-php.md)
+3. [Informe PHP (retirado)](03-informe-php.md)
 4. [El teléfono no suena o no puede llamar](04-el-telefono-no-funciona.md)
 5. [No salen las llamadas a la calle](05-no-salen-llamadas.md)
 6. [Llaman de fuera y nadie contesta](06-llaman-y-nadie-contesta.md)

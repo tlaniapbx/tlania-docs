@@ -13,8 +13,9 @@ no use la imagen.
 3. Compruebe la huella de la clave, la firma y la suma (abajo).
 4. Grabe la ISO en una memoria USB o conéctela a la máquina virtual.
 
-> **Nota.** La 0.1.0-alpha.3 es la única versión publicada; la próxima versión publicada la reemplaza.
-> La guía de capacitación se probó con una compilación de prueba de la 0.1.0-alpha.4.
+> **Nota.** La 0.1.0-alpha.3 es la única ISO publicada en GitHub; la versión actual, 0.1.0-alpha.4, se
+> probó con una compilación de prueba (la guía de capacitación también). La próxima versión se planea
+> como 0.1.0-beta.1: cuando se publique, sus archivos reemplazan a los de esta lista.
 
 ## La clave de Tlania
 

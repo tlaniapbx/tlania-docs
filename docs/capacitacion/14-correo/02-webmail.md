@@ -12,7 +12,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 ### Paso 1. Entrar con la cuenta
 
-El Webmail pide los datos de la **cuenta de correo**, no los del usuario de Tlania.
+El Webmail pide los datos de la **cuenta de correo**, no los del usuario de Tlania. Sobre el formulario
+lo recuerda un aviso: «Inicie sesión con su cuenta de correo (por ejemplo, usuario@dominio). No es el
+usuario de la consola de Tlania.» (en la alpha.4 todavía no aparece; llega con la próxima versión).
 
 ![Entrar al Webmail](../img/pasos/vm-correo-04-webmail.png)
 

@@ -77,7 +77,7 @@ Se escribe una red por línea, con su máscara (`127.0.0.1/32` es solo la propia
 
 Menú *Correo Electrónico > Webmail*. Correo web **Roundcube** dentro de la propia interfaz de Tlania.
 
-Se entra con la dirección completa de la cuenta y su contraseña. Ya dentro se ven la bandeja de entrada, *Redactar*, *Contactos*, *Configuración* y el *Modo oscuro*. En la prueba, el mensaje enviado desde la central apareció en la *Entrada* de la cuenta de ejemplo.
+Se entra con la dirección completa de la cuenta y su contraseña. Sobre el formulario, un aviso lo recuerda: «Inicie sesión con su cuenta de correo (por ejemplo, usuario@dominio). No es el usuario de la consola de Tlania.» (el aviso y los colores de Tlania en Roundcube llegan con los paquetes de la próxima versión; véase COR-005 en el [registro de fallas](FALLAS.md)). Ya dentro se ven la bandeja de entrada, *Redactar*, *Contactos*, *Configuración* y el *Modo oscuro*. En la prueba, el mensaje enviado desde la central apareció en la *Entrada* de la cuenta de ejemplo.
 
 ![Webmail: pantalla de entrada.](../img/ui/correo/07-webmail.png)
 

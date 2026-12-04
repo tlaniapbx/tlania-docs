@@ -216,10 +216,6 @@
    {
     "text": "Información sobre Asterisk",
     "href": "config.php?display=asteriskinfo"
-   },
-   {
-    "text": "Informe PHP",
-    "href": "config.php?display=phpinfo"
    }
   ]
  },
