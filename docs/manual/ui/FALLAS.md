@@ -12,7 +12,7 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **83** fallas (79 en `main`, 1 reparada en rama, 0 reparadas en parte, 1 abierta, 2 no reproducibles).
+Total: **83** fallas (80 en `main`, 0 reparadas en rama, 0 reparadas en parte, 1 abierta, 2 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
@@ -22,18 +22,18 @@ SEG-000 solo remite a F-001 y no se cuenta dos veces.
 | Mi extensión | 2 | 2 | 0 | 0 | 0 | 0 |
 | Extras | 2 | 1 | 0 | 0 | 0 | 1 |
 | Menú PBX | 4 | 4 | 0 | 0 | 0 | 0 |
-| Módulos PBX a-l | 14 | 13 | 1 | 0 | 0 | 0 |
+| Módulos PBX a-l | 14 | 14 | 0 | 0 | 0 | 0 |
 | Módulos PBX m-z | 13 | 12 | 0 | 0 | 1 | 0 |
 | Reportes | 11 | 11 | 0 | 0 | 0 | 0 |
 | Agenda | 3 | 3 | 0 | 0 | 0 | 0 |
 | Correo | 4 | 4 | 0 | 0 | 0 | 0 |
 | Seguridad | 12 | 11 | 0 | 0 | 0 | 1 |
-| **Total** | **83** | **79** | **1** | **0** | **1** | **2** |
+| **Total** | **83** | **80** | **0** | **0** | **1** | **2** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 7 | 7 | 0 | 0 | 0 | 0 |
-| Media | 23 | 22 | 1 | 0 | 0 | 0 |
+| Media | 23 | 23 | 0 | 0 | 0 | 0 |
 | Baja | 53 | 50 | 0 | 0 | 1 | 2 |
 
 ## Para la próxima ISO
@@ -308,7 +308,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** sin imagen: la captura se quitó con el módulo
 - **Causa:** El módulo apunta a servidores públicos (*Powered by MiroTalk*).
 - **Reparación:** Permitir configurar la dirección de un MiroTalk propio, avisar al usuario y mantenerlo desactivado por defecto en instalaciones sin Internet.
-- **Estado:** Resuelta quitando el módulo. Decisión del responsable del proyecto (2026-12-04): «quita el de meet no va para esta vercion». Tlania Meet se retiró de Tlania: el módulo, sus restos de licencia, la dependencia del metapaquete `tlania`, las pruebas que lo recorrían y la configuración de Let's Encrypt que copiaba la suya. **En `main`**: [tlania-extras #8](https://github.com/tlaniapbx/tlania-extras/pull/8), [tlania-extras #9](https://github.com/tlaniapbx/tlania-extras/pull/9), [tlania-release #9](https://github.com/tlaniapbx/tlania-release/pull/9), [tlania-distro #37](https://github.com/tlaniapbx/tlania-distro/pull/37), [tlaniaPBX #34](https://github.com/tlaniapbx/tlaniaPBX/pull/34), [tlania-security #18](https://github.com/tlaniapbx/tlania-security/pull/18).
+- **Estado:** Resuelta quitando el módulo. Decisiones del responsable del proyecto (2026-12-04): «quita el de meet no va para esta vercion», «el meet tambien se quita del proyecto revisa» y «quitalo en la nueva iso ya no se incluira a meet». Tlania Meet se retiró del proyecto: el módulo, sus restos de licencia, la dependencia del metapaquete `tlania`, las pruebas que lo recorrían, la configuración de Let's Encrypt que copiaba la suya, el menú que volvía al restaurar un respaldo y `meet.db` en la exportación, la importación y la migración. **En `main`**: [tlania-extras #8](https://github.com/tlaniapbx/tlania-extras/pull/8), [tlania-extras #9](https://github.com/tlaniapbx/tlania-extras/pull/9), [tlania-release #9](https://github.com/tlaniapbx/tlania-release/pull/9), [tlania-distro #37](https://github.com/tlaniapbx/tlania-distro/pull/37), [tlaniaPBX #34](https://github.com/tlaniapbx/tlaniaPBX/pull/34), [tlania-security #18](https://github.com/tlaniapbx/tlania-security/pull/18), [tlania-system #19](https://github.com/tlaniapbx/tlania-system/pull/19), [tlania-framework #28](https://github.com/tlaniapbx/tlania-framework/pull/28), [tlania-distro #40](https://github.com/tlaniapbx/tlania-distro/pull/40). **En revisión** (comprobado el 2026-12-04): [tlaniaPBX #36](https://github.com/tlaniapbx/tlaniaPBX/pull/36), [tlania-system #21](https://github.com/tlaniapbx/tlania-system/pull/21), [tlania-extras #10](https://github.com/tlaniapbx/tlania-extras/pull/10) y [tlania-distro #41](https://github.com/tlaniapbx/tlania-distro/pull/41) (la ISO nueva deja fuera `tlania-extras`; el repositorio APT lo conserva como paquete de transición).
 
 #### EXT-002 · baja · No reproducible
 
@@ -446,7 +446,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Quitar el `%s` de la traducción.
 - **Estado:** Reparada en `tlaniaPBX`, rama `fix/ui-pbx-a-l`, commit `a2e2e28e`, con la prueba `tests/customappsreg_es_catalog_test.php`. **En `main`** (fusionada sin solicitud de cambios; comprobado el 2026-12-04).
 
-#### PBA-007 · media · Reparada en rama
+#### PBA-007 · media · En `main`
 
 - **Página:** Config Hardware DAHDi (`display=dahdi`), `/etc/dahdi/system.conf`
 - **Repositorio:** tlaniaPBX
@@ -456,7 +456,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Central de laboratorio alpha.4 con TDM410P (2026-12-03). Se cambió a mano a `mx` y se aplicó con `dahdi_cfg`; la tarjeta siguió en `OK`.
 - **Causa:** El valor por omisión es `us` en `dahdiconfig/includes/dahdi_cards.class.php:39-41` y `dahdiconfig/install.php:36` y `:292`; la prueba `framework/tests/dahdiconfig_default_language_test.php:88` lo fija a propósito. La opción `mx` ya existe en la pantalla (`views/dahdi_system_settings.php:47`).
 - **Reparación:** Decidir el valor por omisión: `mx` fijo, o tomarlo del país elegido en la instalación o el primer arranque. En sistemas existentes hay que actualizar la fila `tone_region` de `dahdi_advanced`. Mientras tanto, la guía explica cómo cambiarlo.
-- **Estado:** Reparada en la rama `fix/pbx-tonezone-mx` de `tlaniaPBX` (commit `9d37e904`), con la prueba nueva `tests/tonezone_mx_default_test.php`. Decisión del responsable del proyecto (2026-12-04): «ponlos para mx y has la anotacion de como cambiarlos a us o a otras». En una instalación nueva `TONEZONE` nace con `mx`; en una actualización se conserva el valor guardado, y la descripción del ajuste explica cómo volver a `us` u otro país desde Configuración avanzada. **En revisión**: [tlaniaPBX #33](https://github.com/tlaniapbx/tlaniaPBX/pull/33), abierta y sin fusionar (comprobado el 2026-12-04).
+- **Estado:** Reparada en la rama `fix/pbx-tonezone-mx` de `tlaniaPBX` (commit `9d37e904`), con la prueba nueva `tests/tonezone_mx_default_test.php`. Decisión del responsable del proyecto (2026-12-04): «ponlos para mx y has la anotacion de como cambiarlos a us o a otras». En una instalación nueva `TONEZONE` nace con `mx`; en una actualización se conserva el valor guardado, y la descripción del ajuste explica cómo volver a `us` u otro país desde Configuración avanzada. **En `main`**: [tlaniaPBX #33](https://github.com/tlaniapbx/tlaniaPBX/pull/33) (comprobado el 2026-12-04).
 
 #### PBA-008 · baja · En `main`
 

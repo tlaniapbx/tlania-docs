@@ -100,6 +100,7 @@ las máquinas virtuales, no dentro de un contenedor ([AppArmor](10-apparmor.md))
 | Componente | Motivo |
 |---|---|
 | `callcenter`, `ai_assistant`, `addons`, `ledcontrol` | Fuera de alcance de esta versión |
+| Tlania Meet (paquete `tlania-extras`) | Retirado del proyecto: abría las salas de videoconferencia en servidores de terceros. La ISO no lleva `tlania-extras` y el metapaquete `tlania` no depende de él; el repositorio APT lo conserva como paquete de transición, que retira Meet al actualizar una central que lo tenía ([Extras](ui/03-extras.md)) |
 | Servicios en línea del proyecto original (registro, repositorio de módulos en línea, noticias) | Eliminados: Tlania no contacta servidores externos por su cuenta. Los módulos de la PBX se instalan y actualizan con `apt` |
 | Perfiles de AppArmor propios | Ninguno en esta alfa; AppArmor queda como lo distribuye Debian |
 

@@ -7,8 +7,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 El menú **Extras** guardaba las aplicaciones adicionales de Tlania.
 
 > **Importante.** Meet no se incluye en esta versión. La videoconferencia **Tlania Meet** se quitó y
-> el menú **Extras** ya no aparece. Si actualizó desde una versión anterior, la actualización quita
-> el menú. Para reuniones por teléfono use las [Conferencias](../10-funciones/04-conferencias.md).
+> el menú **Extras** ya no aparece. La ISO no lleva su paquete (`tlania-extras`). Si actualizó desde
+> una versión anterior, la actualización quita el menú. Para reuniones por teléfono use las [Conferencias](../10-funciones/04-conferencias.md).
 
 ## En esta parte
 

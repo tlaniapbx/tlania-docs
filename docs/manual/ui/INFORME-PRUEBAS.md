@@ -36,10 +36,10 @@ Hay **83** fallas registradas ([registro](FALLAS.md)):
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 7 | 7 | 0 | 0 | 0 | 0 |
-| Media | 23 | 22 | 1 | 0 | 0 | 0 |
+| Media | 23 | 23 | 0 | 0 | 0 | 0 |
 | Baja | 53 | 50 | 0 | 0 | 1 | 2 |
 
-Hay **80** fallas resueltas o reparadas. Las ramas de reparación son **51**, de 12 repositorios, con 93 commits: 50 ya fusionadas a `main` y 1 por fusionar ([ramas de reparación](REPARACIONES.md)).
+Hay **80** fallas resueltas o reparadas. Las ramas de reparación son **51**, de 12 repositorios, con 93 commits: las 51 ya fusionadas a `main` ([ramas de reparación](REPARACIONES.md)).
 
 ## Lo que no se pudo probar
 
@@ -52,7 +52,7 @@ Hay **80** fallas resueltas o reparadas. Las ramas de reparación son **51**, de
 
 ## Qué debe decidir el responsable
 
-1. **Revisar y fusionar la rama de reparación pendiente** a `main` de su repositorio (marcada **En revisión** en [REPARACIONES.md](REPARACIONES.md)), con su integración continua.
+1. **Las ramas de reparación ya están fusionadas** en `main` de su repositorio (véase [REPARACIONES.md](REPARACIONES.md)); las solicitudes de cambios que siguen abiertas están marcadas **En revisión** allí.
 2. **Generar los paquetes y reconstruir la ISO**: hasta entonces la ISO no lleva lo que las ramas fusionadas reparan.
 3. **Las decisiones de gravedad alta ya se tomaron** (véase *Decisiones del responsable del proyecto* en [REPARACIONES.md](REPARACIONES.md)): Tlania Meet se retiró (EXT-001) y la pantalla de DAHDI sigue ofreciendo escribir su configuración (PBA-004). Las fallas abiertas están ordenadas por repositorio en la sección *Para la próxima ISO* del [registro](FALLAS.md).
 4. **La central de laboratorio** tiene copiados a mano los archivos corregidos para comprobar las reparaciones; no hay que tratarla como referencia de la ISO.
@@ -71,6 +71,6 @@ Las imágenes se vuelven a sacar con `tools/manual-shots/shots.py` (véase su `R
 ## Tamaño del manual y del PDF
 
 - **Texto:** unos 350 KB de Markdown en `docs/manual/` (con las páginas ilustradas) y unos 33 MB de imágenes en `docs/manual/img/ui/`.
-- **PDF** (`docs/manual/Tlania-manual.pdf`, construido con `tools/manual-pdf/build.sh --check`): 299 páginas, 29 capítulos, 405 marcadores, fuentes incrustadas y ninguna dirección privada en el texto. Pesa **unos 36 MB** (35,7), casi todo por las 162 figuras: recomprimir los PNG sin pérdida no ahorra nada, porque ya están al máximo.
+- **PDF** (`docs/manual/Tlania-manual.pdf`, construido con `tools/manual-pdf/build.sh --check`): 300 páginas, 29 capítulos, 405 marcadores, fuentes incrustadas y ninguna dirección privada en el texto. Pesa **unos 36 MB** (35,7), casi todo por las 162 figuras: recomprimir los PNG sin pérdida no ahorra nada, porque ya están al máximo.
 - **Para publicarlo:** al ser reproducible, conviene adjuntarlo a la release en lugar de guardar en git un archivo de 36 MB cada vez que cambie el manual.
 <!-- pdf:end -->

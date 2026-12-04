@@ -135,7 +135,9 @@ def build(old_pdf_block):
     w("Hay **%d** fallas resueltas o reparadas. Las ramas de reparación son **%d**, de %d repositorios, con %d commits: %s "
       "([ramas de reparación](REPARACIONES.md)).\n" % (
           sum(1 for r in counted if r["estado_norm"] in ("main", "reparada", "parcial")), nbranches, nrepos, ncommits,
-          "ninguna fusionada todavía" if not nmerged else "%d ya fusionadas a `main` y %d por fusionar" % (nmerged, nbranches - nmerged)))
+          "ninguna fusionada todavía" if not nmerged else
+          "las %d ya fusionadas a `main`" % nmerged if nmerged == nbranches else
+          "%d ya fusionadas a `main` y %d por fusionar" % (nmerged, nbranches - nmerged)))
     w("## Lo que no se pudo probar\n")
     w("%d de las %d filas de prueba quedaron sin probar, siempre con el motivo escrito en su fila. Los motivos se repiten:\n" % (tot["sin probar"], all_rows))
     w("- **Acciones que cortan la central o la dejan inservible:** apagar o reiniciar el servidor, cambiar la dirección de red, "
@@ -147,9 +149,13 @@ def build(old_pdf_block):
       "extensión asociada al administrador (Llamadas Perdidas y Resumen salieron vacías).\n")
     w("## Qué debe decidir el responsable\n")
     npend = nbranches - nmerged
-    w("1. **Revisar y fusionar %s** a `main` de su repositorio (marcada%s **En revisión** en "
-      "[REPARACIONES.md](REPARACIONES.md)), con su integración continua." % (
-          "la rama de reparación pendiente" if npend == 1 else "las %d ramas de reparación pendientes" % npend, "" if npend == 1 else "s"))
+    if npend:
+        w("1. **Revisar y fusionar %s** a `main` de su repositorio (marcada%s **En revisión** en "
+          "[REPARACIONES.md](REPARACIONES.md)), con su integración continua." % (
+              "la rama de reparación pendiente" if npend == 1 else "las %d ramas de reparación pendientes" % npend, "" if npend == 1 else "s"))
+    else:
+        w("1. **Las ramas de reparación ya están fusionadas** en `main` de su repositorio (véase "
+          "[REPARACIONES.md](REPARACIONES.md)); las solicitudes de cambios que siguen abiertas están marcadas **En revisión** allí.")
     w("2. **Generar los paquetes y reconstruir la ISO**: hasta entonces la ISO no lleva lo que las ramas fusionadas reparan.")
     w("3. **Las decisiones de gravedad alta ya se tomaron** (véase *Decisiones del responsable del proyecto* en "
       "[REPARACIONES.md](REPARACIONES.md)): Tlania Meet se retiró (EXT-001) y la pantalla de DAHDI sigue ofreciendo escribir su "

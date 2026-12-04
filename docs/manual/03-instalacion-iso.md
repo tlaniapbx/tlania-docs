@@ -54,6 +54,9 @@ el metapaquete `tlania` desde el propio disco. No se pregunta por un espejo de r
 instalarlos aplica las actualizaciones de seguridad de Debian que trae el disco (`safe-upgrade`),
 así que el sistema queda al nivel de los paquetes de la ISO aunque no tenga red.
 
+La ISO no lleva Tlania Meet: el paquete `tlania-extras` se dejó fuera del disco porque Meet se
+retiró del proyecto ([Límites conocidos](15-limites-conocidos.md#componentes-fuera-de-tlania-010-alpha)).
+
 Los paquetes de Debian del disco corresponden a una fecha fija del archivo de Debian
 (snapshot.debian.org); la fecha figura en la línea `# debian:` de `packages.tsv`, en la raíz de la
 ISO. Las actualizaciones posteriores llegan con `apt` cuando el equipo tiene red
