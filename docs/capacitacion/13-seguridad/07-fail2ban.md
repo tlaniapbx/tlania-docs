@@ -20,9 +20,12 @@ tiene su «cárcel» (*jail*): asterisk, sshd, postfix, apache y cyrus.
 2. **Cárcel, intentos fallidos, tiempo de bloqueo, lista blanca y estado.** Una fila por cárcel.
 3. **Ver.** Muestra el detalle de la cárcel.
 
-> **Importante.** La lista blanca de fábrica solo contiene las direcciones del propio servidor. La
-> dirección desde la que usted administra no está protegida (SEG-005): si falla varias veces, puede
-> quedar bloqueado. Agréguela a la lista blanca de la cárcel.
+> **Importante.** La lista blanca de fábrica contiene las direcciones del propio servidor y las
+> **redes locales privadas** a las que está conectado (por ejemplo `192.168.x.0/24`): un equipo de
+> la oficina que se equivoca de contraseña no queda bloqueado. Las redes se agregan al instalar o
+> actualizar Tlania, solo en las cárceles cuya lista blanca no se ha cambiado; si usted ya la
+> cambió, se respeta. Si administra la central desde fuera de la red local, agregue esa dirección a
+> la lista blanca de la cárcel.
 
 > **Nota.** Falla SEG-000: abrir la Configuración PBX varias veces seguidas podía bloquear al
 > administrador 12 horas. Existe reparación, pero aún no viene en la instalación.

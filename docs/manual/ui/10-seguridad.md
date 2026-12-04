@@ -267,7 +267,7 @@ Fail2Ban bloquea durante un tiempo las direcciones que fallan demasiadas veces a
 
 El botón (1) apaga o enciende Fail2Ban. La tabla (2) muestra cada cárcel: asterisk, sshd, postfix, apache y cyrus. Con (3) abres el detalle de una cárcel.
 
-> **Nota.** La lista blanca de fábrica solo contiene `127.0.0.1` y `::1`: la dirección desde la que administras no está protegida (ver SEG-005).
+> **Nota.** La lista blanca de fábrica contiene `127.0.0.1`, `::1` y las redes locales privadas a las que está conectado el servidor (por ejemplo `192.168.x.0/24`); se agregan al instalar o actualizar, solo en las cárceles cuya lista blanca no se ha cambiado (SEG-005). La captura puede mostrar todavía la lista anterior.
 
 ## Detalle de una cárcel de Fail2Ban
 

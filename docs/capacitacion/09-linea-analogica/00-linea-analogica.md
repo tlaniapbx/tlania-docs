@@ -26,6 +26,10 @@ capítulo le sirve para saber qué ve en ellas y, sobre todo, qué **no** debe t
 > compañía) aparece con una **alarma roja**. Es normal y no es una falla: solo indica que no hay
 > línea en ese puerto.
 
+Si las líneas no llegan a una tarjeta dentro del servidor sino a una **pasarela** en la red (por
+ejemplo una Grandstream GXW4104), vea
+[Troncal SIP hacia una pasarela en la red](../08-llamadas-salientes/13-troncal-sip-pasarela-en-la-red.md).
+
 ## En esta parte
 
 1. [Tarjetas analógicas (DAHDI)](01-tarjetas-analogicas-dahdi.md)

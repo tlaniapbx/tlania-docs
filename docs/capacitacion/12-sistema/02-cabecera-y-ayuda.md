@@ -49,8 +49,9 @@ menú del usuario.
 1. **Índice de la ayuda.** Árbol con las categorías del menú.
 2. **Texto de ayuda.** Explica la pantalla desde la que se abrió el botón *Ayuda*.
 
-> **Importante.** En esta versión el índice de la ayuda está en inglés y algunas imágenes son de
-> versiones anteriores del producto (falla SIS-009). Para lo que ve en pantalla, confíe en esta guía.
+La ayuda de todos los módulos está en español y sus imágenes son capturas de Tlania. Úsela cuando
+tenga duda de un campo: explica la pantalla desde la que pulsó **Ayuda**. Si la captura de esta
+página muestra textos en inglés, es de una versión anterior.
 
 ## Cómo comprobar que funciona
 

@@ -222,7 +222,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 
 ### [Extras](17-extras/00-extras.md)
 
-- [Tlania Meet](17-extras/01-tlania-meet.md)
+- Meet no se incluye en esta versión.
 
 ### [Uso diario](18-uso-diario/00-uso-diario.md)
 

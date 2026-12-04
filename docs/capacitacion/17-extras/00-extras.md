@@ -4,17 +4,16 @@ SPDX-License-Identifier: GPL-3.0-or-later
 -->
 # Extras
 
-El menú **Extras** guarda las aplicaciones adicionales de Tlania. En esta versión tiene una:
-**Tlania Meet**, para hacer videoconferencias desde el navegador.
+El menú **Extras** guardaba las aplicaciones adicionales de Tlania.
+
+> **Importante.** Meet no se incluye en esta versión. La videoconferencia **Tlania Meet** se quitó y
+> el menú **Extras** ya no aparece. Si actualizó desde una versión anterior, la actualización quita
+> el menú. Para reuniones por teléfono use las [Conferencias](../10-funciones/04-conferencias.md).
 
 ## En esta parte
 
-1. [Tlania Meet](01-tlania-meet.md)
-
-## Resumen
-
-- **Tlania Meet**: crear una sala de videoconferencia, invitar por correo y unirse a una existente.
+Esta parte no tiene páginas en esta versión.
 
 ---
 
-[← Anterior](../16-reportes/08-configuracion-de-facturacion.md) · [Inicio](../README.md) · [Extras](00-extras.md) · [Siguiente →](01-tlania-meet.md)
+[← Anterior](../16-reportes/08-configuracion-de-facturacion.md) · [Inicio](../README.md) · [Extras](00-extras.md) · [Siguiente →](../18-uso-diario/00-uso-diario.md)

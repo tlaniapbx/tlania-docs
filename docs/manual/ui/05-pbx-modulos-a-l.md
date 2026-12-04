@@ -573,5 +573,7 @@ Opciones globales de la PBX con buscador. Cada opción lleva una explicación y 
 3. **Una opción.** Cada fila es una opción: nombre, ayuda (?) y control (Verdadero/Falso o campo de texto). Un cambio exige pulsar el icono que aparece a la derecha del valor.
 4. **Opciones de sólo lectura.** Las opciones de sólo lectura son las más delicadas; solo se pueden modificar activando «Anular configuraciones de sólo lectura».
 
+**Tonos del país.** Tlania genera de fábrica los tonos de progreso de llamada de México (ajuste `TONEZONE` = `mx`, que escribe `indications.conf`). Para cambiarlos: busque **Tonos de indicación de país**, elija el país (por ejemplo, Estados Unidos, `us`), pulse el ícono de guardar a la derecha del valor y después **Aplicar Cambios**. Una instalación actualizada desde una versión anterior conserva el valor que ya tenía.
+
 **Cómo se usa.** Para crear un elemento, pulse **Añadir**, llene el formulario y pulse **Enviar**; el elemento aparece en el panel lateral. Para cambiarlo, ábralo desde el panel, modifique los campos y pulse **Enviar**. Para quitarlo, ábralo y pulse **Eliminar**. Los cambios se guardan en la base de datos, pero no se aplican a Asterisk hasta pulsar **Aplicar cambios** en la barra superior del marco.
 

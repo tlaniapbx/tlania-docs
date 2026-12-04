@@ -25,6 +25,11 @@ Hay dos tipos de troncal que verá casi siempre:
 - **Troncal PJSIP (proveedor por Internet).** Un **proveedor SIP** es una empresa que vende líneas
   telefónicas que funcionan por Internet. La central se conecta a ese proveedor con un usuario y
   una contraseña que el proveedor le entrega.
+- **Troncal SIP hacia una pasarela.** Las líneas analógicas se conectan a un aparato en la red (una
+  **pasarela**, por ejemplo una Grandstream GXW4104) que se registra en la central. Vea
+  [Troncal SIP hacia una pasarela en la red](13-troncal-sip-pasarela-en-la-red.md), que también
+  explica cómo ajustar los tonos de la pasarela para que la llamada se cuelgue cuando cuelga la
+  otra persona.
 
 > **¿Qué es el CallerID saliente?** Es el número que ve la persona a la que usted llama en la
 > pantalla de su teléfono. Normalmente es el número principal de la empresa.

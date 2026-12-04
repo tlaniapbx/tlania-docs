@@ -57,7 +57,7 @@ notificaciones y el menú del usuario.
 1. **Índice de la ayuda.** Árbol con las categorías del menú.
 2. **Texto de ayuda.** Explica la pantalla desde la que se abrió el botón *Ayuda*.
 
-La ayuda se abre en una ventana aparte. En esta versión su índice está en inglés y las imágenes son de versiones anteriores del producto (falla SIS-009).
+La ayuda se abre en una ventana aparte. La ayuda de todos los módulos está en español y sus imágenes son capturas de Tlania (corrige la falla SIS-009). La captura de esta página puede ser anterior a ese cambio.
 
 ## Dashboard
 

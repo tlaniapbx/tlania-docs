@@ -58,7 +58,8 @@ salida de la consola.
 | 39 | Interruptor día/noche «Cierre manual» con `*280` | T6 | funciona | 2026-12-04 | `*280` desde la 105 cambió DAY → NIGHT y de regreso; registro de Asterisk: en DAY la llamada a `app-daynight` pasó por `timeconditions`, en NIGHT fue directo a `app-announcement-1`. Falla PBA-014 («encencido»), corregida en rama; `img/pasos/diaynoche-*` |
 | 40 | Grupo de voceo «Bodega» (450) | T6 | funciona | 2026-12-04 | La 105 marcó 450; Asterisk unió la 103 a la sala de voceo (`ConfBridge`) y la 103 contestó sola y recibió el tono de la 105 durante los 14 s de la llamada; `img/pasos/voceo-*` |
 | 41 | Llamada saliente por troncal SIP hacia la pasarela (solo al número de prueba) | T10 | funciona | 2026-12-04 | Segundo laboratorio (VM 110, sin tarjeta): troncal PJSIP `trunk2` (Registro «Recibir», Autenticación «Entrante») y ruta `Por_pasarela`; la Grandstream GXW4104 se registró por su cuenta 2. Asterisk marcó por `PJSIP/trunk2`, el número de prueba sonó a los 3 s y contestó a los 9 s; el usuario confirmó que su teléfono sonó. `08-llamadas-salientes/13-…`, `img/pasos/gxw-*`, `troncal-sip-*`, `ruta-sip-*` |
-| 42 | Colgar desde el número externo en una llamada por la pasarela | T10 | falla | 2026-12-04 | El usuario colgó en el destino y la llamada siguió abierta en Tlania (`PJSIP/trunk2` activo hasta colgarlo a mano). La pasarela tiene los tonos de Norteamérica (ocupado 480+620 Hz); el de México es de 425 Hz, así que no reconoce el colgado. Es configuración de la pasarela, no de Tlania |
+| 42 | Colgar desde el número externo en una llamada por la pasarela | T10 | falla | 2026-12-04 | El usuario colgó en el destino y la llamada siguió abierta en Tlania (`PJSIP/trunk2` activo hasta colgarlo a mano). La pasarela tiene los tonos de Norteamérica (ocupado 480+620 Hz); el de México es de 425 Hz, así que no reconoce el colgado. Es configuración de la pasarela, no de Tlania. Corregido en la prueba 43 |
+| 43 | Colgar desde el número externo, con los tonos y la desconexión de la pasarela ajustados | T10 | funciona | 2026-12-04 | Causa de la prueba 42: en el firmware 1.4.1.5 la cadencia `c=` va en unidades de 10 ms (`c=500/500` = 5 s). Con P3002 `c=50/50`, P3003 `c=25/25`, P3001 `c=200/400` y la desconexión por tono y por corriente, `core show channels` mostró que el canal se cerró unos 11 s después de contestar, cuando el destino colgó. Prueba de eco: audio claro en ambos sentidos, sin cortes. `08-llamadas-salientes/13-…` parte C |
 
 ## 2. Páginas del menú
 
@@ -127,7 +128,7 @@ sin errores; la prueba de sus opciones está en la sección 1 o en la página de
 | Reportes | Reporte de Facturación (`billing_report`) | abre |
 | Reportes | Distribución de Destinos (`dest_distribution`) | abre |
 | Reportes | Configuración de Facturación (`billing_setup`) | abre |
-| Extras | Tlania Meet (`meet`) | abre |
+| Extras | Tlania Meet (`meet`) | abre (Meet no se incluye en esta versión: el menú se quitó después de esta prueba) |
 | Mi extensión | Ajustes (`myex_config`) | abre |
 | Seguridad | Cortafuegos (`sec_firewall`) | abre |
 | Seguridad | Auditoría (`sec_accessaudit`) | abre |

@@ -67,7 +67,7 @@ fallas.
 |---|---|
 | [Menú Sistema](ui/01-sistema.md) | La cabecera común, Dashboard, applets, apagar, detector de hardware, respaldos, almacenamiento, red (parámetros, DHCP y ping), usuarios, grupos, permisos, idioma, fecha y hora, temas y moneda |
 | [Mi extensión](ui/02-mi-extension.md) | Ajustes personales de la extensión de quien entró |
-| [Extras](ui/03-extras.md) | Tlania Meet |
+| [Extras](ui/03-extras.md) | Meet no se incluye en esta versión |
 | [Menú PBX](ui/04-pbx-menu.md) | Configuración PBX, panel del operador, correo de voz, grabaciones, conferencia, configurador de endpoint, lotes y QR, y las herramientas (CLI de Asterisk, editor de archivos, Festival) |
 | [Módulos de la PBX, de la A a la L](ui/05-pbx-modulos-a-l.md) | Extensiones, IVR, rutas entrantes, conferencias, DAHDI y los demás módulos de la a a la l |
 | [Módulos de la PBX, de la M a la Z](ui/06-pbx-modulos-m-z.md) | Colas, troncales, rutas salientes, buzones de voz y los demás módulos de la m a la z |

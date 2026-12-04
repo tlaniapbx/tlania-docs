@@ -196,6 +196,8 @@ La página lleva además su propia tabla «Fuentes».
 | Bloque `ini`: contexto `[tlania-test-echo]` | E3: agregado a `extensions_custom.conf`, `dialplan show` = 1 extensión, 6 prioridades; una llamada `Local/` dejó una grabación `test-echo-*.wav` | ejecutado (2026-11-23) |
 | `asterisk -rx "dialplan reload"` | E3: `Dialplan reloaded.`; `fax_td17.sh:71` | trazado |
 | `asterisk -rx "channel originate PJSIP/trunk2/sip:<número>@<IP-de-la-pasarela>:5062 extension s@tlania-test-echo"` | E3 con `Local/s@tlania-test-echo` (contexto renombrado, `rename/map.tsv`) | pendiente: troncal real |
+| Sección 6: tonos y desconexión de la GXW4104 (firmware 1.4.1.5), cadencia `c=` en unidades de 10 ms | laboratorio, cuenta 2 de la pasarela, página `config_o8.htm`: P3001 `c=200/400`, P3002 `c=50/50`, P3003 `c=25/25`, P3605/P3603/P3604/P3606/P3629/P3402/P3202 y reinicio; prueba de eco con audio claro en ambos sentidos | ejecutado (2026-12-04) |
+| `asterisk -rx "core show channels"` | laboratorio: llamada por `PJSIP/trunk2` a un teléfono externo; al colgar el destino, el canal desapareció unos 11 s después de contestar | ejecutado (2026-12-04) |
 
 ## 13-webrtc.md
 

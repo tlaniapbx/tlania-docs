@@ -40,6 +40,11 @@ aparece con **Red Alarm** (alarma roja) y la central lo salta.
 Conecte un teléfono normal directo a la línea: si tampoco tiene tono, el problema es de la compañía
 telefónica, no de la central.
 
+Si las líneas están en una pasarela en la red, revise que la pasarela esté registrada, como se
+explica en [Troncal SIP hacia una pasarela en la red](../08-llamadas-salientes/13-troncal-sip-pasarela-en-la-red.md#cómo-comprobar-que-funciona).
+Si la llamada sale pero no se cuelga cuando la otra persona cuelga, ajuste los tonos de la pasarela
+(parte C de esa página).
+
 ## Paso 4. ¿Hizo cambios hace poco?
 
 Si cambió una ruta o una troncal, confirme que pulsó **Aplicar Cambios**: sin ese botón los cambios

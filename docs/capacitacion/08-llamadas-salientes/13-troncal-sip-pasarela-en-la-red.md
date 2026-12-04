@@ -157,6 +157,58 @@ Pulse **Aplicar Cambios**. La ruta aparece en la lista de rutas salientes.
 
 1. **Por_pasarela.** La ruta nueva.
 
+## Parte C: que la pasarela note cuando la otra persona cuelga
+
+En una línea analógica, la compañía telefónica no «avisa» que la otra persona colgó: solo manda un
+**tono de ocupado** por la línea. La pasarela tiene que reconocer ese tono para colgar el canal y
+avisarle a la central. Si no lo reconoce, la llamada sigue abierta en Tlania aunque nadie esté
+hablando.
+
+> **Importante.** Estos ajustes están en la página de las líneas FXO y valen para los **cuatro
+> puertos**, también los que usa otra central. Cámbielos de acuerdo con quien administra esa otra
+> central. No toque las cuentas ni los canales que no son de Tlania.
+
+### Paso 1. Los tonos de la línea
+
+En la pasarela entre a la página de las líneas FXO y busque **Call Progress Tones** (tonos de
+progreso de llamada). Cada tono se escribe como un texto con sus **frecuencias** (`f1`, `f2`, en
+hercios, con su volumen después de `@`) y su **cadencia** (`c=encendido/apagado`).
+
+La línea de Telmex en México manda el tono de ocupado con dos frecuencias, **480 y 620 Hz**, las
+mismas que trae la pasarela. Lo que hay que corregir es la cadencia:
+
+> **Importante.** En esta pasarela (firmware 1.4.1.5), la cadencia `c=` se cuenta en **unidades de
+> 10 milisegundos**, no en milisegundos. `c=500/500` no es medio segundo: son 5 segundos sonando y
+> 5 en silencio, y la pasarela nunca reconoce el tono.
+
+Valores que funcionaron en el laboratorio (conserve las frecuencias y los volúmenes que ya tiene;
+solo cambie la parte `c=`):
+
+| Campo (código) | Cadencia | Qué significa |
+|---|---|---|
+| P3001 | `c=200/400` | 2 s sonando, 4 s en silencio |
+| P3002, tono de ocupado (*Busy*) | `c=50/50` | medio segundo sonando, medio en silencio |
+| P3003, tono de reorden (*Reorder*) | `c=25/25` | un cuarto de segundo sonando, otro en silencio |
+
+Si escribe un tono con una sola frecuencia, la pasarela conserva la segunda que tenía. Para
+quitarla escriba `f2=0@` seguido del volumen.
+
+### Paso 2. La desconexión
+
+En la misma página deje así las opciones de desconexión:
+
+| Opción | Valor |
+|---|---|
+| **Enable Tone Disconnect** (colgar al oír el tono de ocupado) | **Yes** |
+| **Current Disconnect** (colgar cuando la compañía corta la corriente de la línea) | **Yes**, con **100** ms |
+| **Polarity Reversal** (inversión de polaridad) | **No** |
+| **Call Supervision** | **No** |
+| **Silence Suppression** (no enviar audio cuando hay silencio) | **Yes** |
+| **Silence Timeout** (colgar tras un silencio largo) | **60** segundos |
+
+Pulse **Save** y reinicie la pasarela (**Reboot**), como en el paso 4 de la parte A: sin reinicio
+no se aplican.
+
 ## Cómo comprobar que funciona
 
 **En la pasarela.** Entre a **Status › Account Status**.
@@ -174,6 +226,12 @@ PJSip** la troncal cuenta como **Disponible**.
 `##########`. Debe sonar. En **Reportes › Reporte CDR** aparece la llamada con canal
 `PJSIP/trunk2-…`.
 
+**Que cuelgue sola.** Llame a un teléfono de fuera, conteste, hable unos segundos y cuelgue **del
+lado de fuera**. En unos segundos la llamada debe terminar también en Tlania, sin que nadie cuelgue
+en la oficina. En el laboratorio (2026-12-04) la otra persona colgó y el canal se cerró solo, unos 11
+segundos después de haber contestado. Con la [prueba de eco](../10-funciones/01-codigos-de-funcion.md) (`*43`) el audio se oyó claro en
+los dos sentidos, sin cortes.
+
 ## Si algo falla
 
 | Lo que pasa | Qué revisar |
@@ -183,8 +241,21 @@ PJSip** la troncal cuenta como **Disponible**.
 | La llamada sale, pero solo se oye de un lado | La pasarela intenta «saltar» un router que no existe. En **Account 2** ponga **NAT Traversal** en **No** y quite cualquier servidor **STUN**. |
 | La pasarela no se registra aunque la contraseña es correcta | El **Nombre de la línea troncal** de la Configuración PJSIP no es igual al **SIP User ID** de la pasarela (`trunk2`). |
 | Las llamadas salen por la línea del otro sistema | El canal 2 tiene otra cuenta en **SIP Account**: debe ser **Account 2**. |
-| La otra persona cuelga, pero la llamada sigue abierta | La pasarela no reconoce el tono de ocupado de la compañía. En **FXO Lines** los tonos vienen de Norteamérica (ocupado de 480 y 620 Hz); en México el tono de ocupado es de 425 Hz. Ese ajuste vale para los cuatro puertos: cámbielo de acuerdo con quien administra la otra central. |
+| La otra persona cuelga, pero la llamada sigue abierta | La pasarela no reconoce el tono de ocupado de la compañía. Revise la [parte C](#parte-c-que-la-pasarela-note-cuando-la-otra-persona-cuelga): la cadencia `c=` va en unidades de 10 ms (`c=50/50`, no `c=500/500`) y **Enable Tone Disconnect** en **Yes**. Después reinicie la pasarela. |
 | Olvidó aplicar | Sin **Aplicar Cambios** la troncal y la ruta no llegan a la central. |
+
+## Para el técnico
+
+- Los tonos están en la página `config_o8.htm` de la pasarela. Códigos de la desconexión:
+  **Enable Tone Disconnect** `P3605`, **Current Disconnect** `P3603` y su tiempo `P3604`,
+  **Polarity Reversal** `P3606`, **Call Supervision** `P3629`, **Silence Suppression** `P3402`,
+  **Silence Timeout** `P3202`.
+- Ejemplo del tono de ocupado: `f1=480@<volumen>,f2=620@<volumen>,c=50/50;`, con los volúmenes que
+  ya tenía la pasarela.
+- Para ver si el canal sigue abierto después de colgar:
+  `asterisk -rx "core show channels"`. Al colgar del lado de fuera, `PJSIP/trunk2-…` debe
+  desaparecer en segundos.
+- Más detalle en el manual: [Troncales](../../manual/12-troncales.md#6-colgado-de-la-línea-analógica).
 
 ---
 

@@ -29,6 +29,20 @@ Hay ajustes de «solo lectura» que no se ven ni se pueden cambiar salvo que el 
 **Mostrar configuraciones de sólo lectura** y **Anular configuraciones de sólo lectura**. Normalmente
 se dejan en **Falso**.
 
+## Paso a paso: cambiar los tonos del país
+
+Los **tonos de progreso de llamada** son los que oye quien llama: el tono para marcar, el timbre y
+el de ocupado. Tlania genera los de **México** (`mx`) de fábrica. Si la central está en otro país,
+cámbielos así:
+
+1. En el cuadro **Buscar** escriba `Tonos`.
+2. En **Tonos de indicación de país**, elija el país; por ejemplo, Estados Unidos (`us`).
+3. Pulse el ícono de guardar que aparece a la derecha del valor.
+4. Pulse **Aplicar Cambios** en la barra superior.
+
+> **Importante.** Si actualizó desde una versión anterior de Tlania, la central conserva el país
+> que ya tenía (puede ser `us`). Revise este ajuste después de actualizar.
+
 ---
 
 [← Anterior](00-ajustes-avanzados.md) · [Inicio](../README.md) · [El PBX: ajustes avanzados](00-ajustes-avanzados.md) · [Siguiente →](02-configuracion-pjsip.md)
