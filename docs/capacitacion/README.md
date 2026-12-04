@@ -43,14 +43,14 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 
 ## Contenido
 
-### 0. [Antes de empezar](00-antes-de-empezar/00-antes-de-empezar.md)
+### [Antes de empezar](00-antes-de-empezar/00-antes-de-empezar.md)
 
 - [Qué necesita](00-antes-de-empezar/01-que-necesita.md)
 - [La oficina de ejemplo](00-antes-de-empezar/02-oficina-de-ejemplo.md)
 - [Hoja de planificación](00-antes-de-empezar/03-hoja-de-planificacion.md)
 - [Glosario](00-antes-de-empezar/04-glosario.md)
 
-### 1. [Instalación](01-instalacion/00-instalacion.md)
+### [Instalación](01-instalacion/00-instalacion.md)
 
 - [Antes de empezar la instalación](01-instalacion/01-antes-de-empezar.md)
 - [Idioma, ubicación y teclado](01-instalacion/02-idioma-ubicacion-teclado.md)
@@ -60,28 +60,28 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Copia de los programas y fin](01-instalacion/06-copia-y-fin.md)
 - [Si algo falla en la instalación](01-instalacion/07-si-algo-falla.md)
 
-### 2. [Primer arranque](02-primer-arranque/00-primer-arranque.md)
+### [Primer arranque](02-primer-arranque/00-primer-arranque.md)
 
 - [Instalación de la central](02-primer-arranque/01-instalacion-de-la-central.md)
 - [Contraseñas](02-primer-arranque/02-contrasenas.md)
 - [Idioma de la central](02-primer-arranque/03-idioma.md)
 - [Si algo falla en el primer arranque](02-primer-arranque/04-si-algo-falla.md)
 
-### 3. [Primer acceso a la interfaz web](03-interfaz-web/00-interfaz-web.md)
+### [Primer acceso a la interfaz web](03-interfaz-web/00-interfaz-web.md)
 
 - [Entrar a Tlania](03-interfaz-web/01-entrar-a-tlania.md)
 - [El escritorio](03-interfaz-web/02-el-escritorio.md)
 - [El menú PBX](03-interfaz-web/03-el-menu-pbx.md)
 - [Salir](03-interfaz-web/04-salir.md)
 
-### 4. [La PBX: primeros pasos](04-pbx-primeros-pasos/00-pbx-primeros-pasos.md)
+### [La PBX: primeros pasos](04-pbx-primeros-pasos/00-pbx-primeros-pasos.md)
 
 - [La regla de oro: Enviar y después Aplicar cambios](04-pbx-primeros-pasos/01-la-regla-de-oro-enviar-y-despues-aplicar-cambios.md)
 - [La pantalla de Configuración PBX](04-pbx-primeros-pasos/02-la-pantalla-de-configuracion-pbx.md)
 - [El estado de la PBX](04-pbx-primeros-pasos/03-el-estado-de-la-pbx.md)
 - [Cómo seguir](04-pbx-primeros-pasos/04-como-seguir.md)
 
-### 5. [El PBX: extensiones y teléfonos](05-extensiones/00-extensiones.md)
+### [El PBX: extensiones y teléfonos](05-extensiones/00-extensiones.md)
 
 - [Nueva extensión PJSIP](05-extensiones/01-nueva-extension-pjsip.md)
 - [Nueva extensión WebRTC](05-extensiones/02-nueva-extension-webrtc.md)
@@ -96,7 +96,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Reinicio de teléfonos](05-extensiones/11-reinicio-de-telefonos.md)
 - [Conectar un softphone (Linphone)](05-extensiones/12-conectar-un-softphone.md)
 
-### 6. [El PBX: llamadas que entran](07-llamadas-entrantes/00-llamadas-entrantes.md)
+### [El PBX: llamadas que entran](07-llamadas-entrantes/00-llamadas-entrantes.md)
 
 - [El camino de una llamada entrante](07-llamadas-entrantes/01-el-camino-de-una-llamada-entrante.md)
 - [Rutas entrantes](07-llamadas-entrantes/02-rutas-entrantes.md)
@@ -118,7 +118,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [CID Superfecta](07-llamadas-entrantes/18-cid-superfecta.md)
 - [Establecer identificador de llamante](07-llamadas-entrantes/19-establecer-identificador-de-llamante.md)
 
-### 7. [El PBX: llamadas que salen](08-llamadas-salientes/00-llamadas-salientes.md)
+### [El PBX: llamadas que salen](08-llamadas-salientes/00-llamadas-salientes.md)
 
 - [Troncal PJSIP (proveedor por Internet)](08-llamadas-salientes/01-troncal-pjsip-proveedor-por-internet.md)
 - [Troncal DAHDI (línea analógica)](08-llamadas-salientes/02-troncal-dahdi-linea-analogica.md)
@@ -134,13 +134,13 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Devolución de llamada](08-llamadas-salientes/12-devolucion-de-llamada.md)
 - [Troncal SIP hacia una pasarela en la red (Grandstream GXW4104)](08-llamadas-salientes/13-troncal-sip-pasarela-en-la-red.md)
 
-### 8. [El PBX: líneas y teléfonos analógicos (tarjeta DAHDI)](09-linea-analogica/00-linea-analogica.md)
+### [El PBX: líneas y teléfonos analógicos (tarjeta DAHDI)](09-linea-analogica/00-linea-analogica.md)
 
 - [Tarjetas analógicas (DAHDI)](09-linea-analogica/01-tarjetas-analogicas-dahdi.md)
 - [DID por canal DAHDI](09-linea-analogica/02-did-por-canal-dahdi.md)
 - [Eco en la línea analógica](09-linea-analogica/03-eco-de-la-linea.md)
 
-### 9. [El PBX: funciones para el día a día](10-funciones/00-funciones.md)
+### [El PBX: funciones para el día a día](10-funciones/00-funciones.md)
 
 - [Códigos de función](10-funciones/01-codigos-de-funcion.md)
 - [Parqueo de llamadas](10-funciones/02-parqueo-de-llamadas.md)
@@ -157,7 +157,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Extensiones personalizadas](10-funciones/13-extensiones-personalizadas.md)
 - [Funciones dinámicas](10-funciones/14-funciones-dinamicas.md)
 
-### 10. [El PBX: ajustes avanzados](11-ajustes-avanzados/00-ajustes-avanzados.md)
+### [El PBX: ajustes avanzados](11-ajustes-avanzados/00-ajustes-avanzados.md)
 
 - [Configuración avanzada](11-ajustes-avanzados/01-configuracion-avanzada.md)
 - [Configuración PJSIP](11-ajustes-avanzados/02-configuracion-pjsip.md)
@@ -174,7 +174,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Inventario](11-ajustes-avanzados/13-inventario.md)
 - [Administración de módulos](11-ajustes-avanzados/14-administracion-de-modulos.md)
 
-### 11. [Sistema](12-sistema/00-sistema.md)
+### [Sistema](12-sistema/00-sistema.md)
 
 - [Tablero (Dashboard) y applets](12-sistema/01-dashboard-y-applets.md)
 - [Cabecera, notificaciones y ayuda](12-sistema/02-cabecera-y-ayuda.md)
@@ -185,7 +185,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Preferencias: idioma, fecha, tema y moneda](12-sistema/07-preferencias.md)
 - [Apagar o reiniciar](12-sistema/08-apagar.md)
 
-### 12. [Seguridad](13-seguridad/00-seguridad.md)
+### [Seguridad](13-seguridad/00-seguridad.md)
 
 - [Auditoría y claves débiles](13-seguridad/01-auditoria-y-claves-debiles.md)
 - [Configuraciones avanzadas y certificado HTTPS](13-seguridad/02-configuraciones-avanzadas-y-certificado.md)
@@ -195,7 +195,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [GeoIP](13-seguridad/06-geoip.md)
 - [Fail2Ban](13-seguridad/07-fail2ban.md)
 
-### 13. [Correo electrónico](14-correo/00-correo.md)
+### [Correo electrónico](14-correo/00-correo.md)
 
 - [Dominio y cuentas](14-correo/01-dominio-y-cuentas.md)
 - [Leer el correo en el Webmail](14-correo/02-webmail.md)
@@ -204,12 +204,12 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Enviar por otro servidor (SMTP remoto)](14-correo/05-smtp-remoto.md)
 - [Listas de correo y estadísticas](14-correo/06-listas-y-estadisticas.md)
 
-### 14. [Agenda](15-agenda/00-agenda.md)
+### [Agenda](15-agenda/00-agenda.md)
 
 - [Calendario](15-agenda/01-calendario.md)
 - [Libreta de direcciones](15-agenda/02-libreta-de-direcciones.md)
 
-### 15. [Reportes](16-reportes/00-reportes.md)
+### [Reportes](16-reportes/00-reportes.md)
 
 - [Uso de canales](16-reportes/01-uso-de-canales.md)
 - [Logs de Asterisk](16-reportes/02-logs-de-asterisk.md)
@@ -220,11 +220,11 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Facturación: distribución de destinos](16-reportes/07-distribucion-de-destinos.md)
 - [Facturación: configuración](16-reportes/08-configuracion-de-facturacion.md)
 
-### 16. [Extras](17-extras/00-extras.md)
+### [Extras](17-extras/00-extras.md)
 
 - [Tlania Meet](17-extras/01-tlania-meet.md)
 
-### 17. [Uso diario](18-uso-diario/00-uso-diario.md)
+### [Uso diario](18-uso-diario/00-uso-diario.md)
 
 - [Panel del operador](18-uso-diario/01-panel-del-operador.md)
 - [Correo de voz](18-uso-diario/02-correo-de-voz.md)
@@ -233,7 +233,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Llamadas perdidas](18-uso-diario/05-llamadas-perdidas.md)
 - [Mi extensión](18-uso-diario/06-mi-extension.md)
 
-### 18. [Recetas: tareas completas](19-recetas/00-recetas.md)
+### [Recetas: tareas completas](19-recetas/00-recetas.md)
 
 - [Oficina pequeña: cinco extensiones, una línea y todo suena en recepción](19-recetas/01-oficina-pequena.md)
 - [Menú de bienvenida: «para ventas marque 1, para soporte marque 2»](19-recetas/02-menu-de-bienvenida.md)
@@ -245,7 +245,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Conectar un teléfono o softphone a una extensión](19-recetas/08-conectar-un-telefono.md)
 - [Respaldar y restaurar la central](19-recetas/09-respaldar-y-restaurar.md)
 
-### 19. [El PBX: diagnóstico y estado](20-si-algo-falla/00-si-algo-falla.md)
+### [El PBX: diagnóstico y estado](20-si-algo-falla/00-si-algo-falla.md)
 
 - [Información de Asterisk](20-si-algo-falla/01-informacion-de-asterisk.md)
 - [Registros de Asterisk](20-si-algo-falla/02-registros-de-asterisk.md)

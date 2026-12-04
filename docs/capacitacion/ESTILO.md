@@ -92,8 +92,10 @@ con la imagen del resultado (pantalla, reporte de llamadas o teléfono).
 ## Imágenes
 
 - Todo archivo de módulo tiene imágenes: dónde está, cada paso que cambia la pantalla, el resultado de
-  la prueba y cada pantalla de opciones. Solo el glosario, la hoja de planificación y los índices
-  pueden no tener capturas.
+  la prueba y cada pantalla de opciones. Solo el glosario, la hoja de planificación, los índices y
+  las páginas de introducción de «Antes de empezar» (cómo usar la guía, qué necesita y la oficina de
+  ejemplo) pueden no tener capturas: son texto de presentación y no muestran ninguna pantalla de la
+  central.
 - Navegador de 1366 × 768 con escala 2; captura completa para ubicarse y recorte ampliado para los
   campos. Los recuadros nunca tapan el texto que explican.
 - Se tapan contraseñas, claves de extensiones y troncales, números de serie, direcciones MAC y
