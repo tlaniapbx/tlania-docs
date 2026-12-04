@@ -14,9 +14,9 @@
       "selector": "tr:has([name=\"routename\"]) > td:nth-child(2)",
       "label": "Nombre de Ruta",
       "box": [
-        608,
+        532,
         466,
-        500,
+        424,
         48
       ]
     },
@@ -25,9 +25,9 @@
       "selector": "tr:has([name=\"outcid\"]) > td:nth-child(2)",
       "label": "Identificador CID de Ruta",
       "box": [
-        608,
+        532,
         514,
-        500,
+        424,
         48
       ]
     },
@@ -36,9 +36,9 @@
       "selector": "tr:has([name=\"routepass\"]) > td:nth-child(2)",
       "label": "Contraseña de la ruta",
       "box": [
-        608,
+        532,
         562,
-        500,
+        424,
         48
       ]
     },
@@ -47,9 +47,9 @@
       "selector": "tr:has([name=\"emergency\"]) > td:nth-child(2)",
       "label": "Tipo de Ruta",
       "box": [
-        608,
+        532,
         610,
-        500,
+        424,
         33
       ]
     },
@@ -58,9 +58,9 @@
       "selector": "tr:has([name=\"mohsilence\"]) > td:nth-child(2)",
       "label": "¿Música en espera?",
       "box": [
-        608,
+        532,
         644,
-        500,
+        424,
         42
       ]
     },

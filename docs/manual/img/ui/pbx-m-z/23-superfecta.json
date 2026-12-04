@@ -14,9 +14,9 @@
       "selector": "tr:has([name=\"scheme_name\"]) > td:nth-child(2)",
       "label": "Scheme Name",
       "box": [
-        508,
+        367,
         466,
-        445,
+        289,
         48
       ]
     },
@@ -25,9 +25,9 @@
       "selector": "tr:has([name=\"Curl_Timeout\"]) > td:nth-child(2)",
       "label": "Lookup Timeout",
       "box": [
-        508,
+        367,
         514,
-        445,
+        289,
         48
       ]
     },
@@ -36,9 +36,9 @@
       "selector": "tr:has([name=\"processor\"]) > td:nth-child(2)",
       "label": "Superfecta Processor",
       "box": [
-        508,
+        367,
         562,
-        445,
+        289,
         42
       ]
     },
@@ -47,9 +47,9 @@
       "selector": "tr:has([name=\"multifecta_timeout\"]) > td:nth-child(2)",
       "label": "Multifecta Timeout",
       "box": [
-        508,
+        367,
         604,
-        445,
+        289,
         48
       ]
     },
@@ -58,9 +58,9 @@
       "selector": "tr:has([name=\"Prefix_URL\"]) > td:nth-child(2)",
       "label": "CID Prefix URL",
       "box": [
-        508,
+        367,
         652,
-        445,
+        289,
         48
       ]
     },
