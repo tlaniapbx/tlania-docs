@@ -10,9 +10,10 @@ direcciones MAC y los números largos de las imágenes están tapados a propósi
 función está en [`pruebas/sistema.md`](pruebas/sistema.md) y los problemas encontrados en
 [`fallas/sistema.md`](fallas/sistema.md).
 
-Las pruebas se hicieron sobre la ISO de la alpha.3 con DAHDI, instalada en una máquina virtual, con el usuario `admin`
-y con un usuario de prueba para lo que cambia ajustes personales. Donde una pantalla se ve mejor que en esa ISO es
-porque la imagen incluye una corrección que entra en la ISO siguiente; la lista de fallas lo indica.
+Las pruebas se hicieron el 2026-12-02 sobre la ISO de la alpha.3 con DAHDI, instalada en una máquina virtual, con el
+usuario `admin` y con un usuario de prueba para lo que cambia ajustes personales. Las imágenes se volvieron a tomar el
+2026-12-03 y el 2026-12-04 en una compilación de prueba de la alpha.4. Donde una pantalla se ve mejor que en la ISO de
+la alpha.3 es porque la imagen incluye una corrección que entra en la ISO siguiente; la lista de fallas lo indica.
 
 ## La cabecera, común a todas las pantallas
 
