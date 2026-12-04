@@ -15,9 +15,9 @@
       "label": "Apagar el servidor",
       "box": [
         115,
-        360,
-        13,
-        24
+        305,
+        18,
+        18
       ]
     },
     {
@@ -26,9 +26,9 @@
       "label": "Reiniciar el servidor",
       "box": [
         115,
-        411,
-        13,
-        24
+        360,
+        18,
+        18
       ]
     },
     {
@@ -36,8 +36,8 @@
       "selector": "[name=submit_accept]",
       "label": "Ejecuta la acción elegida",
       "box": [
-        104,
-        283,
+        98,
+        407,
         106,
         48
       ]

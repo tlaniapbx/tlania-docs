@@ -14,7 +14,7 @@
       "selector": ".neo-module-content input[type=\"text\"]",
       "label": "License Key de MaxMind",
       "box": [
-        349,
+        376,
         356,
         217,
         46
