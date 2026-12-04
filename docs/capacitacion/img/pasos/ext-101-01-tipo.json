@@ -1,35 +1,37 @@
 {
- "id": "ext-101-01-tipo",
- "area": "pasos",
- "title": "Elegir el tipo de dispositivo",
- "image": "pasos/ext-101-01-tipo.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 0,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "#tech_hardware_chosen",
-   "label": "Dispositivo",
-   "box": [
-    612,
-    548,
-    492,
-    42
-   ]
-  },
-  {
-   "number": 2,
-   "selector": "#mainformsubmit",
-   "label": "Enviar",
-   "box": [
-    1016,
-    720,
-    73,
-    38
-   ]
-  }
- ]
+  "id": "ext-101-01-tipo",
+  "area": "pasos",
+  "title": "Elegir el tipo de dispositivo",
+  "image": "pasos/ext-101-01-tipo.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#tech_hardware_chosen",
+      "label": "Dispositivo",
+      "box": [
+        540,
+        552,
+        408,
+        34
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#mainformsubmit",
+      "label": "Enviar",
+      "box": [
+        1020,
+        724,
+        65,
+        30
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=extensions"
 }
