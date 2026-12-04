@@ -26,7 +26,7 @@ actualización.
 | En un sistema instalado | `/usr/share/keyrings/tlania-archive-keyring.pgp` (paquete `tlania-archive-keyring`) |
 
 Compare la huella por un canal distinto del sitio de descarga: aparece también en las
-[notas de la versión](../release/notes-0.1.0-alpha.md#descarga-y-verificación) y en la cabecera de
+[notas de la versión](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/release/notes-0.1.0-alpha.md#descarga-y-verificación) y en la cabecera de
 `/etc/apt/sources.list.d/tlania.sources` de todo sistema instalado.
 
 ## Verificación

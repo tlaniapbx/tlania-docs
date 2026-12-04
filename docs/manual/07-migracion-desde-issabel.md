@@ -52,8 +52,8 @@ lee, nunca se modifica, y volver atrás consiste en seguir usándolo.
 | Usuarios del sistema operativo, políticas de seguridad del sistema, lista de paquetes, configuración de PHP, Apache y MariaDB, sesiones, registros | **No se migran** |
 
 La lista completa, con las rutas de origen y destino de cada elemento, está en el
-[inventario del estado](../migration/state-inventory.md) y en el
-[mapa de rutas](../migration/path-map.tsv).
+[inventario del estado](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/migration/state-inventory.md) y en el
+[mapa de rutas](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/migration/path-map.tsv).
 
 ## Antes de empezar
 
@@ -264,7 +264,7 @@ crecen con el tamaño de los buzones, las grabaciones y los CDR.
 | Issabel 4 e Issabel 5 | Sin ensayo de importación: `chan_sip`, MyISAM, juegos de caracteres antiguos, spool de Cyrus 2.4, iptables y astdb Berkeley sin confirmar | Pruebe primero en un equipo aparte |
 | Firewall de serie (firewalld, iptables) | Solo se informa | Recrear las reglas en el firewall de Tlania |
 
-Detalle y registro del ensayo: [límites conocidos de la migración](../migration/known-limits.md).
+Detalle y registro del ensayo: [límites conocidos de la migración](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/migration/known-limits.md).
 
 ## Solución de problemas
 

@@ -91,9 +91,9 @@ bash tools/manual-pdf/build.sh --check
 
 La primera vez necesita red para instalar sus dependencias de Python en un entorno propio.
 
-Notas de la versión: [`../release/notes-0.1.0-alpha.md`](../release/notes-0.1.0-alpha.md).
-Política de actualizaciones: [`../release/updates.md`](../release/updates.md). Licencias y marcas:
-[`../../LEGAL.md`](../../LEGAL.md).
+Notas de la versión: [`../release/notes-0.1.0-alpha.md`](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/release/notes-0.1.0-alpha.md).
+Política de actualizaciones: [`../release/updates.md`](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/release/updates.md). Licencias y marcas:
+[`../../LEGAL.md`](https://github.com/tlaniapbx/tlania-distro/blob/main/LEGAL.md).
 
 ## Convenciones
 
