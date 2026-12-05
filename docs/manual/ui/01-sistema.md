@@ -17,7 +17,7 @@ la alpha.3 es porque la imagen incluye una corrección que entra en la ISO sigui
 
 ## La cabecera, común a todas las pantallas
 
-La cabecera siempre está arriba. A la izquierda, el logotipo (vuelve al inicio) y las ocho categorías del menú; a la
+La cabecera siempre está arriba. A la izquierda, el logotipo (vuelve al inicio) y las siete categorías del menú; a la
 derecha, el buscador de módulos (`Ctrl+K`), el cambio de tema claro u oscuro, el menú de información, las
 notificaciones y el menú del usuario.
 
@@ -65,7 +65,10 @@ El Dashboard es la primera pantalla después de entrar. La franja superior es la
 
 ![Dashboard del sistema](../img/ui/sistema/01-dashboard.png)
 
-1. **Menú principal.** Las categorías de la interfaz: Sistema, Agenda, Correo Electrónico, PBX, Reportes, Extras, Mi extensión y Seguridad.
+1. **Menú principal.** Las categorías de la interfaz: Sistema, Agenda, Correo Electrónico, PBX, Reportes, Mi extensión y Seguridad.
+   La imagen es anterior al retiro de Tlania Meet y todavía muestra la categoría *Extras*, que ya no aparece (véase [Extras](03-extras.md)).
+
+<!-- CAPTURA PENDIENTE: Dashboard con el menú principal sin la categoría Extras (S4) -->
 2. **Cuadrícula de applets.** *Recursos del Sistema* (CPU, memoria y swap, tiempo de actividad), *Estado de Procesos* (servidores telefónico, de mensajería, de correo, de base de datos y web, con su estado), *Discos Duros*, *Gráfico de Rendimiento*, *Anuncios* y *Actividad de Comunicación* (llamadas, canales, extensiones y troncales registradas y tráfico de red). Cada applet tiene un icono para actualizarse y se puede arrastrar a otra posición.
 3. **Obtener reporte de directorios.** Calcula el espacio que usan la configuración, los mensajes de voz, las grabaciones y los anuncios. Puede tardar y afectar el rendimiento mientras corre.
 
@@ -120,6 +123,13 @@ Cada span tiene un enlace *Configuración de Span* con sus parámetros.
 
 El interruptor no se cambió en la prueba porque modifica las fuentes de actualización.
 
+## Actualizaciones
+
+El menú **Sistema** no tiene pantallas de actualizaciones: las entradas *Actualizaciones*, *Paquetes* y
+*Repositorios* de Issabel no se instalan, porque no existe un módulo web para ellas. El sistema se
+actualiza con `apt` desde la consola del servidor, como explica [Actualizaciones](../14-actualizaciones.md);
+la única opción de la web relacionada es el [Canal Beta](#canal-beta).
+
 ## Respaldar/Restaurar
 
 Crea, descarga, programa, sube, restaura y elimina respaldos de la configuración. También hay un botón *Respaldo FTP* para enviarlos a un servidor FTP.
@@ -151,6 +161,20 @@ Administra las unidades externas que se pueden usar para guardar las grabaciones
 
 Esta pantalla no lista los discos internos: en un servidor sin unidades externas la tabla aparece vacía con el mensaje «No hay unidades externas conectadas. Aquí solo se listan unidades USB y microSD.».
 
+**Qué pasa al usar una unidad.** *Formatear* borra la unidad completa y crea una sola partición FAT o EXT4. *Montar*
+copia a la unidad el contenido de `/var/spool/asterisk` (grabaciones de llamadas, correo de voz, dictados y
+grabaciones del sistema), la monta en esa misma carpeta y agrega su línea a `/etc/fstab`, para que se vuelva a montar
+al arrancar; la copia anterior de `/etc/fstab` queda en `/etc/fstab.tlania-storage.bak`. *Desmontar* retira la unidad y
+su línea de `/etc/fstab`: la central vuelve a usar el disco interno, con lo que había antes de montar la unidad. Lo
+grabado mientras la unidad estuvo montada queda en la unidad.
+
+**Para el técnico.** La página no ejecuta nada como administrador del sistema: deja la petición en
+`/usr/share/tlania/storage/`, la unidad `storage.path` la detecta y arranca `storage.service`, que valida la petición y
+llama al auxiliar `/usr/share/tlania/privileged/storage`. Si algo falla, el error aparece en la página; el detalle está
+en `journalctl -u storage.service`.
+
+<!-- CAPTURA PENDIENTE: Almacenamiento con una unidad USB conectada, antes y después de montarla (S4) -->
+
 ## Red
 
 ### Parámetros de Red
@@ -181,6 +205,15 @@ Configura el servidor DHCP interno para entregar direcciones a teléfonos y equi
 4. **Activar DHCP.** Inicia el servidor DHCP.
 
 No active el servicio en una red que ya tiene otro servidor DHCP: habría conflictos. En la prueba solo se comprobó la validación.
+
+**Cómo funciona.** El servidor DHCP de Tlania es Kea DHCPv4 (paquete `kea-dhcp4-server`). La página escribe su
+configuración en `/etc/kea/tlania-dhcp4.conf`; el archivo de fábrica de Kea, `/etc/kea/kea-dhcp4.conf`, no se modifica.
+Mientras el servidor no se configure desde esta página, ese archivo no existe y el servicio `kea-dhcp4-server` no
+arranca (no es una falla). **Activar DHCP** inicia el servicio y lo deja habilitado para el siguiente arranque;
+**Desactivar DHCP** lo detiene y lo deshabilita. Las concesiones entregadas se guardan en `/var/lib/kea/kea-leases4.csv` y son
+las que muestra la *Lista de Clientes DHCP*. Si no indica un tiempo de concesión, se usan 7200 segundos.
+
+<!-- CAPTURA PENDIENTE: Servidor DHCP activado, con el rango de prueba guardado (S4) -->
 
 ### Lista de Clientes DHCP
 

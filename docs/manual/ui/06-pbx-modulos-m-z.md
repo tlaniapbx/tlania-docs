@@ -74,6 +74,16 @@ En Tlania los módulos se actualizan con `apt`: la página lo indica y no ofrece
 
 **Falla registrada:** PBZ-003 (mensaje en inglés dentro de una interfaz en español).
 
+## Google Voice (Motif)
+
+*Módulo `motif`, código de `tlaniaPBX/motif`.* Creaba troncales de Google Voice con los módulos `chan_motif` y
+`res_xmpp` de Asterisk, que ya no existen desde Asterisk 21. Tlania usa Asterisk 24, así que la página solo muestra el
+aviso «Esta función requiere chan_motif y res_xmpp, que se eliminaron en Asterisk 21+. No se genera ninguna troncal ni
+plan de marcado de Motif.» y no ofrece formulario. Las cuentas guardadas en una central migrada se conservan en la base
+de datos, pero no generan ninguna troncal. Para conectar la central a un proveedor use [Líneas troncales](#líneas-troncales).
+
+<!-- CAPTURA PENDIENTE: Google Voice (Motif) con el aviso de Asterisk 21+; comprobar en la VM en qué grupo del menú aparece (S4) -->
+
 ## Música en espera
 
 *Módulo `music`, código de `tlaniaPBX/music`.* Categorías de música en espera y sus archivos.
@@ -153,7 +163,12 @@ En Tlania los módulos se actualizan con `apt`: la página lo indica y no ofrece
 
 ## Informe PHP (retirado)
 
-*Módulo `phpinfo`, código de `tlaniaPBX/phpinfo`.* Se quitó del menú de Configuración PBX por seguridad: mostraba, en inglés, las rutas y las variables internas del servidor (falla PBZ-018; decisión del responsable del proyecto del 2026-12-04). El módulo ya no declara elemento de menú y la dirección `display=phpinfo` responde que no hay acceso. Además, el módulo ya no existe en el código: [tlaniaPBX #46](https://github.com/tlaniapbx/tlaniaPBX/pull/46) lo retiró por completo y ya no se instala. Una central que ya lo tenía instalado conserva la copia en el servidor web, sin acceso; se puede desinstalar desde **Administración › Módulos**. El cambio llega con los paquetes de la próxima versión; en 0.1.0-alpha.4 la página todavía aparece en **Informes**: si la abre, no comparta su contenido fuera de la empresa.
+El módulo `phpinfo` se retiró de Tlania por seguridad: mostraba las rutas y las variables internas del servidor (falla
+PBZ-018; [tlaniaPBX #46](https://github.com/tlaniapbx/tlaniaPBX/pull/46)). Ya no se instala ni aparece en **Informes**.
+Para saber qué versión hay instalada use *Versión* en el menú de información de la cabecera
+([Sistema](01-sistema.md#menú-de-información)) y, para el estado de Asterisk,
+[Información sobre Asterisk](05-pbx-modulos-a-l.md#información-sobre-asterisk). Una central actualizada desde la
+0.1.0-alpha.4 puede conservar una copia del módulo sin acceso; se desinstala en **Administración de módulos**.
 
 ## Conjunto de PIN
 
@@ -340,6 +355,13 @@ Una ruta saliente necesita al menos una troncal; los patrones de marcado se agre
 
 
 chan_sip no está disponible en este Asterisk; la página lo avisa y remite a **Configuración PJSIP**.
+
+**Para el técnico.** El comando `tlania-change-sip` (paquete `tlania-config-helpers`, página de manual
+`tlania-change-sip(8)`) deja a PJSIP en los puertos SIP de siempre: 5060, y 5061 para TLS. Como Asterisk 24 no tiene
+chan_sip, no pregunta nada: guarda los puertos en los ajustes de la PBX y la recarga. El primer arranque lo ejecuta solo
+(desde `tlania-admin-passwords --init`); no hace falta volver a usarlo salvo que alguien haya cambiado esos puertos en
+[Configuración PJSIP](#configuración-pjsip) y quiera regresar a los de fábrica. Se ejecuta como `root` y lee la
+contraseña de root de MariaDB de `/etc/tlania.conf`.
 
 **Prueba.** Se abrió: muestra el aviso y el enlace. No tiene formulario.
 

@@ -99,6 +99,17 @@ que viaja en el paquete no es la de la computadora.
 
 Solo aparecen los usuarios de la central que todavía no tienen autorización.
 
+## Para el técnico
+
+- En la central, el servicio `tlania-portknock.service` arranca un `udp-portknock` (paquete
+  `tlania-portknock`, página de manual `udp-portknock(8)`) por cada interfaz protegida. Escucha los
+  toques en el puerto UDP de esa interfaz y pasa cada toque bien formado a `tlania-portknock-validate`,
+  que comprueba el usuario y la clave y abre los puertos autorizados.
+- `udp-portknock` no es un cliente: no sirve para tocar desde una computadora. El cliente de ejemplo,
+  escrito en Go, está en `/usr/src/portknock-client-sample/`.
+- `tlania-portknock-cleanup` corre cada hora (`/etc/cron.d/tlania-portknock.cron`) y cierra las
+  autorizaciones que tienen más de un día: pasado ese tiempo, el usuario debe tocar de nuevo.
+
 ---
 
 [← Anterior](04-puertos-y-lista-blanca.md) · [Inicio](../README.md) · [Seguridad](00-seguridad.md) · [Siguiente →](06-geoip.md)

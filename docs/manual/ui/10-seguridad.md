@@ -72,6 +72,16 @@ Entra a la interfaz por un nombre de dominio que apunte a la central (no por la 
 
 > **Nota.** Si entras por la dirección IP la página solo muestra el aviso (1), porque Let's Encrypt valida el nombre de dominio. Esa es la situación de la figura.
 
+**Renovación automática.** Los certificados de Let's Encrypt vencen a los 90 días. Una vez emitido el primero, la tarea
+diaria `renewssl` (en `/etc/cron.daily/`) ejecuta `certbot renew`, que solo renueva el certificado cuando está por
+vencer, y copia el certificado vigente al archivo que usa Asterisk para TLS y para los teléfonos web (WSS). Mientras no
+se haya pedido un certificado desde esta página o no esté instalado el paquete `certbot` (lo recomienda
+`tlania-security`), la tarea no hace nada. Si la renovación falla, la central sigue usando el certificado anterior hasta
+que venza; el motivo aparece al ejecutar como root la misma tarea, `/etc/cron.daily/renewssl`, sin redirigir su salida
+de error.
+
+<!-- CAPTURA PENDIENTE: Certificado HTTPS entrando por un nombre de dominio, con el formulario de correo y dominio (S4) -->
+
 ## Reglas del cortafuegos
 
 Menú: **Seguridad ▸ Cortafuegos ▸ Reglas del Cortafuegos**

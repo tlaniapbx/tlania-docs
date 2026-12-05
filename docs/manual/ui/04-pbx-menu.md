@@ -64,6 +64,16 @@ Descubre teléfonos IP en la red y los provisiona con plantillas por fabricante 
 1. **Título de la página.** Configurador de Endpoint.
 2. **Buscador de teléfonos.** Filtra la lista de teléfonos descubiertos. La lista (estado, dirección MAC, IP, fabricante, modelo y opciones) está vacía hasta que se descubre alguno.
 
+**Para el técnico.** Al aplicar o borrar la configuración de los teléfonos, la página ejecuta el programa
+`tlania-endpointconfig` (paquete `tlania-endpointconfig2`). Toma de la base de datos del configurador los teléfonos
+marcados, con su fabricante, modelo y extensiones; escribe sus archivos de aprovisionamiento y configura hasta 32
+teléfonos a la vez. Tiene dos acciones: `tlania-endpointconfig --applyconfig` (aplicar la configuración a todos los
+teléfonos marcados) y `tlania-endpointconfig --clearconfig` (borrar sus archivos de configuración); `--progressfile`
+indica el archivo donde se escribe el avance que la página muestra. Lo normal es usarlo desde la página; desde la
+consola solo sirve para diagnosticar, como administrador del sistema.
+
+<!-- CAPTURA PENDIENTE: Configurador de Endpoint con un teléfono descubierto y el avance de la configuración (S4) -->
+
 ## Lote de Extensiones
 
 Da de alta o modifica muchas extensiones a la vez desde un archivo CSV.
@@ -108,12 +118,23 @@ Lista los archivos de configuración de Asterisk y permite abrirlos, editarlos y
 
 ## Festival
 
-Configura la síntesis de voz Festival. En esta instalación el paquete festival no está instalado y la página lo avisa.
+Activa o desactiva el servidor de síntesis de voz Festival, que convierte texto en audio para los módulos de texto a
+voz. El paquete `festival` no viene en la ISO: solo se sugiere. Mientras no esté instalado, la página muestra el aviso
+de la figura y no ofrece nada más.
 
 ![Festival: elementos marcados](../img/ui/pbx-menu/11-festival.png)
 
 1. **Título de la página.** Festival.
 2. **Aviso.** Indica que hay que instalar el paquete festival para usar texto a voz.
+
+**Con Festival instalado.** Después de instalar el paquete con `apt install festival`, la página muestra el campo
+**Estado** para activarlo o desactivarlo y el botón **Guardar**. Al activarlo, Tlania habilita e inicia el servicio
+`festival.service`, que viene con `tlania-pbx`, se instala deshabilitado y no hace nada mientras falte
+`/usr/bin/festival`. El servicio corre como usuario `asterisk`, solo acepta conexiones del propio servidor y usa su
+archivo de inicio, `/etc/tlania/festival/tlania.scm`; los archivos de configuración del paquete `festival` no se tocan.
+Desactivarlo detiene el servicio y lo deshabilita.
+
+<!-- CAPTURA PENDIENTE: Festival instalado, con el campo Estado activado (S4) -->
 
 ## Grabaciones del sistema
 

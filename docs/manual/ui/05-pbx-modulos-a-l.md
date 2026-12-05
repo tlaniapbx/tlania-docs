@@ -36,6 +36,18 @@ Alta, edición y baja de extensiones (usuario y dispositivo) con su contraseña,
 6. **Botón Enviar.** Guarda los cambios de la extensión.
 7. **Botón Eliminar.** Elimina la extensión y su buzón, tras pedir confirmación.
 
+**Usuarios y dispositivos.** Tlania administra cada extensión como una sola cosa: el usuario (el número, el buzón y
+las opciones de llamada) y su dispositivo (el teléfono) se crean juntos en esta página. Por eso las páginas
+**Usuarios** y **Dispositivos** del módulo `core` no aparecen en el menú: solo se muestran si en
+[Configuración avanzada](#configuración-avanzada) se cambia **Modo de usuario y dispositivos** a `deviceanduser`, un
+modo que separa el número del teléfono y que esta versión no documenta ni prueba. Deje el valor de fábrica,
+`extensions`.
+
+**Administradores.** La página **Administradores** (`ampusers`, del módulo `core`) tampoco aparece en el menú de
+Configuración PBX: Tlania la oculta porque quien entra a la PBX ya entró a la interfaz web con su propio usuario. Los
+usuarios, sus grupos y lo que cada grupo puede abrir de la PBX se administran en **Sistema › Usuarios** (véase
+[Usuarios](01-sistema.md#usuarios) y [Permisos de Grupo](01-sistema.md#permisos-de-grupo)).
+
 ## IVR
 
 Menús interactivos de voz con opciones por tecla, anuncio inicial y destinos por opción.
@@ -53,6 +65,12 @@ Menús interactivos de voz con opciones por tecla, anuncio inicial y destinos po
 9. **Botón Volver.** Regresa a la página anterior sin guardar.
 
 **Cómo se usa.** Para crear un elemento, pulse **Añadir**, llene el formulario y pulse **Enviar**; el elemento aparece en el panel lateral. Para cambiarlo, ábralo desde el panel, modifique los campos y pulse **Enviar**. Para quitarlo, ábralo y pulse **Eliminar**. Los cambios se guardan en la base de datos, pero no se aplican a Asterisk hasta pulsar **Aplicar cambios** en la barra superior del marco.
+
+**Registrar las opciones del IVR (Asternic).** El módulo `asternicivr` no tiene pantalla propia: agrega a
+[Configuración avanzada](#configuración-avanzada), en el grupo **Módulo Asternic IVR**, la opción **Registra las
+selecciones de IVR** (`IVR_REGISTER_OPTIONS_ASTERNIC`, desactivada de fábrica). Activada, cada tecla que quien llama
+pulsa en un IVR se guarda en la variable de la llamada que leen las colas (`QURL`), para que el programa de reportes
+Asternic Call Center Stats PRO la muestre. Sin ese programa no sirve de nada; déjela desactivada.
 
 ## Rutas entrantes
 
@@ -88,6 +106,13 @@ Muestra las tarjetas DAHDI detectadas (digitales y analógicas), sus puertos FXO
 
 1. **Hardware detectado.** Tablas de hardware digital y analógico: tarjetas, puertos FXO/FXS y su estado. Con la TDM410 aparece un hardware analógico con sus cuatro puertos.
 2. **Recargar módulo.** Recarga el módulo DAHDI en Asterisk para tomar los cambios de hardware.
+
+**Para el técnico.** En el arranque, antes de Asterisk, el servicio `tlania-dahdi.service` (paquete `tlania-dahdi`,
+con los controladores `dahdi-dkms`) carga los módulos de DAHDI, deja que el controlador asigne los *spans* de cada
+tarjeta y, solo la primera vez que encuentra una tarjeta y todavía no hay nada configurado, escribe
+`/etc/dahdi/system.conf`; después lo aplica con `dahdi_cfg`. Nunca sobrescribe una configuración existente y termina
+bien aunque el equipo no tenga tarjeta, así que no detiene el arranque. Su resultado se ve con
+`systemctl status tlania-dahdi.service`.
 
 ## DIDs de canales DAHDI
 
@@ -363,6 +388,15 @@ Directorio telefónico por nombre: quien llama deletrea un nombre y la central l
 
 **Cómo se usa.** Para crear un elemento, pulse **Añadir**, llene el formulario y pulse **Enviar**; el elemento aparece en el panel lateral. Para cambiarlo, ábralo desde el panel, modifique los campos y pulse **Enviar**. Para quitarlo, ábralo y pulse **Eliminar**. Los cambios se guardan en la base de datos, pero no se aplican a Asterisk hasta pulsar **Aplicar cambios** en la barra superior del marco.
 
+**Directorio de la agenda telefónica.** Además del directorio de extensiones, la central trae un directorio por
+nombre para los contactos de la agenda telefónica de Asterisk (módulos `phonebook` y `pbdirectory`): quien marca
+`411` (código **Directorio discado-por-nombre**, en [Códigos de función](#códigos-de-función)) escribe con el teclado
+las primeras letras del nombre y la central marca el número guardado. La agenda guarda un nombre, un número y, si se
+quiere, un código de marcación rápida por contacto; también sirve como fuente del nombre de quien llama
+([Fuentes de CallerID](#fuentes-de-callerid)). Su página propia, **Agenda telefónica de Asterisk**, no aparece en el menú
+de Configuración PBX de esta versión. Los contactos que se administran desde la web están en **Agenda › Libreta de
+Direcciones** ([Agenda](08-agenda.md)).
+
 ## DISA
 
 Acceso directo al sistema: permite marcar una llamada saliente desde fuera tras escribir una clave.
@@ -455,6 +489,63 @@ Lista los códigos de marcación con asterisco (por ejemplo *30 para bloquear un
 
 **Cómo se usa.** Para crear un elemento, pulse **Añadir**, llene el formulario y pulse **Enviar**; el elemento aparece en el panel lateral. Para cambiarlo, ábralo desde el panel, modifique los campos y pulse **Enviar**. Para quitarlo, ábralo y pulse **Eliminar**. Los cambios se guardan en la base de datos, pero no se aplican a Asterisk hasta pulsar **Aplicar cambios** en la barra superior del marco.
 
+### Qué hace cada grupo de códigos
+
+Cada grupo de la lista lo aporta un módulo que no tiene pantalla propia; su función se usa solo marcando el código
+desde el teléfono. Los valores son los de fábrica; si se cambian en esta página, cambian para todos.
+
+| Módulo | Código de fábrica | Qué hace |
+|---|---|---|
+| Desvío de llamada (`callforward`) | `*72` / `*73` | Desvía todas las llamadas de la extensión al número que se marque después del código / quita el desvío. `*720` hace lo mismo guiado por mensajes de voz y `*74` lo quita de la misma forma. |
+| | `*90` / `*91` | Desvío solo cuando la extensión está ocupada / quitarlo (`*900` y `*92` con mensajes de voz). |
+| | `*52` / `*53` | Desvío cuando no se contesta o el teléfono no está disponible / quitarlo (`*520` con mensajes de voz). |
+| | `*740` | Enciende o apaga el desvío con un solo código. |
+| Llamada en espera (`callwaiting`) | `*70` / `*71` | Activa o desactiva el aviso de una segunda llamada mientras se habla. |
+| No molestar (`donotdisturb`) | `*78` / `*79` / `*76` | Activa, desactiva o alterna «no molestar»: el teléfono de la extensión deja de sonar hasta que se desactive. |
+| Marcación rápida (`speeddial`) | `*75` / `*0` | `*75` guarda un número de marcación rápida de la extensión; `*0` seguido del código corto lo marca. La central busca primero en los de la extensión y después en los de la agenda telefónica. |
+| Dictado (`dictate`) | `*34` / `*35` | `*34` graba un dictado; `*35` lo envía por correo. Antes hay que activar **Dictado** en la extensión y escribir el correo de destino y el formato. |
+| Servicios de información (`infoservices`) | `*69`, `*43`, `*60`, `*65` | Dicen el número de la última llamada recibida, hacen una prueba de eco del audio, dicen la fecha y la hora y dicen el número de la propia extensión. |
+| Despertador de hotel (`hotelwakeup`) | `*68` | Programa o cancela una llamada de despertador (véase [Despertador de hotel](#despertador-de-hotel)). |
+| Directorio de la agenda (`pbdirectory`) | `411` | Directorio por nombre de la agenda telefónica (véase [Directorio](#directorio)). |
+
+El estado de desvíos, «no molestar» y llamada en espera de cada extensión se ve en
+[Configuración de extensiones](#configuración-de-extensiones).
+
+**Código de cuenta en los desvíos.** El módulo `accountcodepreserve` (Preservar código de cuenta) no tiene pantalla ni
+código. Cuando una llamada llega a una extensión con **código de cuenta** y sale de la central por un desvío, el
+sígueme o la opción de salida del buzón, el registro de la llamada saliente (CDR) lleva el código de cuenta de esa extensión, para que
+el costo se asigne a quien la desvió.
+
+<!-- CAPTURA PENDIENTE: Códigos de función con los grupos Desvío de llamada, No molestar y Dictado (S4) -->
+
+## Despertador de hotel
+
+*Módulo `hotelwakeup`.* Programa una llamada a una hora fija, como despertador o recordatorio. Se usa desde el teléfono:
+
+1. Marque `*68`.
+2. Si la extensión ya tiene una llamada programada, la central ofrece `1` para programar otra o `2` para cancelarla.
+3. Escriba la hora con cuatro dígitos, por ejemplo `0730`. Si la hora es menor a `1300`, la central pregunta `1` para
+   a. m. o `2` para p. m.
+4. A esa hora suena la extensión. Si no contesta, la central vuelve a intentar.
+
+Valores de fábrica: suena 60 segundos, reintenta 3 veces y espera 60 segundos entre intentos. Cada extensión solo puede
+programar despertadores para sí misma; el «modo operador», que permite programarlos para otro número, viene activado
+solo para las extensiones `00` y `01`. Para que llegue a tiempo, la fecha, la hora y la zona horaria del servidor deben ser
+correctas (**Sistema › Preferencias › Fecha/Hora**).
+
+La página del módulo, donde se cambian esos valores y las extensiones de operador, no aparece en el menú de Configuración PBX de esta versión. Para que nadie use la función,
+ponga el código **Despertador de hotel** en **Inactivo** en [Códigos de función](#códigos-de-función).
+
+<!-- CAPTURA PENDIENTE: prueba de *68 en la VM; si la página del módulo llega a mostrarse, su formulario (S4) -->
+
+## DIDs a granel
+
+*Módulo `bulkdids`.* Crea, cambia o borra muchas rutas entrantes a la vez con un archivo CSV: una fila por ruta, con la
+acción (`add`, `edit` o `del`), el DID, la descripción, el destino (por ejemplo `app-daynight,0,1`) y, si se quieren,
+el resto de las opciones de la ruta entrante (identificador de llamante, prefijo, música en espera, detección de fax,
+idioma). Su página, que ofrece la plantilla CSV, **Exportar DIDs** y **Cargar archivo**, no aparece en el menú de
+Configuración PBX de esta versión. Las rutas entrantes se crean una por una en [Rutas entrantes](#rutas-entrantes).
+
 ## Sígueme
 
 Redirige las llamadas de una extensión a una lista de números. Se configura dentro de cada extensión; esta página sin extensión elegida no muestra formulario.
@@ -512,6 +603,9 @@ Cambia el idioma de los mensajes del sistema en un punto de la ruta de la llamad
 8. **Botón Volver.** Regresa a la página anterior sin guardar.
 
 **Cómo se usa.** Para crear un elemento, pulse **Añadir**, llene el formulario y pulse **Enviar**; el elemento aparece en el panel lateral. Para cambiarlo, ábralo desde el panel, modifique los campos y pulse **Enviar**. Para quitarlo, ábralo y pulse **Eliminar**. Los cambios se guardan en la base de datos, pero no se aplican a Asterisk hasta pulsar **Aplicar cambios** en la barra superior del marco.
+
+**Traducciones.** El módulo `fw_langpacks` (actualizaciones de traducción) no tiene pantalla y en Tlania no hace
+nada: las traducciones de cada módulo vienen en los paquetes de Tlania y se actualizan con ellos.
 
 ## Archivos de registro de Asterisk
 

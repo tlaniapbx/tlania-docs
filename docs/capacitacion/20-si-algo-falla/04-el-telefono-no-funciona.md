@@ -56,4 +56,4 @@ extensión la hace sonar.
 
 ---
 
-[← Anterior](03-informe-php.md) · [Inicio](../README.md) · [El PBX: diagnóstico y estado](00-si-algo-falla.md) · [Siguiente →](05-no-salen-llamadas.md)
+[← Anterior](03-version-y-datos-del-sistema.md) · [Inicio](../README.md) · [El PBX: diagnóstico y estado](00-si-algo-falla.md) · [Siguiente →](05-no-salen-llamadas.md)
