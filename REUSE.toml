@@ -9,29 +9,6 @@ version = 1
 
 # archivos sin cabecera ni etiqueta: licencia no determinada; titular no afirmado por archivo (véase COPYRIGHT.md,
 # registro de incidentes reports/license-audit/unresolved-licenses.csv, UL-047)
-[[annotations]]
-path = [
-  "docs/manual/01-requisitos.md",
-  "docs/manual/02-descarga-y-verificacion.md",
-  "docs/manual/03-instalacion-iso.md",
-  "docs/manual/04-netinstall.md",
-  "docs/manual/06-primer-arranque.md",
-  "docs/manual/07-migracion-desde-issabel.md",
-  "docs/manual/08-respaldo-restauracion.md",
-  "docs/manual/09-firewall-fail2ban-portknock.md",
-  "docs/manual/10-apparmor.md",
-  "docs/manual/11-correo.md",
-  "docs/manual/12-troncales.md",
-  "docs/manual/13-webrtc.md",
-  "docs/manual/14-actualizaciones.md",
-  "docs/manual/15-limites-conocidos.md",
-  "docs/manual/README.md",
-  "docs/manual/TRACE.md",
-]
-precedence = "closest"
-SPDX-FileCopyrightText = "NOASSERTION"
-SPDX-License-Identifier = "LicenseRef-Tlania-Unresolved"
-
 # tools/manual-pdf: fuentes del tema web de Tlania, idénticas byte a byte a
 # tlania-framework themes/tania3/fonts/tania/ (SIL Open Font License 1.1, véase tools/manual-pdf/THEME.md)
 [[annotations]]
@@ -47,14 +24,14 @@ precedence = "closest"
 SPDX-FileCopyrightText = "2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
-# docs/manual/Tlania-manual.pdf se construye a partir de las páginas de docs/manual (su licencia no está
-# determinada, véase arriba) con el tema web de Tlania: incrusta subconjuntos de las fuentes OFL-1.1 y el
+# docs/manual/Tlania-manual.pdf se construye a partir de las páginas de docs/manual (GPL-3.0-or-later por la
+# decisión D-B de UL-058, véase abajo) con el tema web de Tlania: incrusta subconjuntos de las fuentes OFL-1.1 y el
 # logotipo de texto de tlania-branding (GPL-2.0-or-later)
 [[annotations]]
 path = "docs/manual/Tlania-manual.pdf"
 precedence = "closest"
-SPDX-FileCopyrightText = "NOASSERTION"
-SPDX-License-Identifier = "LicenseRef-Tlania-Unresolved AND OFL-1.1 AND GPL-2.0-or-later"
+SPDX-FileCopyrightText = "2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>"
+SPDX-License-Identifier = "GPL-3.0-or-later AND OFL-1.1 AND GPL-2.0-or-later"
 
 # Manual ilustrado: capturas de pantalla de la interfaz web de Tlania hechas con
 # tools/manual-shots, con sus registros JSON y las especificaciones de página que las producen. Obra original de Tlania.
@@ -89,3 +66,31 @@ path = "docs/capacitacion/Tlania-capacitacion.pdf"
 precedence = "closest"
 SPDX-FileCopyrightText = ["2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>", "NOASSERTION"]
 SPDX-License-Identifier = "GPL-3.0-or-later AND OFL-1.1 AND GPL-2.0-or-later"
+
+# --- UL-058, decisión del propietario D-B (2026-12-04): historial solo de Tlania; no existe repositorio de origen
+# con el que compararlo: son archivos creados por Tlania (empaquetado, CI y documentación). Licencia del
+# repositorio y titular de Tlania. Registro: tlania-distro docs/legal/LICENSE-POLICY.md, sección 6.
+[[annotations]]
+path = [
+  ".gitignore",
+  ".gitleaks.toml",
+  "docs/manual/01-requisitos.md",
+  "docs/manual/02-descarga-y-verificacion.md",
+  "docs/manual/03-instalacion-iso.md",
+  "docs/manual/04-netinstall.md",
+  "docs/manual/06-primer-arranque.md",
+  "docs/manual/07-migracion-desde-issabel.md",
+  "docs/manual/08-respaldo-restauracion.md",
+  "docs/manual/09-firewall-fail2ban-portknock.md",
+  "docs/manual/10-apparmor.md",
+  "docs/manual/11-correo.md",
+  "docs/manual/12-troncales.md",
+  "docs/manual/13-webrtc.md",
+  "docs/manual/14-actualizaciones.md",
+  "docs/manual/15-limites-conocidos.md",
+  "docs/manual/README.md",
+  "docs/manual/TRACE.md",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>"
+SPDX-License-Identifier = "GPL-3.0-or-later"
