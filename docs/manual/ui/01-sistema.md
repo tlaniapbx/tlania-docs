@@ -57,7 +57,7 @@ notificaciones y el menú del usuario.
 1. **Índice de la ayuda.** Árbol con las categorías del menú.
 2. **Texto de ayuda.** Explica la pantalla desde la que se abrió el botón *Ayuda*.
 
-La ayuda se abre en una ventana aparte. La ayuda de todos los módulos está en español y sus imágenes son capturas de Tlania (corrige la falla SIS-009). La captura de esta página puede ser anterior a ese cambio.
+La ayuda se abre en una ventana aparte. La ayuda de todos los módulos está en español y sus imágenes son capturas de Tlania (corrige la falla SIS-009). La captura de esta página puede ser anterior a ese cambio. El índice todavía nombra «Dashboard» a la entrada que el menú llama «Panel de control» (falla SIS-026, abierta).
 
 ## Panel de control
 
@@ -118,7 +118,7 @@ Cada span tiene un enlace *Configuración de Span* con sus parámetros.
 
 ![Canal Beta](../img/ui/sistema/05-canal-beta.png)
 
-1. **Activar canal beta.** Interruptor ON/OFF. Activado, el sistema también ofrece actualizaciones de prueba. No lo active en un servidor de producción.
+1. **Activar canal beta.** Interruptor Sí/No. Activado, el sistema también ofrece actualizaciones de prueba. No lo active en un servidor de producción.
 
 El interruptor no se cambió en la prueba porque modifica las fuentes de actualización.
 
@@ -136,7 +136,7 @@ Crea, descarga, programa, sube, restaura y elimina respaldos de la configuració
 ![Respaldar y restaurar](../img/ui/sistema/06-respaldar-restaurar.png)
 
 1. **Crear un respaldo...** Abre la lista de componentes que se pueden respaldar (siguiente figura).
-2. **Respaldo automático.** Elige la frecuencia (Desactivado, Diario, Semanal o Mensual); el botón de al lado guarda la programación.
+2. **Establecer Respaldo Automático.** Elija la frecuencia (Desactivado, Diario, Semanal o Mensual); el botón de al lado, que tiene el mismo nombre, guarda la programación.
 3. **Borrar backups más antiguos que.** Borra automáticamente los respaldos con más de 1, 7, 30, 60, 120 o 365 días.
 4. **Subir.** Sube un respaldo desde el equipo del usuario para poder restaurarlo.
 5. **Lista de respaldos.** Nombre, fecha y acciones de cada archivo: descargar y restaurar; la casilla de la izquierda con **Eliminar** borra los marcados.
@@ -191,6 +191,7 @@ Cambiar la dirección, la puerta de enlace o el DNS puede cortar el acceso a la 
 2. **DNS Primario.** Servidor de nombres principal.
 3. **Puerta de Enlace.** Dirección del router.
 4. **DNS Secundario.** Servidor de nombres de respaldo (opcional).
+5. **Dispositivo de puerta de enlace.** Interfaz de red por la que sale el tráfico hacia la puerta de enlace (por ejemplo `ens18`).
 
 ### Servidor DHCP
 
@@ -237,7 +238,7 @@ Reserva una dirección fija para un equipo según su MAC.
 3. **Dirección MAC.** La MAC del equipo, con el formato `xx:xx:xx:xx:xx:xx`.
 4. **Guardar.** Crea la reserva.
 
-### Ping & Tracepath
+### Ping y Tracepath
 
 Herramientas de diagnóstico de red.
 

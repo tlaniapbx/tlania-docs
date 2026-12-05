@@ -161,7 +161,7 @@ sin errores; la prueba de sus opciones está en la sección 1 o en la página de
 | Balanceo de troncal (`trunkbalance`) | abre |
 | BBDD de clientes (`customerdb`) | abre |
 | Búsqueda DUNDi (`dundicheck`) | abre |
-| CID Superfecta (`superfecta`) | abre |
+| Superfecta CID (`superfecta`) | abre |
 | Clase de servicio (`customcontexts`) | abre |
 | Colas (`queues`) | abre |
 | Condiciones horarias (`timeconditions`) | abre |

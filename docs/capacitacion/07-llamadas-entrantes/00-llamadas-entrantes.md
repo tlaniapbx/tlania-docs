@@ -26,7 +26,7 @@ esa llamada: a recepción, a un menú de voz, a una fila de espera o a un buzón
 15. [Idiomas](15-idiomas.md)
 16. [Lista de bloqueo](16-lista-de-bloqueo.md)
 17. [Fuentes de identificador de llamante](17-fuentes-de-identificador-de-llamante.md)
-18. [CID Superfecta](18-cid-superfecta.md)
+18. [Superfecta CID](18-cid-superfecta.md)
 19. [Establecer identificador de llamante](19-establecer-identificador-de-llamante.md)
 
 ## Resumen

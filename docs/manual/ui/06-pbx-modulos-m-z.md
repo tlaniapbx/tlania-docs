@@ -40,7 +40,7 @@ Cuando se guarda un cambio aparece el botón **Aplicar Cambios** en la barra sup
 6. **Añadir.** Abre el formulario para crear un elemento nuevo.
 7. **Buscar.** Filtra la lista de la derecha mientras se escribe.
 
-El destino es obligatorio: sin él la página avisa «Por favor, seleccione un Destino».
+El destino es obligatorio: sin él la página avisa «Por favor, seleccione un "Destino"» (con comillas).
 
 **Prueba.** Se probó el ciclo completo con un elemento de prueba: crear, verlo en la lista de la derecha, abrirlo y borrarlo (el borrado pide confirmar con **Sí**). Resultado: funciona.
 
@@ -65,14 +65,14 @@ El destino es obligatorio: sin él la página avisa «Por favor, seleccione un D
 
 ![Administración de módulos](../img/ui/pbx-m-z/04-modules.png)
 
-1. **Actualización automática.** Elemento de la página.
+1. **Notificaciones de actualización.** Enlace «Haga clic para configurar Notificaciones de actualización».
 2. **Un módulo de la lista.** Elemento de la página.
 
 En Tlania los módulos se actualizan con `apt`: la página lo indica y no ofrece descargar módulos de internet.
 
 **Prueba.** Solo se abrió y se revisó el listado. No se instaló ni se quitó ningún módulo.
 
-**Falla registrada:** PBZ-003 (mensaje en inglés dentro de una interfaz en español).
+**Falla registrada:** PBZ-003 (mensaje en inglés dentro de una interfaz en español). Está reparada: el aviso «La actualización de módulos en línea está desactivada: los módulos se actualizan con apt.» sale en español.
 
 ## Google Voice (Motif)
 
@@ -80,7 +80,7 @@ En Tlania los módulos se actualizan con `apt`: la página lo indica y no ofrece
 `res_xmpp` de Asterisk, que ya no existen desde Asterisk 21. Tlania usa Asterisk 24, así que la página solo muestra el
 aviso «Esta función requiere chan_motif y res_xmpp, que se eliminaron en Asterisk 21+. No se genera ninguna troncal ni
 plan de marcado de Motif.» y no ofrece formulario. Las cuentas guardadas en una central migrada se conservan en la base
-de datos, pero no generan ninguna troncal. Para conectar la central a un proveedor use [Líneas troncales](#líneas-troncales).
+de datos, pero no generan ninguna troncal. Motif no se instala por omisión: la entrada de este módulo solo aparece si se instala aparte. Para conectar la central a un proveedor use [Líneas troncales](#líneas-troncales).
 
 <!-- CAPTURA PENDIENTE: Google Voice (Motif) con el aviso de Asterisk 21+; comprobar en la VM en qué grupo del menú aparece (S4) -->
 
@@ -104,9 +104,9 @@ de datos, pero no generan ninguna troncal. Para conectar la central a un proveed
 
 ![Mensajes de Ruta Congestionada](../img/ui/pbx-m-z/06-outroutemsg.png)
 
-1. **Mensaje o Tono.** Mensaje o Tono a reproducir si no hay troncales disponibles.
+1. **Mensaje o Tono.** Mensaje o tono a reproducir si no hay troncales disponibles.
 2. **Mensaje o Tono.** Mensaje o tono a reproducir si no hay troncales disponibles. Usado solo en rutas marcadas como intra compañía
-3. **Mensaje o Tono.** Message or tone to be played if no trunks are available. Used on all emergency routes. Consider a message instructing callers to find an alternative means of calling emergency services such as a cell phone or alarm system panel.
+3. **Mensaje o Tono.** Mensaje o tono que se reproduce si no hay troncales disponibles. Se usa en todas las rutas de emergencia. Considere un mensaje que indique a quien llama buscar otra forma de comunicarse con los servicios de emergencia, como un celular o el panel de un sistema de alarma.
 4. **Enviar.** Guarda el formulario. Los cambios quedan pendientes hasta pulsar **Aplicar Cambios** en la barra superior.
 5. **Restaurar.** Devuelve los campos a los valores con los que se abrió la página.
 
@@ -194,7 +194,7 @@ Para saber qué versión hay instalada use *Versión* en el menú de informació
 1. **NAT.** Configuración NAT de Asterisk: yes = Ignorar siempre info y asumir NAT no = Sólo usar modo NAT de acuerdo al RFC3581 never = Nunca intentar modo NAT ni modo RFC3581 route = Asumir NAT, pero no enviar rport
 2. **Configuración IP.** Especifique si el servidor tiene una IP pública o requiere configuración de NAT. Configuración automática de lo que usualmente se completa en sip_nat.conf
 3. **IP Externa.** Dirección IP Externa estática o FQDN como se ve del lado WAN del router. (asterisk: externip)
-4. **Redes Locales.** Configuración de Redes Locales (Asterisk: localnet) en el formato IP/MASCARA como ser x.x.x.x.255.255.0. Para redes con más de una subred, use el botón Agregar Red Local para añadir las que necesite.
+4. **Redes Locales.** Configuración de Redes Locales (Asterisk: localnet) en el formato IP/MASCARA, por ejemplo `192.0.2.0/255.255.255.0`. Para redes con más de una subred, use el botón Agregar Red Local para añadir las que necesite. Los valores en blanco se eliminan al enviar los cambios.
 5. **Enviar.** Guarda el formulario. Los cambios quedan pendientes hasta pulsar **Aplicar Cambios** en la barra superior.
 6. **Restaurar.** Devuelve los campos a los valores con los que se abrió la página.
 
@@ -264,16 +264,16 @@ El número de la cola y el nombre son obligatorios. Los agentes entran con `núm
 
 ![Grabaciones del sistema](../img/ui/pbx-m-z/17-recordings.png)
 
-1. **Origen de la grabación.** Elemento de la página.
+1. **Pestañas.** Eligen el origen de la grabación: navegador, teléfono o archivo subido.
 2. **Grabar.** Elemento de la página.
 3. **Pausar.** Elemento de la página.
 4. **Detener.** Elemento de la página.
 
 Tiene tres pestañas: grabar desde el navegador (necesita micrófono), grabar desde el teléfono y subir un archivo.
 
-**Prueba.** Se abrió y se vieron las tres pestañas. La subida de un archivo no se pudo completar de principio a fin: el campo del nombre no está en la pestaña de subida.
+**Prueba.** Se abrió y se vieron las tres pestañas. La pestaña de subida tiene el campo «Asigne un nombre a esta grabación» (reparación de PBZ-005); no se repitió la subida completa de un archivo.
 
-**Falla registrada:** PBZ-005 (subida sin comprobar).
+**Falla registrada:** PBZ-005 (el campo del nombre faltaba en la pestaña de subida). Reparada.
 
 ## Reinicio de Teléfonos
 
@@ -367,17 +367,17 @@ contraseña de root de MariaDB de `/etc/tlania.conf`.
 
 **Falla registrada:** PBZ-004 (pantalla de carga larga).
 
-## CID Superfecta
+## Superfecta CID
 
-*Módulo `superfecta`, código de `tlaniaPBX/superfecta`.* CID Superfecta: esquemas de consulta de nombre por número con varias fuentes.
+*Módulo `superfecta`, código de `tlaniaPBX/superfecta`.* Superfecta CID: esquemas de consulta de nombre por número con varias fuentes.
 
-![CID Superfecta](../img/ui/pbx-m-z/23-superfecta.png)
+![Superfecta CID](../img/ui/pbx-m-z/23-superfecta.png)
 
-1. **Scheme Name.** Choose a name for this scheme. Duplicate names are not allowed.
-2. **Lookup Timeout.** Specify a timeout in seconds for each source. If the source fails to return a result within the alloted time, the script will move on.
-3. **Superfecta Processor.** These are the types of Superfecta Processors:MULTI: Multifecta, runs all sources at the same timeSINGLE: Runs all sources in specified order, like old superfecta
-4. **Multifecta Timeout.** Specify a timeout in seconds defining how long multifecta will obey the source priority. After this timeout, the first source to respond with a CNAM will be taken, until 'Lookup Timeout' is reached.
-5. **CID Prefix URL.** If you wish to prefix information on the caller id you can specify a url here where that prefix can be retrieved.The data will not be parsed in any way, and will be truncated to the first 10 characters.Example URL:…
+1. **Nombre del esquema.** Elija un nombre para este esquema. No se permiten nombres duplicados.
+2. **Tiempo máximo de búsqueda.** Especifique un tiempo de espera en segundos para cada fuente. Si la fuente no devuelve un resultado dentro del tiempo asignado, el script seguirá adelante.
+3. **Procesador Superfecta.** Tipos de procesador: **MULTI** (Multifecta) ejecuta todas las fuentes al mismo tiempo; **SINGLE** ejecuta todas las fuentes una a una y en el orden especificado.
+4. **Tiempo máximo para Multifecta.** Especifique un tiempo de espera en segundos que defina cuánto tiempo Multifecta obedecerá la prioridad de la fuente. Después de ese tiempo se toma la primera fuente que responda con un nombre, hasta que se alcance el tiempo máximo de búsqueda.
+5. **URL para prefijo CID.** Si desea agregar un prefijo a la información del identificador de llamadas, indique aquí una URL de donde se pueda obtener ese prefijo. Los datos no se analizan y se truncan a los primeros 10 caracteres. En la URL, `[thenumber]` se reemplaza con el número de teléfono completo de 10 dígitos.
 6. **Enviar.** Guarda el formulario. Los cambios quedan pendientes hasta pulsar **Aplicar Cambios** en la barra superior.
 7. **Restaurar.** Devuelve los campos a los valores con los que se abrió la página.
 8. **Añadir.** Abre el formulario para crear un elemento nuevo.
@@ -447,7 +447,7 @@ Necesita una troncal ya creada como destino.
 3. **Añadir línea troncal DAHDI.** Elemento de la página.
 4. **Añadir línea troncal IAX2.** Elemento de la página.
 
-Para una troncal PJSIP hay que rellenar el nombre de la troncal y también el campo del nombre interno; si queda vacío, la página avisa «Nombre de línea troncal no válido». Al guardar recomienda definir un CallerID saliente.
+Para una troncal PJSIP hay que rellenar el nombre de la troncal y también el campo del nombre interno; si queda vacío, la página avisa «Escriba el nombre de la troncal en la sección Configuración PJSIP (es el nombre interno PJSIP de la troncal)», que dice qué campo falta (reparación de PBZ-007). Al guardar recomienda definir un CallerID saliente.
 
 **Prueba.** Se creó una troncal PJSIP (sin servidor, sin registro), se vio en la lista y se borró: funciona. Las pruebas no registran ninguna troncal con un proveedor real.
 
@@ -559,11 +559,11 @@ Revisa las extensiones y señala las que usan contraseñas débiles.
 ## Problemas conocidos de esta sección
 
 - **PBZ-001.** El panel de la derecha tapa parte del formulario en pantallas de 1366 píxeles.
-- **PBZ-002.** Las páginas piden iconos y fuentes a internet (Font Awesome y Google Fonts).
-- **PBZ-003.** Un mensaje de Administración de módulos aparece en inglés.
+- **PBZ-002.** Las páginas pedían iconos y fuentes a internet (Font Awesome y Google Fonts). Reparada: se sirven desde la propia central.
+- **PBZ-003.** Un mensaje de Administración de módulos aparecía en inglés. Reparada.
 - **PBZ-004.** Algunas páginas muestran una pantalla de carga de varios segundos.
-- **PBZ-005.** No se pudo comprobar la subida de grabaciones.
+- **PBZ-005.** Faltaba el campo del nombre en la pestaña de subida de grabaciones. Reparada.
 - **PBZ-006.** Erratas en algunos textos de ayuda.
-- **PBZ-007.** El aviso de nombre de troncal no dice qué campo falta.
+- **PBZ-007.** El aviso de nombre de troncal no decía qué campo falta. Reparada.
 
 El detalle, con la causa y la reparación propuesta, está en `ui/fallas/pbx-m-z.md`; los resultados de las pruebas, en `ui/pruebas/pbx-m-z.md`.

@@ -24,8 +24,8 @@ Estado en vivo de las extensiones, agrupadas en áreas, con las extensiones cone
 ![Panel del Operador: elementos marcados](../img/ui/pbx-menu/02-panel-del-operador.png)
 
 1. **Título de la página.** Panel del Operador.
-2. **Extensiones en línea.** Resumen de extensiones registradas. El texto de esta zona aparece en inglés.
-3. **Extensiones fuera de línea.** Resumen de extensiones sin registrar. El texto de esta zona aparece en inglés.
+2. **Extensiones en línea.** Resumen de extensiones registradas.
+3. **Extensiones fuera de línea.** Resumen de extensiones sin registrar.
 
 ## Correo de Voz
 
@@ -93,7 +93,7 @@ Genera códigos QR de configuración para que un softphone se registre en la ext
 
 1. **Título de la página.** Configuraciones QR.
 2. **Modelo de teléfono.** Plantilla del softphone para el que se genera el código.
-3. **Dirección del servidor.** Dirección con la que el softphone se conecta a la central.
+3. **Dirección IP/Host del servidor Tlania.** Dirección con la que el softphone se conecta a la central.
 4. **Botón Generar.** Genera los códigos QR de todas las extensiones.
 
 ## Asterisk-Cli
@@ -142,8 +142,8 @@ Graba o sube los avisos y mensajes de sistema que usan anuncios, IVR y colas.
 
 ![Grabaciones del sistema: elementos marcados](../img/ui/pbx-menu/12-grabaciones-del-sistema.png)
 
-1. **Título de la página.** Grabaciones.
-2. **Grabar con el teléfono.** La central llama a una extensión para grabar el mensaje.
-3. **Subir archivo.** Sube un archivo de audio ya grabado.
-4. **Nombre de la grabación.** Nombre con el que se guarda el mensaje.
+1. **Título de la página.** Grabaciones. El menú tiene dos entradas con este nombre: la de las llamadas grabadas (*Grabaciones de llamadas*, arriba) y esta, la de los avisos del sistema.
+2. **Grabar** (pestaña). La central llama a una extensión para grabar el mensaje.
+3. **Subir Archivo** (pestaña). Sube un archivo de audio ya grabado.
+4. **Nombre de Grabación.** Nombre con el que se guarda el mensaje.
 

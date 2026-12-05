@@ -116,7 +116,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Idiomas](07-llamadas-entrantes/15-idiomas.md)
 - [Lista de bloqueo](07-llamadas-entrantes/16-lista-de-bloqueo.md)
 - [Fuentes de identificador de llamante](07-llamadas-entrantes/17-fuentes-de-identificador-de-llamante.md)
-- [CID Superfecta](07-llamadas-entrantes/18-cid-superfecta.md)
+- [Superfecta CID](07-llamadas-entrantes/18-cid-superfecta.md)
 - [Establecer identificador de llamante](07-llamadas-entrantes/19-establecer-identificador-de-llamante.md)
 
 ### [El PBX: llamadas que salen](08-llamadas-salientes/00-llamadas-salientes.md)
