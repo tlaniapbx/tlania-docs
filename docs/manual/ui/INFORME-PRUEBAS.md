@@ -36,10 +36,10 @@ Hay **210** fallas registradas ([registro](FALLAS.md)):
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 14 | 14 | 0 | 0 | 0 | 0 |
-| Media | 52 | 47 | 1 | 0 | 4 | 0 |
-| Baja | 144 | 114 | 22 | 1 | 4 | 3 |
+| Media | 52 | 50 | 1 | 0 | 1 | 0 |
+| Baja | 144 | 115 | 22 | 1 | 3 | 3 |
 
-Hay **199** fallas resueltas o reparadas. Las ramas de reparación son **105**, de 16 repositorios, con 166 commits: las 105 ya fusionadas a `main` ([ramas de reparación](REPARACIONES.md)).
+Hay **203** fallas resueltas o reparadas. Las ramas de reparación son **109**, de 16 repositorios, con 170 commits: las 109 ya fusionadas a `main` ([ramas de reparación](REPARACIONES.md)).
 
 ## Nota de la ronda 3 de QA (2026-12-05)
 
