@@ -12,29 +12,29 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **188** fallas (152 en `main`, 22 reparadas en rama, 1 reparada en parte, 10 abiertas, 3 no reproducibles).
+Total: **194** fallas (164 en `main`, 21 reparadas en rama, 1 reparada en parte, 5 abiertas, 3 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
-| Transversal | 21 | 18 | 1 | 1 | 1 | 0 |
-| Sistema | 29 | 21 | 3 | 0 | 5 | 0 |
+| Transversal | 22 | 21 | 0 | 1 | 0 | 0 |
+| Sistema | 31 | 26 | 3 | 0 | 2 | 0 |
 | Mi extensión | 2 | 2 | 0 | 0 | 0 | 0 |
 | Extras | 2 | 1 | 0 | 0 | 0 | 1 |
-| Menú PBX | 10 | 8 | 2 | 0 | 0 | 0 |
-| Módulos PBX a-l | 35 | 34 | 1 | 0 | 0 | 0 |
+| Menú PBX | 12 | 10 | 2 | 0 | 0 | 0 |
+| Módulos PBX a-l | 36 | 35 | 1 | 0 | 0 | 0 |
 | Módulos PBX m-z | 30 | 26 | 1 | 0 | 2 | 1 |
-| Reportes | 14 | 12 | 1 | 0 | 1 | 0 |
+| Reportes | 14 | 13 | 1 | 0 | 0 | 0 |
 | Agenda | 7 | 4 | 2 | 0 | 1 | 0 |
 | Correo | 12 | 8 | 4 | 0 | 0 | 0 |
 | Seguridad | 26 | 18 | 7 | 0 | 0 | 1 |
-| **Total** | **188** | **152** | **22** | **1** | **10** | **3** |
+| **Total** | **194** | **164** | **21** | **1** | **5** | **3** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 11 | 10 | 0 | 0 | 1 | 0 |
-| Media | 43 | 38 | 2 | 0 | 3 | 0 |
-| Baja | 134 | 104 | 20 | 1 | 6 | 3 |
+| Media | 43 | 41 | 1 | 0 | 1 | 0 |
+| Baja | 140 | 113 | 20 | 1 | 3 | 3 |
 
 ## Para la próxima ISO
 
@@ -54,19 +54,11 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 ### tlania-framework
 
-- **F-021** (baja): Resumen al iniciar sesión (`/etc/profile.d/login-info.sh`): uso de swap vacío (Validación del manual en beta.1 (2026-12-05)) — Ejecutar `free` con `LC_ALL=C` (o leer `/proc/meminfo`) y calcular el porcentaje con aritmética real, también sin swap.
 - **SIS-026** (baja): Ayuda (`/help/`): índice — Traducir el nombre de cada entrada en el índice de la ayuda con el catálogo del menú.
-
-### tlania-reports
-
-- **REP-014** (media): Tarifas (`menu=billing_rates`) — Crear la tarifa predeterminada de forma atómica y eliminar los duplicados.
 
 ### tlania-system
 
 - **SIS-025** (alta): `index.php?menu=dhcp_server` (Servidor DHCP) — Ajustar el perfil de AppArmor (o escribir el archivo temporal en un directorio permitido) y probarlo con un rango válido.
-- **SIS-021** (media): Respaldar/Restaurar (`menu=backup_restore`): subir un respaldo hecho en otro equipo (Validación del manual en beta.1 (2026-12-05)) — Quitar la comprobación del nombre en el navegador (el servidor valida y renombra) y tomar las alertas del catálogo.
-- **SIS-022** (baja): Respaldar/Restaurar: respaldo creado desde la terminal con un nombre sin fecha (Validación del manual en beta.1 (2026-12-05)) — Alinear las dos reglas de nombre (o hacer que el motor exija la forma con fecha) y borrar los válidos de una selección mixta.
-- **SIS-029** (baja): Parámetros de Red (`menu=network_parameters`): etiqueta Host — Pasar la etiqueta completa por el catálogo.
 
 ### tlaniaPBX
 
@@ -305,7 +297,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Quitar las filas de F-002, F-005, PBA-009 y `apt-get update`; corregir la versión de `tlania-firstboot` y el estado de F-004.
 - **Estado:** Reparada en rama `docs/t3-block1-manual` de `tlania-docs`: se quitaron las cuatro filas, la versión dice 5.0.0.20 y la fila de F-004 dice que está en `main` y en la ISO, todavía sin comprobar en la central (la validación no la probó).
 
-#### F-020 · media · Reparada en rama
+#### F-020 · media · En `main`
 
 - **Página:** `tlania-change-language`: Asterisk sigue en el idioma anterior (Validación del manual en beta.1 (2026-12-05))
 - **Repositorio:** tlania-config_helpers
@@ -315,9 +307,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-13).
 - **Causa:** `tlania-change-language` termina con `amportal a r`, que no relee `asterisk.conf`.
 - **Reparación:** Pedir a Asterisk que se reinicie cuando no haya llamadas (`core restart when convenient`) si su idioma difiere, y decirlo en el manual 06.
-- **Estado:** Reparada en la rama `fix/change-language-asterisk-reload` de `tlania-config_helpers` ([PR #12](https://github.com/tlaniapbx/tlania-config_helpers/pull/12)), con la prueba `tests/asterisk_language_test.sh`; falta fusionarla y comprobarla en la central. El manual 06 ya describe el reinicio (rama `docs/t3-block1-manual` de `tlania-docs`).
+- **Estado:** Reparada (validación beta.1): `tlania-change-language` reinicia Asterisk de forma diferida para que el idioma por omisión se aplique; prueba `tests/asterisk_language_test.sh`. El manual 06 ya describe el reinicio. **En `main`**: [tlania-config_helpers #12](https://github.com/tlaniapbx/tlania-config_helpers/pull/12) (fusión `fadae330`).
 
-#### F-021 · baja · Abierta
+#### F-021 · baja · En `main`
 
 - **Página:** Resumen al iniciar sesión (`/etc/profile.d/login-info.sh`): uso de swap vacío (Validación del manual en beta.1 (2026-12-05))
 - **Repositorio:** tlania-framework
@@ -327,7 +319,19 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-14).
 - **Causa:** `additionals/etc/profile.d/login-info.sh:11` de `tlania-framework` busca la línea `/Swap/` en la salida de `free`, que en es_MX dice «Inter:»; además el `printf` recibe una cadena en lugar de un número.
 - **Reparación:** Ejecutar `free` con `LC_ALL=C` (o leer `/proc/meminfo`) y calcular el porcentaje con aritmética real, también sin swap.
-- **Estado:** Abierta; repositorio probable: `tlania-framework`.
+- **Estado:** Reparada (validación beta.1, T3-14): `login-info.sh` ejecuta `free` con `LC_ALL=C` y calcula el porcentaje de swap con aritmética real, también sin swap. **En `main`**: [tlania-framework #44](https://github.com/tlaniapbx/tlania-framework/pull/44) (fusión `9c7444bf`).
+
+#### F-022 · baja · En `main`
+
+- **Página:** Rutas entrantes y salientes: orden de las secciones que agregan otros módulos (Validación del manual en beta.1 (2026-12-05))
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Abrir una ruta entrante y una saliente. 2. Anotar el orden de las secciones (Grabación de llamadas, Búsqueda de CID, Detectar Fax, Idioma, Superfecta, Conjunto de PIN). 3. Repetir tras reiniciar el servidor web.
+- **Observado:** El orden de las secciones cambiaba entre instalaciones y entre capturas.
+- **Esperado:** Orden estable.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, lote 3 de PR, 2026-12-05).
+- **Causa:** `moduleHook::install_hooks()` (`framework/amp_conf/htdocs/admin/libraries/moduleHook.class.php`) recorre los módulos en el orden de `readdir()`, que no está definido.
+- **Reparación:** Ordenar los ganchos por nombre del módulo al dibujarlos y al procesar el formulario, sin tocar `module_getinfo()`.
+- **Estado:** Reparada (validación beta.1): ganchos ordenados con `ksort`; prueba `framework/tests/module_hook_order_test.php`. Verificada en la VM 110 (lote 3 de PR, 2026-12-05): ruta entrante Grabación de llamadas → Búsqueda de CID → Detectar Fax → Idioma → Superfecta; las rutas guardadas conservan todos los datos. **En `main`**: [tlaniaPBX #73](https://github.com/tlaniapbx/tlaniaPBX/pull/73) (fusión `49c479ca`). Las capturas `did-01`, `did-02` y `routing-01` de la guía deben volver a tomarse.
 
 ### Sistema
 
@@ -571,7 +575,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Citar «¡Respaldo completado!» y revisar si alguna captura muestra el aviso anterior.
 - **Estado:** Reparada en rama `docs/fix-sis020-pbz025` de `tlania-docs`: el manual (`ui/01-sistema.md`) y la guía (`12-sistema/03-respaldar-y-restaurar.md`, `19-recetas/09-respaldar-y-restaurar.md`) citan «¡Respaldo completado!» y «¡Proceso de restauración completado!», como en `modules/backup_restore/lang/es.lang` de `tlania-system`. Las capturas `resp-02-completado.png` y `resp-06-restaurado.png` muestran el texto anterior: quedan marcadas «CAPTURA PENDIENTE» para tomarlas de nuevo. **En `main`**: [tlania-docs #15](https://github.com/tlaniapbx/tlania-docs/pull/15).
 
-#### SIS-021 · media · Abierta
+#### SIS-021 · media · En `main`
 
 - **Página:** Respaldar/Restaurar (`menu=backup_restore`): subir un respaldo hecho en otro equipo (Validación del manual en beta.1 (2026-12-05))
 - **Repositorio:** tlania-system
@@ -581,9 +585,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-02).
 - **Causa:** `modules/backup_restore/themes/default/js/jquery3.upload.js:39-44` exige el patrón `([^-]*)-(\d{14})-([^\.]*).tar` en el navegador, aunque el servidor ya renombra la subida (`libs/backupFiles.lib.php:104-113`); las alertas son textos fijos sin `_tr`.
 - **Reparación:** Quitar la comprobación del nombre en el navegador (el servidor valida y renombra) y tomar las alertas del catálogo.
-- **Estado:** Abierta; repositorio probable: `tlania-system`.
+- **Estado:** Reparada (validación beta.1, T3-02): `jquery3.upload.js` acepta cualquier `.tar` y las alertas salen traducidas; el servidor ya guardaba la subida como `tlaniabackup-<fecha>-up.tar`. Prueba `tests/backup_upload_delete_test.php`. **En `main`**: [tlania-system #31](https://github.com/tlaniapbx/tlania-system/pull/31) (fusión `00d1f48b`).
 
-#### SIS-022 · baja · Abierta
+#### SIS-022 · baja · En `main`
 
 - **Página:** Respaldar/Restaurar: respaldo creado desde la terminal con un nombre sin fecha (Validación del manual en beta.1 (2026-12-05))
 - **Repositorio:** tlania-system
@@ -593,7 +597,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-03).
 - **Causa:** El motor acepta cualquier nombre simple (`--backupfile`), pero la página solo reconoce los nombres con fecha (`BACKUP_RESTORE_ENGINE_NAME_REGEX` en `libs/backupFiles.lib.php`) y rechaza la selección completa si uno no coincide.
 - **Reparación:** Alinear las dos reglas de nombre (o hacer que el motor exija la forma con fecha) y borrar los válidos de una selección mixta. Mientras tanto, el manual 08 usa en su ejemplo un nombre con fecha.
-- **Estado:** Abierta; repositorio probable: `tlania-system`. El ejemplo del manual 08 ya usa un nombre con fecha (rama `docs/t3-block1-manual` de `tlania-docs`).
+- **Estado:** Reparada (validación beta.1, T3-03): `backup_restore_delete_files()` elimina cualquier respaldo de nombre seguro dentro del directorio de respaldos, sin seguir enlaces simbólicos. Prueba `tests/backup_upload_delete_test.php`. El ejemplo del manual 08 ya usa un nombre con fecha. **En `main`**: [tlania-system #31](https://github.com/tlaniapbx/tlania-system/pull/31) (fusión `00d1f48b`).
 
 #### SIS-023 · baja · Reparada en rama
 
@@ -667,7 +671,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Usar los nombres de la pantalla y añadir el campo.
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el manual 01 usa «Establecer Respaldo Automático», describe «Dispositivo de puerta de enlace» y titula «Ping y Tracepath».
 
-#### SIS-029 · baja · Abierta
+#### SIS-029 · baja · En `main`
 
 - **Página:** Parámetros de Red (`menu=network_parameters`): etiqueta Host
 - **Repositorio:** tlania-system
@@ -677,7 +681,31 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-20).
 - **Causa:** `modules/network_parameters/index.php:71` arma la etiqueta con el ejemplo fijo en inglés.
 - **Reparación:** Pasar la etiqueta completa por el catálogo.
-- **Estado:** Abierta; repositorio: `tlania-system`, [tlania-system #32](https://github.com/tlaniapbx/tlania-system/pull/32) (en pruebas). El manual ya usa `equipo.ejemplo.com`.
+- **Estado:** Reparada (validación beta.1, T3-20): la etiqueta completa pasa por `_tr()` y sale «Host (p. ej. equipo.ejemplo.com)». Prueba `tests/lang_es_coverage_test.php`. Verificada en la segunda central de laboratorio (VM 110, lote 3 de PR, 2026-12-05). **En `main`**: [tlania-system #32](https://github.com/tlaniapbx/tlania-system/pull/32) (fusión `0c06223d`). El manual ya usa `equipo.ejemplo.com`.
+
+#### SIS-030 · baja · En `main`
+
+- **Página:** Respaldar/Restaurar (`menu=backup_restore`): subir un archivo con extensión `.TAR` en mayúsculas (B2-01) (Validación del manual en beta.1 (2026-12-05))
+- **Repositorio:** tlania-system
+- **Pasos:** 1. Abrir Sistema › Respaldar/Restaurar. 2. Subir un archivo llamado `RESPALDO.TAR`.
+- **Observado:** El navegador lo acepta, pero el servidor lo rechaza con «Nombre de archivo de respaldo no válido».
+- **Esperado:** Se guarda como `tlaniabackup-<fecha>-up.tar`, como con `.tar`.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, lote 3 de PR, 2026-12-05).
+- **Causa:** `backup_restore_upload_target_name()` en `modules/backup_restore/libs/backupFiles.lib.php` no distinguía mayúsculas de forma distinta a la expresión del navegador (`/\.tar$/i`).
+- **Reparación:** Pasar a minúsculas la extensión `.tar` final antes de validar, sin cambiar la validación.
+- **Estado:** Reparada (validación beta.1): prueba `tests/backup_upload_delete_test.php`. Verificada en la VM 110 (lote 3 de PR, 2026-12-05): `RESPALDO.TAR` se guarda como `-up.tar` y los nombres con `../` se rechazan. **En `main`**: [tlania-system #33](https://github.com/tlaniapbx/tlania-system/pull/33) (fusión `d7bc2189`).
+
+#### SIS-031 · baja · En `main`
+
+- **Página:** Menú Sistema: entradas de actualizaciones, paquetes y repositorios que ya no existen (Validación del manual en beta.1 (2026-12-05))
+- **Repositorio:** tlania-system
+- **Pasos:** 1. Actualizar una central desde una compilación que creó las entradas `updates`, `packages` y `repositories`. 2. Abrir el menú Sistema.
+- **Observado:** Aparecían Actualizaciones, Repositorios y Paquetes sin módulo que las respalde.
+- **Esperado:** El menú solo muestra módulos que existen.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, lote 3 de PR, 2026-12-05).
+- **Causa:** `menu.xml` de `tlania-system` conservaba las entradas comentadas y `module.conf` dejaba `menu_obsolete=` vacío.
+- **Reparación:** Borrar el bloque comentado y declarar `menu_obsolete=updates packages repositories`.
+- **Estado:** Reparada (validación beta.1, hallazgo B3): prueba `tests/packaging_test.sh`. Verificada en la VM 110 (lote 3 de PR, 2026-12-05): con las filas sembradas desaparecen tras `tlania-module-sync` y las bases de menús quedan como antes. **En `main`**: [tlania-system #32](https://github.com/tlaniapbx/tlania-system/pull/32) (fusión `0c06223d`).
 
 ### Mi extensión
 
@@ -852,6 +880,30 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** Textos del manual anteriores a la traducción del producto.
 - **Reparación:** Usar los textos de la pantalla y explicar las dos entradas «Grabaciones».
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el manual 04 cita las etiquetas de la pantalla y aclara las dos entradas «Grabaciones».
+
+#### PBX-011 · baja · En `main`
+
+- **Página:** Paquete `tlania-pbx`: dependencia de `php-pear` (Validación del manual en beta.1 (2026-12-05))
+- **Repositorio:** tlania-pbx
+- **Pasos:** 1. Revisar `debian/control` de `tlania-pbx`. 2. Buscar quién carga `Console/Getopt.php`.
+- **Observado:** `hangup.agi` carga `Console/Getopt.php` (de `php-pear`) y el paquete no declara la dependencia; hoy llega solo por `tlania-framework`.
+- **Esperado:** El paquete declara lo que sus archivos cargan.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, lote 3 de PR, 2026-12-05).
+- **Causa:** `debian/control` sin `php-pear` en `Depends`.
+- **Reparación:** Declarar `php-pear` y comprobar en la prueba del paquete que todo archivo que carga una biblioteca PEAR la exige.
+- **Estado:** Reparada (validación beta.1): prueba `tests/packaging_test.sh`. **En `main`**: [tlania-pbx #29](https://github.com/tlaniapbx/tlania-pbx/pull/29) (fusión `a8b313ef`).
+
+#### PBX-012 · baja · En `main`
+
+- **Página:** Paquete `tlania-pbx`: entradas de menú comentadas de otros paquetes en `menu.xml` (hallazgo B4) (Validación del manual en beta.1 (2026-12-05))
+- **Repositorio:** tlania-pbx
+- **Pasos:** 1. Abrir `menu.xml` de `tlania-pbx`. 2. Buscar `control_panel`, `endpoint_configurator` y `endpoints_batch`.
+- **Observado:** Las tres entradas seguían dentro de comentarios XML. No se insertaban en la base de menús: el duplicado era solo aparente, pero confundía las revisiones.
+- **Esperado:** Cada entrada solo en el `menu.xml` de su paquete dueño.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, lote 3 de PR, 2026-12-05).
+- **Causa:** Bloques comentados heredados.
+- **Reparación:** Borrar los bloques; `module.conf` conserva `menu_obsolete=endpoints_batch`.
+- **Estado:** Reparada (validación beta.1): prueba `tests/packaging_test.sh`. Verificada en la VM 110 (lote 3 de PR, 2026-12-05): tras `tlania-module-sync` las bases de menús no cambian. **En `main`**: [tlania-pbx #28](https://github.com/tlaniapbx/tlania-pbx/pull/28) (fusión `bccb7678`).
 
 ### Módulos PBX a-l
 
@@ -1249,7 +1301,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05).
 - **Causa:** `cidlookup/views/main.html.php` (opción comentada), `cidlookup/functions.inc.php` (URL v2 en `CURL()`) y `superfecta/sources/source-OpenCNAM.module`.
 - **Reparación:** Reactivar OpenCNAM con la API v3 por medio de un AGI que lea las credenciales de la base de datos, y pasar la fuente de Superfecta a la v3.
-- **Estado:** Reparada (validación beta.1): AGI `tlaniapbx-opencnam-lookup.php` (solo HTTPS, sin seguir redirecciones, sin credenciales en el log) y fuente de Superfecta en la v3; pruebas `framework/tests/opencnam_lookup_test.php` y `framework/tests/superfecta_opencnam_test.php`. Verificada en la segunda central de laboratorio (VM 110, lote 1 de PR, 2026-12-05), sin cuenta real (solo la ruta de error). Observación: con un DNS lento (~5 s en la VM) la consulta vuelve a los 5,2 s en lugar de 3 s; la llamada no se cuelga ni falla. **En `main`**: [tlaniaPBX #69](https://github.com/tlaniapbx/tlaniaPBX/pull/69) y [tlaniaPBX #70](https://github.com/tlaniapbx/tlaniaPBX/pull/70).
+- **Estado:** Reparada (validación beta.1): AGI `tlaniapbx-opencnam-lookup.php` (solo HTTPS, sin seguir redirecciones, sin credenciales en el log) y fuente de Superfecta en la v3; pruebas `framework/tests/opencnam_lookup_test.php` y `framework/tests/superfecta_opencnam_test.php`. Verificada en la segunda central de laboratorio (VM 110, lote 1 de PR, 2026-12-05), sin cuenta real (solo la ruta de error). Observación: con un DNS lento (~5 s en la VM) la consulta vuelve a los 5,2 s en lugar de 3 s; la llamada no se cuelga ni falla. **En `main`**: [tlaniaPBX #69](https://github.com/tlaniapbx/tlaniaPBX/pull/69) y [tlaniaPBX #70](https://github.com/tlaniapbx/tlaniaPBX/pull/70). Seguimiento (lote 3 de PR, 2026-12-05): ambas consultas añaden `CURLOPT_QUICK_EXIT` y con DNS lento terminan a los 2 s (antes 5,2 s); prueba `framework/tests/opencnam_timeout_test.php`. Verificada en la VM 110: 2059/2058/2058 ms frente a 5214/5162/5349 ms antes, sin cambiar el identificador de llamada y sin credenciales en el log. **En `main`**: [tlaniaPBX #71](https://github.com/tlaniapbx/tlaniaPBX/pull/71) (fusión `a7f5b5bf`).
 
 #### PBA-034 · alta · En `main`
 
@@ -1274,6 +1326,18 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** Textos del manual anteriores a los cambios de traducción y de pantalla.
 - **Reparación:** Usar «Aplicar Cambios», «Número de Identificador CID», «Config Hardware DAHDi», «Recargar módulo Dahdi en Asterisk», «Volver al IVR», «No contestar canal», «Subjefes», «Cachear resultados», «Clase de servicio», «BBDD de clientes», «Tiempo de espera de marcado», «Estadísticas de TlaniaPBX» y describir las páginas sin panel como tales.
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el manual 05 usa esos nombres, añade los campos omitidos y reemplaza el párrafo «Cómo se usa» en las páginas sin panel. «Inventario» se conserva: el menú se traduce en [tlaniaPBX #72](https://github.com/tlaniapbx/tlaniaPBX/pull/72).
+
+#### PBA-036 · baja · En `main`
+
+- **Página:** Menú PBX: nombres de módulos sin traducir (Validación del manual en beta.1 (2026-12-05))
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Abrir el menú PBX. 2. Buscar Inventario, Superfecta CID y las entradas de Copias de seguridad.
+- **Observado:** El menú mostraba «Inventory», «CID Superfecta» y, en copias de seguridad, nombres en inglés.
+- **Esperado:** Todos los nombres de menú en español: «Inventario», «Superfecta CID», «Copias de seguridad - Servidores/Plantillas/Restaurar».
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, lote 3 de PR, 2026-12-05).
+- **Causa:** `views/menu.php` traduce el nombre con el catálogo del módulo y luego `amp.po`; `inventorydb.po`, `backup.po`, `superfecta.po` y `digium_phones.po` no tenían la traducción (o estaba obsoleta).
+- **Reparación:** Completar los catálogos y comprobar el nombre de menú de todos los módulos.
+- **Estado:** Reparada (validación beta.1): catálogos corregidos; prueba `tests/modules_i18n_test.php` (revisa el menú de todos los módulos; «QueueMetrics» se conserva por ser nombre de producto). Verificada en la VM 110 (lote 3 de PR, 2026-12-05): «Inventario» y «Superfecta CID» en el menú. **En `main`**: [tlaniaPBX #72](https://github.com/tlaniapbx/tlaniaPBX/pull/72) (fusión `160096cf`).
 
 ### Módulos PBX m-z
 
@@ -1795,7 +1859,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Citar «CSV, Excel y PDF» y «Eliminar CDR(s) mostrado(s)».
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el manual 07 los cita.
 
-#### REP-014 · media · Abierta
+#### REP-014 · media · En `main`
 
 - **Página:** Tarifas (`menu=billing_rates`)
 - **Repositorio:** tlania-reports
@@ -1805,7 +1869,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-23).
 - **Causa:** `libs/paloSantoBillingRates.class.php:217-229` hace un SELECT y después un INSERT sin índice único: dos peticiones simultáneas la crean dos veces.
 - **Reparación:** Crear la tarifa predeterminada de forma atómica y eliminar los duplicados.
-- **Estado:** Abierta; repositorio: `tlania-reports`, [tlania-reports #23](https://github.com/tlaniapbx/tlania-reports/pull/23) (en pruebas). El manual ya describe una sola fila.
+- **Estado:** Reparada (validación beta.1): la tarifa predeterminada se crea con una sola sentencia `INSERT … SELECT … WHERE NOT EXISTS` y el listado borra las copias exactas que ya existan; prueba `tests/r3_default_rate_test.php`. Verificada en la segunda central de laboratorio (VM 110, lote 3 de PR, 2026-12-05): con dos «*» idénticas queda una y las tarifas del usuario no cambian. **En `main`**: [tlania-reports #23](https://github.com/tlaniapbx/tlania-reports/pull/23) (fusión `a6ee5303`). El manual ya describe una sola fila.
 
 ### Agenda
 
