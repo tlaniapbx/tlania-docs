@@ -12,29 +12,29 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **220** fallas (181 en `main`, 28 reparadas en rama, 1 reparada en parte, 7 abiertas, 3 no reproducibles).
+Total: **220** fallas (184 en `main`, 28 reparadas en rama, 1 reparada en parte, 4 abiertas, 3 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
-| Transversal | 25 | 21 | 2 | 1 | 1 | 0 |
+| Transversal | 25 | 22 | 2 | 1 | 0 | 0 |
 | Sistema | 33 | 29 | 3 | 0 | 1 | 0 |
 | Mi extensión | 2 | 2 | 0 | 0 | 0 | 0 |
 | Extras | 2 | 1 | 0 | 0 | 0 | 1 |
 | Menú PBX | 13 | 11 | 2 | 0 | 0 | 0 |
-| Módulos PBX a-l | 46 | 43 | 2 | 0 | 1 | 0 |
+| Módulos PBX a-l | 46 | 44 | 2 | 0 | 0 | 0 |
 | Módulos PBX m-z | 33 | 28 | 2 | 0 | 2 | 1 |
 | Reportes | 16 | 14 | 2 | 0 | 0 | 0 |
 | Agenda | 8 | 5 | 2 | 0 | 1 | 0 |
 | Correo | 14 | 9 | 5 | 0 | 0 | 0 |
-| Seguridad | 28 | 18 | 8 | 0 | 1 | 1 |
-| **Total** | **220** | **181** | **28** | **1** | **7** | **3** |
+| Seguridad | 28 | 19 | 8 | 0 | 0 | 1 |
+| **Total** | **220** | **184** | **28** | **1** | **4** | **3** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 14 | 14 | 0 | 0 | 0 | 0 |
 | Media | 52 | 50 | 1 | 0 | 1 | 0 |
-| Baja | 154 | 117 | 27 | 1 | 6 | 3 |
+| Baja | 154 | 120 | 27 | 1 | 3 | 3 |
 
 ## Para la próxima ISO
 
@@ -54,16 +54,10 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 ### tlania-framework
 
-- **F-023** (baja): Logotipo del encabezado (`index.php`) (Validación de la guía en beta.1 (2026-12-05)) — Apuntar el logotipo a `index.php?menu=dashboard` (o `sysdash`).
 - **SIS-026** (baja): Ayuda (`/help/`): índice — Traducir el nombre de cada entrada en el índice de la ayuda con el catálogo del menú.
-
-### tlania-security
-
-- **SEG-028** (baja): Cortafuegos › Nueva regla, protocolo GeoIP (`index.php?menu=sec_rules`) (Validación de la guía en beta.1 (2026-12-05)) — Traducir los nombres de continentes y países.
 
 ### tlaniaPBX
 
-- **PBA-046** (baja): Extensiones: aviso «La extensión *500 ya está siendo utilizada por: …» (Validación de la guía en beta.1 (2026-12-05)) — Dar al diálogo el texto de botón en español.
 - **PBZ-004** (baja): `display=restart`, `sipsettings`, `weakpasswords` — Medir la espera en `restart` y `sipsettings` y confirmar la causa; `weakpasswords` espera la respuesta del servidor.
 - **PBZ-030** (baja): Servidor PHPAGI y PIN Sets (`phpagiconf`, `pinsets`): erratas en la ayuda — Corregir las dos cadenas.
 
@@ -335,7 +329,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Ordenar los ganchos por nombre del módulo al dibujarlos y al procesar el formulario, sin tocar `module_getinfo()`.
 - **Estado:** Reparada (validación beta.1): ganchos ordenados con `ksort`; prueba `framework/tests/module_hook_order_test.php`. Verificada en la VM 110 (lote 3 de PR, 2026-12-05): ruta entrante Grabación de llamadas → Búsqueda de CID → Detectar Fax → Idioma → Superfecta; las rutas guardadas conservan todos los datos. **En `main`**: [tlaniaPBX #73](https://github.com/tlaniapbx/tlaniaPBX/pull/73) (fusión `49c479ca`). Las capturas `did-01`, `did-02` y `routing-01` de la guía deben volver a tomarse.
 
-#### F-023 · baja · Abierta
+#### F-023 · baja · En `main`
 
 - **Página:** Logotipo del encabezado (`index.php`) (Validación de la guía en beta.1 (2026-12-05))
 - **Repositorio:** tlania-framework
@@ -345,7 +339,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-41).
 - **Causa:** `tlania-framework` `index.php:312-313`: sin parámetro `menu`, la página abre el último menú de la sesión.
 - **Reparación:** Apuntar el logotipo a `index.php?menu=dashboard` (o `sysdash`).
-- **Estado:** Abierta; repositorio: `tlania-framework`, rama `fix/logo-home-dashboard` (en revisión; solicitud de cambios por abrir).
+- **Estado:** Reparada (validación beta.1, T3-41): el logotipo del encabezado lleva al escritorio (`index.php?menu=dashboard`) desde cualquier pantalla; se corrigieron `_menu.tpl` de los temas y, en una segunda corrección, el logotipo que construye el JS del tema (`tania-nav.js`; en `tania-os.js` el dock ya apuntaba al escritorio). Verificada en la VM 110 (lote 11, 2026-12-05) desde Usuarios y desde Cortafuegos; el inicio de sesión normal no cambia. **En `main`**: [tlania-framework #46](https://github.com/tlaniapbx/tlania-framework/pull/46) (fusión `c7db7f4a`).
 
 #### F-024 · baja · Reparada en rama
 
@@ -1521,7 +1515,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Decir «Inventario» en la ruta y en el paso 1.
 - **Estado:** Reparada en rama `docs/guia-final-walk` de `tlania-docs`: 13-inventario dice «Inventario» en la ruta y en el paso 1.
 
-#### PBA-046 · baja · Abierta
+#### PBA-046 · baja · En `main`
 
 - **Página:** Extensiones: aviso «La extensión *500 ya está siendo utilizada por: …» (Validación de la guía en beta.1 (2026-12-05))
 - **Repositorio:** tlaniaPBX
@@ -1531,7 +1525,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; cierre del recorrido, T3-46).
 - **Causa:** `tlaniaPBX` `core/functions.inc.php:9648`: el diálogo se crea en línea, sin el texto del botón en español.
 - **Reparación:** Dar al diálogo el texto de botón en español.
-- **Estado:** Abierta; repositorio: `tlaniaPBX`, rama `fix/swal-ok-button-es` (en revisión; solicitud de cambios por abrir).
+- **Estado:** Reparada (validación beta.1, T3-46): el aviso «La extensión *500 ya está siendo utilizada por: …» muestra el botón «Aceptar». Verificada en la VM 110 (lote 10, 2026-12-05). Nota: el texto del aviso se escapa como HTML antes de pasarlo a Swal, de modo que si la descripción lleva comillas se ven las entidades; es un comportamiento previo que no se cambió. **En `main`**: [tlaniaPBX #86](https://github.com/tlaniapbx/tlaniaPBX/pull/86) (fusión `259c75d5`).
 
 ### Módulos PBX m-z
 
@@ -2731,7 +2725,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Explicar «Aplicar Cambios» en la guía y en el manual 10 y quitar la nota de SEG-001 y SEG-002, ya en `main`.
 - **Estado:** Reparada en rama `docs/guia-walk2-fixes` de `tlania-docs`: la guía 13-seguridad/03 y el manual 10 dicen que la regla nueva o modificada, el orden, el interruptor y el borrado se aplican con «Aplicar Cambios»; se quitó la nota de SEG-001 y SEG-002.
 
-#### SEG-028 · baja · Abierta
+#### SEG-028 · baja · En `main`
 
 - **Página:** Cortafuegos › Nueva regla, protocolo GeoIP (`index.php?menu=sec_rules`) (Validación de la guía en beta.1 (2026-12-05))
 - **Repositorio:** tlania-security
@@ -2741,4 +2735,4 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; cierre del recorrido, T3-47).
 - **Causa:** `tlania-security`: la lista usa los nombres de la base GeoIP, sin traducir.
 - **Reparación:** Traducir los nombres de continentes y países.
-- **Estado:** Abierta; repositorio: `tlania-security`, rama `fix/geoip-names-es` (en revisión; solicitud de cambios por abrir).
+- **Estado:** Reparada (validación beta.1, T3-47): en Cortafuegos › Nueva regla › GeoIP los continentes y los países salen en español, agrupados por continente y ordenados sin acentos. Verificada en la VM 110 (lote 10, 2026-12-05) guardando y borrando una regla de prueba; no se pulsó «Aplicar Cambios». La interfaz en inglés no se verificó. **En `main`**: [tlania-security #33](https://github.com/tlaniapbx/tlania-security/pull/33) (fusión `0309d27b`).
