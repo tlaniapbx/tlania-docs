@@ -808,11 +808,27 @@
    "media",
    "tlaniaPBX"
   ],
+  "PBA-042": [
+   "alta",
+   "tlaniaPBX"
+  ],
+  "PBA-043": [
+   "alta",
+   "tlaniaPBX"
+  ],
+  "PBA-044": [
+   "media",
+   "tlaniaPBX"
+  ],
   "PBX-013": [
    "media",
    "tlaniaPBX"
   ],
   "PBZ-031": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBZ-032": [
    "baja",
    "tlaniaPBX"
   ],

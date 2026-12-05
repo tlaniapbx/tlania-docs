@@ -12,7 +12,7 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **202** fallas (173 en `main`, 21 reparadas en rama, 1 reparada en parte, 4 abiertas, 3 no reproducibles).
+Total: **206** fallas (175 en `main`, 21 reparadas en rama, 1 reparada en parte, 6 abiertas, 3 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
@@ -22,19 +22,19 @@ SEG-000 solo remite a F-001 y no se cuenta dos veces.
 | Mi extensión | 2 | 2 | 0 | 0 | 0 | 0 |
 | Extras | 2 | 1 | 0 | 0 | 0 | 1 |
 | Menú PBX | 13 | 11 | 2 | 0 | 0 | 0 |
-| Módulos PBX a-l | 41 | 40 | 1 | 0 | 0 | 0 |
-| Módulos PBX m-z | 31 | 27 | 1 | 0 | 2 | 1 |
+| Módulos PBX a-l | 44 | 42 | 1 | 0 | 1 | 0 |
+| Módulos PBX m-z | 32 | 27 | 1 | 0 | 3 | 1 |
 | Reportes | 14 | 13 | 1 | 0 | 0 | 0 |
 | Agenda | 7 | 4 | 2 | 0 | 1 | 0 |
 | Correo | 12 | 8 | 4 | 0 | 0 | 0 |
 | Seguridad | 26 | 18 | 7 | 0 | 0 | 1 |
-| **Total** | **202** | **173** | **21** | **1** | **4** | **3** |
+| **Total** | **206** | **175** | **21** | **1** | **6** | **3** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
-| Alta | 12 | 12 | 0 | 0 | 0 | 0 |
-| Media | 49 | 47 | 1 | 0 | 1 | 0 |
-| Baja | 141 | 114 | 20 | 1 | 3 | 3 |
+| Alta | 14 | 14 | 0 | 0 | 0 | 0 |
+| Media | 50 | 47 | 1 | 0 | 2 | 0 |
+| Baja | 142 | 114 | 20 | 1 | 4 | 3 |
 
 ## Para la próxima ISO
 
@@ -58,8 +58,10 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 ### tlaniaPBX
 
+- **PBA-044** (media): Extensiones: borrar una extensión desde la barra de acciones (fax, dictado e idioma) — Aceptar `action=delete` en esos cuatro ganchos.
 - **PBZ-004** (baja): `display=restart`, `sipsettings`, `weakpasswords` — Medir la espera en `restart` y `sipsettings` y confirmar la causa; `weakpasswords` espera la respuesta del servidor.
 - **PBZ-030** (baja): Servidor PHPAGI y PIN Sets (`phpagiconf`, `pinsets`): erratas en la ayuda — Corregir las dos cadenas.
+- **PBZ-032** (baja): `/admin/config.php` (marco), parámetro `extdisplay` como arreglo — Aceptar solo cadenas en ese parámetro.
 
 ## Detalle de las fallas
 
@@ -1419,6 +1421,42 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Aviso propio y fijo, protegido contra `json_encode` inválido, con la misma condición `!isEmpty && weakSecret()`; sigue sin guardar. Prueba: 26 casos, 9 fallaban antes del cambio.
 - **Estado:** Reparada (validación beta.1): un secret débil se rechaza con el aviso propio «La contraseña es débil: use al menos seis caracteres, con al menos dos números y dos letras.» y no se guarda; un secret vacío conserva el aviso anterior. Verificada en la VM 110 (lote 6 de PR, 2026-12-05): «ab1» no guarda, uno fuerte guarda. Revisión nativa aprobada y verificador independiente sin bloqueadores. Limitación previa: la validación solo corre en el navegador. **En `main`**: [tlaniaPBX #81](https://github.com/tlaniapbx/tlaniaPBX/pull/81) (fusión `707c239f`).
 
+#### PBA-042 · alta · En `main`
+
+- **Página:** Directorio (`display=directory`): botón Eliminar y identificador no numérico
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Abrir PBX › Directorio y crear un directorio con entradas. 2. Abrir ese directorio y pulsar Eliminar. 3. Aparte, enviar el guardado o el borrado con un identificador como `1 OR 1=1`.
+- **Observado:** Eliminar en la página del propio directorio da el error fatal de PHP `DELETE FROM directory_entries WHERE id =` (identificador vacío). Un identificador no numérico llegaba sin comillas a las sentencias SQL: guardar con `1 OR 1=1` borraba las entradas de todos los directorios y borrar con él borraba todos los directorios.
+- **Esperado:** Eliminar borra solo el directorio abierto y un identificador que no sea un número se ignora.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; lote 5 de PR, hallazgo en la interfaz).
+- **Causa:** `directory/functions.inc.php:196` (`directory_delete`) usaba `$vars['id']`, que no llega en la petición real (llega `extdisplay`), y los identificadores se concatenaban sin validar ni entrecomillar en guardar, leer y borrar.
+- **Reparación:** Tomar `id` o `extdisplay` y aceptar solo identificadores numéricos (`directory_clean_id`) al guardar, leer y borrar. Prueba: 19 casos que fallaban antes del cambio. Seguimiento: `directory_get_dir_entries` y `directory_get_dir_details` usan `escapeSimple` sin comillas.
+- **Estado:** Reparada (validación beta.1): Eliminar borra el directorio sin error y los identificadores como `1 OR 1=1`, `1' OR '1'='1` o vacío no borran nada. Verificada en la VM 110 (lote 7 de PR, 2026-12-05): el borrado real envía `extdisplay` e `id`; se borraron directorios de prueba (con entradas y el predeterminado) sin error y los demás quedaron intactos; guardar con una entrada nueva funciona. Verificador independiente y revisión nativa aprobados (toca datos guardados y valida entrada). **En `main`**: [tlaniaPBX #82](https://github.com/tlaniapbx/tlaniaPBX/pull/82) (fusión `168d4ed0`).
+
+#### PBA-043 · alta · En `main`
+
+- **Página:** Extensión DAHDI (`display=extensions`): canal al crear y al editar
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Crear una extensión DAHDI con un canal (por ejemplo 7). 2. Abrirla de nuevo para editarla. 3. Pulsar Enviar o Eliminar.
+- **Observado:** El canal no se guarda al crear: el `INSERT` en la tabla `dahdi` omite la columna obligatoria `flags`, MariaDB en modo estricto lo rechaza («error adding to DAHDi table») y la tabla queda vacía. Al editar, «Canal» sale vacío y bloquea Enviar y Eliminar con «Por favor, introduzca el canal para este dispositivo».
+- **Esperado:** El canal se guarda al crear, se muestra al editar y Eliminar funciona.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; lote 6 de PR, hallazgo al probar PBA-040).
+- **Causa:** `core_devices_adddahdi` (`core/functions.inc.php`) insertaba en `dahdi` sin `flags`, que es NOT NULL; sin fila, el formulario de edición no tenía canal que mostrar.
+- **Reparación:** Incluir `flags` en el `INSERT`; si falta la fila, tomar el canal de `devices.dial` (`DAHDI/<n>`); Eliminar (`action=delete`) omite la validación del navegador en el formulario de edición. Prueba con casos que fallaban antes del cambio.
+- **Estado:** Reparada (validación beta.1): la extensión DAHDI guarda su canal y lo muestra al editar. Verificada en la VM 110 (lote 7 de PR, 2026-12-05): una extensión existente muestra «Canal» con valor; una nueva con canal 7 crea las filas de `dahdi` (`channel`, `dial` y `flags`) sin nuevos errores; re-guardar sin cambios funciona; con el canal vacío Enviar queda bloqueado y Eliminar borra la extensión y sus filas. Verificador independiente y revisión nativa aprobados (toca datos guardados). **En `main`**: [tlaniaPBX #83](https://github.com/tlaniapbx/tlaniaPBX/pull/83) (fusión `442beaff`).
+
+#### PBA-044 · media · Abierta
+
+- **Página:** Extensiones: borrar una extensión desde la barra de acciones (fax, dictado e idioma)
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Crear una extensión con fax, dictado e idioma propios. 2. Borrarla con el botón Eliminar de la barra de acciones. 3. Revisar `fax_users`, los datos de dictado y de idioma y los ajustes de teléfonos Digium.
+- **Observado:** La extensión desaparece pero quedan sus filas de `fax_users`, de dictado y de idioma, y el módulo de teléfonos Digium escribe ajustes vacíos al borrar.
+- **Esperado:** Al borrar la extensión se limpian esos datos y no se escribe nada vacío.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; auditoría del código, seguimiento de PBA-039; aún sin prueba en la VM).
+- **Causa:** Los ganchos `fax_configprocess` (`fax/functions.inc.php:159-171`), `dictate_configprocess` (`:209`), `languages_configprocess` (`:232`) y `digium_phones_configprocess` solo reconocen `action=del`, pero la barra envía `action=delete`.
+- **Reparación:** Aceptar `action=delete` en esos cuatro ganchos. Prueba: 10 casos que fallaban antes del cambio.
+- **Estado:** Abierta; repositorio: `tlaniaPBX`, rama `fix/extension-delete-remaining-hooks`, [tlaniaPBX #84](https://github.com/tlaniapbx/tlaniaPBX/pull/84) (en revisión). Verificador independiente y revisión nativa aprobados; falta la prueba en la VM 110 (lote 8).
+
 ### Módulos PBX m-z
 
 #### PBZ-001 · media · En `main`
@@ -1792,6 +1830,18 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** `weakpasswords/functions.inc.php:82-83` y su catálogo `weakpasswords.po`.
 - **Reparación:** Corregir la cadena del catálogo. Prueba: 5 casos que fallaban antes del cambio.
 - **Estado:** Reparada (validación beta.1, T3-33): la fila dice «La contraseña tiene dígitos consecutivos». Verificada en la VM 110 (lote 6 de PR, 2026-12-05) con una extensión de contraseña `kkkk7391`. **En `main`**: [tlaniaPBX #78](https://github.com/tlaniapbx/tlaniaPBX/pull/78) (fusión `8cab6a5d`).
+
+#### PBZ-032 · baja · Abierta
+
+- **Página:** `/admin/config.php` (marco), parámetro `extdisplay` como arreglo
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Abrir `/admin/config.php?display=extensions&extdisplay[]=3`.
+- **Observado:** La página responde 500: `urldecode()` recibe un arreglo y lanza `TypeError`. No borra nada.
+- **Esperado:** La petición se atiende sin error (el parámetro inválido se ignora).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; lote 7 de PR, comprobado por petición directa; entrada de `tlania-php/error.log`).
+- **Causa:** `admin/config.php:39` pasa `$_REQUEST['extdisplay']` a `urldecode()` sin comprobar que sea una cadena.
+- **Reparación:** Aceptar solo cadenas en ese parámetro.
+- **Estado:** Abierta; repositorio: `tlaniaPBX`, rama `fix/extdisplay-array`, [tlaniaPBX #85](https://github.com/tlaniapbx/tlaniaPBX/pull/85) (en revisión).
 
 ### Reportes
 
