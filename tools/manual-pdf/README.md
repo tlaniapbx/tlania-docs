@@ -49,17 +49,43 @@ van solas en un párrafo se numeran como `Figura N.` con el texto alternativo co
 - Alternativas vistas: `chromium --print-to-pdf` no calcula números de página en el índice (hacen falta dos
   pasadas); `pandoc`, `typst`, LaTeX y `wkhtmltopdf` no están instalados en la máquina de trabajo.
 
+## Compresión de las imágenes
+
+WeasyPrint incrusta cada PNG como RGB de 24 bits, y las capturas llevaban la guía a ~53 MB (GitHub avisa
+desde 50 MB y rechaza más de 100 MB). `build.py` cambia la forma en que WeasyPrint escribe cada imagen RGB
+(`indexed_x_object`): la guarda con paleta (`/Indexed`, como un PNG de 256 colores), a la misma resolución.
+
+- Imagen con 256 colores o menos: la paleta son sus colores exactos; no se pierde nada.
+- Imagen con más colores: **pngquant** la reduce a 256 sin tramado (`--nofs`), porque el tramado ensucia el
+  texto de las capturas. El texto queda igual; en degradados grandes puede notarse un escalonado leve.
+- Se dejan como estaban las imágenes con transparencia, las JPEG, las de grises y las que no se reducen.
+- Solo cambia el PDF: los PNG de `docs/**/img` no se tocan (siguen `ESTILO.md`, 1366×900).
+
+Resultado con las fuentes al 2026-12-05: guía 52,9 MB → 19,1 MB y manual 36,5 MB → 13,6 MB. Se midieron
+también JPEG (calidad 70–90, con y sin submuestreo de color) y reducir la resolución a ~150 ppp: ahorraban
+menos (como mucho 49 % de los datos de imagen, frente a ~69 % con paleta) y pierden nitidez; la cuantización
+de Pillow (corte de la mediana) cambiaba el tono de colores pequeños, como los indicadores del escritorio.
+
+`pngquant` es una herramienta del sistema (`apt-get install pngquant`; `.github/ci/docs-tests.sh --install` la
+instala). Si falta, la construcción se detiene con un mensaje que lo dice. Pillow y pydyf, que se usan
+directamente, están fijados en `requirements.txt`.
+
+`--check` falla si el PDF pasa de 40 MB (`MAX_PDF_BYTES`), y `.github/ci/docs-tests.sh` aplica el mismo tope a
+todos los PDF versionados.
+
 ## Reproducibilidad
 
 El mismo Markdown y la misma versión de herramienta dan el mismo PDF byte a byte: el identificador del
 PDF se deriva del contenido, `SOURCE_DATE_EPOCH` se fija a la fecha de la portada (fontTools estampa la
 fecha en las fuentes variables) y se siembra el generador de prefijos de subconjuntos de fuente de
 WeasyPrint. La fecha por omisión es la del último commit (`git log -1 --format=%cs`), no la de hoy. Las
-fuentes del sistema usadas para símbolos sueltos pueden cambiar de una máquina a otra y con ellas los bytes.
+fuentes del sistema usadas para símbolos sueltos, y la versión de pngquant (2.18 en la máquina de trabajo),
+pueden cambiar de una máquina a otra y con ellas los bytes.
 
 ## Comprobaciones de `--check`
 
 - número de páginas y título del PDF;
+- tamaño del archivo: no más de 40 MB;
 - marcadores (outline) presentes;
 - todas las fuentes incrustadas (`pdffonts`);
 - el texto del PDF (`pdftotext`) no contiene direcciones IPv4 de redes privadas (RFC 1918, 100.64/10,
@@ -70,4 +96,5 @@ fuentes del sistema usadas para símbolos sueltos pueden cambiar de una máquina
   ser cero. Solo se imprimen cantidades, nunca valores. Sin la lista de términos (`--audit-dir`,
   `$TLANIA_AUDIT_DIR` o `~/tlania-lab/audit`) la auditoría se omite y lo dice.
 
-Necesita `poppler-utils` (`pdfinfo`, `pdffonts`, `pdftotext`, `pdfimages`).
+Necesita `poppler-utils` (`pdfinfo`, `pdffonts`, `pdftotext`, `pdfimages`); la construcción necesita además
+`pngquant`.
