@@ -57,9 +57,11 @@ está en el paso 3: pulse **Procesar** una sola vez.
 
 ### Paso 4. Confirmar que se creó
 
+<!-- CAPTURA PENDIENTE: aviso «¡Respaldo completado!» con el texto corregido en SIS-019; la captura actual muestra el texto anterior (SIS-020) -->
+
 ![Respaldo completado](../img/pasos/resp-02-completado.png)
 
-1. **Respaldo Completado.** El mensaje dice el nombre del archivo nuevo, con la forma
+1. **¡Respaldo completado!** El mensaje dice el nombre del archivo nuevo, con la forma
    `tlaniabackup-AAAAMMDDhhmmss-xx.tar` (en las capturas, la fecha aparece tapada con `#`).
 
 ### Paso 5. Descargar la copia
@@ -98,9 +100,11 @@ computadora, súbalo antes con **Subir** (**Upload** en la alpha.4).
 1. **Restauración en curso.** La restauración sigue aunque la página tarde. No cierre la página ni
    pulse **Procesar** otra vez: la página se actualiza sola.
 
+<!-- CAPTURA PENDIENTE: aviso «¡Proceso de restauración completado!» con el texto corregido en SIS-019; la captura actual muestra el texto anterior (SIS-020) -->
+
 ![Restauración completada](../img/pasos/resp-06-restaurado.png)
 
-1. **Proceso de restauración Completado!** La central ya tiene la configuración del respaldo. En la
+1. **¡Proceso de restauración completado!** La central ya tiene la configuración del respaldo. En la
    central de prueba tardó un poco más de un minuto. Si aparece «No se pudo restaurar desde el archivo
    de respaldo», el mensaje trae el detalle: cópielo y envíelo a soporte.
 

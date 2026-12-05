@@ -47,6 +47,11 @@ pasarela solo pide la contraseña, no un usuario.
 1. **Password.** La contraseña de la página de la pasarela.
 2. **Login.** Púlselo para entrar.
 
+> **Antes de cambiar nada.** Guarde una copia de las páginas de configuración de la pasarela que va
+> a tocar (**Account 2**, **User Account** y la página de las líneas FXO): por ejemplo, guarde cada
+> página desde el navegador o anote sus valores. Si algo sale mal, podrá dejar la pasarela como
+> estaba, sin afectar a la otra central.
+
 ### Paso 2. Apunte la cuenta 2 a su central
 
 Entre a **Accounts** y, en el menú de la izquierda, abra **Account 2 › General Settings**.
@@ -117,12 +122,25 @@ Baje hasta **Configuración PJSIP**.
 6. **Servidor SIP.** Aparece en gris y queda vacío. Con **Recibir**, la central llama a la
    dirección desde la que la pasarela se registró, así que no hace falta escribirla.
 7. **Puerto Servidor SIP.** También en gris y vacío, por la misma razón.
-8. **Enviar.** Guarda la troncal.
+8. **Enviar.** Todavía no lo pulse: antes llene el campo del paso 3.
 
 > **¿Qué es el registro?** Es el «aviso» que un equipo envía a otro para decirle «aquí estoy,
 > mándame las llamadas». Aquí lo envía la pasarela a la central.
 
-### Paso 3. Aplique los cambios
+### Paso 3. Acepte las llamadas que llegan de la pasarela
+
+En la misma página, más abajo, busque el campo **Coincidencia (permitir)** (en inglés, *Match
+(Permit)*).
+
+<!-- CAPTURA PENDIENTE: campo «Coincidencia (permitir)» de la troncal trunk2 con la dirección IP de la pasarela (PBZ-025) -->
+
+1. **Coincidencia (permitir).** Escriba la dirección IP de la pasarela, por ejemplo `192.0.2.20`.
+   Es obligatorio: cuando alguien llama de fuera, la pasarela avisa con el número de quien llama,
+   no con `trunk2`. Sin esta dirección la central no reconoce la llamada como de la troncal y la
+   rechaza.
+2. **Enviar.** Ahora sí, guarde la troncal.
+
+### Paso 4. Aplique los cambios
 
 Pulse **Aplicar Cambios** en la barra superior. La troncal aparece en la lista de la derecha.
 
@@ -131,7 +149,7 @@ Pulse **Aplicar Cambios** en la barra superior. La troncal aparece en la lista d
 1. **Pasarela Grandstream.** La troncal nueva, con su nombre completo y su tecnología:
    «Pasarela Grandstream (pjsip)».
 
-### Paso 4. La ruta que usa la pasarela
+### Paso 5. La ruta que usa la pasarela
 
 Entre a **Conectividad › Rutas salientes** y cree una ruta igual a
 «Celulares_y_nacionales» de la [troncal DAHDI](02-troncal-dahdi-linea-analogica.md): nombre
@@ -149,7 +167,7 @@ vacíos.
 2. **Secuencia de troncal para rutas coincidentes.** Elija `Pasarela Grandstream`.
 3. **Enviar.** Guarda la ruta.
 
-### Paso 5. Aplique los cambios de la ruta
+### Paso 6. Aplique los cambios de la ruta
 
 Pulse **Aplicar Cambios**. La ruta aparece en la lista de rutas salientes.
 
@@ -239,6 +257,7 @@ los dos sentidos, sin cortes.
 | La cuenta 2 dice **No** en **SIP Registration** | **SIP Server** y **Outbound Proxy** deben tener la dirección IP de su central; **Authenticate ID** y **Authen Password**, los mismos que **Usuario** y **Contraseña** de la troncal. Después de cambiarlos, reinicie la pasarela (**Reboot**): sin reinicio no se aplican. |
 | La llamada no sale y se oye ocupado o un mensaje | El número no encaja en el patrón `NXXXXXXXXX` de la ruta, o la ruta no tiene la troncal `Pasarela Grandstream`. Vea [No salen las llamadas](../20-si-algo-falla/05-no-salen-llamadas.md). |
 | La llamada sale, pero solo se oye de un lado | La pasarela intenta «saltar» un router que no existe. En **Account 2** ponga **NAT Traversal** en **No** y quite cualquier servidor **STUN**. |
+| Las llamadas de fuera no entran: la central las rechaza aunque la pasarela está registrada | Falta la dirección IP de la pasarela en **Coincidencia (permitir)** de la troncal ([paso 3 de la parte B](#paso-3-acepte-las-llamadas-que-llegan-de-la-pasarela)). Escríbala, pulse **Enviar** y **Aplicar Cambios**. |
 | La pasarela no se registra aunque la contraseña es correcta | El **Nombre de la línea troncal** de la Configuración PJSIP no es igual al **SIP User ID** de la pasarela (`trunk2`). |
 | Las llamadas salen por la línea del otro sistema | El canal 2 tiene otra cuenta en **SIP Account**: debe ser **Account 2**. |
 | La otra persona cuelga, pero la llamada sigue abierta | La pasarela no reconoce el tono de ocupado de la compañía. Revise la [parte C](#parte-c-que-la-pasarela-note-cuando-la-otra-persona-cuelga): la cadencia `c=` va en unidades de 10 ms (`c=50/50`, no `c=500/500`) y **Enable Tone Disconnect** en **Yes**. Después reinicie la pasarela. |
@@ -252,6 +271,13 @@ los dos sentidos, sin cortes.
   **Silence Timeout** `P3202`.
 - Ejemplo del tono de ocupado: `f1=480@<volumen>,f2=620@<volumen>,c=50/50;`, con los volúmenes que
   ya tenía la pasarela.
+- **Coincidencia (permitir)** genera la sección `identify` de la troncal. Para revisarla:
+  `asterisk -rx "pjsip show identify trunk2"` debe mostrar la dirección IP de la pasarela. Si dice
+  «No objects found», la central no tiene la corrección de la falla PBZ-024.
+- La ruta saliente usa la misma troncal `trunk2`: la central llama a la dirección desde la que se
+  registró la pasarela. Así se hizo la llamada real de prueba (2026-12-05, ruta `Por_pasarela`,
+  canal `PJSIP/trunk2`). Si la pasarela no está registrada, la troncal no puede marcar; el manual
+  describe una segunda troncal con la IP de la pasarela como servidor para ese caso.
 - Para ver si el canal sigue abierto después de colgar:
   `asterisk -rx "core show channels"`. Al colgar del lado de fuera, `PJSIP/trunk2-…` debe
   desaparecer en segundos.
