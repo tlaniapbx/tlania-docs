@@ -15,7 +15,7 @@ inglés.
 1. Pulse **Añadir**. En **Descripción** escriba «Inglés».
 2. En **Código de idioma** escriba `en`.
 3. En **Destino** elija el IVR en inglés.
-4. Pulse **Enviar** y **Aplicar cambios**. En el IVR principal, ponga una opción con destino
+4. Pulse **Enviar** y **Aplicar Cambios**. En el IVR principal, ponga una opción con destino
    **Idiomas** › «Inglés».
 
 ## Las opciones de la pantalla

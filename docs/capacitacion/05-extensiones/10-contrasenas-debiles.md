@@ -15,7 +15,7 @@ llamadas caras a cuenta de la empresa, por eso conviene revisar esta pantalla de
 1. Entre a Detección de contraseñas débiles.
 2. Si la tabla dice «No se detectaron contraseñas débiles», no hay nada que hacer.
 3. Si aparece alguna fila, abra esa extensión, cambie la contraseña por una larga con letras y
-   números, pulse **Enviar** y luego **Aplicar cambios**.
+   números, pulse **Enviar** y luego **Aplicar Cambios**.
 4. Configure la contraseña nueva en el teléfono.
 
 ## Las opciones de la pantalla

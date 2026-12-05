@@ -82,7 +82,7 @@ con la imagen del resultado (pantalla, reporte de llamadas o teléfono).
   imagen, en el mismo orden, y la etiqueta en negrita tal como aparece en pantalla.
 - Las imágenes ya traen los recuadros; no se dibujan otros.
 - Los campos que casi nadie cambia se explican igual, en una línea, con «Normalmente se deja como está».
-- Tras guardar cualquier cambio en el PBX se recuerda **Aplicar cambios** (barra superior), una vez por
+- Tras guardar cualquier cambio en el PBX se recuerda **Aplicar Cambios** (barra superior), una vez por
   parte como mínimo.
 - Cada término técnico se explica la primera vez que aparece **en el archivo** y está en el
   [Glosario](00-antes-de-empezar/04-glosario.md).

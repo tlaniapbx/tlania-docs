@@ -45,9 +45,9 @@ Al guardar aparece *Cambios aplicados con éxito*. Un mensaje enviado a la nueva
 
 ![Crear una cuenta.](../img/ui/correo/04-nueva-cuenta.png)
 
-1. **Una cuenta.** Alta de una sola cuenta con el formulario.
-2. **Subir archivo.** Alta de varias cuentas desde un archivo (no se probó).
-3. **Nombre de la cuenta.** La parte antes de la arroba; el dominio se agrega solo.
+1. **Cuenta.** Alta de una sola cuenta con el formulario.
+2. **Subir Archivo.** Alta de varias cuentas desde un archivo (no se probó).
+3. **Dirección de correo electrónico.** Escriba la parte antes de la arroba; el dominio (por ejemplo `@empresa.example`) aparece al lado y se agrega solo. Al abrir una cuenta existente esta etiqueta pasa a *Nombre de la cuenta*.
 4. **Cuota (KB).** Espacio máximo del buzón.
 5. **Contraseña.** Con la que la persona entra al correo web o configura su programa de correo.
 6. **Reescribir contraseña.** Debe coincidir.
@@ -87,7 +87,7 @@ Se entra con la dirección completa de la cuenta y su contraseña. Sobre el form
 
 Menú *Correo Electrónico > Antispam*. Configura el filtro SpamAssassin del servidor.
 
-Además de los controles marcados hay un interruptor de **estado** (*ON* u *OFF*) y un deslizador de **nivel** del 1 al 10: con nivel 1 se atrapa más spam pero aumentan los falsos positivos; con nivel 10 se atrapa menos y hay menos falsos positivos.
+Además de los controles marcados hay un interruptor de **estado** (*Sí* o *No*) y un deslizador de **nivel** del 1 al 10: con nivel 1 se atrapa más spam pero aumentan los falsos positivos; con nivel 10 se atrapa menos y hay menos falsos positivos.
 
 ![Antispam.](../img/ui/correo/08-antispam.png)
 
@@ -99,7 +99,7 @@ Además de los controles marcados hay un interruptor de **estado** (*ON* u *OFF*
 
 Menú *Correo Electrónico > SMTP Remoto*. Envía todo el correo saliente a través de otro servidor (un *relay* externo), por ejemplo el de su proveedor de internet o un servicio de correo.
 
-El interruptor de **estado** está en *OFF* de fábrica. Guardar sin llenar el dominio muestra *Los siguientes campos contienen errores: Dominio*. Esta función **no se probó con un servidor real** para no cambiar la ruta de salida del correo de la central de pruebas.
+El interruptor de **estado** está en *No* de fábrica. Guardar sin llenar el dominio muestra *Los siguientes campos contienen errores: Dominio*. Esta función **no se probó con un servidor real** para no cambiar la ruta de salida del correo de la central de pruebas.
 
 ![SMTP remoto.](../img/ui/correo/09-smtp-remoto.png)
 
@@ -122,14 +122,15 @@ La página solo muestra el aviso y una tabla vacía; no se puede crear ni cambia
 
 ## Estadísticas
 
-Menú *Correo Electrónico > Estadísticas*. Gráficas del correo entrante por día y por mes.
+Menú *Correo Electrónico > Estadísticas*. Gráficas del correo entrante por hora, por día y por mes.
 
 Las gráficas necesitan historial. Mientras no lo hay, cada una explica cuándo aparecerán los datos: la de día, *Aún no hay datos suficientes: esta gráfica se actualiza cada 6 horas y necesita dos actualizaciones (unas 13 horas)*; la de mes, que se actualiza los días 1 y 16 de cada mes y también necesita dos actualizaciones.
 
 ![Estadísticas del correo.](../img/ui/correo/11-estadisticas.png)
 
-1. **Correo entrante por día.**
-2. **Correo entrante por mes.**
+1. **Correo entrante por hora.**
+2. **Correo entrante por día.**
+3. **Correo entrante por mes.**
 
 ## Vacaciones
 

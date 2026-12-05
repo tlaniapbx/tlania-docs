@@ -30,7 +30,7 @@ Con el periodo de ayer y hoy, la tabla muestra las ocho llamadas de ejemplo. Cad
 
 1. **Mostrar Filtro.** Abre el panel de la figura anterior.
 2. **Filtro aplicado.** Recuerda qué filtro produjo la tabla: fechas, destino, estado, grupo de timbrado y límite.
-3. **Exportar.** *CSV* y *Excel* descargan un archivo con las filas filtradas (`TLANIA.csv`, `TLANIA.xlsx`). Junto a ellos está el botón **Eliminar** (rojo): borra las filas que se hayan seleccionado, previa confirmación.
+3. **Exportar.** *CSV*, *Excel* y *PDF* descargan un archivo con las filas filtradas (`TLANIA.csv`, `TLANIA.xlsx`). Junto a ellos está el botón rojo **Eliminar CDR(s) mostrado(s)**: borra las filas que se hayan seleccionado, previa confirmación.
 4. **Registros por página.** 10, 25, 50 o 100.
 5. **Tabla de llamadas.** Fecha, fuente, grupo de timbrado, destino, canal de origen, código de cuenta, canal de destino, estado, duración, ID único, campo de usuario y DID. Un clic sobre una fila la selecciona.
 6. **Buscar.** Filtra al instante las filas ya cargadas, sin volver a consultar la base.

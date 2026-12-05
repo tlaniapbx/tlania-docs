@@ -25,7 +25,7 @@ Al crear una extensión se elige con qué tipo de aparato se va a usar:
 > teléfono se conecta a la red, use PJSIP.
 
 > **Importante.** Ningún cambio del PBX funciona hasta que pulsa **Enviar** en la pantalla y, después,
-> **Aplicar cambios** en la barra superior de Configuración PBX. Si olvida **Aplicar cambios**, la
+> **Aplicar Cambios** en la barra superior de Configuración PBX. Si olvida **Aplicar Cambios**, la
 > central sigue trabajando con la configuración anterior.
 
 ## En esta parte
@@ -54,7 +54,7 @@ Al crear una extensión se elige con qué tipo de aparato se va a usar:
   débiles** de vez en cuando.
 - **Sígueme** busca a la persona en otros números; **Correo de Voz Masivo** deja un mensaje a muchos
   buzones a la vez; **Imprimir extensiones** da el directorio de la oficina.
-- Después de cada cambio: **Enviar** y luego **Aplicar cambios**.
+- Después de cada cambio: **Enviar** y luego **Aplicar Cambios**.
 
 ---
 

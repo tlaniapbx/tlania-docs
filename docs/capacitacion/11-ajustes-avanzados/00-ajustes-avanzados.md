@@ -12,7 +12,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 Casi todas estas pantallas son **solo para el técnico**. Las únicas de uso diario para personal de
 oficina son **Base de datos de clientes** e **Inventario**, al final del capítulo.
 
-Recuerde: tras guardar cualquier cambio en el PBX hay que pulsar **Aplicar cambios** en la barra
+Recuerde: tras guardar cualquier cambio en el PBX hay que pulsar **Aplicar Cambios** en la barra
 superior para que la central lo use.
 
 ## En esta parte

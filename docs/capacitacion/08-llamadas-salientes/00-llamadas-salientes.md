@@ -86,7 +86,7 @@ En cada línea de patrón hay hasta cuatro cuadros:
   troncales**.
 - **DISA** y **Devolución de llamada** permiten llamar desde fuera usando las líneas de la
   oficina; protéjalos siempre con PIN.
-- Después de cada cambio pulse **Enviar** y luego **Aplicar cambios** en la barra superior.
+- Después de cada cambio pulse **Enviar** y luego **Aplicar Cambios** en la barra superior.
 
 ---
 

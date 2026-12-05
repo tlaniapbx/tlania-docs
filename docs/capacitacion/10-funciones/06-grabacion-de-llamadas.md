@@ -16,7 +16,7 @@ entran a la línea de reclamos, pero nunca las de la línea de recursos humanos.
 2. En **Descripción** escriba, por ejemplo, «Grabar reclamos».
 3. En **Modo de Grabación** elija **Grabar al atender**.
 4. En **Destino** elija a dónde sigue la llamada (por ejemplo, la cola de reclamos).
-5. Pulse **Enviar** y después **Aplicar cambios**.
+5. Pulse **Enviar** y después **Aplicar Cambios**.
 6. Pida al técnico que dirija la línea de reclamos a este paso de grabación.
 
 > **Importante.** En muchos países es obligatorio avisar a quien llama que la conversación se graba.

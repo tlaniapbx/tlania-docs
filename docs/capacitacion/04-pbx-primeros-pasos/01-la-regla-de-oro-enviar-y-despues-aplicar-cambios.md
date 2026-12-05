@@ -2,12 +2,12 @@
 SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
-# La regla de oro: Enviar y después Aplicar cambios
+# La regla de oro: Enviar y después Aplicar Cambios
 
 En la PBX, cada cambio se hace en dos pasos:
 
 1. **Enviar.** Guarda lo que escribió en el formulario. La central **todavía no lo usa**.
-2. **Aplicar cambios.** Pone en marcha **todo** lo guardado desde la última vez. Solo aparece cuando
+2. **Aplicar Cambios.** Pone en marcha **todo** lo guardado desde la última vez. Solo aparece cuando
    hay algo pendiente.
 
 ## Paso 1. Enviar
@@ -19,7 +19,7 @@ escrito y no guardado) y **Volver**.
 
 1. **Enviar.** Guarda el formulario. Aparece un aviso corto que confirma que se guardó.
 
-## Paso 2. Aplicar cambios
+## Paso 2. Aplicar Cambios
 
 ![Botón Aplicar Cambios](../img/pasos/ext-101-05-aplicar.png)
 
@@ -31,7 +31,7 @@ escrito y no guardado) y **Volver**.
 Así puede preparar varios cambios con calma (por ejemplo, tres extensiones y una ruta) y ponerlos en
 marcha todos juntos al final.
 
-> **Importante.** Mientras no pulse **Aplicar cambios**, los teléfonos siguen funcionando con la
+> **Importante.** Mientras no pulse **Aplicar Cambios**, los teléfonos siguen funcionando con la
 > configuración anterior. Si un cambio «no funciona», lo primero es revisar si se aplicó.
 
 ---

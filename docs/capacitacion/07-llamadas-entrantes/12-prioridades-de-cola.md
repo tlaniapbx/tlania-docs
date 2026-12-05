@@ -15,7 +15,7 @@ después.
 1. Pulse **Añadir**. En **Descripción** escriba «Preferentes».
 2. En **Prioridad** elija un número mayor que 0, por ejemplo 5.
 3. En **Destino** elija la cola de soporte.
-4. Pulse **Enviar** y **Aplicar cambios**. En la ruta entrante de la línea preferente, elija como
+4. Pulse **Enviar** y **Aplicar Cambios**. En la ruta entrante de la línea preferente, elija como
    destino **Prioridades de Cola** › «Preferentes».
 
 ## Las opciones de la pantalla

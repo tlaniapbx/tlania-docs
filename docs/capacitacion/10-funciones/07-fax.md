@@ -20,7 +20,7 @@ al correo de compras.
 3. En **Identificador de estación local predeterminado** escriba el número de fax de la empresa.
 4. En **Dirección de correo electrónico** (Opciones de código de función de fax) escriba el correo
    que recibirá los faxes, por ejemplo el de compras.
-5. Pulse **Enviar** y después **Aplicar cambios**.
+5. Pulse **Enviar** y después **Aplicar Cambios**.
 
 ## Las opciones de la pantalla
 

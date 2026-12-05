@@ -26,7 +26,7 @@ esa llamada: a recepción, a un menú de voz, a una fila de espera o a un buzón
 15. [Idiomas](15-idiomas.md)
 16. [Lista de bloqueo](16-lista-de-bloqueo.md)
 17. [Fuentes de identificador de llamante](17-fuentes-de-identificador-de-llamante.md)
-18. [CID Superfecta](18-cid-superfecta.md)
+18. [Superfecta CID](18-cid-superfecta.md)
 19. [Establecer identificador de llamante](19-establecer-identificador-de-llamante.md)
 
 ## Resumen
@@ -41,7 +41,7 @@ esa llamada: a recepción, a un menú de voz, a una fila de espera o a un buzón
 - El **Control de flujo de llamadas** es un interruptor manual para cerrar por un imprevisto.
 - Con **Lista de bloqueo** se rechazan números molestos; con las fuentes de identificador se ve el
   nombre de quien llama.
-- Siempre: **Enviar** para guardar y, al final, **Aplicar cambios** en la barra superior.
+- Siempre: **Enviar** para guardar y, al final, **Aplicar Cambios** en la barra superior.
 
 ---
 

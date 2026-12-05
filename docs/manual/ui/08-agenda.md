@@ -21,7 +21,7 @@ El calendario muestra los meses, los días y los botones en español (*Diciembre
 4. **Vista.** *Mes*, *Semana* y *Día*; la vista de día muestra el día completo.
 5. **Cuadrícula del mes.** Cada celda es un día. Un clic en un evento lo abre para editarlo.
 
-El cuadro es el mismo para crear y para editar. Al abrir un evento existente aparece además el botón **Eliminar**, que pide confirmación (el mensaje de confirmación sale en inglés, falla AGE-001).
+El cuadro es el mismo para crear y para editar. Al abrir un evento existente aparece además el botón **Eliminar**, que pide confirmación en español: «¿Seguro que desea eliminar este evento?» (en la versión 0.1.0-alpha.4 salía en inglés, falla AGE-001, reparada).
 
 ![Cuadro «Nuevo Evento».](../img/ui/agenda/02-nuevo-evento.png)
 
@@ -50,10 +50,10 @@ Además de los campos marcados el formulario tiene teléfono celular y de casa, 
 
 ![Formulario de un contacto nuevo.](../img/ui/agenda/04-nuevo-contacto.png)
 
-1. **Un contacto.** Alta de un solo contacto con el formulario.
-2. **Desde un archivo CSV.** Alta de varios contactos de una vez (no se probó).
+1. **Nuevo Contacto.** Alta de un solo contacto con el formulario.
+2. **Libreta de Direcciones desde CSV.** Alta de varios contactos de una vez (no se probó).
 3. **Nombre.** Obligatorio.
-4. **Apellido.**
-5. **Teléfono de trabajo.** El número con el que la central llamará al contacto.
+4. **Apellido.** Obligatorio.
+5. **Teléfono de trabajo.** Obligatorio. El número con el que la central llamará al contacto.
 6. **Correo electrónico.**
 7. **Guardar.** Guarda el contacto. Para editarlo después se abre su ficha, se pulsa *Editar* y luego *Guardar*; para eliminarlo se marca su casilla en la lista y se pulsa *Eliminar* (el mensaje de confirmación está en español).

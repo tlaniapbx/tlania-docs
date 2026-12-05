@@ -14,7 +14,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 1. Abra **Motores de texto al habla**.
 2. Compruebe que existe al menos un motor y que su plantilla indica el idioma correcto.
-3. Si cambia algo, pulse **Enviar** y después **Aplicar cambios**.
+3. Si cambia algo, pulse **Enviar** y después **Aplicar Cambios**.
 
 ## Las opciones de la pantalla
 

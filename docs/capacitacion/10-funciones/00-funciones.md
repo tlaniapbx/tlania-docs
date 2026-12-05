@@ -10,7 +10,7 @@ desviar llamadas o recibir faxes por correo. También explica algunas pantallas 
 nunca se tocan, para que sepa qué son y las deje como están.
 
 > **Importante.** Cada vez que guarde algo en el PBX con **Enviar**, el cambio todavía no está en
-> uso. Pulse **Aplicar cambios** en la barra superior para que la central lo tome.
+> uso. Pulse **Aplicar Cambios** en la barra superior para que la central lo tome.
 
 ## En esta parte
 
@@ -41,7 +41,7 @@ nunca se tocan, para que sepa qué son y las deje como están.
   funcionan solos.
 - Las pantallas de destinos y extensiones personalizadas y de funciones dinámicas son del técnico:
   consúltelas, pero no las cambie.
-- Después de **Enviar**, pulse siempre **Aplicar cambios**.
+- Después de **Enviar**, pulse siempre **Aplicar Cambios**.
 
 ---
 

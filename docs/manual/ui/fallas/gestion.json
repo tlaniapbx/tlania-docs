@@ -683,6 +683,86 @@
   "SIS-024": [
    "baja",
    "tlania-system"
+  ],
+  "SIS-025": [
+   "alta",
+   "tlania-system"
+  ],
+  "SIS-026": [
+   "baja",
+   "tlania-framework"
+  ],
+  "SIS-027": [
+   "baja",
+   "tlania-docs"
+  ],
+  "SIS-028": [
+   "baja",
+   "tlania-docs"
+  ],
+  "SIS-029": [
+   "baja",
+   "tlania-system"
+  ],
+  "PBX-010": [
+   "baja",
+   "tlania-docs"
+  ],
+  "PBA-035": [
+   "baja",
+   "tlania-docs"
+  ],
+  "PBZ-029": [
+   "baja",
+   "tlania-docs"
+  ],
+  "PBZ-030": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "REP-013": [
+   "baja",
+   "tlania-docs"
+  ],
+  "REP-014": [
+   "media",
+   "tlania-reports"
+  ],
+  "AGE-005": [
+   "baja",
+   "tlania-docs"
+  ],
+  "AGE-006": [
+   "media",
+   "tlania-agenda"
+  ],
+  "AGE-007": [
+   "baja",
+   "tlania-docs"
+  ],
+  "COR-011": [
+   "baja",
+   "tlania-docs"
+  ],
+  "COR-012": [
+   "baja",
+   "tlania-docs"
+  ],
+  "SEG-023": [
+   "baja",
+   "tlania-docs"
+  ],
+  "SEG-024": [
+   "baja",
+   "tlania-docs"
+  ],
+  "SEG-025": [
+   "baja",
+   "tlania-docs"
+  ],
+  "SEG-026": [
+   "baja",
+   "tlania-docs"
   ]
  },
  "pendiente": {

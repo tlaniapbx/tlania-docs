@@ -15,7 +15,7 @@ la recepcionista ve su nombre antes de contestar.
 1. Pulse **Añadir**. En **Descripción de la fuente** escriba «Agenda interna».
 2. En **Tipo de fuente** elija «Interna».
 3. Pulse **Enviar**.
-4. En la ruta entrante, en **Fuente**, elija «Agenda interna». Pulse **Enviar** y **Aplicar cambios**.
+4. En la ruta entrante, en **Fuente**, elija «Agenda interna». Pulse **Enviar** y **Aplicar Cambios**.
 
 ## Las opciones de la pantalla
 

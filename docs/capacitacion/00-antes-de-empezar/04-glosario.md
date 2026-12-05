@@ -11,7 +11,7 @@ simples. Cada página explica también la palabra la primera vez que la usa.
 |---|---|
 | **Adjunto** | Un archivo que viaja dentro de un correo electrónico, por ejemplo el audio de un mensaje de voz. |
 | **Anuncio** | Un mensaje grabado que la central reproduce, por ejemplo «Estamos cerrados». |
-| **Aplicar cambios** | El botón rojo de la configuración de la PBX que pone en marcha lo que usted guardó con **Enviar**. |
+| **Aplicar Cambios** | El botón rojo de la configuración de la PBX que pone en marcha lo que usted guardó con **Enviar**. |
 | **Buzón de voz** | Una contestadora por extensión: guarda los mensajes cuando nadie contesta. |
 | **CDR** | El registro de llamadas: quién llamó a quién, cuándo y cuánto duró. Se consulta en **Reportes**. |
 | **Central, PBX** | El sistema que reparte las llamadas de la empresa entre los teléfonos internos. |

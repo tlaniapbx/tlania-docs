@@ -27,7 +27,7 @@ para molestar o para vender. También puede bloquear las llamadas que llegan con
 1. **El número bloqueado.** Aparece en la lista de la derecha con su descripción. Para quitarlo,
    púlselo y use **Eliminar**.
 
-El bloqueo vale desde que pulsa **Enviar**; en la prueba no hizo falta **Aplicar cambios**.
+El bloqueo vale desde que pulsa **Enviar**; en la prueba no hizo falta **Aplicar Cambios**.
 
 > **Cómo comprobar que funciona.** Cuando llama un número bloqueado, la central contesta, pone un
 > mensaje de «número fuera de servicio» y cuelga; la llamada no llega a ninguna extensión. En la

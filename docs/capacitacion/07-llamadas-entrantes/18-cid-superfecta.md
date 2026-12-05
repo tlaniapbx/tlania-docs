@@ -2,24 +2,24 @@
 SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
-# CID Superfecta
+# Superfecta CID
 
 **Para qué sirve.** Es un buscador de nombres más completo: consulta varias fuentes a la vez (agendas,
 servicios de internet, sistemas de clientes) para mostrar quién llama, y puede marcar llamadas de spam.
 Muchas fuentes son de otros países. Esta pantalla está en inglés.
 
-**Dónde está.** PBX › Configuración PBX › Administración › CID Superfecta.
+**Dónde está.** PBX › Configuración PBX › Administración › Superfecta CID.
 
 ## Paso a paso: crear un esquema básico
 
 1. Pulse **Añadir**. En **Scheme Name** escriba un nombre.
 2. En **Sources** pase a «Enabled» las fuentes que quiera usar (por ejemplo, la agenda de Asterisk).
-3. Pulse **Enviar** y **Aplicar cambios**.
+3. Pulse **Enviar** y **Aplicar Cambios**.
 4. En la ruta entrante, active **Habilitar Superfecta CID** y elija el esquema.
 
 ## Las opciones de la pantalla
 
-![CID Superfecta, parte 1](../img/pbx/superfecta-01.png)
+![Superfecta CID, parte 1](../img/pbx/superfecta-01.png)
 
 1. **Scheme Name.** El nombre del esquema (un conjunto de fuentes y reglas). No puede repetirse.
 2. **Lookup Timeout.** Segundos máximos que se espera a cada fuente. Si no responde a tiempo, se pasa a
@@ -31,7 +31,7 @@ Muchas fuentes son de otros países. Esta pantalla está en inglés.
 5. **CID Prefix URL.** Una dirección web opcional de la que se obtiene un texto para poner delante del
    nombre (máximo 10 caracteres). Normalmente se deja vacío.
 
-![CID Superfecta, parte 2](../img/pbx/superfecta-02.png)
+![Superfecta CID, parte 2](../img/pbx/superfecta-02.png)
 
 1. **Sources.** La lista de fuentes donde buscar el nombre. Cada una se activa con «Enabled» o se
    apaga con «Disabled», y se ordena arrastrándola. La primera, «Abandon lookup», pone un nombre fijo
@@ -40,7 +40,7 @@ Muchas fuentes son de otros países. Esta pantalla está en inglés.
    requieren cuenta en un servicio externo. Las que empiezan con «Send to» no buscan: envían el aviso
    de la llamada a otro sistema. Deje apagado lo que no use.
 
-![CID Superfecta, parte 3](../img/pbx/superfecta-03.png)
+![Superfecta CID, parte 3](../img/pbx/superfecta-03.png)
 
 1. **DID Rules.** Para qué números entrantes se usa este esquema. Vacío significa todos. Normalmente se
    deja vacío.

@@ -12,16 +12,16 @@ Este capítulo describe el menú **Seguridad** de la interfaz web: la auditoría
 
 Menú: **Seguridad ▸ Auditoría**
 
-Registro de los accesos a la interfaz web: quién entró, cuándo y qué páginas visitó. Sirve para detectar accesos que no reconoces.
+Registro de los accesos a la interfaz web: quién entró, cuándo y qué páginas visitó. Sirve para detectar accesos que usted no reconoce.
 
 ![Auditoría](../img/ui/seguridad/01-auditoria.png)
 
-1. **Muestra u oculta el filtro por fecha, tipo y usuario.**
+1. **Muestra u oculta el filtro por fecha y cadena de búsqueda.**
 2. **Descarga el registro de auditoría.**
 3. **Número de página que se muestra.**
 4. **Columnas: fecha, tipo, usuario y mensaje.**
 
-Por defecto muestra el día de hoy. Usa el filtro (1) para elegir otra fecha, un tipo de evento («Inicio de sesión», «Navegación») o un usuario. Con (3) avanzas entre páginas y con (2) descargas el resultado.
+Por defecto muestra el día de hoy. Use el filtro (1) para elegir otra fecha o para escribir una cadena de búsqueda (el filtro tiene los campos *Fecha* y *Cadena de Búsqueda*; no hay filtro por tipo ni por usuario). Con (3) avanza entre páginas y con (2) descarga el resultado.
 
 > **Nota.** Cada visita a una página genera un renglón, así que el registro crece rápido. Las direcciones IP aparecen enmascaradas en las figuras de este manual.
 
@@ -29,15 +29,15 @@ Por defecto muestra el día de hoy. Usa el filtro (1) para elegir otra fecha, un
 
 Menú: **Seguridad ▸ Claves Débiles**
 
-Revisa las extensiones y los usuarios de la central y señala los que usan una contraseña débil, fácil de adivinar.
+Revisa las extensiones de la central (los dispositivos SIP e IAX) y señala las que usan una contraseña débil, fácil de adivinar.
 
 ![Claves débiles](../img/ui/seguridad/02-claves-debiles.png)
 
-1. **Filtra la lista.**
+1. **Filtra la lista por extensión.**
 2. **Descarga la lista de extensiones con clave débil.**
 3. **Extensiones cuya contraseña es débil y su estado.**
 
-Abre la página: la lista (3) muestra cada extensión con su descripción y estado. El filtro (1) y la descarga (2) funcionan igual que en la auditoría. Corrige las contraseñas desde el módulo de extensiones de la PBX.
+Abre la página: la lista (3) muestra cada extensión con su descripción y estado. El filtro (1) solo busca por extensión (no tiene fecha, a diferencia del de la auditoría); la descarga (2) funciona igual que en la auditoría. Corrige las contraseñas desde el módulo de extensiones de la PBX.
 
 > **Nota.** Una lista vacía significa que no se encontró ninguna contraseña débil.
 
@@ -70,7 +70,7 @@ Solicita y renueva el certificado HTTPS de la central con Let's Encrypt.
 
 Entre a la interfaz por un nombre de dominio que apunte a la central (no por la dirección IP) y vuelva a esta página para pedir el certificado.
 
-> **Nota.** Si entras por la dirección IP la página solo muestra el aviso (1), porque Let's Encrypt valida el nombre de dominio. Esa es la situación de la figura.
+> **Nota.** Si entra por la dirección IP la página solo muestra el aviso (1), porque Let's Encrypt valida el nombre de dominio. Esa es la situación de la figura.
 
 **Renovación automática.** Los certificados de Let's Encrypt vencen a los 90 días. Una vez emitido el primero, la tarea
 diaria `renewssl` (en `/etc/cron.daily/`) ejecuta `certbot renew`, que solo renueva el certificado cuando está por
@@ -99,7 +99,7 @@ Lista de reglas del cortafuegos que filtran el tráfico de la central: qué se a
 
 Cada renglón es una regla: se evalúan en orden de arriba abajo. Con (5) se activa o desactiva una regla sin borrarla; con (6) se edita; con (3) se crea una nueva. Marque las casillas y pulse (1) para borrar varias. El botón (2) apaga o enciende todo el cortafuegos.
 
-> **Nota.** Apagar el cortafuegos deja la central sin filtro: hazlo solo en una red de confianza. Una regla nueva se coloca antes de la regla final que descarta o rechaza el resto, para que tenga efecto.
+> **Nota.** Apagar el cortafuegos deja la central sin filtro: hágalo solo en una red de confianza. Una regla nueva se coloca antes de la regla final que descarta o rechaza el resto, para que tenga efecto.
 
 ## Nueva regla
 
@@ -120,7 +120,7 @@ Formulario para crear o editar una regla del cortafuegos.
 
 Elija el sentido del tráfico (1) y la interfaz (2), la dirección y la máscara de origen (3, 4) y de destino, el protocolo (5) y la acción (6). Según el protocolo aparecen más campos (puertos, tipo ICMP, estado o países). Pulse Guardar (7) o Cancelar (8).
 
-> **Nota.** Para una regla de un solo equipo usa la máscara `32`; `0.0.0.0` con máscara `0` significa cualquier dirección. Para limitar una regla a un puerto, defínelo antes en *Definir puertos*.
+> **Nota.** Para una regla de un solo equipo use la máscara `32`; `0.0.0.0` con máscara `0` significa cualquier dirección. Para limitar una regla a un puerto, defínalo antes en *Definir puertos*.
 
 ## Definir puertos
 
@@ -173,7 +173,7 @@ Direcciones IP que el cortafuegos nunca bloquea.
 
 Pulse (1) para agregar una dirección; marque las que quiera quitar y pulse (2). La tabla (3) muestra cada dirección y su nota.
 
-> **Nota.** Agrega aquí la dirección desde la que administras la central.
+> **Nota.** Agregue aquí la dirección desde la que administra la central.
 
 ## Agregar una dirección a la lista blanca
 
@@ -190,13 +190,13 @@ Formulario para agregar una dirección a la lista blanca.
 
 Escriba la dirección (1) y una nota (2) para recordar por qué está permitida, y pulse Guardar (3).
 
-> **Nota.** Si escribes algo que no es una dirección IP, la página muestra un aviso de validación y no guarda nada.
+> **Nota.** Si escribe algo que no es una dirección IP, la página muestra un aviso de validación y no guarda nada.
 
 ## Interfaces del golpeo de puertos
 
 Menú: **Seguridad ▸ Cortafuegos ▸ Interfaces Golpeo de Puertos**
 
-El golpeo de puertos (port knocking) oculta un puerto hasta que el usuario toca una secuencia previa. Esta página lista las interfaces donde está activo.
+El golpeo de puertos (port knocking) oculta un puerto hasta que un usuario autorizado envía un «toque» cifrado con su usuario y su clave; si es válido, el cortafuegos le abre paso a su dirección. Esta página lista las interfaces donde está activo.
 
 ![Interfaces del golpeo de puertos](../img/ui/seguridad/11-golpeo-interfaces.png)
 
@@ -205,7 +205,7 @@ El golpeo de puertos (port knocking) oculta un puerto hasta que el usuario toca 
 
 Marque una interfaz protegida y pulse (1) para quitarle la protección. La tabla (2) muestra la interfaz, su protección y el puerto que se debe tocar.
 
-> **Nota.** No actives el golpeo en los puertos de la interfaz web ni de SSH desde los que administras la central.
+> **Nota.** No active el golpeo en los puertos de la interfaz web ni de SSH desde los que administra la central.
 
 ## Usuarios del golpeo de puertos
 
@@ -234,7 +234,7 @@ Formulario para autorizar a un usuario y elegir los puertos que puede abrir.
 
 Elija el usuario, marque cada puerto que podrá abrir (1) y pulse Aplicar cambios (2).
 
-> **Nota.** Solo aparecen los usuarios de la central que todavía no tienen autorización.
+> **Nota.** La lista incluye a los usuarios de la central, tengan o no autorización; los que ya la tienen siguen apareciendo.
 
 ## Clave de GeoIP
 
@@ -281,35 +281,35 @@ En una central nueva con salida a internet, los datos llegan solos unos minutos 
 
 Menú: **Seguridad ▸ Fail2Ban ▸ Administrador**
 
-Fail2Ban bloquea durante un tiempo las direcciones que fallan demasiadas veces al entrar. Esta página administra sus cárceles (jails).
+Fail2Ban bloquea durante un tiempo las direcciones que fallan demasiadas veces al entrar. Esta página administra sus jaulas (jails).
 
 ![Administrador de Fail2Ban](../img/ui/seguridad/16-fail2ban-administrador.png)
 
 1. **Apaga o enciende Fail2Ban.**
-2. **Cárcel, intentos fallidos, tiempo de bloqueo, lista blanca y estado.**
-3. **Muestra el detalle de la cárcel.**
+2. **Jaula, intentos fallidos, tiempo de bloqueo, lista blanca y estado.**
+3. **Muestra el detalle de la jaula.**
 
-El botón (1) apaga o enciende Fail2Ban. La tabla (2) muestra cada cárcel: asterisk, sshd, postfix, apache y cyrus. Con (3) abres el detalle de una cárcel.
+El botón (1) apaga o enciende Fail2Ban. La tabla (2) muestra cada jaula: asterisk, sshd, postfix, apache y cyrus. Con (3) abre el detalle de una jaula.
 
-> **Nota.** La lista blanca de fábrica contiene `127.0.0.1`, `::1` y las redes locales privadas a las que está conectado el servidor (por ejemplo `192.168.x.0/24`); se agregan al instalar o actualizar, solo en las cárceles cuya lista blanca no se ha cambiado (SEG-005). La captura puede mostrar todavía la lista anterior.
+> **Nota.** La lista blanca de fábrica contiene `127.0.0.1`, `::1` y las redes locales privadas a las que está conectado el servidor (por ejemplo `192.168.x.0/24`); se agregan al instalar o actualizar, solo en las jaulas cuya lista blanca no se ha cambiado (SEG-005). La captura puede mostrar todavía la lista anterior.
 
-## Detalle de una cárcel de Fail2Ban
+## Detalle de una jaula de Fail2Ban
 
 Menú: **Seguridad ▸ Fail2Ban ▸ Administrador ▸ Ver**
 
-Detalle de una cárcel de Fail2Ban.
+Detalle de una jaula de Fail2Ban. Al abrirlo con *Ver* los campos se muestran deshabilitados aunque en el tema se vean como editables; para cambiarlos pulse *Modificar*.
 
-![Detalle de una cárcel de Fail2Ban](../img/ui/seguridad/18-fail2ban-carcel.png)
+![Detalle de una jaula de Fail2Ban](../img/ui/seguridad/18-fail2ban-carcel.png)
 
 1. **Número de intentos fallidos antes de bloquear.**
 2. **Horas que dura el bloqueo.**
-3. **Direcciones que esta cárcel nunca bloquea (lista blanca).**
-4. **Indica si la cárcel está activada.**
-5. **Guarda los cambios de la cárcel.**
+3. **Direcciones que esta jaula nunca bloquea (lista blanca).**
+4. **Indica si la jaula está activada.**
+5. **Modificar.** Abre la edición de la jaula; después aparecen *Guardar* (guarda los cambios) y *Cancelar* (los descarta).
 
-Cambie el número de intentos fallidos (1) y las horas de bloqueo (2), agregue a la lista blanca (3) las direcciones que nunca deben bloquearse y pulse Modificar (5). La casilla (4) muestra si la cárcel está activada.
+Cambie el número de intentos fallidos (1) y las horas de bloqueo (2), agregue a la lista blanca (3) las direcciones que nunca deben bloquearse y pulse Modificar (5) para editar, y después Guardar (el aviso es *Modificado correctamente*); Cancelar descarta los cambios. La casilla (4) muestra si la jaula está activada.
 
-> **Nota.** Una cárcel con pocos intentos y muchas horas de bloqueo es más estricta, pero bloquea antes a un administrador que se equivoca de contraseña.
+> **Nota.** Una jaula con pocos intentos y muchas horas de bloqueo es más estricta, pero bloquea antes a un administrador que se equivoca de contraseña.
 
 ## IPs bloqueadas
 
@@ -320,9 +320,9 @@ Direcciones que Fail2Ban tiene bloqueadas en este momento.
 ![IPs bloqueadas](../img/ui/seguridad/17-fail2ban-bloqueadas.png)
 
 1. **Desbloquea las direcciones marcadas.**
-2. **Cárcel, dirección y país de cada IP bloqueada.**
+2. **Jaula, dirección y país de cada IP bloqueada.**
 
-Marque las direcciones que quiera liberar y pulse (1); la página pide confirmación. La tabla (2) muestra la cárcel, la dirección y el país.
+Marque las direcciones que quiera liberar y pulse (1); la página pide confirmación. La tabla (2) muestra la jaula, la dirección y el país.
 
 > **Nota.** Si se bloquea a sí mismo, otro administrador (o la consola del servidor) puede liberarlo desde aquí.
 
