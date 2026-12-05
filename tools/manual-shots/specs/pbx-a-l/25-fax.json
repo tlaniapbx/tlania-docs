@@ -16,11 +16,11 @@
   },
   {
    "selector": "tr:has([name=\"headerinfo\"])",
-   "label": "Encabezado de fax"
+   "label": "Encabezado de fax predeterminado"
   },
   {
    "selector": "tr:has([name=\"localstationid\"])",
-   "label": "Identificador de estación"
+   "label": "Identificador de estación local predeterminado"
   },
   {
    "selector": "tr:has([name=\"ecm\"])",

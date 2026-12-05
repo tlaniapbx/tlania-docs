@@ -7,7 +7,7 @@
  "boxes": [
   {
    "selector": "[name=backup_total]",
-   "label": "Selecciona todas las opciones"
+   "label": "Seleccionar todas las opciones"
   },
   {
    "selector": "[name=as_config_files]",
