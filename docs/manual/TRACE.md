@@ -180,7 +180,7 @@ La página lleva además su propia tabla «Fuentes».
 |---|---|---|
 | `cat /sys/module/apparmor/parameters/enabled` | `iso/lib/guest-checks.sh:97` (`Y`, rondas 4-5) | trazado |
 | `aa-status` | `docs/debian/spikes/S-APPARMOR.md:22-69` (3 perfiles en enforce sobre Debian 13); ISO de la beta.1: 9 perfiles de Debian en enforce, solo `chronyd` confinado (validación 2026-12-05, SEG-021) | trazado y probado en la ISO |
-| `ps -eZ \| grep -E "apache2\|php-fpm\|mariadbd\|master"` | ídem | trazado (prueba de viabilidad); con `tlania-asterisk`: pendiente: ronda 6 |
+| `ps -eZ \| grep -E "apache2\|php-fpm\|mariadbd\|master\|cyrmaster\|asterisk"` | ídem; ISO de la beta.1 (validación 2026-12-05): `apache2`, `asterisk`, `cyrmaster`, `mariadbd`, `master` y `php-fpm8.4` «unconfined» | trazado (prueba de viabilidad y ISO de la beta.1) |
 | `journalctl -k -b \| grep -i "apparmor.*DENIED"` | `iso/lib/guest-checks.sh:98-101` («AppArmor: 0 DENIED in this boot», rondas 4-5); `tlaniaPBX/tests/real-server/10_platform.sh:31-63` | trazado |
 | Sin perfil de Tlania en enforce | decisión de diseño: AppArmor tal como lo trae Debian, sin perfil propio | trazado |
 | Contenedor sin AppArmor | E1: `enabled` = `N` | ejecutado (2026-11-23) |
