@@ -96,7 +96,7 @@ con la imagen del resultado (pantalla, reporte de llamadas o teléfono).
   las páginas de introducción de «Antes de empezar» (cómo usar la guía, qué necesita y la oficina de
   ejemplo) pueden no tener capturas: son texto de presentación y no muestran ninguna pantalla de la
   central.
-- Navegador de 1366 × 768 con escala 2; captura completa para ubicarse y recorte ampliado para los
+- Navegador de 1366 × 900 con escala 1 (la fija `tools/manual-shots/capture.py`), con el tema `tania3` y el idioma es-MX; captura completa para ubicarse y recorte ampliado para los
   campos. Los recuadros nunca tapan el texto que explican.
 - Se tapan contraseñas, claves de extensiones y troncales, números de serie, direcciones MAC y
   números de teléfono reales.

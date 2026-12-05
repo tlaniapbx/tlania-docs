@@ -54,9 +54,9 @@ Opciones de seguridad que cambian la forma de acceder a la central y la contrase
 3. **Nueva contraseña de la base de datos y de la administración web.**
 4. **Confirmación de la contraseña.**
 
-Activa o desactiva las opciones del bloque (2) y pulsa Guardar (1). Para cambiar la contraseña escribe la nueva en (3) y repítela en (4): si no coinciden, la página muestra un aviso y no cambia nada.
+Active o desactive las opciones del bloque (2) y pulse Guardar (1). Para cambiar la contraseña escriba la nueva en (3) y repítala en (4): si no coinciden, la página muestra un aviso y no cambia nada.
 
-> **Nota.** La contraseña se usa a la vez para la base de datos y para la administración web de la PBX; cámbiala solo cuando tengas la nueva anotada. Con PJSIP la opción de llamadas SIP anónimas no aplica y la página lo indica.
+> **Nota.** La contraseña se usa a la vez para la base de datos y para la administración web de la PBX; cámbiela solo cuando tenga la nueva anotada. Con PJSIP la opción de llamadas SIP anónimas no aplica y la página lo indica.
 
 ## Certificado HTTPS (Let's Encrypt)
 
@@ -68,7 +68,7 @@ Solicita y renueva el certificado HTTPS de la central con Let's Encrypt.
 
 1. **Aviso: se debe entrar por un nombre de dominio válido, no por la dirección IP.**
 
-Entra a la interfaz por un nombre de dominio que apunte a la central (no por la dirección IP) y vuelve a esta página para pedir el certificado.
+Entre a la interfaz por un nombre de dominio que apunte a la central (no por la dirección IP) y vuelva a esta página para pedir el certificado.
 
 > **Nota.** Si entras por la dirección IP la página solo muestra el aviso (1), porque Let's Encrypt valida el nombre de dominio. Esa es la situación de la figura.
 
@@ -97,7 +97,7 @@ Lista de reglas del cortafuegos que filtran el tráfico de la central: qué se a
 5. **Activa o desactiva esta regla.**
 6. **Edita esta regla.**
 
-Cada renglón es una regla: se evalúan en orden de arriba abajo. Con (5) activas o desactivas una regla sin borrarla; con (6) la editas; con (3) creas una nueva. Marca las casillas y pulsa (1) para borrar varias. El botón (2) apaga o enciende todo el cortafuegos.
+Cada renglón es una regla: se evalúan en orden de arriba abajo. Con (5) se activa o desactiva una regla sin borrarla; con (6) se edita; con (3) se crea una nueva. Marque las casillas y pulse (1) para borrar varias. El botón (2) apaga o enciende todo el cortafuegos.
 
 > **Nota.** Apagar el cortafuegos deja la central sin filtro: hazlo solo en una red de confianza. Una regla nueva se coloca antes de la regla final que descarta o rechaza el resto, para que tenga efecto.
 
@@ -118,7 +118,7 @@ Formulario para crear o editar una regla del cortafuegos.
 7. **Guarda la regla.**
 8. **Cierra el formulario sin guardar.**
 
-Elige el sentido del tráfico (1) y la interfaz (2), la dirección y la máscara de origen (3, 4) y de destino, el protocolo (5) y la acción (6). Según el protocolo aparecen más campos (puertos, tipo ICMP, estado o países). Pulsa Guardar (7) o Cancelar (8).
+Elija el sentido del tráfico (1) y la interfaz (2), la dirección y la máscara de origen (3, 4) y de destino, el protocolo (5) y la acción (6). Según el protocolo aparecen más campos (puertos, tipo ICMP, estado o países). Pulse Guardar (7) o Cancelar (8).
 
 > **Nota.** Para una regla de un solo equipo usa la máscara `32`; `0.0.0.0` con máscara `0` significa cualquier dirección. Para limitar una regla a un puerto, defínelo antes en *Definir puertos*.
 
@@ -136,7 +136,7 @@ Define puertos con nombre (por ejemplo HTTP, SIP o un rango de RTP) para usarlos
 4. **Página de la lista (hay más de una).**
 5. **Muestra el detalle de este puerto.**
 
-Pulsa (1) para definir un puerto nuevo, marca los que sobran y pulsa (2) para eliminarlos. La lista tiene más de una página (4). El enlace (5) muestra el detalle.
+Pulse (1) para definir un puerto nuevo, marque los que sobran y pulse (2) para eliminarlos. La lista tiene más de una página (4). El enlace (5) muestra el detalle.
 
 > **Nota.** Un puerto que una regla está usando no debe eliminarse.
 
@@ -155,7 +155,7 @@ Formulario para definir un puerto o un rango de puertos.
 5. **Guarda el puerto.**
 6. **Vuelve sin guardar.**
 
-Escribe el nombre (1), elige el protocolo, el puerto (2) y, si es un rango, el último puerto (3). Añade un comentario (4) y pulsa Guardar (5).
+Escriba el nombre (1), elija el protocolo, el puerto (2) y, si es un rango, el último puerto (3). Añada un comentario (4) y pulse Guardar (5).
 
 > **Nota.** El puerto nuevo aparece en la última página de la lista.
 
@@ -171,7 +171,7 @@ Direcciones IP que el cortafuegos nunca bloquea.
 2. **Quita las direcciones marcadas.**
 3. **Direcciones de la lista blanca y su nota.**
 
-Pulsa (1) para agregar una dirección; marca las que quieras quitar y pulsa (2). La tabla (3) muestra cada dirección y su nota.
+Pulse (1) para agregar una dirección; marque las que quiera quitar y pulse (2). La tabla (3) muestra cada dirección y su nota.
 
 > **Nota.** Agrega aquí la dirección desde la que administras la central.
 
@@ -188,7 +188,7 @@ Formulario para agregar una dirección a la lista blanca.
 3. **Guarda la dirección.**
 4. **Vuelve sin guardar.**
 
-Escribe la dirección (1) y una nota (2) para recordar por qué está permitida, y pulsa Guardar (3).
+Escriba la dirección (1) y una nota (2) para recordar por qué está permitida, y pulse Guardar (3).
 
 > **Nota.** Si escribes algo que no es una dirección IP, la página muestra un aviso de validación y no guarda nada.
 
@@ -203,7 +203,7 @@ El golpeo de puertos (port knocking) oculta un puerto hasta que el usuario toca 
 1. **Quita la protección de la interfaz marcada.**
 2. **Interfaz, protección y puerto que se debe tocar.**
 
-Marca una interfaz protegida y pulsa (1) para quitarle la protección. La tabla (2) muestra la interfaz, su protección y el puerto que se debe tocar.
+Marque una interfaz protegida y pulse (1) para quitarle la protección. La tabla (2) muestra la interfaz, su protección y el puerto que se debe tocar.
 
 > **Nota.** No actives el golpeo en los puertos de la interfaz web ni de SSH desde los que administras la central.
 
@@ -219,7 +219,7 @@ Usuarios autorizados para abrir puertos mediante golpeo de puertos.
 2. **Autoriza a un usuario nuevo.**
 3. **Usuarios y puertos que tienen autorizados.**
 
-Pulsa (2) para autorizar a un usuario; marca los existentes y pulsa (1) para revocarles la autorización. La tabla (3) muestra sus puertos.
+Pulse (2) para autorizar a un usuario; marque los existentes y pulse (1) para revocarles la autorización. La tabla (3) muestra sus puertos.
 
 ## Autorizar un usuario
 
@@ -232,7 +232,7 @@ Formulario para autorizar a un usuario y elegir los puertos que puede abrir.
 1. **Marca cada puerto que el usuario puede abrir.**
 2. **Aplica los cambios.**
 
-Elige el usuario, marca cada puerto que podrá abrir (1) y pulsa Aplicar cambios (2).
+Elija el usuario, marque cada puerto que podrá abrir (1) y pulse Aplicar cambios (2).
 
 > **Nota.** Solo aparecen los usuarios de la central que todavía no tienen autorización.
 
@@ -307,7 +307,7 @@ Detalle de una cárcel de Fail2Ban.
 4. **Indica si la cárcel está activada.**
 5. **Guarda los cambios de la cárcel.**
 
-Cambia el número de intentos fallidos (1) y las horas de bloqueo (2), agrega a la lista blanca (3) las direcciones que nunca deben bloquearse y pulsa Modificar (5). La casilla (4) muestra si la cárcel está activada.
+Cambie el número de intentos fallidos (1) y las horas de bloqueo (2), agregue a la lista blanca (3) las direcciones que nunca deben bloquearse y pulse Modificar (5). La casilla (4) muestra si la cárcel está activada.
 
 > **Nota.** Una cárcel con pocos intentos y muchas horas de bloqueo es más estricta, pero bloquea antes a un administrador que se equivoca de contraseña.
 
@@ -322,9 +322,9 @@ Direcciones que Fail2Ban tiene bloqueadas en este momento.
 1. **Desbloquea las direcciones marcadas.**
 2. **Cárcel, dirección y país de cada IP bloqueada.**
 
-Marca las direcciones que quieras liberar y pulsa (1); la página pide confirmación. La tabla (2) muestra la cárcel, la dirección y el país.
+Marque las direcciones que quiera liberar y pulse (1); la página pide confirmación. La tabla (2) muestra la cárcel, la dirección y el país.
 
-> **Nota.** Si te bloqueas a ti mismo, otro administrador (o la consola del servidor) puede liberarte desde aquí.
+> **Nota.** Si se bloquea a sí mismo, otro administrador (o la consola del servidor) puede liberarlo desde aquí.
 
 ## Cómo se probó
 
