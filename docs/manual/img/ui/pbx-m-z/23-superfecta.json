@@ -14,9 +14,9 @@
       "selector": "tr:has([name=\"scheme_name\"]) > td:nth-child(2)",
       "label": "Nombre del esquema",
       "box": [
-        409,
+        406,
         466,
-        281,
+        278,
         48
       ]
     },
@@ -25,9 +25,9 @@
       "selector": "tr:has([name=\"Curl_Timeout\"]) > td:nth-child(2)",
       "label": "Tiempo máximo de búsqueda",
       "box": [
-        403,
+        400,
         514,
-        275,
+        273,
         48
       ]
     },
@@ -58,9 +58,9 @@
       "selector": "tr:has([name=\"Prefix_URL\"]) > td:nth-child(2)",
       "label": "URL para prefijo CID",
       "box": [
-        393,
+        394,
         652,
-        266,
+        267,
         48
       ]
     },
