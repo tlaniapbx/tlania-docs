@@ -30,17 +30,6 @@
         150,
         46
       ]
-    },
-    {
-      "number": 3,
-      "selector": "#header",
-      "label": "Texto que se antepone al asunto",
-      "box": [
-        425,
-        454,
-        217,
-        46
-      ]
     }
   ],
   "url": "/index.php?menu=antispam",

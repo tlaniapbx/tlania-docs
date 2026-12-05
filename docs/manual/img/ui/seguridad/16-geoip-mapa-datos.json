@@ -1,0 +1,37 @@
+{
+  "id": "16-geoip-mapa-datos",
+  "area": "seguridad",
+  "title": "Mapa de GeoIP con datos",
+  "image": "seguridad/16-geoip-mapa-datos.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#chartdiv",
+      "label": "Mapa mundial con los países de los datos de DB-IP",
+      "box": [
+        98,
+        283,
+        1165,
+        576
+      ]
+    },
+    {
+      "number": 2,
+      "selector": ".tlania-map-legend",
+      "label": "Leyenda: atacantes bloqueados por Fail2ban",
+      "box": [
+        118,
+        793,
+        228,
+        36
+      ]
+    }
+  ],
+  "url": "/index.php?menu=sec_geoip_map",
+  "menu": "Seguridad > Cortafuegos > Mapa GeoIP"
+}

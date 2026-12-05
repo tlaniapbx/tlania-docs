@@ -5,7 +5,7 @@
   "image": "reportes/04-logs-de-asterisk.png",
   "size": [
     1366,
-    1491
+    1637
   ],
   "redactions": 1,
   "boxes": [
@@ -26,8 +26,8 @@
       "label": "Filtro en uso",
       "box": [
         107,
-        332,
-        238,
+        462,
+        237,
         17
       ]
     },
@@ -37,9 +37,9 @@
       "label": "Líneas del registro de Asterisk",
       "box": [
         98,
-        360,
+        490,
         1165,
-        660
+        676
       ]
     }
   ],
