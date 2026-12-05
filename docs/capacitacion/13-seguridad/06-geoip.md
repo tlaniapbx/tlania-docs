@@ -5,16 +5,18 @@ SPDX-License-Identifier: GPL-3.0-or-later
 # GeoIP
 
 **Para qué sirve.** GeoIP reconoce de qué país llega cada conexión. Permite hacer reglas por país
-y ver un mapa de los países desde los que llegan conexiones. Necesita una clave de licencia gratuita
-del servicio MaxMind.
+y ver un mapa de los países desde los que llegan conexiones. Los datos de países se descargan solos cada día de
+un servicio gratuito (DB-IP); la clave de MaxMind es opcional.
 
-**Dónde está.** Seguridad › Cortafuegos › GeoIP KEY y Seguridad › Cortafuegos › Mapa GeoIP.
+**Dónde está.** Seguridad › Cortafuegos › Clave de GeoIP y Seguridad › Cortafuegos › Mapa GeoIP.
 
 ## Clave de GeoIP
 
 ![Clave de GeoIP](../../manual/img/ui/seguridad/14-geoip-clave.png)
 
-1. **Clave de licencia obtenida en maxmind.com.** Se obtiene gratis en el sitio de MaxMind. Si queda vacía, la página muestra «Error de Validación: Clave de licencia no válida».
+1. **Clave de licencia obtenida en maxmind.com.** Opcional. Si su empresa prefiere los datos de MaxMind, la clave se
+   obtiene gratis en su sitio. Sin clave, la central usa los datos de DB-IP. Si pulsa Guardar con la casilla vacía, la
+   página muestra «Error de Validación: Clave de licencia no válida».
 2. **Guarda la clave.**
 
 > **Nota.** Con la alpha.4 parte del texto de esta página está mezclado con inglés y tiene erratas
@@ -25,12 +27,15 @@ del servicio MaxMind.
 
 ![Mapa de GeoIP](../../manual/img/ui/seguridad/15-geoip-mapa.png)
 
-1. **Sin datos GeoIP no hay mapa.** La página avisa que faltan los datos de países y que se
-   descargan al guardar la clave de MaxMind en **GeoIP KEY**; el enlace **Abrir GeoIP KEY** lleva a esa
-   página.
+1. **Sin datos GeoIP no hay mapa.** Mientras los datos de países no se han descargado, la página lo
+   avisa y ofrece un enlace a la página de la clave. En una central con salida a internet, los
+   datos llegan solos unos minutos después de encenderla, sin clave.
 
-> **Nota.** Con la alpha.4 la página no avisa que falta la clave: el panel sale vacío (falla SEG-006,
-> reparada para la siguiente versión). Primero guarde la clave y luego vuelva a abrir el mapa.
+> **Nota.** Con la alpha.4 la página no avisaba que faltaban los datos: el panel salía vacío (falla
+> SEG-006, reparada). Si el mapa sigue vacío horas después de encender la central, revise que tenga
+> salida a internet.
+
+<!-- CAPTURA PENDIENTE: Mapa de GeoIP con datos de DB-IP, sin clave (S4) -->
 
 ---
 
