@@ -10,6 +10,10 @@ el lunes» y la central lo dice a quien llama.
 
 **Dónde está.** PBX › Configuración PBX › Aplicaciones › Texto al habla.
 
+> **Paquete opcional.** Texto al habla viene en el paquete opcional `tlaniapbx-module-tts`, que la ISO
+> no incluye. Si no ve esta opción en el menú, un administrador debe instalarlo con
+> `sudo apt install tlaniapbx-module-tts`. Una central que ya la tenía la conserva al actualizar.
+
 ## Paso a paso: crear un mensaje hablado
 
 1. Abra **Texto al habla** y agregue uno nuevo.

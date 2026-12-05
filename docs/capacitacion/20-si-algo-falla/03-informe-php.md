@@ -8,10 +8,10 @@ SPDX-License-Identifier: GPL-3.0-or-later
 de administración: su versión, su configuración y las rutas y variables internas del equipo.
 
 **Por qué ya no está.** Se quitó del menú por seguridad: mostraba detalles internos del equipo que no
-deben quedar a la vista. El cambio llega con los paquetes de la próxima versión, que se planea como 0.1.0-beta.1.
+deben quedar a la vista. El módulo se eliminó por completo del código y ya no se instala ([tlaniaPBX #46](https://github.com/tlaniapbx/tlaniaPBX/pull/46)). El cambio llega con los paquetes de la próxima versión, que se planea como 0.1.0-beta.1.
 
 **Si su central todavía la tiene.** En 0.1.0-alpha.4 aparece en PBX › Configuración PBX › Informes ›
-Informe PHP. No la necesita para el trabajo diario.
+Informe PHP. No la necesita para el trabajo diario. Si la central ya se actualizó, la página tampoco abre: queda una copia del módulo sin acceso, que puede desinstalar en **Administración › Módulos**.
 
 ![Informe PHP en 0.1.0-alpha.4](../img/pbx/phpinfo-01.png)
 
