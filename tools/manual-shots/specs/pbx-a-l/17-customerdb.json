@@ -20,7 +20,7 @@
   },
   {
    "selector": "tr:has([name=\"addr1\"])",
-   "label": "Dirección"
+   "label": "Dirección 1"
   },
   {
    "selector": "tr:has([name=\"city\"])",

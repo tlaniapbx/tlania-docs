@@ -36,7 +36,7 @@
   },
   {
    "selector": "tr:has([name=\"digittimeout\"])",
-   "label": "Tiempo de espera entre dígitos"
+   "label": "Tiempo de espera de marcado"
   },
   {
    "selector": "#mainformsubmit",

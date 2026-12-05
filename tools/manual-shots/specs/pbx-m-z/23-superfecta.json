@@ -12,23 +12,23 @@
  "boxes": [
   {
    "selector": "tr:has([name=\"scheme_name\"]) > td:nth-child(2)",
-   "label": "Scheme Name"
+   "label": "Nombre del esquema"
   },
   {
    "selector": "tr:has([name=\"Curl_Timeout\"]) > td:nth-child(2)",
-   "label": "Lookup Timeout"
+   "label": "Tiempo máximo de búsqueda"
   },
   {
    "selector": "tr:has([name=\"processor\"]) > td:nth-child(2)",
-   "label": "Superfecta Processor"
+   "label": "Procesador Superfecta"
   },
   {
    "selector": "tr:has([name=\"multifecta_timeout\"]) > td:nth-child(2)",
-   "label": "Multifecta Timeout"
+   "label": "Tiempo máximo para Multifecta"
   },
   {
    "selector": "tr:has([name=\"Prefix_URL\"]) > td:nth-child(2)",
-   "label": "CID Prefix URL"
+   "label": "URL para prefijo CID"
   },
   {
    "selector": "#mainformsubmit",

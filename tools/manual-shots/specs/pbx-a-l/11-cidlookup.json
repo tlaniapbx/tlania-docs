@@ -28,7 +28,7 @@
   },
   {
    "selector": "tr:has([name=\"cache\"])",
-   "label": "Guardar en caché"
+   "label": "Cachear resultados"
   },
   {
    "selector": "#mainformsubmit",

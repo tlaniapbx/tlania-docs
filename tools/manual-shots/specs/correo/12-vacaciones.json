@@ -12,11 +12,11 @@
   },
   {
    "selector": "input[name=ini_date]",
-   "label": "Primer día"
+   "label": "Período: DESDE"
   },
   {
    "selector": "input[name=end_date]",
-   "label": "Último día"
+   "label": "HASTA"
   },
   {
    "selector": "#email",
