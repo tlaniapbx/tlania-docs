@@ -273,7 +273,10 @@ Mapa de los países desde los que llegan conexiones a la central.
 En una central nueva con salida a internet, los datos llegan solos unos minutos después del arranque, sin clave (véase
 *De dónde salen los datos* en [Clave de GeoIP](#clave-de-geoip)); después de eso el mapa aparece.
 
-<!-- CAPTURA PENDIENTE: Mapa de GeoIP con datos de DB-IP, sin clave (S4) -->
+![Mapa de GeoIP con datos de DB-IP](../img/ui/seguridad/16-geoip-mapa-datos.png)
+
+1. **Mapa.** Con los datos de países ya descargados, el mapa mundial aparece con sus fronteras; se puede acercar y alejar con los botones de la esquina.
+2. **Leyenda.** «Atacantes bloqueados por Fail2ban»: los países de donde vienen los bloqueos se marcan con ese color.
 
 > **Nota.** En la versión 0.1.0-alpha.4, sin la clave de GeoIP, la página mostraba un panel vacío, sin mapa ni mensaje (falla SEG-006, reparada).
 

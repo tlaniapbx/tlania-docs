@@ -244,8 +244,6 @@ Reserva una dirección fija para un equipo según su MAC.
 
 Herramientas de diagnóstico de red.
 
-<!-- CAPTURA PENDIENTE: botón «Trazar» (la imagen muestra «Trace») -->
-
 ![Ping y Tracepath](../img/ui/sistema/12-ping-tracepath.png)
 
 1. **Destino del ping.** Escriba un nombre o una dirección y pulse *Ping*.

@@ -25,8 +25,6 @@ derecha tapa los campos, pliéguelo con el botón **»**.
 
 **Paso 2.** Baje hasta el final del formulario.
 
-<!-- CAPTURA PENDIENTE: casilla «Dúplex» (la imagen muestra «Duplex») -->
-
 ![Extensiones ocupadas y dúplex](../img/pasos/voceo-02-opciones.png)
 
 1. **Extensiones Ocupadas.** Deje **Saltear**: no se vocea a quien está en una llamada.

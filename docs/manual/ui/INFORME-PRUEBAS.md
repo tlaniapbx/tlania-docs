@@ -9,7 +9,7 @@ Este informe resume la prueba completa de la interfaz web de Tlania hecha el 202
 ## Alcance
 
 - **Recorrido:** 7 menús, 75 páginas de menú y 69 páginas de módulos de la PBX (véase el [mapa](map.md)).
-- **Manual:** 10 capítulos ilustrados, con **166 figuras** (cuadros rojos numerados y lista que explica cada uno). La carpeta de imágenes tiene 249 PNG y 164 archivos con los recuadros de cada figura.
+- **Manual:** 10 capítulos ilustrados, con **167 figuras** (cuadros rojos numerados y lista que explica cada uno). La carpeta de imágenes tiene 250 PNG y 165 archivos con los recuadros de cada figura.
 - **Cómo se probó:** con el usuario administrador, sin llamadas reales (PSTN=0: ninguna troncal se registró contra un proveedor), con una instantánea de la central tomada antes. Todo objeto de prueba lleva el prefijo `uitest` y se borró al terminar.
 
 ## Funciones probadas
@@ -31,15 +31,15 @@ El detalle por función está en `pruebas/<área>.md`. «Falla» incluye las que
 
 ## Fallas
 
-Hay **210** fallas registradas ([registro](FALLAS.md)):
+Hay **220** fallas registradas ([registro](FALLAS.md)):
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 14 | 14 | 0 | 0 | 0 | 0 |
 | Media | 52 | 50 | 1 | 0 | 1 | 0 |
-| Baja | 144 | 115 | 22 | 1 | 3 | 3 |
+| Baja | 154 | 117 | 27 | 1 | 6 | 3 |
 
-Hay **203** fallas resueltas o reparadas. Las ramas de reparación son **109**, de 16 repositorios, con 170 commits: las 109 ya fusionadas a `main` ([ramas de reparación](REPARACIONES.md)).
+Hay **210** fallas resueltas o reparadas. Las ramas de reparación son **111**, de 16 repositorios, con 172 commits: las 111 ya fusionadas a `main` ([ramas de reparación](REPARACIONES.md)).
 
 ## Nota de la ronda 3 de QA (2026-12-05)
 

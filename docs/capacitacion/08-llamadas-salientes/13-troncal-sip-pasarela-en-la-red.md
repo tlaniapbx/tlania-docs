@@ -132,13 +132,14 @@ Baje hasta **Configuración PJSIP**.
 En la misma página, más abajo, busque el campo **Coincidencia (permitir)** (en inglés, *Match
 (Permit)*).
 
-<!-- CAPTURA PENDIENTE: campo «Coincidencia (permitir)» de la troncal trunk2 con la dirección IP de la pasarela (PBZ-025) -->
+![Troncal trunk2: Coincidencia (permitir)](../img/pasos/troncal-sip-04-coincidencia.png)
 
 1. **Coincidencia (permitir).** Escriba la dirección IP de la pasarela, por ejemplo `192.0.2.20`.
    Es obligatorio: cuando alguien llama de fuera, la pasarela avisa con el número de quien llama,
    no con `trunk2`. Sin esta dirección la central no reconoce la llamada como de la troncal y la
    rechaza.
-2. **Enviar.** Ahora sí, guarde la troncal.
+
+Ahora sí, pulse **Enviar** para guardar la troncal.
 
 ### Paso 4. Aplique los cambios
 

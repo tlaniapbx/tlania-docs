@@ -23,9 +23,10 @@ grabado). En el ejemplo se usó `promocion-tono.wav`.
 ![Nombre de la categoría](../img/pasos/moh-01-categoria.png)
 
 1. **Nombre de la categoría.** Escriba un nombre corto, sin espacios ni acentos, por ejemplo `promociones`. No puede llamarse `default` ni `none`.
-2. **Enviar.** Crea la categoría y abre su página.
+2. **Enviar.** Crea la categoría y la agrega a la lista de la derecha. La pantalla sigue en
+   **Añadir categoría…**: no abre la página de la categoría nueva.
 
-**Paso 2.** Elija el audio.
+**Paso 2.** Abra la categoría y elija el audio. Pulse su nombre en la lista de la derecha.
 
 ![Elegir el audio](../img/pasos/moh-02-archivo.png)
 
@@ -59,6 +60,9 @@ el audio subido, completo y en orden.
 
 1. **Nombre de la categoría.** El nombre de un grupo de audios de espera. Sirve para usar músicas o
    anuncios distintos en distintas colas o líneas. Use un nombre corto y sin espacios.
+
+Para quitar una categoría, ábrala en la lista de la derecha y pulse **Eliminar**: antes de borrarla,
+Tlania pregunta «¿Está seguro?».
 
 ---
 

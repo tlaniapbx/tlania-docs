@@ -1,8 +1,8 @@
 {
  "slug": "cidlookup",
- "chapter": "03-llamadas-entrantes",
+ "chapter": "",
  "query": "cidlookup",
- "title": "Fuentes de identificador de llamante",
+ "title": "Añadir fuente",
  "page_title": "Añadir fuente",
  "strips": [
   {
@@ -31,6 +31,12 @@
      "section": "Opciones generales",
      "label": "Cachear resultados",
      "help": "Decide si se ponen los resultados de astDB en cache o no; sobrescribira los valores actuales. No afecta el comportamiento de la fuente interna."
+    },
+    {
+     "number": 5,
+     "section": "OpenCNAM",
+     "label": "Usar Capa Profesional",
+     "help": "La capa profesional de OpenCNAM le permite realizar todas las consultas que desee sin límites, por un abono mensual. Esto se recomienda para usuarios corporativos."
     }
    ]
   }

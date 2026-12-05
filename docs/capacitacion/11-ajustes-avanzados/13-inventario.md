@@ -7,11 +7,11 @@ SPDX-License-Identifier: GPL-3.0-or-later
 **Para qué sirve.** Una libreta para anotar los teléfonos de la oficina: quién lo tiene, dónde está y
 sus datos. Útil cuando alguien cambia de escritorio o se va de la empresa.
 
-**Dónde está.** PBX › Configuración PBX › Otros › Inventory.
+**Dónde está.** PBX › Configuración PBX › Otros › Inventario.
 
 ## Paso a paso: anotar un teléfono nuevo
 
-1. Abra **Inventory**. Aparece el formulario **Añadir inventario**.
+1. Abra **Inventario**. Aparece el formulario **Añadir inventario**.
 2. Llene al menos el empleado, la ubicación y el **N.º de extensión**.
 3. Pulse **Guardar Cambios**.
 

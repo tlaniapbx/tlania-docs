@@ -12,29 +12,29 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **210** fallas (179 en `main`, 23 reparadas en rama, 1 reparada en parte, 4 abiertas, 3 no reproducibles).
+Total: **220** fallas (181 en `main`, 28 reparadas en rama, 1 reparada en parte, 7 abiertas, 3 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
-| Transversal | 22 | 21 | 0 | 1 | 0 | 0 |
-| Sistema | 32 | 28 | 3 | 0 | 1 | 0 |
+| Transversal | 25 | 21 | 2 | 1 | 1 | 0 |
+| Sistema | 33 | 29 | 3 | 0 | 1 | 0 |
 | Mi extensión | 2 | 2 | 0 | 0 | 0 | 0 |
 | Extras | 2 | 1 | 0 | 0 | 0 | 1 |
 | Menú PBX | 13 | 11 | 2 | 0 | 0 | 0 |
-| Módulos PBX a-l | 44 | 43 | 1 | 0 | 0 | 0 |
-| Módulos PBX m-z | 32 | 28 | 1 | 0 | 2 | 1 |
+| Módulos PBX a-l | 46 | 43 | 2 | 0 | 1 | 0 |
+| Módulos PBX m-z | 33 | 28 | 2 | 0 | 2 | 1 |
 | Reportes | 16 | 14 | 2 | 0 | 0 | 0 |
-| Agenda | 7 | 4 | 2 | 0 | 1 | 0 |
-| Correo | 13 | 9 | 4 | 0 | 0 | 0 |
-| Seguridad | 27 | 18 | 8 | 0 | 0 | 1 |
-| **Total** | **210** | **179** | **23** | **1** | **4** | **3** |
+| Agenda | 8 | 5 | 2 | 0 | 1 | 0 |
+| Correo | 14 | 9 | 5 | 0 | 0 | 0 |
+| Seguridad | 28 | 18 | 8 | 0 | 1 | 1 |
+| **Total** | **220** | **181** | **28** | **1** | **7** | **3** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 14 | 14 | 0 | 0 | 0 | 0 |
 | Media | 52 | 50 | 1 | 0 | 1 | 0 |
-| Baja | 144 | 115 | 22 | 1 | 3 | 3 |
+| Baja | 154 | 117 | 27 | 1 | 6 | 3 |
 
 ## Para la próxima ISO
 
@@ -54,10 +54,16 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 ### tlania-framework
 
+- **F-023** (baja): Logotipo del encabezado (`index.php`) (Validación de la guía en beta.1 (2026-12-05)) — Apuntar el logotipo a `index.php?menu=dashboard` (o `sysdash`).
 - **SIS-026** (baja): Ayuda (`/help/`): índice — Traducir el nombre de cada entrada en el índice de la ayuda con el catálogo del menú.
+
+### tlania-security
+
+- **SEG-028** (baja): Cortafuegos › Nueva regla, protocolo GeoIP (`index.php?menu=sec_rules`) (Validación de la guía en beta.1 (2026-12-05)) — Traducir los nombres de continentes y países.
 
 ### tlaniaPBX
 
+- **PBA-046** (baja): Extensiones: aviso «La extensión *500 ya está siendo utilizada por: …» (Validación de la guía en beta.1 (2026-12-05)) — Dar al diálogo el texto de botón en español.
 - **PBZ-004** (baja): `display=restart`, `sipsettings`, `weakpasswords` — Medir la espera en `restart` y `sipsettings` y confirmar la causa; `weakpasswords` espera la respuesta del servidor.
 - **PBZ-030** (baja): Servidor PHPAGI y PIN Sets (`phpagiconf`, `pinsets`): erratas en la ayuda — Corregir las dos cadenas.
 
@@ -328,6 +334,42 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** `moduleHook::install_hooks()` (`framework/amp_conf/htdocs/admin/libraries/moduleHook.class.php`) recorre los módulos en el orden de `readdir()`, que no está definido.
 - **Reparación:** Ordenar los ganchos por nombre del módulo al dibujarlos y al procesar el formulario, sin tocar `module_getinfo()`.
 - **Estado:** Reparada (validación beta.1): ganchos ordenados con `ksort`; prueba `framework/tests/module_hook_order_test.php`. Verificada en la VM 110 (lote 3 de PR, 2026-12-05): ruta entrante Grabación de llamadas → Búsqueda de CID → Detectar Fax → Idioma → Superfecta; las rutas guardadas conservan todos los datos. **En `main`**: [tlaniaPBX #73](https://github.com/tlaniapbx/tlaniaPBX/pull/73) (fusión `49c479ca`). Las capturas `did-01`, `did-02` y `routing-01` de la guía deben volver a tomarse.
+
+#### F-023 · baja · Abierta
+
+- **Página:** Logotipo del encabezado (`index.php`) (Validación de la guía en beta.1 (2026-12-05))
+- **Repositorio:** tlania-framework
+- **Pasos:** 1. Entrar como administrador y abrir Sistema › Usuarios. 2. Pulsar el logotipo de Tlania del encabezado.
+- **Observado:** Vuelve a Usuarios, no al escritorio. El logotipo es `<a href="index.php">` y `index.php:312-313` toma `$_SESSION['menu']`.
+- **Esperado:** Como dice la guía (03/02): el logotipo vuelve al escritorio desde cualquier pantalla.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-41).
+- **Causa:** `tlania-framework` `index.php:312-313`: sin parámetro `menu`, la página abre el último menú de la sesión.
+- **Reparación:** Apuntar el logotipo a `index.php?menu=dashboard` (o `sysdash`).
+- **Estado:** Abierta; repositorio: `tlania-framework`, rama `fix/logo-home-dashboard` (en revisión; solicitud de cambios por abrir).
+
+#### F-024 · baja · Reparada en rama
+
+- **Página:** Guía 03-interfaz-web/01: aviso de certificado del navegador (Validación de la guía en beta.1 (2026-12-05))
+- **Repositorio:** tlania-docs
+- **Pasos:** 1. Abrir Tlania por primera vez en Chrome en español. 2. Comparar el aviso con el paso 2 de la guía.
+- **Observado:** El botón dice «Avanzado»; la guía decía «Configuración avanzada» (después de pulsarlo sí dice «Ocultar configuración avanzada»).
+- **Esperado:** La guía nombra el botón como aparece.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-42).
+- **Causa:** Texto de la guía.
+- **Reparación:** Decir «Avanzado» en el paso 2.
+- **Estado:** Reparada en rama `docs/guia-final-walk` de `tlania-docs`: el paso 2 de 03-interfaz-web/01 dice «Avanzado» y explica el cambio a «Ocultar configuración avanzada».
+
+#### F-025 · baja · Reparada en rama
+
+- **Página:** Guía 03-interfaz-web/04: ventana «Cambiar clave de Tlania» (Validación de la guía en beta.1 (2026-12-05))
+- **Repositorio:** tlania-docs
+- **Pasos:** 1. Abrir el menú del usuario › Cambiar clave de Tlania. 2. Mirar el botón «Actualizar».
+- **Observado:** El botón ya se ve completo (F-002 corregida), pero la guía aún decía que queda escondido bajo el borde inferior.
+- **Esperado:** La guía describe la ventana como se ve.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-43).
+- **Causa:** Nota de la guía anterior a la corrección de F-002.
+- **Reparación:** Quitar la nota del botón escondido.
+- **Estado:** Reparada en rama `docs/guia-final-walk` de `tlania-docs`: se quitó la nota del botón escondido de 03-interfaz-web/04; queda el aviso de clave incorrecta.
 
 ### Sistema
 
@@ -714,6 +756,18 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** Las etiquetas de los siete «seleccionar todo» de la plantilla no están asociadas a su casilla (`<label for>`).
 - **Reparación:** Asociar cada etiqueta con su casilla en los siete casos. Prueba: 7 casos que fallaban antes del cambio.
 - **Estado:** Reparada (validación beta.1, T3-34): las etiquetas «Seleccionar todas las opciones» y «Seleccionar todo en esta sección» marcan y desmarcan sus casillas. Verificada en la VM 110 (lote 6 de PR, 2026-12-05): 26/26 marcadas y 0/26 al segundo clic; cada sección marca su grupo y el respaldo se completa. Imagen: `img/ui/sistema/23-respaldo-componentes.png`. Nota: el texto de cada casilla individual sigue siendo un `<span>` (fuera del alcance de este cambio). **En `main`**: [tlania-system #35](https://github.com/tlaniapbx/tlania-system/pull/35) (fusión `85867e99`).
+
+#### SIS-033 · baja · En `main`
+
+- **Página:** Panel de control, applet «Correos» de un usuario sin cuenta de webmail (`index.php?menu=dashboard`) (Validación de la guía en beta.1 (2026-12-05))
+- **Repositorio:** tlania-system
+- **Pasos:** 1. Crear un usuario (grupo Operator, sin cuenta de webmail). 2. Entrar con ese usuario. 3. Mirar el applet «Correos» del Panel de control.
+- **Observado:** El applet dice «You don't have a webmail account» en inglés.
+- **Esperado:** El aviso en español: «No hay cuenta de email asociada con este usuario.»
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-35).
+- **Causa:** `tlania-system` `modules/dashboard/applets/Emails/lang/es.lang` no tiene la clave; está en `applets/System/lang/es.lang:25` y se usa en `applets/System/index.php:68,83,88,94`, pero `dashboard/index.php:65-66` carga solo el catálogo del applet pedido.
+- **Reparación:** Agregar la clave al catálogo del applet «Correos».
+- **Estado:** Reparada (validación beta.1, T3-35): el applet «Correos» muestra «No hay cuenta de email asociada con este usuario.» Verificada en la VM 110 (2026-12-05) con un usuario del grupo Operator sin webmail; sin errores de PHP ni de JS. **En `main`**: [tlania-system #36](https://github.com/tlaniapbx/tlania-system/pull/36) (fusión `d0d97745`).
 
 ### Mi extensión
 
@@ -1455,6 +1509,30 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Aceptar `action=delete` en esos cuatro ganchos. Prueba: 10 casos que fallaban antes del cambio.
 - **Estado:** Reparada (validación beta.1): al borrar una extensión desde la barra no quedan datos de fax, dictado ni idioma, y la edición los conserva. Verificada en la VM 110 (lote 8 de PR, 2026-12-05): una extensión con fax, dictado e idioma se borró por la interfaz sin filas residuales y otra, editada, conservó sus datos. Verificador independiente y revisión nativa aprobados. **En `main`**: [tlaniaPBX #84](https://github.com/tlaniapbx/tlaniaPBX/pull/84) (fusión `08e77b10`).
 
+#### PBA-045 · baja · Reparada en rama
+
+- **Página:** Guía 11-ajustes-avanzados/13: Inventario (`inventorydb`) (Validación de la guía en beta.1 (2026-12-05))
+- **Repositorio:** tlania-docs
+- **Pasos:** 1. Abrir PBX › Configuración PBX › Otros. 2. Comparar el nombre del menú con la guía.
+- **Observado:** El menú se llama «Inventario» (tlaniaPBX #72); la guía decía «Inventory».
+- **Esperado:** La guía usa el nombre del menú.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-44).
+- **Causa:** Texto de la guía anterior a tlaniaPBX #72.
+- **Reparación:** Decir «Inventario» en la ruta y en el paso 1.
+- **Estado:** Reparada en rama `docs/guia-final-walk` de `tlania-docs`: 13-inventario dice «Inventario» en la ruta y en el paso 1.
+
+#### PBA-046 · baja · Abierta
+
+- **Página:** Extensiones: aviso «La extensión *500 ya está siendo utilizada por: …» (Validación de la guía en beta.1 (2026-12-05))
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Abrir PBX › Configuración PBX › Extensiones. 2. Crear una extensión con un número que ya usa un código de función (por ejemplo `*500`). 3. Mirar el aviso.
+- **Observado:** El aviso sale con el botón «OK» en inglés (`Swal.fire` en línea en `core/functions.inc.php:9648`; el mixin de `pbxlib.js:1411` no lo alcanza).
+- **Esperado:** El botón dice «Aceptar».
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; cierre del recorrido, T3-46).
+- **Causa:** `tlaniaPBX` `core/functions.inc.php:9648`: el diálogo se crea en línea, sin el texto del botón en español.
+- **Reparación:** Dar al diálogo el texto de botón en español.
+- **Estado:** Abierta; repositorio: `tlaniaPBX`, rama `fix/swal-ok-button-es` (en revisión; solicitud de cambios por abrir).
+
 ### Módulos PBX m-z
 
 #### PBZ-001 · media · En `main`
@@ -1841,6 +1919,18 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Aceptar solo cadenas en ese parámetro.
 - **Estado:** Reparada (validación beta.1): con `extdisplay[]=3` la página responde 200 y muestra la lista o el formulario «Añadir»; con una cadena abre el objeto como antes. Verificada en la VM 110 (lote 8 de PR, 2026-12-05). **En `main`**: [tlaniaPBX #85](https://github.com/tlaniapbx/tlaniaPBX/pull/85) (fusión `2bf8f5c3`).
 
+#### PBZ-033 · baja · Reparada en rama
+
+- **Página:** Guía 07-llamadas-entrantes/06: Música en espera (`music`) (Validación de la guía en beta.1 (2026-12-05))
+- **Repositorio:** tlania-docs
+- **Pasos:** 1. Abrir PBX › Configuración PBX › Música en espera. 2. Escribir un nombre y pulsar «Enviar». 3. Después pulsar «Eliminar» en una categoría.
+- **Observado:** «Enviar» crea la categoría y la agrega a la lista, pero la pantalla sigue en «Añadir categoría…» y no abre su página (la guía decía que sí). «Eliminar» pide antes «¿Está seguro?», que la guía no mencionaba.
+- **Esperado:** La guía describe lo que pasa.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; cierre del recorrido, T3-45).
+- **Causa:** Texto de la guía.
+- **Reparación:** Describir la categoría agregada a la lista, la pantalla que no cambia y la pregunta de «Eliminar».
+- **Estado:** Reparada en rama `docs/guia-final-walk` de `tlania-docs`: 07-llamadas-entrantes/06 dice que la categoría se agrega a la lista, que la pantalla sigue en «Añadir categoría…», que se abre pulsando su nombre y que «Eliminar» pregunta «¿Está seguro?».
+
 ### Reportes
 
 #### REP-001 · media · En `main`
@@ -2121,6 +2211,18 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Marcar los tres campos como obligatorios.
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el manual 08 marca Nombre, Apellido y Teléfono de trabajo como obligatorios.
 
+#### AGE-008 · baja · En `main`
+
+- **Página:** Libreta de Direcciones (`menu=address_book`) y selector de contactos del Calendario: «Filtro aplicado» (Validación de la guía en beta.1 (2026-12-05))
+- **Repositorio:** tlania-agenda
+- **Pasos:** 1. Abrir Agenda › Libreta de Direcciones. 2. Elegir «Externo» en el filtro y aplicarlo. 3. Mirar la línea «Filtro aplicado».
+- **Observado:** La línea dice «Directorio Telefónico = external» (o «internal»), con el valor sin traducir.
+- **Esperado:** «Directorio Telefónico = Externo» (o «Interno»).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-38).
+- **Causa:** `tlania-agenda` `modules/address_book/index.php:463-464` y `modules/calendar/index.php:350-358`: pegaban `$directory_type` y `$field` tal cual en la etiqueta («external», `telefono`, `last_name`).
+- **Reparación:** Mostrar el valor traducido en las etiquetas del filtro aplicado.
+- **Estado:** Reparada (validación beta.1, T3-38): la Libreta muestra «Directorio Telefónico = Externo»; la búsqueda por teléfono, «Teléfono de trabajo = …», y por nombre, «Nombre = …». El selector de contactos del Calendario (`action=phone_numbers`) muestra «Directorio Telefónico = Externo» y «Teléfono = …». Verificada en la VM 110 (2026-12-05); sin errores de PHP ni de JS. **En `main`**: [tlania-agenda #19](https://github.com/tlaniapbx/tlania-agenda/pull/19) (fusión `64f86f59`).
+
 ### Correo
 
 #### COR-001 · baja · En `main`
@@ -2278,6 +2380,18 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** Con «Capturar Spam» el formulario enviaba el asunto y `spamconfig` lo validaba; el mensaje no nombraba el campo.
 - **Reparación:** No enviar ni validar el asunto con «Capturar Spam» y nombrar el campo en los mensajes. Prueba: 13 casos que fallaban antes del cambio.
 - **Estado:** Reparada (validación beta.1): con «Capturar Spam» ya no se exige el «Texto del asunto» y con «Marcar Asunto» vacío el mensaje nombra el campo. Verificada en la VM 110 (lote 8 de PR, 2026-12-05). Verificador independiente y revisión nativa aprobados. **En `main`**: [tlania-email_admin #19](https://github.com/tlaniapbx/tlania-email_admin/pull/19) (fusión `200910cd`).
+
+#### COR-014 · baja · Reparada en rama
+
+- **Página:** Guía 05-extensiones/07 y 14-correo/02: entrada al Webmail (Validación de la guía en beta.1 (2026-12-05))
+- **Repositorio:** tlania-docs
+- **Pasos:** 1. Abrir Correo Electrónico › Webmail. 2. Mirar el primer campo del inicio de sesión.
+- **Observado:** El webmail (Roundcube) dice «Nombre de usuario»; la guía decía «Usuario».
+- **Esperado:** La guía nombra el campo como aparece.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-48).
+- **Causa:** Texto de la guía.
+- **Reparación:** Decir «Nombre de usuario» en los dos lugares.
+- **Estado:** Reparada en rama `docs/guia-final-walk` de `tlania-docs`: 05-extensiones/07 y 14-correo/02 dicen «Nombre de usuario».
 
 ### Seguridad
 
@@ -2616,3 +2730,15 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** Texto de la guía y del manual; el comportamiento es el heredado (SEG-020).
 - **Reparación:** Explicar «Aplicar Cambios» en la guía y en el manual 10 y quitar la nota de SEG-001 y SEG-002, ya en `main`.
 - **Estado:** Reparada en rama `docs/guia-walk2-fixes` de `tlania-docs`: la guía 13-seguridad/03 y el manual 10 dicen que la regla nueva o modificada, el orden, el interruptor y el borrado se aplican con «Aplicar Cambios»; se quitó la nota de SEG-001 y SEG-002.
+
+#### SEG-028 · baja · Abierta
+
+- **Página:** Cortafuegos › Nueva regla, protocolo GeoIP (`index.php?menu=sec_rules`) (Validación de la guía en beta.1 (2026-12-05))
+- **Repositorio:** tlania-security
+- **Pasos:** 1. Abrir Seguridad › Cortafuegos › Reglas del Cortafuegos. 2. Pulsar Nueva regla. 3. Elegir el protocolo GeoIP y abrir la lista de continentes y países.
+- **Observado:** Los continentes y países salen en inglés (Africa, Algeria…).
+- **Esperado:** Los nombres en español.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; cierre del recorrido, T3-47).
+- **Causa:** `tlania-security`: la lista usa los nombres de la base GeoIP, sin traducir.
+- **Reparación:** Traducir los nombres de continentes y países.
+- **Estado:** Abierta; repositorio: `tlania-security`, rama `fix/geoip-names-es` (en revisión; solicitud de cambios por abrir).

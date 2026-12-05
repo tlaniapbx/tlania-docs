@@ -50,7 +50,7 @@ dejar uno usted). Luego abra el correo; en el ejemplo, en **Correo Electrónico 
 
 ![Entrar al Webmail](../img/pasos/vm-correo-04-webmail.png)
 
-1. **Usuario.** La dirección completa de la cuenta.
+1. **Nombre de usuario.** La dirección completa de la cuenta.
 2. **Contraseña.** La de la cuenta de correo.
 3. **Iniciar sesión.** Púlselo.
 
