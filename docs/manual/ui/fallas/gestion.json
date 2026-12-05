@@ -787,6 +787,38 @@
   "PBX-012": [
    "baja",
    "tlania-pbx"
+  ],
+  "PBA-037": [
+   "media",
+   "tlaniaPBX"
+  ],
+  "PBA-038": [
+   "media",
+   "tlaniaPBX"
+  ],
+  "PBA-039": [
+   "media",
+   "tlaniaPBX"
+  ],
+  "PBA-040": [
+   "alta",
+   "tlaniaPBX"
+  ],
+  "PBA-041": [
+   "media",
+   "tlaniaPBX"
+  ],
+  "PBX-013": [
+   "media",
+   "tlaniaPBX"
+  ],
+  "PBZ-031": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "SIS-032": [
+   "media",
+   "tlania-system"
   ]
  },
  "pendiente": {

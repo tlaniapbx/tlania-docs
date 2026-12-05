@@ -12,29 +12,29 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **194** fallas (164 en `main`, 21 reparadas en rama, 1 reparada en parte, 5 abiertas, 3 no reproducibles).
+Total: **202** fallas (164 en `main`, 21 reparadas en rama, 1 reparada en parte, 13 abiertas, 3 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Transversal | 22 | 21 | 0 | 1 | 0 | 0 |
-| Sistema | 31 | 26 | 3 | 0 | 2 | 0 |
+| Sistema | 32 | 26 | 3 | 0 | 3 | 0 |
 | Mi extensión | 2 | 2 | 0 | 0 | 0 | 0 |
 | Extras | 2 | 1 | 0 | 0 | 0 | 1 |
-| Menú PBX | 12 | 10 | 2 | 0 | 0 | 0 |
-| Módulos PBX a-l | 36 | 35 | 1 | 0 | 0 | 0 |
-| Módulos PBX m-z | 30 | 26 | 1 | 0 | 2 | 1 |
+| Menú PBX | 13 | 10 | 2 | 0 | 1 | 0 |
+| Módulos PBX a-l | 41 | 35 | 1 | 0 | 5 | 0 |
+| Módulos PBX m-z | 31 | 26 | 1 | 0 | 3 | 1 |
 | Reportes | 14 | 13 | 1 | 0 | 0 | 0 |
 | Agenda | 7 | 4 | 2 | 0 | 1 | 0 |
 | Correo | 12 | 8 | 4 | 0 | 0 | 0 |
 | Seguridad | 26 | 18 | 7 | 0 | 0 | 1 |
-| **Total** | **194** | **164** | **21** | **1** | **5** | **3** |
+| **Total** | **202** | **164** | **21** | **1** | **13** | **3** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
-| Alta | 11 | 10 | 0 | 0 | 1 | 0 |
-| Media | 43 | 41 | 1 | 0 | 1 | 0 |
-| Baja | 140 | 113 | 20 | 1 | 3 | 3 |
+| Alta | 12 | 10 | 0 | 0 | 2 | 0 |
+| Media | 49 | 41 | 1 | 0 | 7 | 0 |
+| Baja | 141 | 113 | 20 | 1 | 4 | 3 |
 
 ## Para la próxima ISO
 
@@ -42,7 +42,8 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 ### Prioridad alta
 
-- **SIS-025** (tlania-system): `index.php?menu=dhcp_server` (Servidor DHCP) — Ajustar el perfil de AppArmor (o escribir el archivo temporal en un directorio permitido) y probarlo con un rango válido.
+- **PBA-040** (tlaniaPBX): Extensión DAHDI (`display=extensions`): campo «Canal» — Mostrar la lista solo con canales FXS libres y dejar visible el campo de texto cuando no hay canales.
+- **SIS-025** (tlania-system): `index.php?menu=dhcp_server` (Servidor DHCP) — Guardar la configuración como `/etc/kea/kea-dhcp4.tlania` para que el PID sea `kea-dhcp4.kea-dhcp4.pid`, que el perfil ya permite; el `postinst` renombra el archivo ante…
 
 ### tlania-agenda
 
@@ -58,12 +59,20 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 ### tlania-system
 
-- **SIS-025** (alta): `index.php?menu=dhcp_server` (Servidor DHCP) — Ajustar el perfil de AppArmor (o escribir el archivo temporal en un directorio permitido) y probarlo con un rango válido.
+- **SIS-025** (alta): `index.php?menu=dhcp_server` (Servidor DHCP) — Guardar la configuración como `/etc/kea/kea-dhcp4.tlania` para que el PID sea `kea-dhcp4.kea-dhcp4.pid`, que el perfil ya permite; el `postinst` renombra el archivo ante…
+- **SIS-032** (media): Respaldar/Restaurar (`menu=backup_restore`): «Seleccionar todas las opciones» — Asociar cada etiqueta con su casilla en los siete casos.
 
 ### tlaniaPBX
 
+- **PBA-040** (alta): Extensión DAHDI (`display=extensions`): campo «Canal» — Mostrar la lista solo con canales FXS libres y dejar visible el campo de texto cuando no hay canales.
+- **PBA-037** (media): Rutas entrantes (`display=did`), sección Detectar Fax: destino de la detección — Leer `$_REQUEST[$_REQUEST['gotoFAX']]` como los demás módulos.
+- **PBA-038** (media): Rutas entrantes y salientes: borrar una ruta (grabación de llamadas, fuente de CallerID, idioma, Superfecta, conjuntos de PIN) — Aceptar `action=delete` en los ganchos de `cidlookup`, `superfecta`, `languages`, `callrecording` y `pinsets`, y limpiar en `install.php` las filas cuya ruta ya no exist…
+- **PBA-039** (media): Extensiones: borrar una extensión desde la barra de acciones — Aceptar la acción de borrado de la barra en esos módulos.
+- **PBA-041** (media): Extensiones y dispositivos: contraseña (secret) débil — Aviso propio y fijo, protegido contra `json_encode` inválido, con la misma condición `!isEmpty && weakSecret()`; sigue sin guardar.
+- **PBX-013** (media): Menú de Configuración PBX: Despertador (`hotelwakeup`), Altas masivas de DIDs (`bulkdids`), Extensiones a granel (`bulkextensions`) y Libreta telefónica (`phonebook`) — Agregar `<embedcategory>` a los cuatro `module.xml` y una prueba en `packaged_modules_test` (los módulos con página deben declararla).
 - **PBZ-004** (baja): `display=restart`, `sipsettings`, `weakpasswords` — Medir la espera en `restart` y `sipsettings` y confirmar la causa; `weakpasswords` espera la respuesta del servidor.
 - **PBZ-030** (baja): Servidor PHPAGI y PIN Sets (`phpagiconf`, `pinsets`): erratas en la ayuda — Corregir las dos cadenas.
+- **PBZ-031** (baja): Detección de contraseñas débiles (`weakpasswords`): texto de la fila — Corregir la cadena del catálogo.
 
 ## Detalle de las fallas
 
@@ -628,12 +637,12 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Página:** `index.php?menu=dhcp_server` (Servidor DHCP)
 - **Repositorio:** tlania-system
 - **Pasos:** 1. Abrir Sistema › Red › Servidor DHCP. 2. Escribir un rango válido de la red de la central. 3. Pulsar Guardar/Actualizar.
-- **Observado:** El guardado falla con «ERR: kea-dhcp4 rejected the generated configuration: … Unable to open file /etc/kea/.tlania-dhcp4.conf.<id>» y no se crea `/etc/kea/tlania-dhcp4.conf`.
+- **Observado:** El guardado falla con «ERR: kea-dhcp4 rejected the generated configuration: … Unable to open file /etc/kea/.tlania-dhcp4.conf.<id>» y no se crea `/etc/kea/tlania-dhcp4.conf`. (Lote 4 de PR en la VM, 2026-12-05: con `tlania-system #34` el guardado funciona y se crea el archivo, pero `kea-dhcp4-server` no arranca.) Al iniciar el servicio, AppArmor niega su archivo PID `/run/kea/tlania-dhcp4.kea-dhcp4.pid`.
 - **Esperado:** El rango se guarda, `kea-dhcp4-server` arranca y se crea el archivo de configuración.
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-16).
-- **Causa:** AppArmor de `kea-dhcp4` no permite abrir el archivo temporal que genera la página en `/etc/kea/`.
-- **Reparación:** Ajustar el perfil de AppArmor (o escribir el archivo temporal en un directorio permitido) y probarlo con un rango válido.
-- **Estado:** Abierta; repositorio: `tlania-system`, rama `fix/kea-apparmor` (en curso).
+- **Causa:** AppArmor de `kea-dhcp4` no permite abrir el archivo temporal que genera la página en `/etc/kea/`. El archivo PID toma el nombre de la configuración y el perfil de fábrica (`usr.sbin.kea-dhcp4:29`) solo permite `kea-dhcp4.kea-dhcp4.pid`.
+- **Reparación:** Guardar la configuración como `/etc/kea/kea-dhcp4.tlania` para que el PID sea `kea-dhcp4.kea-dhcp4.pid`, que el perfil ya permite; el `postinst` renombra el archivo anterior con `mv -T` (si falla, el renombrado no se deshace). Probarlo con un rango válido e iniciar el servicio. Revisión nativa aprobada.
+- **Estado:** Abierta; repositorio: `tlania-system`, rama `fix/kea-apparmor`, [tlania-system #34](https://github.com/tlaniapbx/tlania-system/pull/34) (en revisión).
 
 #### SIS-026 · baja · Abierta
 
@@ -706,6 +715,18 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** `menu.xml` de `tlania-system` conservaba las entradas comentadas y `module.conf` dejaba `menu_obsolete=` vacío.
 - **Reparación:** Borrar el bloque comentado y declarar `menu_obsolete=updates packages repositories`.
 - **Estado:** Reparada (validación beta.1, hallazgo B3): prueba `tests/packaging_test.sh`. Verificada en la VM 110 (lote 3 de PR, 2026-12-05): con las filas sembradas desaparecen tras `tlania-module-sync` y las bases de menús quedan como antes. **En `main`**: [tlania-system #32](https://github.com/tlaniapbx/tlania-system/pull/32) (fusión `0c06223d`).
+
+#### SIS-032 · media · Abierta
+
+- **Página:** Respaldar/Restaurar (`menu=backup_restore`): «Seleccionar todas las opciones»
+- **Repositorio:** tlania-system
+- **Pasos:** 1. Abrir Sistema › Respaldar/Restaurar. 2. Pulsar la etiqueta «Seleccionar todas las opciones».
+- **Observado:** La etiqueta no marca las casillas (0 marcadas). Al marcarlas por script, Procesar funciona.
+- **Esperado:** La etiqueta marca todas las casillas de su grupo.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía de capacitación, T3-34).
+- **Causa:** Las etiquetas de los siete «seleccionar todo» de la plantilla no están asociadas a su casilla (`<label for>`).
+- **Reparación:** Asociar cada etiqueta con su casilla en los siete casos. Prueba: 7 casos que fallaban antes del cambio.
+- **Estado:** Abierta; repositorio: `tlania-system`, rama `fix/backup-select-all-label`, [tlania-system #35](https://github.com/tlaniapbx/tlania-system/pull/35) (en revisión).
 
 ### Mi extensión
 
@@ -904,6 +925,18 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** Bloques comentados heredados.
 - **Reparación:** Borrar los bloques; `module.conf` conserva `menu_obsolete=endpoints_batch`.
 - **Estado:** Reparada (validación beta.1): prueba `tests/packaging_test.sh`. Verificada en la VM 110 (lote 3 de PR, 2026-12-05): tras `tlania-module-sync` las bases de menús no cambian. **En `main`**: [tlania-pbx #28](https://github.com/tlaniapbx/tlania-pbx/pull/28) (fusión `bccb7678`).
+
+#### PBX-013 · media · Abierta
+
+- **Página:** Menú de Configuración PBX: Despertador (`hotelwakeup`), Altas masivas de DIDs (`bulkdids`), Extensiones a granel (`bulkextensions`) y Libreta telefónica (`phonebook`)
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Revisar que los módulos están habilitados (`module_admin list`). 2. Buscarlos en Configuración PBX. 3. Abrir `config.php?display=hotelwakeup` (también `bulkdids`, `bulkextensions` y `phonebook`).
+- **Observado:** Los cuatro módulos están habilitados y `module_getinfo` devuelve su `menuitems`, pero no salen en el menú y sus páginas responden «No encontrado».
+- **Esperado:** Los cuatro aparecen en Configuración PBX y abren.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía de capacitación, T3-31).
+- **Causa:** El puente de inicio de sesión (`tlania_tlaniapbx_auth.php:223`) solo da secciones a los módulos con `<embedcategory>` y los `module.xml` de estos cuatro no lo declaran.
+- **Reparación:** Agregar `<embedcategory>` a los cuatro `module.xml` y una prueba en `packaged_modules_test` (los módulos con página deben declararla). Prueba: 4 casos que fallaban antes del cambio.
+- **Estado:** Abierta; repositorio: `tlaniaPBX`, rama `fix/hidden-enabled-modules`, [tlaniaPBX #79](https://github.com/tlaniapbx/tlaniaPBX/pull/79) (en revisión).
 
 ### Módulos PBX a-l
 
@@ -1339,6 +1372,66 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Completar los catálogos y comprobar el nombre de menú de todos los módulos.
 - **Estado:** Reparada (validación beta.1): catálogos corregidos; prueba `tests/modules_i18n_test.php` (revisa el menú de todos los módulos; «QueueMetrics» se conserva por ser nombre de producto). Verificada en la VM 110 (lote 3 de PR, 2026-12-05): «Inventario» y «Superfecta CID» en el menú. **En `main`**: [tlaniaPBX #72](https://github.com/tlaniapbx/tlaniaPBX/pull/72) (fusión `160096cf`).
 
+#### PBA-037 · media · Abierta
+
+- **Página:** Rutas entrantes (`display=did`), sección Detectar Fax: destino de la detección
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Abrir PBX › Configuración PBX › Rutas entrantes y crear una ruta. 2. En Detectar Fax elegir Sí, tipo SIP y espera 4. 3. Elegir como destino Terminar llamada › Colgar y guardar. 4. Volver a abrir la ruta.
+- **Observado:** El destino de la detección de fax queda vacío: `fax_incoming.destination` se guarda sin valor y al reabrir la ruta el campo `gotoFAX` está vacío.
+- **Esperado:** El destino elegido se guarda y se usa al detectar un fax.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; lote 4 de PR en la VM, comprobado a mano en la interfaz).
+- **Causa:** `admin/helpers/tlaniapbx_helpers.php:226` ya agrega el sufijo «FAX» al valor del selector y `fax/functions.inc.php:757` (`fax_hookProcess_core`) lo agrega otra vez, así que busca `$_REQUEST['…FAXFAX']`; el resto de los módulos lee `$_REQUEST[$_REQUEST['goto0']]` sin agregar nada.
+- **Reparación:** Leer `$_REQUEST[$_REQUEST['gotoFAX']]` como los demás módulos. Prueba con 2 casos que fallan antes del cambio.
+- **Estado:** Abierta; repositorio: `tlaniaPBX`, rama `fix/fax-detect-destination`, [tlaniaPBX #75](https://github.com/tlaniapbx/tlaniaPBX/pull/75) (en revisión).
+
+#### PBA-038 · media · Abierta
+
+- **Página:** Rutas entrantes y salientes: borrar una ruta (grabación de llamadas, fuente de CallerID, idioma, Superfecta, conjuntos de PIN)
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Crear una fuente de CallerID y un conjunto de PIN. 2. Crear una ruta entrante con grabación, fuente de CallerID, idioma y Superfecta, y una ruta saliente con grabación y conjunto de PIN. 3. Borrar las dos con Eliminar › Sí. 4. Revisar las tablas de los módulos.
+- **Observado:** Las rutas desaparecen pero quedan filas huérfanas en `callrecording_module`, `cidlookup_incoming`, `language_incoming`, `superfecta_to_incoming` y `pinset_usage`. Solo `fax_incoming` se limpia.
+- **Esperado:** Al borrar una ruta se borran también sus filas de los módulos que la usan.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; lote 4 de PR en la VM, comprobado a mano en la interfaz).
+- **Causa:** La interfaz envía `action=delete` (`core/page.did.php:55`) pero los ganchos de esos módulos esperan `delIncoming` o `delroute`, y nada limpia las filas cuya ruta ya no existe.
+- **Reparación:** Aceptar `action=delete` en los ganchos de `cidlookup`, `superfecta`, `languages`, `callrecording` y `pinsets`, y limpiar en `install.php` las filas cuya ruta ya no existe (solo si la tabla de rutas tiene filas). Prueba: 31 casos, 5 fallaban antes del cambio.
+- **Estado:** Abierta; repositorio: `tlaniaPBX`, rama `fix/route-delete-orphans`, [tlaniaPBX #76](https://github.com/tlaniapbx/tlaniaPBX/pull/76) (en revisión) Revisión nativa y verificador independiente aprobados (toca datos guardados).
+
+#### PBA-039 · media · Abierta
+
+- **Página:** Extensiones: borrar una extensión desde la barra de acciones
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Crear una extensión y agregarla a una cola, a un grupo de timbrado, a un Correo de Voz Masivo, al directorio y a un grupo de voceo. 2. Borrarla con el botón Eliminar de la barra de acciones. 3. Revisar la cola, el grupo, `voicemail.conf`, vmblast, el directorio, el voceo y la lista de usuarios (userman).
+- **Observado:** La extensión desaparece pero sigue en colas, grupos de timbrado, `voicemail.conf`, vmblast, directorio, voceo y userman.
+- **Esperado:** Al borrar la extensión se quita de todos esos módulos.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; hallazgo del escritor de PBA-038, comprobado en el código).
+- **Causa:** Los módulos que guardan la extensión (colas, grupos de timbrado, buzón, vmblast, directorio, voceo y userman) no reconocen la acción de borrado que envía la barra de acciones; colas y grupos de timbrado esperan `del`.
+- **Reparación:** Aceptar la acción de borrado de la barra en esos módulos. El buzón se borra como `del`, con protección contra nombres vacíos, «/» y «.»; los miembros ya guardados en las colas no se limpian porque no se distinguen de números externos. Prueba: 2 casos más de seguridad del borrado del buzón.
+- **Estado:** Abierta; repositorio: `tlaniaPBX`, rama `fix/extension-delete-queue-members`, [tlaniaPBX #77](https://github.com/tlaniapbx/tlaniaPBX/pull/77) (en revisión) Revisión nativa aprobada (toca datos guardados).
+
+#### PBA-040 · alta · Abierta
+
+- **Página:** Extensión DAHDI (`display=extensions`): campo «Canal»
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Abrir Configuración PBX › Extensiones y crear una extensión DAHDI. 2. Pulsar Enviar sin tocar el campo «Canal».
+- **Observado:** El campo «Canal» (`devinfo_channel`) no se ve (la lista está vacía y oculta el campo de texto) pero es obligatorio: «Por favor, introduzca el canal para este dispositivo». Sin tarjeta la extensión no se puede crear desde la interfaz.
+- **Esperado:** Una lista con los canales FXS libres, o el campo de texto si no hay ninguno.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía de capacitación, T3-32).
+- **Causa:** `dahdiconfig` dibujaba la lista de canales vacía y ocultaba el campo de texto.
+- **Reparación:** Mostrar la lista solo con canales FXS libres y dejar visible el campo de texto cuando no hay canales. Prueba: 4 casos que fallaban antes del cambio. Queda por probar el guardado con un canal escrito (extensión 198 del lote 6).
+- **Estado:** Abierta; repositorio: `tlaniaPBX`, rama `fix/dahdi-channel-field`, [tlaniaPBX #80](https://github.com/tlaniapbx/tlaniaPBX/pull/80) (en revisión) Revisión nativa aprobada.
+
+#### PBA-041 · media · Abierta
+
+- **Página:** Extensiones y dispositivos: contraseña (secret) débil
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Crear o editar una extensión SIP o PJSIP. 2. Escribir un secret débil como `12345` o `ab12`. 3. Pulsar Enviar.
+- **Observado:** La interfaz rechaza el secret con «Por favor, introduzca una contraseña para este dispositivo», como si el campo estuviera vacío.
+- **Esperado:** Un aviso que diga que la contraseña es débil y por qué no se guarda.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía de capacitación, T3-33, observación).
+- **Causa:** El rechazo usa el mensaje de campo obligatorio; `weakSecret()` solo se aplica en el navegador, no en el servidor (limitación previa, no cambia).
+- **Reparación:** Aviso propio y fijo, protegido contra `json_encode` inválido, con la misma condición `!isEmpty && weakSecret()`; sigue sin guardar. Prueba: 26 casos, 9 fallaban antes del cambio.
+- **Estado:** Abierta; repositorio: `tlaniaPBX`, rama `fix/weak-secret-message`, [tlaniaPBX #81](https://github.com/tlaniapbx/tlaniaPBX/pull/81) (en revisión) Revisión nativa aprobada y verificador independiente sin bloqueadores.
+
 ### Módulos PBX m-z
 
 #### PBZ-001 · media · En `main`
@@ -1700,6 +1793,18 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** `phpagiconf/i18n/es_ES/LC_MESSAGES/phpagiconf.po:92` y `pinsets/i18n/es_ES/LC_MESSAGES/pinsets.po:124`.
 - **Reparación:** Corregir las dos cadenas.
 - **Estado:** Abierta; repositorio: `tlaniaPBX`. El manual 06 conserva el texto correcto.
+
+#### PBZ-031 · baja · Abierta
+
+- **Página:** Detección de contraseñas débiles (`weakpasswords`): texto de la fila
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Poner `aaaa11bb` como secret de una extensión. 2. Abrir Configuración PBX › Detección de contraseñas débiles.
+- **Observado:** La fila dice «La contraseña tiene digitos consecutivosa»: sin tilde y con la letra pegada.
+- **Esperado:** «dígitos consecutivos: a».
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía de capacitación, T3-33).
+- **Causa:** `weakpasswords/functions.inc.php:82-83` y su catálogo `weakpasswords.po`.
+- **Reparación:** Corregir la cadena del catálogo. Prueba: 5 casos que fallaban antes del cambio.
+- **Estado:** Abierta; repositorio: `tlaniaPBX`, rama `fix/weakpasswords-typo`, [tlaniaPBX #78](https://github.com/tlaniapbx/tlaniaPBX/pull/78) (en revisión).
 
 ### Reportes
 
