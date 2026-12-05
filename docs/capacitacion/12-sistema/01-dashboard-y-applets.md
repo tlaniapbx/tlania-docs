@@ -2,18 +2,19 @@
 SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
-# Tablero (Dashboard) y applets
+# Panel de control y applets
 
 **Para qué sirve.** Es la primera pantalla después de entrar. Como el tablero de un coche, muestra de
 un vistazo si la central está sana: cuánto procesador y memoria usa, si sus servicios están
 encendidos y cuánto espacio queda en el disco. Si una mañana nadie puede llamar, aquí se ve primero
 si algún servicio está detenido.
 
-**Dónde está.** Sistema › Dashboard (se abre solo al entrar).
+**Dónde está.** Sistema › Panel de control (se abre solo al entrar; en versiones anteriores el menú
+decía «Dashboard»).
 
-<!-- CAPTURA PENDIENTE: Dashboard con el menú principal sin Extras (S4) -->
+<!-- CAPTURA PENDIENTE: Panel de control con el menú principal sin Extras (S4) -->
 
-![Dashboard del sistema](../../manual/img/ui/sistema/01-dashboard.png)
+![Panel de control del sistema](../../manual/img/ui/sistema/01-dashboard.png)
 
 1. **Menú principal.** Las categorías de la interfaz: Sistema, Agenda, Correo Electrónico, PBX, Reportes, Mi extensión y Seguridad. La imagen todavía muestra *Extras*, que ya no existe (vea [Extras](../17-extras/00-extras.md)).
 2. **Cuadrícula de applets.** Un «applet» es un recuadro pequeño con un dato. Hay *Recursos del Sistema* (procesador, memoria y tiempo encendida), *Estado de Procesos* (servidores telefónico, de mensajería, de correo, de base de datos y web), *Discos Duros*, *Gráfico de Rendimiento*, *Anuncios* y *Actividad de Comunicación* (llamadas, canales, extensiones y troncales registradas). Cada uno tiene un icono para actualizarse y se puede arrastrar a otra posición.
@@ -32,7 +33,7 @@ telefónico corta todas las llamadas).
 
 ### Paso 1. Abrir el Administrador de Applets
 
-Desde el Dashboard abra el administrador de applets. Cada usuario escoge los suyos: su selección no
+Desde el Panel de control abra el administrador de applets. Cada usuario escoge los suyos: su selección no
 cambia lo que ven los demás.
 
 ### Paso 2. Marcar los applets
@@ -40,12 +41,12 @@ cambia lo que ven los demás.
 ![Administrador de Applets](../../manual/img/ui/sistema/02-applets.png)
 
 1. **Seleccionar/Deseleccionar Todo.** Marca o desmarca todas las casillas de un golpe.
-2. **Lista de applets.** Cada fila es un applet; la casilla *Activado* decide si aparece en su Dashboard.
-3. **Guardar.** Aplica la selección. El Dashboard cambia de inmediato.
+2. **Lista de applets.** Cada fila es un applet; la casilla *Activado* decide si aparece en su Panel de control.
+3. **Guardar.** Aplica la selección. El Panel de control cambia de inmediato.
 
 ## Cómo comprobar que funciona
 
-Vuelva al Dashboard: solo deben verse los applets que dejó marcados.
+Vuelva al Panel de control: solo deben verse los applets que dejó marcados.
 
 ---
 

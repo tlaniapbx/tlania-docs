@@ -52,8 +52,9 @@ Entre a **PBX › Configuración PBX › Aplicaciones › Grupos de extensiones*
 2. **Descripción del grupo de extensiones.** Un nombre para reconocer el grupo, por ejemplo
    «Recepción».
 3. **Estrategia de Timbrado.** Cómo suenan los teléfonos. «Sonar todos» (el habitual) hace sonar a
-   todos hasta que uno conteste. «hunt» los hace sonar de uno en uno. «memoryhunt» suena el primero,
-   luego el primero y el segundo, y así sumando. Las variantes terminadas en «-prim» funcionan igual,
+   todos hasta que uno conteste. «Búsqueda» los hace sonar de uno en uno. «Búsqueda con memoria»
+   suena el primero, luego el primero y el segundo, y así sumando. Las variantes terminadas en «-prim»
+   («ringall-prim», «hunt-prim» y «memoryhunt-prim», sin traducir en la pantalla) funcionan igual,
    pero dependen del primer teléfono de la lista: si está ocupado o en «No molestar», no suenan los
    demás. «Primero disponible» hace sonar solo el primero libre. «Primero que no esté al teléfono» hace
    sonar el primero que no esté hablando.
@@ -65,8 +66,8 @@ Entre a **PBX › Configuración PBX › Aplicaciones › Grupos de extensiones*
    sin escribirlas.
 7. **Anuncio.** Mensaje que escucha quien llama antes de que suenen los teléfonos. Normalmente se deja
    en «Ninguno».
-8. **¿Reproducir música en espera.** Si lo elige, quien llama escucha música en lugar del tono de
-   llamada mientras espera. Normalmente se deja «Timbrar».
+8. **¿Reproducir música en espera?** Si lo elige, quien llama escucha música en lugar del tono de
+   llamada mientras espera. Normalmente se deja «Sonar».
 9. **Prefijo de Identificador de Nombre.** Texto que se agrega delante del nombre de quien llama en los
    teléfonos del grupo. Con «Ventas:», se verá «Ventas:Juan Pérez».
 10. **Información de alerta.** Timbre distinto en algunos teléfonos SIP. Normalmente se deja vacío.

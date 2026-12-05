@@ -8,11 +8,11 @@ SPDX-License-Identifier: GPL-3.0-or-later
 llamada para decidir si se graba o no. Ejemplo: su empresa quiere grabar todas las llamadas que
 entran a la línea de reclamos, pero nunca las de la línea de recursos humanos.
 
-**Dónde está.** PBX › Configuración PBX › Aplicaciones › Grabación de LLamadas.
+**Dónde está.** PBX › Configuración PBX › Aplicaciones › Grabación de llamadas.
 
 ## Paso a paso: grabar las llamadas de una línea
 
-1. Abra **Grabación de LLamadas** y agregue una nueva.
+1. Abra **Grabación de llamadas** y agregue una nueva.
 2. En **Descripción** escriba, por ejemplo, «Grabar reclamos».
 3. En **Modo de Grabación** elija **Grabar al atender**.
 4. En **Destino** elija a dónde sigue la llamada (por ejemplo, la cola de reclamos).
@@ -73,8 +73,8 @@ grabación empezó. Para detenerla, vuelva a marcar `*1`; oirá dos pitidos.
 3. **Descargar.** Guarda el archivo `.wav` en su computadora.
 
 > **Si `*1` no hace nada.** Revise que la extensión tenga **Grabación a Demanda** en **Habilitar**.
-> En la alpha.4 el código `*1` no grababa en ninguna extensión (falla PBA-010); la reparación está
-> en la rama `fix/pbx-one-touch-record` de tlaniaPBX y llega con la siguiente versión.
+> En la alpha.4 el código `*1` no grababa en ninguna extensión (falla PBA-010); la reparación ya
+> está incluida en la versión actual de tlaniaPBX.
 
 ---
 

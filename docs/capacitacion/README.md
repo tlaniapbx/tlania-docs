@@ -177,7 +177,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 
 ### [Sistema](12-sistema/00-sistema.md)
 
-- [Tablero (Dashboard) y applets](12-sistema/01-dashboard-y-applets.md)
+- [Panel de control y applets](12-sistema/01-dashboard-y-applets.md)
 - [Cabecera, notificaciones y ayuda](12-sistema/02-cabecera-y-ayuda.md)
 - [Respaldar y restaurar](12-sistema/03-respaldar-y-restaurar.md)
 - [Hardware y almacenamiento](12-sistema/04-hardware-y-almacenamiento.md)

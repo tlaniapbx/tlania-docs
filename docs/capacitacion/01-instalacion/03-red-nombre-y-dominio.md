@@ -6,11 +6,15 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 ## Paso 5. La red se configura sola
 
+<!-- CAPTURA PENDIENTE: ventana «Configurando la red con DHCPv6» de la instalación beta.1 (D2) -->
+
 ![Configuración automática de la red](../img/instalacion/05-red-automatica.png)
 
 1. **Ventana «Configurando la red con DHCP».** Si el equipo está conectado a la red con un cable, el
    instalador pide una dirección de red al módem o al servidor de la oficina (DHCP: el servicio que
-   reparte direcciones de red automáticamente).
+   reparte direcciones de red automáticamente). Según la red, el título puede decir «Configurando la
+   red con DHCPv6»; es la misma pantalla. Antes puede verse unos segundos «Cargando componentes
+   adicionales»: no hay que hacer nada.
 2. **Barra de avance.** Al llegar a 100 % dice «La configuración automática de la red tuvo éxito». No
    hay que pulsar nada.
 

@@ -35,14 +35,14 @@ Pulse **Crear Nuevo Evento** y llene el cuadro.
 
 ![Cuadro de nuevo evento](../../manual/img/ui/agenda/02-nuevo-evento.png)
 
-1. **Nombre del evento.** El título que verá en el calendario. Es obligatorio.
+1. **Nombre.** El título que verá en el calendario. Es obligatorio.
 2. **Descripción.** Texto libre con los detalles. Puede dejarlo vacío.
-3. **Inicio.** Fecha y hora en que empieza. El botón de la derecha abre un selector.
-4. **Fin.** Fecha y hora en que termina.
-5. **Color del evento.** El color con que se dibuja en el calendario; sirve para distinguir tipos de cita.
-6. **Recordatorio por llamada.** Despliega las opciones para que la central llame a su extensión como
+3. **Empieza.** Fecha y hora en que empieza. El botón de la derecha abre un selector.
+4. **Termina.** Fecha y hora en que termina.
+5. **Color.** El color con que se dibuja en el calendario; sirve para distinguir tipos de cita.
+6. **Configure llamadas de recordatorio.** Despliega las opciones para que la central llame a su extensión como
    recordatorio. Necesita una extensión asociada a su usuario.
-7. **Notificación por correo a los invitados.** Despliega las opciones para avisar por correo a los
+7. **Notificar a Invitados por Correo Electrónico.** Despliega las opciones para avisar por correo a los
    invitados. Normalmente se deja como está si el evento es solo suyo.
 8. **Guarda el evento.** Pulse **Guardar**: el evento se dibuja en su día.
 

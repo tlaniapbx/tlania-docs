@@ -26,8 +26,8 @@ Información sobre Asterisk.
 
 - **Versión de Asterisk, llamadas en curso y teléfonos conectados:** abra
   [Información de Asterisk](01-informacion-de-asterisk.md).
-- **Procesador, memoria, disco y servicios encendidos:** abra el Dashboard (vea
-  [Dashboard y applets](../12-sistema/01-dashboard-y-applets.md)).
+- **Procesador, memoria, disco y servicios encendidos:** abra el Panel de control (vea
+  [Panel de control y applets](../12-sistema/01-dashboard-y-applets.md)).
 - **Mensajes de error de la central:** abra [Registros de Asterisk](02-registros-de-asterisk.md).
 
 > **Consejo.** Si el soporte pide datos de PHP u otros detalles internos, ellos le dirán qué comando

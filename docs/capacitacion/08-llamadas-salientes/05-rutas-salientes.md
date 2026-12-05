@@ -24,6 +24,8 @@ El paso a paso para crear la ruta «Celulares_y_nacionales» está en la secció
 
 ## Las opciones de la pantalla
 
+<!-- CAPTURA PENDIENTE: opción 9 «Grabación de llamadas» (la imagen muestra «Grabación de LLamadas») -->
+
 ![Rutas salientes, parte 1](../img/pbx/routing-01.png)
 
 1. **Nombre de Ruta.** Describe qué llamadas permite la ruta, por ejemplo «Celulares_y_nacionales»
@@ -44,11 +46,11 @@ El paso a paso para crear la ruta «Celulares_y_nacionales» está en la secció
    esas horas. Sin elegir, funciona siempre.
 7. **Posición.** En qué lugar de la lista de rutas se coloca esta. Recuerde que se revisan en
    orden.
-8. **Grabación de LLamadas.** Si se graban las llamadas de esta ruta. **Permitir** respeta lo que
+8. **Conjunto de PIN.** Una lista de PIN (claves numéricas) que el usuario debe marcar para usar
+   la ruta. Vea «Conjuntos de PIN». Normalmente **Ninguno**.
+9. **Grabación de llamadas.** Si se graban las llamadas de esta ruta. **Permitir** respeta lo que
    diga cada extensión. **Grabar al atender** graba desde que contestan. **Grabar inmediatamente**
    graba desde el inicio, incluido el timbre. Normalmente **Permitir**.
-9. **Conjunto de PIN.** Una lista de PIN (claves numéricas) que el usuario debe marcar para usar
-   la ruta. Vea «Conjuntos de PIN». Normalmente **Ninguno**.
 10. **Patrones de marcación.** Los números que acepta esta ruta, con los cuadros **anteponer**,
     **prefijo**, **patrón de coincidencia** e **Identificador de llamada** (vea la tabla de
     símbolos al inicio del capítulo). Si el número coincide, ninguna ruta posterior se prueba.

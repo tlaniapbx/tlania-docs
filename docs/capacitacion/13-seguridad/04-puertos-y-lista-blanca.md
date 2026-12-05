@@ -50,8 +50,9 @@ cortafuegos nunca bloquea.
 > **Consejo.** Agregue aquí la dirección desde la que administra la central, para que el
 > cortafuegos no lo bloquee a usted.
 
-> **Nota.** Falla SEG-004: la confirmación al eliminar un puerto sale en inglés. No afecta el
-> funcionamiento.
+> **Nota.** Al eliminar un puerto, la central pide confirmación con el aviso «¿Está seguro de que
+> desea eliminar los puertos seleccionados?» (en la alpha.4 salía en inglés: falla SEG-004, ya
+> reparada).
 
 ---
 

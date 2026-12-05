@@ -68,7 +68,7 @@ fallas.
 
 | Página | Qué cubre |
 |---|---|
-| [Menú Sistema](ui/01-sistema.md) | La cabecera común, Dashboard, applets, apagar, detector de hardware, respaldos, almacenamiento, red (parámetros, DHCP y ping), usuarios, grupos, permisos, idioma, fecha y hora, temas y moneda |
+| [Menú Sistema](ui/01-sistema.md) | La cabecera común, Panel de control, applets, apagar, detector de hardware, respaldos, almacenamiento, red (parámetros, DHCP y ping), usuarios, grupos, permisos, idioma, fecha y hora, temas y moneda |
 | [Mi extensión](ui/02-mi-extension.md) | Ajustes personales de la extensión de quien entró |
 | [Extras](ui/03-extras.md) | Meet no se incluye en esta versión |
 | [Menú PBX](ui/04-pbx-menu.md) | Configuración PBX, panel del operador, correo de voz, grabaciones, conferencia, configurador de endpoint, lotes y QR, y las herramientas (CLI de Asterisk, editor de archivos, Festival) |

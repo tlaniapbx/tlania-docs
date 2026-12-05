@@ -70,9 +70,11 @@ Baje hasta **Establecer destino**:
     de teléfono. Normalmente se deja en «No».
 11. **Fuente.** Una fuente de búsqueda de nombres: la central busca el nombre de quien llama a partir
     de su número. Las fuentes se crean en [Fuentes de identificador de llamante](17-fuentes-de-identificador-de-llamante.md).
-    Normalmente se deja en «Ninguna».
+    Normalmente se deja en «Ninguno».
 12. **Idioma.** El idioma de los mensajes del sistema para las llamadas de esta ruta. Normalmente se
     deja vacío (idioma por omisión de la central).
+
+<!-- CAPTURA PENDIENTE: sección y opción «Grabación de llamadas» (la imagen muestra «Grabación de LLamadas») -->
 
 ![Rutas entrantes, parte 2](../img/pbx/did-02.png)
 
@@ -84,7 +86,7 @@ Baje hasta **Establecer destino**:
    llamadas van al destino de abajo (use esto si la línea es solo de voz o solo de fax). «Si»:
    separa los faxes y los envía a un destino de fax; el resto va al destino normal. «Legado» es para
    rutas de fax antiguas; no lo use en rutas nuevas. Lo habitual es «No».
-4. **Grabación de LLamadas.** Si las llamadas de esta ruta se graban. «Permitir» respeta lo que digan
+4. **Grabación de llamadas.** Si las llamadas de esta ruta se graban. «Permitir» respeta lo que digan
    después la extensión, la cola o el grupo; es el valor habitual. También puede grabar al contestar,
    grabar desde el primer momento (incluye timbre, música y anuncios) o no grabar nunca.
 5. **Establecer destino.** A dónde va la llamada: extensión, IVR, condición horaria, grupo, cola,

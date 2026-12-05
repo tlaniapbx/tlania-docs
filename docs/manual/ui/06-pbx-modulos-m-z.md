@@ -149,12 +149,14 @@ de datos, pero no generan ninguna troncal. Para conectar la central a un proveed
 
 *Módulo `phpagiconf`, código de `tlaniaPBX/phpagiconf`.* Configuración de PHPAGI para los scripts AGI.
 
+<!-- CAPTURA PENDIENTE: opción 4 «Nombre del servidor» (la imagen muestra «Nombre del server») -->
+
 ![Configuración  PHPAGI](../img/ui/pbx-m-z/09-phpagiconf.png)
 
 1. **Depurar.** Habilitar depuración PHPAGI.
 2. **Manejador de errores.** Usar manejador interno de errores.
 3. **Correo de errores a.** Correo donde los errores serán enviados.
-4. **Nombre del server.** Nombre de este server.
+4. **Nombre del servidor.** Nombre de este servidor.
 5. **Directorio temporal.** Directorio temporal para almacenar salidas temporales.
 6. **Enviar.** Guarda el formulario. Los cambios quedan pendientes hasta pulsar **Aplicar Cambios** en la barra superior.
 7. **Restaurar.** Devuelve los campos a los valores con los que se abrió la página.
@@ -174,9 +176,11 @@ Para saber qué versión hay instalada use *Versión* en el menú de informació
 
 *Módulo `pinsets`, código de `tlaniaPBX/pinsets`.* Conjuntos de PIN que protegen rutas salientes.
 
+<!-- CAPTURA PENDIENTE: opción 1 «¿Registrar en el CDR?:» (la imagen muestra «Registrar en CDR?:») -->
+
 ![Conjunto de PIN](../img/ui/pbx-m-z/11-pinsets.png)
 
-1. **Registrar en CDR?:.** Marque el casillero si desea registrarel PIN en el CDR
+1. **¿Registrar en el CDR?:** Marque el casillero si desea registrar el PIN en el CDR.
 2. **Lista de PIN:.** Ingrese una lista de uno o más PINes. Uno por línea.
 3. **Enviar.** Guarda el formulario. Los cambios quedan pendientes hasta pulsar **Aplicar Cambios** en la barra superior.
 4. **Restaurar.** Devuelve los campos a los valores con los que se abrió la página.
@@ -542,10 +546,12 @@ Revisa las extensiones y señala las que usan contraseñas débiles.
 
 *Módulo `writequeuelog`, código de `tlaniaPBX/writequeuelog`.* Escribe eventos personalizados en el registro de colas.
 
+<!-- CAPTURA PENDIENTE: opción 2 «Identificador único» (la imagen muestra «Uniqueid») -->
+
 ![Escribir en Queue Log](../img/ui/pbx-m-z/33-writequeuelog.png)
 
 1. **Descripción.** El nombre descriptivo para esta instancia de Escribir en Queue Log. Por ejemplo 'Encuesta'
-2. **Uniqueid.** El campo uniqueid en la entrada de queue_log
+2. **Identificador único.** El campo uniqueid en la entrada de queue_log
 3. **Cola.** El campo cola en la entrada de queue_log
 4. **Agente.** El campo agente en la entrada de queue_log
 5. **Evento.** El campo evento en la entrada de queue_log

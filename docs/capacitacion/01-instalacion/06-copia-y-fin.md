@@ -15,14 +15,23 @@ núcleos y 8 GB, toda la instalación tardó unos 13 minutos.
 1. **Ventana «Instalando el sistema base».** Copia el sistema operativo (Debian) desde la ISO.
 2. **Barra de avance.** Abajo se ve el nombre del programa que se está instalando en ese momento.
 
+Al terminar el sistema base aparece unos segundos la ventana «Configurando apt» con el texto
+«Ejecutando tlania-pool...». Prepara la lista de programas de Tlania que trae la ISO. No pulse
+**<Cancelar>**.
+
+<!-- CAPTURA PENDIENTE: ventana «Configurando apt» — «Ejecutando tlania-pool...» (D6) -->
+
 ## Paso 20. Programas de Tlania
 
 ![Instalación de los programas de Tlania](../img/instalacion/20-programas-de-tlania.png)
 
 1. **Ventana «Seleccionar e instalar programas».** Instala la central telefónica, la página web de
    administración, el correo y los demás programas de Tlania. Es la parte más larga.
-2. **Barra de avance.** En la imagen va en 94 %, instalando el soporte para tarjetas analógicas
-   (`tlania-dahdi`). Puede quedarse varios minutos en un mismo programa: es normal.
+2. **Barra de avance.** Cerca del 94 % configura el soporte para tarjetas analógicas; abajo se lee
+   «Configurando dahdi-dkms (amd64)» (en la imagen, tomada de una versión anterior, dice
+   `tlania-dahdi`). Puede quedarse varios minutos en un mismo programa: es normal.
+
+<!-- CAPTURA PENDIENTE: paso 20 en 94 % con «Configurando dahdi-dkms (amd64)» (D7) -->
 
 ## Paso 21. Cargador de arranque
 
@@ -31,6 +40,11 @@ núcleos y 8 GB, toda la instalación tardó unos 13 minutos.
 1. **Ventana «Instalar el cargador de arranque GRUB».** El cargador de arranque es el programa que
    enciende el sistema cada vez que se prende el equipo.
 2. **Barra de avance.** Se instala solo, sin preguntas.
+
+Después aparece unos segundos la ventana «Finalizando la instalación» («Configurando el reloj...»).
+Tampoco hay que pulsar nada.
+
+<!-- CAPTURA PENDIENTE: ventana «Finalizando la instalación» — «Configurando el reloj...» (D7) -->
 
 ## Paso 22. Fin de la instalación
 

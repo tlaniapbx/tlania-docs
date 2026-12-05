@@ -11,6 +11,8 @@ lo que pasa). El técnico los usa para investigar fallas. Solo para el técnico.
 
 ## Las opciones de la pantalla
 
+<!-- CAPTURA PENDIENTE: columna «Detallado» (la imagen muestra «Verbose») -->
+
 ![Configuración de registros, parte 1](../img/pbx/logfiles-settings-01.png)
 
 1. **Formato de Fecha.** Cómo se escribe la fecha y hora de cada línea del registro. En blanco usa el
@@ -23,9 +25,9 @@ lo que pasa). El técnico los usa para investigar fallas. Solo para el técnico.
 4. **Registrar actividad de colas.** Anota en un archivo lo que pasa en las colas de llamadas. Normalmente se
    deja en **Sí**.
 5. **Archivos de registro (console).** Lo que se muestra en la consola de la central. Cada columna dice
-   si se anota ese tipo de mensaje (**Si**/**No**): **Depuración** (detalle técnico), **DTMF** (teclas
+   si se anota ese tipo de mensaje (**Sí**/**No**): **Depuración** (detalle técnico), **DTMF** (teclas
    que marcan quienes llaman), **Error**, **Fax**, **Noticia** (acciones como el registro de un
-   teléfono o el fin de una llamada), **Verbose** (detalle de cada paso de la llamada), **Atención**
+   teléfono o el fin de una llamada), **Detallado** (detalle de cada paso de la llamada), **Atención**
    (posibles problemas no graves) y **Seguridad** (intentos de acceso). El ícono rojo de **Eliminar**
    borra el renglón.
 6. **Archivos de registro (full).** El registro completo; es el que se ve en **Registros de Asterisk**

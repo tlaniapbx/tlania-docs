@@ -8,7 +8,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 para unir dos centrales Asterisk entre sí. Ejemplo: la oficina central y una sucursal, cada una
 con su propia central, se llaman entre extensiones sin pagar llamadas.
 
-**Dónde está.** PBX › Configuración PBX › Conectividad › Líneas troncales › **Añadir Troncal IAX2**.
+**Dónde está.** PBX › Configuración PBX › Conectividad › Líneas troncales › **Añadir línea troncal IAX2**.
 
 ## Las opciones de la pantalla
 

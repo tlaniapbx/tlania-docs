@@ -12,10 +12,12 @@ una encuesta. Solo para el técnico.
 
 ## Las opciones de la pantalla
 
+<!-- CAPTURA PENDIENTE: opción 2 «Identificador único» (la imagen muestra «Uniqueid») -->
+
 ![Escribir en el registro de colas, parte 1](../img/pbx/writequeuelog-01.png)
 
 1. **Descripción.** Nombre para reconocer este elemento. Ejemplo: «Encuesta».
-2. **Uniqueid.** El dato «uniqueid» (identificador de la llamada) de la línea que se escribe.
+2. **Identificador único.** El dato «uniqueid» (identificador de la llamada) de la línea que se escribe.
 3. **Cola.** El dato «cola» de la línea que se escribe.
 4. **Agente.** El dato «agente» de la línea que se escribe.
 5. **Evento.** El dato «evento» de la línea que se escribe.

@@ -40,6 +40,12 @@ propio sistema; usted casi nunca la necesitará, pero guárdela.
 1. **Ventana «Status».** Tlania crea las bases de datos de sus módulos (en la imagen, la del correo
    web). No pulse nada.
 
+Antes de esta ventana pasan otras ventanas «Status» de unos segundos, por ejemplo «The password for
+MariaDB was successfully changed!» (la contraseña quedó guardada) y «Applying MariaDB script
+/var/spool/tlania-mysqldbscripts/02-asteriskuser-password.sql ...». Tampoco hay que pulsar nada.
+
+<!-- CAPTURA PENDIENTE: ventanas «Status» «The password for MariaDB was successfully changed!» y «Applying MariaDB script …» (D9) -->
+
 ## Paso 5. Contraseña del administrador web (admin)
 
 Esta es la contraseña más importante para el día a día: con ella entra a la **interfaz web** de
@@ -51,6 +57,12 @@ Tlania como usuario **admin**, y también a la configuración de la PBX.
    página web de Tlania (Tlania Web Login) y para la PBX (TlaniaPBX).
 2. **Campo «Please enter your new password for TlaniaPBX 'admin'».** Escriba la contraseña de admin.
 3. **Botón Aceptar.** Pulse **Intro**.
+
+Si la contraseña es fácil de adivinar (una palabra común o una secuencia como `admin123`), aparece la
+ventana «Warning» con el texto «Password Check: … Continue anyway?». Elija **No** para escribir otra
+contraseña (lo recomendado) o **Sí** para quedarse con la que escribió.
+
+<!-- CAPTURA PENDIENTE: ventana «Warning» — «Password Check: … Continue anyway?» (contraseña débil) -->
 
 ## Paso 6. Repetir la contraseña de admin
 
@@ -64,7 +76,8 @@ Tlania como usuario **admin**, y también a la configuración de la PBX.
 
 ![Guardando la contraseña de admin](../img/primer-arranque/07-guardando-clave-admin.png)
 
-1. **Ventana «Status».** Dice «Updating Tlania admin password». Espere unos segundos.
+1. **Ventana «Status».** Dice «Updating TlaniaPBX admin password»; enseguida pasan «Updating Asterisk
+   Manager Interface password» y «Updating Tlania admin password». Espere unos segundos.
 
 > **Consejo.** Use una contraseña distinta de la de root. Si varias personas administran la central,
 > después podrá crear un usuario para cada una desde **Sistema › Usuarios**, en lugar de compartir

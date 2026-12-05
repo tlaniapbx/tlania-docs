@@ -8,12 +8,12 @@ SPDX-License-Identifier: GPL-3.0-or-later
 llegan a la tarjeta de líneas instalada en el servidor. Ejemplo: la oficina tiene cuatro líneas
 de la compañía local conectadas a la tarjeta; con esta troncal, la central las usa para llamar.
 
-**Dónde está.** PBX › Configuración PBX › Conectividad › Líneas troncales › **Añadir Troncal DAHDI**.
+**Dónde está.** PBX › Configuración PBX › Conectividad › Líneas troncales › **Añadir línea troncal DAHDI**.
 
 ## Paso a paso: usar las líneas de la tarjeta analógica
 
-Entre a **PBX › Configuración PBX › Conectividad › Líneas troncales** y pulse **Añadir Troncal
-DAHDI**.
+Entre a **PBX › Configuración PBX › Conectividad › Líneas troncales** y pulse **Añadir línea
+troncal DAHDI**.
 
 ### Paso 1. Nombre de la troncal
 

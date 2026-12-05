@@ -13,10 +13,12 @@ tomen de una vez.
 ## Paso a paso: reiniciar todos los teléfonos
 
 1. Entre a Reinicio de Teléfonos.
-2. En **Lista de dispositivos** elija los teléfonos, o pulse **Selecciones todos**.
+2. En **Lista de dispositivos** elija los teléfonos, o pulse **Seleccionar todos**.
 3. Pulse **Reiniciar Teléfonos**.
 
 ## Las opciones de la pantalla
+
+<!-- CAPTURA PENDIENTE: botón «Seleccionar todos» (la imagen muestra el texto anterior «Selecciones todos») -->
 
 ![Reinicio de teléfonos, parte 1](../img/pbx/restart-01.png)
 
@@ -24,7 +26,7 @@ tomen de una vez.
 
 
 La pantalla tiene una sola lista, **Lista de dispositivos**, donde se eligen los teléfonos; el botón
-**Selecciones todos** los marca todos y **Reiniciar Teléfonos** envía la orden. Como advierte la
+**Seleccionar todos** los marca todos y **Reiniciar Teléfonos** envía la orden. Como advierte la
 propia pantalla, el resultado depende de la marca del teléfono: algunos solo se reinician si su
 configuración cambió o si hay una versión nueva de su programa interno.
 
