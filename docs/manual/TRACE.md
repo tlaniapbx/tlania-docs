@@ -109,6 +109,13 @@ respuestas, dialplan), no órdenes; tienen su fila igualmente.
 | `ls /var/lib/tlania-firstboot/` | `iso/lib/guest-checks.sh:63`; E1: vacío | trazado |
 | Menú **Sistema → Preferencias → Idioma** | `tlania-framework/framework/menu.xml` (`preferences`, `language`); `es.lang` | código |
 | 598 + 1344 locuciones | `tlania-sounds-es-mx` | código |
+| `change-passwords` | tlania-firstboot `change-passwords`, `debian/change-passwords.8`, `debian/tlania-admin-passwords.8` (opciones `--init`, `--change`, `--cli`, `--apply-spool`, `--ensure-jwt-secret`, `--drop-implicit-remote-root`, salida 0/1) | código; pendiente: validación en la VM (beta.1) |
+| `mv /etc/ssl/tlania/tlania.crt /etc/ssl/tlania/tlania.crt.old` | tlania-firstboot `generate_self_signed.sh` (sale con 0 sin hacer nada si existen la clave y el certificado: hay que apartarlos) | código; pendiente: validación en la VM (beta.1) |
+| `mv /etc/ssl/tlania/tlania.key /etc/ssl/tlania/tlania.key.old` | ídem | código; pendiente: validación en la VM (beta.1) |
+| `/usr/libexec/tlania-firstboot/generate_self_signed.sh` | tlania-firstboot `debian/tlania-firstboot.install`; `generate_self_signed.sh` (RSA 2048, `-days 824`, SAN con `hostname` y `hostname -f`, límite de 59 caracteres, grupo `ssl-cert`, salidas 0/1/2/3, `a2ensite` y `systemctl reload-or-restart`) | código; pendiente: validación en la VM (beta.1) |
+| `tlania-change-language es` | tlania-config_helpers `tlania-change-language`, `debian/man/tlania-change-language.8` (idiomas, `/tmp/ipbx.lang`, `defaultlanguage`, `amportal a r`, salidas 0-3) | código; pendiente: validación en la VM (beta.1) |
+| Mensajes de la consola: `tlania.issue`, `motd.d/tlania`, `login-info.sh`, `motd.sh` | tlania-release `src/tlania.issue`, `src/tlania.motd`, `debian/rules:27-28`; tlania-framework `additionals/etc/profile.d/login-info.sh`, `additionals/usr/lib/tlania-framework/motd.sh`, `debian/tlania-framework.install` | código; pendiente: validación en la VM (beta.1) |
+| Archivo de respuestas: enlace simbólico rechazado, solo dos líneas, `\r` tolerado | tlania-firstboot `tlania-firstboot` (`read_answers`) | código |
 
 ## 07-migracion-desde-issabel.md
 
@@ -127,6 +134,8 @@ La página lleva además su propia tabla «Fuentes».
 | `tlania-import --status`, `--rollback` (en línea) | `tlania_import_test.sh:215-219`; E1: `no import recorded on this system`, rc 0; `--rollback`: known-limits «Medidas» (62 de 62) | trazado |
 | Copia de `tlania-export` a `/usr/local/sbin/` en el origen | E1: `/usr/bin/tlania-export` existe en Tlania (`tlania-framework` 5.0.0.44); `/usr/local/sbin` está en el `PATH` de `root` en CentOS 7 / Rocky 8 | código; corregido en la revisión del manual (antes `/root/`, que chocaba con `--output /root/tlania-export`) |
 | `timedatectl` (en línea) | `docs/migration/known-limits.md` (límite L12) | código |
+| `tlania_migration.sh -b /var/www/backup/<respaldo>.tar` | tlania-system `setup/usr/sbin/tlania_migration.sh` (`parse_args`, `check_versions`, `keep_files`, `restore_*`); `setup/usr/share/tlania/privileged/migration`; `modules/backup_restore/index.php` y `restore.php` | código; vía heredada sin ensayo |
+| `tlania_migration_fpbx.sh -b /var/www/backup/<respaldo>.tgz` | tlania-system `setup/usr/sbin/tlania_migration_fpbx.sh` (`check_versions`: FreePBX 2.11, 12, 13, 14; aviso de PJSIP a SIP) | código; vía heredada sin ensayo |
 
 ## 08-respaldo-restauracion.md
 
@@ -138,6 +147,8 @@ La página lleva además su propia tabla «Fuentes».
 | Restauración de `issabelbackup-*.tar` | `tlania-system/tests/backup_issabel5_restore_test.php` | trazado (prueba) |
 | `/etc/sasldb2` en el respaldo | `backupengine:277-279`; `debian13.conf:85` | código; pendiente: respaldo → restauración en otra VM |
 | Respaldos programados y borrado por antigüedad | `index.php:272-289` (`automatic_backup`, `createCronFile`) | código |
+| `/usr/share/tlania/privileged/backupengine --backup --backupfile tlaniabackup-manual-01.tar --tmpdir /var/www/backup --components all` | tlania-system `setup/usr/share/tlania/privileged/backupengine` (`be_main`, `validateOptions`, `be_is_valid_backup_filename`, `$BACKUP_PLAN`, `AUTOMATIC_BACKUP_COMPONENTS`, `be_autobackup_cron`, `action_restoreStatus`); `modules/backup_restore/index.php:596`, `libs/backupFiles.lib.php:158,167` | código; pendiente: validación en la VM (beta.1) |
+| `/usr/share/tlania/privileged/create_rm_crons --backups 30` | tlania-system `setup/usr/share/tlania/privileged/create_rm_crons`; `modules/backup_restore/libs/paloSantoFTPBackup.class.php:309,324` | código; pendiente: validación en la VM (beta.1) |
 
 ## 09-firewall-fail2ban-portknock.md
 
@@ -154,6 +165,14 @@ La página lleva además su propia tabla «Fuentes».
 | Menús en español | `tlania-security/menu.xml:10-75`; `es.lang`; pages 84/0 (rondas 4-5) | trazado |
 | Interfaz `ens18` | `docs/debian/spikes/S-NET.md:40-41` | trazado |
 | Etapas de port knock en un sistema de la ISO | `tlaniaPBX/tests/real-server/portknock` | pendiente: etapa de port knock de la batería de laboratorio |
+| `systemctl status tlania-portknock` | tlania-security `setup/usr/lib/systemd/system/tlania-portknock.service`, `setup/usr/libexec/tlania-portknock-launcher`; tlania-portknock `debian/udp-portknock.8` | código; pendiente: validación en la VM (beta.1) |
+| `/usr/bin/tlania-portknock-cleanup` | tlania-security `setup/usr/bin/tlania-portknock-cleanup`, `setup/etc/cron.d/tlania-portknock.cron`; validador `setup/usr/bin/tlania-portknock-validate` (`KNOCK_WINDOW` 300, salidas 0-6); cliente `setup/usr/src/portknock-client-sample/portknock-client.go` | código; pendiente: validación en la VM (beta.1) |
+| `systemctl list-timers tlania-geoip-update.timer` | tlania-geoip `setup/usr/lib/systemd/system/tlania-geoip-update.timer`, `debian/rules` (`dh_installsystemd`) | código; pendiente: validación en la VM (beta.1) |
+| `systemctl start tlania-geoip-update.service` | tlania-geoip `setup/usr/lib/systemd/system/tlania-geoip-update.service`, `setup/usr/libexec/tlania-geoip/geoip-update` (MaxMind con `LICENSE_KEY`, si no DB-IP lite) | código; pendiente: validación en la VM (beta.1) (necesita Internet) |
+| `journalctl -u tlania-geoip-update.service` | ídem (`log`, `notify`, `last-error`) | código; pendiente: validación en la VM (beta.1) |
+| `purgeattacks` borra los registros de más de un día | tlania-security `setup/etc/cron.daily/purgeattacks`; `attacks.db` del mapa: `modules/sec_geoip_map/configs/default.conf.php:43` | código; pendiente: validación en la VM (beta.1) |
+| `systemctl restart packetbl` | tlania-packetbl `packetbl.service`, `etc/packetbl.conf`, `packetbl.sysconfig`, `debian/rules` | código; pendiente: validación en la VM (beta.1) |
+| `nft list chain inet tlania packetbl` | tlania-packetbl `tlania/packetbl.nft` (prioridad `filter + 10`, puertos 5060/5061/5066/5067, `queue num 1 bypass`); acción RBL `tlania/jail-packetbl.conf`, `tlania/tlaniarbl.conf`, `tlania/packetbl-rbl-report` | código; pendiente: validación en la VM (beta.1) |
 
 ## 10-apparmor.md
 
@@ -225,7 +244,7 @@ La página lleva además su propia tabla «Fuentes».
 | `apt install tlania-framework=<versión>` | `docs/release/updates.md:132` | pendiente: repositorio publicado con dos versiones |
 | Prioridad 600, suites, `Enabled:`, `Signed-By` | `tlania-release/src/tlania.sources`, `src/tlania.pref`; E1 (tres estrofas: testing `yes`, `tlania-13` `no`, deb-src `no`) | trazado |
 | **Sistema → Canal Beta** cambia `Enabled:` | `tlania-system/menu.xml:80`; `betachannel:27-35` | código |
-| **Sistema → Actualizaciones → Paquetes** | `tlania-system/menu.xml:86-91`; pages 84/0 | trazado |
+| Sin menú **Actualizaciones**, **Paquetes** ni **Repositorios** en la interfaz web | `tlania-system/menu.xml:85-101` (las entradas `updates`, `packages` y `repositories` están dentro de un comentario `<!-- -->`); ningún repositorio de `tlaniapbx` tiene `modules/packages` ni `modules/repositories` (`origin/main`, 2026-12-05) | código; corregido: el manual citaba **Sistema → Actualizaciones → Paquetes**; pendiente: validación en la VM (beta.1) |
 | Asterisk nunca se reinicia solo; `needrestart -b` lo informa | prueba local en QEMU de needrestart (ver arriba); `docs/release/updates.md:20,115-117` | trazado; corregido en la revisión del manual (el manual citaba una marca «reinicio pendiente» que no existe) |
 
 ## 15-limites-conocidos.md
@@ -259,6 +278,28 @@ La página lleva además su propia tabla «Fuentes».
 | API REST `pbxapi`: las escrituras fallan en PHP 8 | laboratorio alpha.4, 2026-12-03: `PUT /extensions` 500, `POST /trunks` 409, `POST /inboundroutes` 500; `docs/manual/ui/fallas/transversales.md` F-004 | trazado (alpha.4, laboratorio) |
 | Falta el aviso `pls-try-call-later` | `macro-outisbusy` en `/etc/asterisk/extensions_additional.conf` y búsqueda en `/var/lib/asterisk/sounds` (2026-12-04); F-005 | trazado (alpha.4, laboratorio) |
 | Lista final desde las condiciones de salida de la validación | `docs/release/known-limits-0.1.0-alpha.3.md` (lista final para rc2; sección 7: dónde aparece cada punto) | trazado (rc2); resultado de la prueba de 24 horas: pendiente: laboratorio |
+
+## 16-mantenimiento.md
+
+| Comando o hecho | Evidencia | Estado |
+|---|---|---|
+| `ls /etc/cron.d /etc/cron.daily /etc/cron.hourly` | tlania-framework `additionals/etc/cron.d/tlania.cron`, `debian/rules:21`; tlaniaPBX `debian/tlaniapbx.tlaniaPBX.cron.hourly`, `debian/rules:37-38`; tlania-security `setup/etc/cron.d/tlania-portknock.cron`, `setup/etc/cron.daily/purgeattacks`, `renewssl`; tlania-pbx `setup/etc/cron.daily/asterisk_cleanup` | código; pendiente: validación en la VM (beta.1) |
+| `systemctl list-timers` | tlania-geoip `tlania-geoip-update.timer`; tlania-email_admin `debian/tlania-email-admin.tlania-postfix-stats.timer` | código; pendiente: validación en la VM (beta.1) |
+| `ls /etc/logrotate.d` | tlania-framework `additionals/etc/logrotate.d/tlaniaAudit`, `tlaniaEmailStats`; tlania-asterisk `debian/tlania-asterisk.asterisk.logrotate`, `debian/rules:147-148`; tlaniaPBX `debian/tlaniapbx.logrotate`; tlania-email_admin `setup/etc/logrotate.d/tlania-webmail` | código; pendiente: validación en la VM (beta.1) |
+| `systemctl is-active apache2 php8.4-fpm` | [Primer arranque](06-primer-arranque.md#comprobaciones) | código; pendiente: validación en la VM (beta.1) |
+| `systemctl list-timers 'tlania-*'` | los dos temporizadores de arriba | código; pendiente: validación en la VM (beta.1) |
+| `journalctl -u cron --since today` | `cron` de Debian | código; pendiente: validación en la VM (beta.1) |
+| `logrotate -d /etc/logrotate.d/asterisk` | tlania-asterisk `debian/tlania-asterisk.asterisk.logrotate` | código; pendiente: validación en la VM (beta.1) |
+| `apache2ctl configtest` | tlania-framework `additionals/etc/apache2/conf-available/tlania.conf`, `additionals/etc/apache2/sites-available/tlania-ssl.conf` | código; pendiente: validación en la VM (beta.1) |
+| `apache2ctl -S` | `tlania.conf` (inclusión de `tlania-ssl.conf` antes de `sites-enabled/`) | código; pendiente: validación en la VM (beta.1) |
+| `php-fpm8.4 -t` | tlania-framework `additionals/etc/php/8.4/fpm/pool.d/tlania.conf`, `zz-tlania-www-off.conf`, `additionals/etc/php/8.4/mods-available/tlania.ini` | código; pendiente: validación en la VM (beta.1) |
+| `ls -l /run/php/tlania-fpm.sock` | `pool.d/tlania.conf` (`listen.owner`/`group` `www-data`, `listen.mode 0660`) | código; pendiente: validación en la VM (beta.1) |
+| `tail /var/log/tlania-php/error.log` | `pool.d/tlania.conf` (`php_admin_value[error_log]`); sin regla de logrotate en los paquetes de Tlania | código; pendiente: validación en la VM (beta.1) |
+| `systemctl reload apache2` | Debian `apache2` | código; pendiente: validación en la VM (beta.1) |
+| `systemctl restart php8.4-fpm` | Debian `php8.4-fpm` | código; pendiente: validación en la VM (beta.1) |
+| `sampler.php` cada 5 minutos, muestras de 26 horas | tlania-framework `additionals/usr/share/tlania/sampler.php` | código |
+| `asterisk_cleanup` solo borra la caché de texto a voz | tlania-pbx `setup/etc/cron.daily/asterisk_cleanup` | código |
+| Tareas de vacaciones y antispam | tlania-email_admin `setup/usr/share/tlania/privileged/vacationconfig` (`/etc/cron.d/vacations`), `spamconfig` (`spam_cron_path`: `/etc/cron.d/checkSpamFolder.cron`, con punto) | código; ejecución del antispam: pendiente: validación en la VM (beta.1) |
 
 ## Ejecuciones de la revisión del manual
 

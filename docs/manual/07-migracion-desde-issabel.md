@@ -281,6 +281,71 @@ Detalle y registro del ensayo: [límites conocidos de la migración](https://git
 | Las llamadas recientes no aparecen arriba en los CDR | Zonas horarias distintas | `--rollback`, ajuste la zona e importe otra vez |
 | `STEP <paso> failed` | Fallo de ese paso (detalle en `/var/log/tlania/import.log`) | Corrija y ejecute de nuevo, o `--rollback` |
 
+## Vía heredada: migrar un respaldo desde Respaldar/Restaurar
+
+Tlania conserva, heredada de Issabel, otra vía: cargar un respaldo de un sistema antiguo en
+**Sistema → Respaldar/Restaurar** (*System → Backup/Restore*) y migrarlo desde ahí. Esa vía
+**no se ha ensayado** en Tlania y escribe sobre la configuración actual de la PBX; la vía
+recomendada es la de arriba (`tlania-export` y `tlania-import`). Úsela solo en un Tlania de prueba.
+
+En el **Listado de Respaldos** (los archivos de `/var/www/backup`), la columna de acción muestra un
+botón según el tipo de archivo:
+
+| Botón | Respaldo que lo muestra | Script que se ejecuta |
+|---|---|---|
+| **Migrar desde Elastix** (*Migrate from Elastix*) | `.tar` cuyo `backup/versions.xml` nombra FreePBX | `/usr/sbin/tlania_migration.sh` |
+| **Migrar desde Issabel 4** (*Migrate from Issabel 4*) | `.tar` cuyo `backup/versions.xml` trae una versión de la PBX distinta de la instalada | `/usr/sbin/tlania_migration.sh` |
+| **Migrar desde FreePBX** (*Migrate from FreePBX*) | `.tgz` de FreePBX cuyo `manifest` trae `pbx_framework_version` | `/usr/sbin/tlania_migration_fpbx.sh` |
+
+<!-- CAPTURA PENDIENTE: Sistema → Respaldar/Restaurar con un respaldo antiguo y el botón «Migrar desde Elastix» o «Migrar desde Issabel 4» (S4) -->
+
+Al pulsar el botón, la página muestra la salida del script mientras trabaja. La interfaz lo lanza
+como `root` con `tlania-helper migration <archivo>`, que solo acepta un nombre de archivo simple
+(letras, números, `.`, `_` y `-`, terminado en `.tar`, `.tgz` o `.tar.gz`) de un archivo regular
+dentro de `/var/www/backup`; un `.tgz` va a `tlania_migration_fpbx.sh` y lo demás a
+`tlania_migration.sh`. Desde la terminal se usan así:
+
+```sh
+tlania_migration.sh -b /var/www/backup/<respaldo>.tar
+tlania_migration_fpbx.sh -b /var/www/backup/<respaldo>.tgz
+```
+
+| Opción | Qué hace |
+|---|---|
+| `-b`, `--backup-file ARCHIVO` | Respaldo que se migra |
+| `-d`, `--dahdi` | Restaura también `/etc/dahdi` del respaldo. Sin ella (como lo hace la interfaz web) se conservan los archivos DAHDI actuales |
+| `-h`, `--help` | Muestra la ayuda |
+
+Qué hace `tlania_migration.sh`, en orden:
+
+1. Abre el respaldo en un directorio de trabajo `/var/spool/tlania_migration.<fecha>.<sufijo>` y
+   comprueba las versiones: solo acepta respaldos de Elastix 2.5 o 4 o de la PBX 2.11; con otra
+   versión se detiene (`Wrong Elastix Version or Backup File`).
+2. Guarda en ese directorio una copia de lo actual: volcados de `asterisk` y `asteriskcdrdb`
+   (`*.sql.pre`), `/etc/asterisk`, `/etc/dahdi`, los sonidos propios y los archivos de
+   aprovisionamiento (`*.tgz.pre`). Esa copia **no se restaura sola**: es para volver atrás a mano.
+3. Carga la base de la PBX en una base temporal y copia a `asterisk` solo las columnas que existen
+   en las dos; luego los CDR (`asteriskcdrdb`).
+4. Copia los archivos `*_custom.conf` de `/etc/asterisk` (nunca `manager.conf` ni los de conexión a
+   la base), las bases SQLite de `/var/www/db` (sin `menu.db`; de `acl.db` agrega los usuarios que
+   no son `admin`, sus grupos y los grupos propios, sin permisos), sonidos, astdb, música en espera,
+   aprovisionamiento de teléfonos, faxes, correo (buzones de Cyrus y la base del webmail),
+   grabaciones (`monitor`) y buzones de voz. Cada paso dice `OK` o `SKIP`.
+5. Pone en `/etc/tlania.conf` la contraseña AMI que trae el respaldo, reinicia Asterisk, intenta
+   reinstalar los módulos de la PBX que queden rotos o deshabilitados, regenera la configuración
+   (`retrieve_conf`) y recarga la PBX (`amportal a r`).
+
+`tlania_migration_fpbx.sh` hace lo mismo con un respaldo de FreePBX 2.11, 12, 13 o 14 (bases de
+la PBX y de CDR, astdb, archivos propios de Asterisk, música en espera, sonidos, buzones de voz,
+grabaciones y aprovisionamiento) y avisa que **convierte los dispositivos PJSIP en SIP**. En
+Tlania, con Asterisk 24, el canal `chan_sip` está deshabilitado ([Troncales](12-troncales.md)):
+esas extensiones habrá que recrearlas como PJSIP.
+
+Límites de esta vía: no migra la zona horaria, el firewall, fail2ban ni el certificado; los
+módulos de la PBX no se descargan de Internet (Tlania los actualiza con `apt`), así que un módulo
+que el respaldo usa y Tlania no trae queda roto; y no tiene reversión: si sale mal, reinstale
+Tlania o restaure un respaldo de Tlania hecho antes.
+
 ## Fuentes
 
 | Dato o comando | Fuente |
@@ -299,6 +364,7 @@ Detalle y registro del ensayo: [límites conocidos de la migración](https://git
 | Sesiones que no pasan | `docs/migration/state-inventory.md` §14 |
 | `chan_sip` deshabilitado en Asterisk 24 | [Troncales](12-troncales.md#equivalencias-chan_sip--pjsip) |
 | `nft list table inet tlania` | [Primer arranque](06-primer-arranque.md#comprobaciones) |
+| `tlania_migration.sh`, `tlania_migration_fpbx.sh`, botones de migración de Respaldar/Restaurar | tlania-system `setup/usr/sbin/tlania_migration.sh` (`parse_args`, `check_versions`, `keep_files`, pasos `restore_*`), `setup/usr/sbin/tlania_migration_fpbx.sh` (`check_versions`), `setup/usr/share/tlania/privileged/migration` (`migration_resolve_backup`, `migration_command`), `modules/backup_restore/index.php` (columna de acción), `modules/backup_restore/restore.php` |
 
 Órdenes del ensayo: `tlania-export --output DIR --dry-run`, `tlania-export --output DIR`,
 `sha256sum -c` en los dos lados, `tlania-import --dry-run`, `tlania-import` y

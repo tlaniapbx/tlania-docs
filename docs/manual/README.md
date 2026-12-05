@@ -39,14 +39,15 @@ proyecto Debian.
 | 4 | [Netinstall sobre Debian 13](04-netinstall.md) | Convertir un Debian 13 ya instalado en Tlania |
 | 6 | [Primer arranque y primer acceso](06-primer-arranque.md) | Contraseñas, certificado, idioma y comprobaciones |
 | 7 | [Migración desde Issabel](07-migracion-desde-issabel.md) | `tlania-export` en el sistema antiguo y `tlania-import` en Tlania |
-| 8 | [Respaldo y restauración](08-respaldo-restauracion.md) | Copias de seguridad desde la interfaz web |
-| 9 | [Firewall, fail2ban y portknock](09-firewall-fail2ban-portknock.md) | Seguridad de red |
+| 8 | [Respaldo y restauración](08-respaldo-restauracion.md) | Copias de seguridad desde la interfaz web y el motor `backupengine` |
+| 9 | [Firewall, fail2ban y portknock](09-firewall-fail2ban-portknock.md) | Seguridad de red, GeoIP y PacketBL |
 | 10 | [AppArmor](10-apparmor.md) | Estado de AppArmor y qué informar |
 | 11 | [Correo](11-correo.md) | Buzones, webmail y envío autenticado |
 | 12 | [Troncales](12-troncales.md) | Troncal PJSIP con una pasarela FXO |
 | 13 | [WebRTC](13-webrtc.md) | Teléfonos en el navegador |
 | 14 | [Actualizaciones con `apt`](14-actualizaciones.md) | Canales, firma y política de actualización |
 | 15 | [Límites conocidos](15-limites-conocidos.md) | Qué no incluye o no se ha probado en esta alfa |
+| 16 | [Mantenimiento del sistema](16-mantenimiento.md) | Tareas programadas, rotación de registros, Apache y PHP-FPM |
 
 No hay página 5: la página 5 (instalación remota con RDP) era del instalador de AlmaLinux y se retiró al pasar a Debian 13; los números se conservan para que los enlaces no cambien.
 
