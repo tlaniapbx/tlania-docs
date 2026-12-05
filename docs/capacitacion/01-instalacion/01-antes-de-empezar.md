@@ -38,16 +38,27 @@ pulsar.
 ## Paso 1. Arranque del equipo
 
 Encienda el equipo desde la memoria USB (o desde la ISO en la máquina virtual). Aparece el menú de
-arranque de la ISO:
+arranque de la ISO. Su aspecto depende de cómo arranque el equipo, pero las opciones son las mismas.
 
-![Menú de arranque de la ISO](../img/instalacion/01-menu-arranque.png)
+Con **UEFI** (la mayoría de los equipos actuales) el menú es el de GRUB, con el título «GNU GRUB
+version 2.12-…» arriba:
 
-1. **Install Tlania 0.1.0 alpha.** La opción marcada con un asterisco: la instalación en modo texto,
-   la que muestra esta guía. Pulse **Intro** o no haga nada.
-2. **Cuenta regresiva.** Si no pulsa ninguna tecla, la opción marcada empieza sola a los 10 segundos.
+![Menú de arranque de la ISO con UEFI](../img/instalacion/01-menu-arranque.png)
 
-Las otras dos opciones son para casos especiales: **(graphical)** hace la misma instalación con
-ventanas y ratón, y **Rescue** sirve para reparar un sistema que ya no arranca.
+1. **Install Tlania PBX 0.1.0 alpha.4.** La opción marcada con un asterisco (`*`): la instalación en
+   modo texto, la que muestra esta guía. Pulse **Intro** o no haga nada.
+2. **Cuenta regresiva.** Si no pulsa ninguna tecla, la opción marcada empieza sola a los 10 segundos
+   («automatically in 10s»).
+
+Con **BIOS** (equipos antiguos o máquinas virtuales sin UEFI) el menú lleva arriba el título
+«Tlania PBX 0.1.0 alpha.4», sobre el fondo de Debian 13. La opción elegida no lleva asterisco: va
+resaltada con una barra. Abajo, «Automatic boot in 10 seconds...» cuenta los segundos que faltan.
+
+<!-- CAPTURA PENDIENTE: menú BIOS (S4) -->
+
+En los dos menús la primera opción es **Install Tlania PBX 0.1.0 alpha.4**. Las otras dos son para
+casos especiales: **(graphical)** hace la misma instalación con ventanas y ratón, y **Rescue** sirve
+para reparar un sistema que ya no arranca.
 
 ---
 

@@ -5,8 +5,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 # Copia de los programas y fin
 
 Después de la última confirmación del disco, el instalador trabaja solo. No pulse nada ni apague el
-equipo hasta que aparezca la pantalla «Terminar la instalación». En la central de laboratorio de
-esta guía, toda la instalación tardó unos 35 minutos.
+equipo hasta que aparezca la pantalla «Terminar la instalación». En una máquina virtual de 2
+núcleos y 8 GB, toda la instalación tardó unos 13 minutos.
 
 ## Paso 19. Sistema base
 
