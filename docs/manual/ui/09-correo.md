@@ -93,7 +93,8 @@ Además de los controles marcados hay un interruptor de **estado** (*Sí* o *No*
 
 1. **Guardar.** Aplica los cambios.
 2. **Política.** *Marcar Asunto...* añade un texto al asunto de los mensajes de spam; *Capturar Spam* los aparta.
-3. **Texto del asunto.** El texto que se antepone al asunto. Es obligatorio con *Marcar Asunto...*: si se deja vacío aparece *Escriba el «Texto del asunto»: es obligatorio con la política «Marcar Asunto».*, y si tiene más de una línea o más de 128 caracteres, *«Texto del asunto» inválido: use una sola línea de 1 a 128 caracteres.* Con *Capturar Spam* el campo se oculta y no se usa ni se valida. El valor guardado aparece en la configuración de SpamAssassin.
+
+La imagen se tomó con la política *Capturar Spam*, por eso solo lleva los recuadros 1 y 2. Con *Marcar Asunto...* aparece además el campo **Texto del asunto**, que no se ve en la imagen: es el texto que se antepone al asunto. Es obligatorio con *Marcar Asunto...*: si se deja vacío aparece *Escriba el «Texto del asunto»: es obligatorio con la política «Marcar Asunto».*, y si tiene más de una línea o más de 128 caracteres, *«Texto del asunto» inválido: use una sola línea de 1 a 128 caracteres.* Con *Capturar Spam* el campo se oculta y no se usa ni se valida. El valor guardado aparece en la configuración de SpamAssassin.
 
 ## SMTP Remoto
 

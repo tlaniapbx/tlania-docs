@@ -19,8 +19,6 @@ imagen son solo de ejemplo.
 
 Entre a **Configuración › Conjunto de PIN**.
 
-<!-- CAPTURA PENDIENTE: casilla «¿Registrar en el CDR?:» (la imagen muestra «Registrar en CDR?:») -->
-
 ![Nuevo conjunto de PIN](../img/pasos/pin-01-conjunto.png)
 
 1. **Descripción.** Escriba «Gerencia».

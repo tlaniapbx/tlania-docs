@@ -18,7 +18,7 @@ usuario de la consola de Tlania.» (en la alpha.4 todavía no aparece; llega con
 
 ![Entrar al Webmail](../img/pasos/vm-correo-04-webmail.png)
 
-1. **Usuario.** La dirección completa, por ejemplo `recepcion@oficina.example`.
+1. **Nombre de usuario.** La dirección completa, por ejemplo `recepcion@oficina.example`.
 2. **Contraseña.** La de esa cuenta de correo.
 3. **Iniciar sesión.** Púlselo.
 

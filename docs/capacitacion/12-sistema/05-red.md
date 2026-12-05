@@ -102,8 +102,6 @@ respuesta; «Tracepath» muestra los saltos que da el aviso hasta llegar.
 
 ### Paso 1. Escribir el destino
 
-<!-- CAPTURA PENDIENTE: botón «Trazar» (la imagen muestra «Trace») -->
-
 ![Ping y Tracepath](../../manual/img/ui/sistema/12-ping-tracepath.png)
 
 1. **Destino del ping.** Escriba un nombre o una dirección y pulse *Ping*.

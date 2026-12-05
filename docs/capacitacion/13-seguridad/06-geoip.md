@@ -35,7 +35,10 @@ un servicio gratuito (DB-IP); la clave de MaxMind es opcional.
 > SEG-006, reparada). Si el mapa sigue vacío horas después de encender la central, revise que tenga
 > salida a internet.
 
-<!-- CAPTURA PENDIENTE: Mapa de GeoIP con datos de DB-IP, sin clave (S4) -->
+![Mapa de GeoIP con datos de DB-IP](../../manual/img/ui/seguridad/16-geoip-mapa-datos.png)
+
+1. **Mapa.** Con los datos de países ya descargados, el mapa mundial aparece con sus fronteras; se puede acercar y alejar con los botones de la esquina.
+2. **Leyenda.** «Atacantes bloqueados por Fail2ban»: los países de donde vienen los bloqueos se marcan con ese color.
 
 ---
 

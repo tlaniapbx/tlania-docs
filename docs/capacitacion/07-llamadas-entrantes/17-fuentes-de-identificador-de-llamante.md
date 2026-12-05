@@ -19,8 +19,6 @@ la recepcionista ve su nombre antes de contestar.
 
 ## Las opciones de la pantalla
 
-<!-- CAPTURA PENDIENTE: formulario «Añadir fuente» con OpenCNAM como tipo elegido al abrir y su campo «Usar Capa Profesional» (5 campos en la VM; la imagen muestra 4); al retomar cidlookup-01 con form_tour.py, renumerar la lista según el JSON nuevo -->
-
 ![Fuentes de identificador de llamante, parte 1](../img/pbx/cidlookup-01.png)
 
 1. **Descripción de la fuente.** Un nombre para esta fuente.
@@ -32,10 +30,12 @@ la recepcionista ve su nombre antes de contestar.
    un campo del registro de llamadas.
 4. **Cachear resultados.** Si se guarda el nombre encontrado para no buscarlo cada vez. Sobrescribe lo
    guardado antes. No afecta a la fuente interna. Normalmente se deja como está.
+5. **Usar Capa Profesional.** Aparece cuando el tipo de fuente es OpenCNAM, que es el que se muestra al
+   abrir la pantalla. Al activarlo se piden la **Cuenta SID** y el **Token de Autenticación** de su
+   cuenta de OpenCNAM. Sin esos datos, el servicio suele rechazar la consulta.
 
-Debajo, cada tipo de fuente muestra sus propios campos. Con **OpenCNAM** aparece una nota del servicio
-y el interruptor **Usar Capa Profesional**; al activarlo se piden la **Cuenta SID** y el **Token de
-Autenticación** de su cuenta de OpenCNAM. Sin esos datos, el servicio suele rechazar la consulta. Cada
+Debajo, cada tipo de fuente muestra sus propios campos. Con **OpenCNAM** aparece además una nota del
+servicio. Cada
 consulta espera poco tiempo, así que un servicio lento no detiene la llamada por mucho rato. Con
 «Interna» no aparece ningún campo más.
 ---

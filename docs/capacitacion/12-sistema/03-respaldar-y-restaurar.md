@@ -49,8 +49,6 @@ está en el paso 3: pulse **Procesar** una sola vez.
 
 ### Paso 3. Marcar todo y procesar
 
-<!-- CAPTURA PENDIENTE: casilla «Seleccionar todas las opciones» (la imagen muestra «Selecciona todas las opciones») -->
-
 ![Respaldo: marcar todos los componentes](../img/pasos/resp-01-componentes.png)
 
 1. **Seleccionar todas las opciones.** Al marcarla se marcan solas todas las casillas de abajo.
@@ -58,8 +56,6 @@ está en el paso 3: pulse **Procesar** una sola vez.
    de un minuto y el archivo pesó unos 40 MB.
 
 ### Paso 4. Confirmar que se creó
-
-<!-- CAPTURA PENDIENTE: aviso «¡Respaldo completado!» con el texto corregido en SIS-019; la captura actual muestra el texto anterior (SIS-020) -->
 
 ![Respaldo completado](../img/pasos/resp-02-completado.png)
 
@@ -89,8 +85,6 @@ computadora, súbalo antes con **Subir** (**Upload** en la alpha.4).
 
 ### Paso 2. Marcar qué restaurar
 
-<!-- CAPTURA PENDIENTE: casilla «Seleccionar todas las opciones» (la imagen muestra «Selecciona todas las opciones») -->
-
 ![Restaurar: marcar todos los componentes](../img/pasos/resp-04-restaurar.png)
 
 1. **Seleccionar todas las opciones.** Restaura todo lo que tiene el respaldo. Las casillas que el
@@ -103,8 +97,6 @@ computadora, súbalo antes con **Subir** (**Upload** en la alpha.4).
 
 1. **Restauración en curso.** La restauración sigue aunque la página tarde. No cierre la página ni
    pulse **Procesar** otra vez: la página se actualiza sola.
-
-<!-- CAPTURA PENDIENTE: aviso «¡Proceso de restauración completado!» con el texto corregido en SIS-019; la captura actual muestra el texto anterior (SIS-020) -->
 
 ![Restauración completada](../img/pasos/resp-06-restaurado.png)
 

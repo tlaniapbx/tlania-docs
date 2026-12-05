@@ -16,8 +16,8 @@ certificado propio, que el navegador no conoce. La conexión sí va cifrada.
 
 1. **«La conexión no es privada».** El aviso del navegador (en la imagen, Google Chrome; en otros
    navegadores dice «Advertencia: riesgo potencial de seguridad» o algo parecido).
-2. **Configuración avanzada.** Púlselo para ver más opciones (después de pulsarlo, su texto cambia
-   a «Ocultar configuración avanzada», como en la imagen).
+2. **Avanzado.** Púlselo para ver más opciones (en Chrome en español el botón dice «Avanzado»; después de pulsarlo,
+   su texto cambia a «Ocultar configuración avanzada», como en la imagen).
 3. **«Acceder a … (sitio no seguro)».** Púlselo para abrir Tlania. El navegador lo recuerda y no
    vuelve a preguntar en esa computadora.
 
