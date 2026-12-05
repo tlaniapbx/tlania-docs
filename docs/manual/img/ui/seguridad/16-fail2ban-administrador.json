@@ -7,7 +7,7 @@
     1366,
     900
   ],
-  "redactions": 5,
+  "redactions": 10,
   "boxes": [
     {
       "number": 1,
@@ -36,7 +36,7 @@
       "selector": "table tbody tr:first-child a:has-text(\"Ver\")",
       "label": "Muestra el detalle de la cárcel",
       "box": [
-        1196,
+        1199,
         376,
         17,
         12

@@ -29,7 +29,7 @@
     {
      "number": 4,
      "section": "Opciones generales",
-     "label": "Duplex",
+     "label": "Dúplex",
      "help": "El voceo es tipicamente un anuncio de una sóla via. Marcando esta opción hará posible una comunicación en duplex, permitiendo a los teléfonos del grupo hablar y ser escuchados por todo el grupo. Sería algo así como una \"conferencia instantánea\""
     },
     {

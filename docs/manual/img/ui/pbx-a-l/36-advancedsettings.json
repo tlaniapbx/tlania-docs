@@ -25,9 +25,9 @@
       "selector": "#pagesearch",
       "label": "Buscador",
       "box": [
-        108,
+        120,
         589,
-        1145,
+        1121,
         40
       ]
     },
@@ -36,9 +36,9 @@
       "selector": "div.columns:has-text(\"Mostrar nombre amistoso\")",
       "label": "Una opción",
       "box": [
-        96,
+        108,
         727,
-        1169,
+        1145,
         57
       ]
     },
@@ -47,9 +47,9 @@
       "selector": "div.columns:has-text(\"Mostrar configuraciones de sólo lectura\")",
       "label": "Opciones de sólo lectura",
       "box": [
-        96,
+        108,
         784,
-        1169,
+        1145,
         57
       ]
     }

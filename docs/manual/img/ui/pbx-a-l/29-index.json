@@ -27,7 +27,7 @@
       "box": [
         114,
         403,
-        832,
+        847,
         48
       ]
     },
@@ -37,8 +37,8 @@
       "label": "Estadísticas de la PBX",
       "box": [
         114,
-        541,
-        832,
+        589,
+        847,
         48
       ]
     },
@@ -47,9 +47,9 @@
       "selector": "text=Estadísticas del sistema",
       "label": "Estadísticas del sistema",
       "box": [
-        988,
+        1003,
         403,
-        259,
+        244,
         75
       ]
     }

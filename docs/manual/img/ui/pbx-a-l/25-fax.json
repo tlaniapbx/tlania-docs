@@ -23,7 +23,7 @@
     {
       "number": 2,
       "selector": "tr:has([name=\"headerinfo\"])",
-      "label": "Encabezado de fax",
+      "label": "Encabezado de fax predeterminado",
       "box": [
         108,
         466,
@@ -34,7 +34,7 @@
     {
       "number": 3,
       "selector": "tr:has([name=\"localstationid\"])",
-      "label": "Identificador de estación",
+      "label": "Identificador de estación local predeterminado",
       "box": [
         108,
         514,

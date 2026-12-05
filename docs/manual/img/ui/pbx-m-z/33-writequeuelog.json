@@ -14,20 +14,20 @@
       "selector": "tr:has([name=\"description\"]) > td:nth-child(2)",
       "label": "Descripción",
       "box": [
-        532,
+        553,
         466,
-        424,
+        445,
         48
       ]
     },
     {
       "number": 2,
       "selector": "tr:has([name=\"qlog_uniqueid\"]) > td:nth-child(2)",
-      "label": "Uniqueid",
+      "label": "Identificador único",
       "box": [
-        532,
+        546,
         514,
-        424,
+        438,
         48
       ]
     },
@@ -36,9 +36,9 @@
       "selector": "tr:has([name=\"qlog_queue\"]) > td:nth-child(2)",
       "label": "Cola",
       "box": [
-        532,
+        543,
         562,
-        424,
+        435,
         48
       ]
     },
@@ -47,9 +47,9 @@
       "selector": "tr:has([name=\"qlog_agent\"]) > td:nth-child(2)",
       "label": "Agente",
       "box": [
-        532,
+        541,
         610,
-        424,
+        433,
         48
       ]
     },
@@ -58,9 +58,9 @@
       "selector": "tr:has([name=\"qlog_event\"]) > td:nth-child(2)",
       "label": "Evento",
       "box": [
-        532,
+        539,
         658,
-        424,
+        431,
         48
       ]
     },
@@ -94,7 +94,7 @@
         993,
         356,
         266,
-        30
+        40
       ]
     },
     {
@@ -103,7 +103,7 @@
       "label": "Buscar",
       "box": [
         993,
-        390,
+        400,
         266,
         30
       ]

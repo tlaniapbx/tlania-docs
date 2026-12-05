@@ -17,7 +17,7 @@
     {
      "number": 2,
      "section": "Opciones generales",
-     "label": "Registrar en CDR?",
+     "label": "¿Registrar en el CDR?",
      "help": "Marque el casillero si desea registrarel PIN en el CDR"
     },
     {

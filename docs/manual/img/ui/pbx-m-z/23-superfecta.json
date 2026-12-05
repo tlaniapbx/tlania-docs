@@ -12,55 +12,55 @@
     {
       "number": 1,
       "selector": "tr:has([name=\"scheme_name\"]) > td:nth-child(2)",
-      "label": "Scheme Name",
+      "label": "Nombre del esquema",
       "box": [
-        367,
+        409,
         466,
-        289,
+        281,
         48
       ]
     },
     {
       "number": 2,
       "selector": "tr:has([name=\"Curl_Timeout\"]) > td:nth-child(2)",
-      "label": "Lookup Timeout",
+      "label": "Tiempo máximo de búsqueda",
       "box": [
-        367,
+        403,
         514,
-        289,
+        275,
         48
       ]
     },
     {
       "number": 3,
       "selector": "tr:has([name=\"processor\"]) > td:nth-child(2)",
-      "label": "Superfecta Processor",
+      "label": "Procesador Superfecta",
       "box": [
-        367,
+        398,
         562,
-        289,
+        271,
         42
       ]
     },
     {
       "number": 4,
       "selector": "tr:has([name=\"multifecta_timeout\"]) > td:nth-child(2)",
-      "label": "Multifecta Timeout",
+      "label": "Tiempo máximo para Multifecta",
       "box": [
-        367,
+        395,
         604,
-        289,
+        268,
         48
       ]
     },
     {
       "number": 5,
       "selector": "tr:has([name=\"Prefix_URL\"]) > td:nth-child(2)",
-      "label": "CID Prefix URL",
+      "label": "URL para prefijo CID",
       "box": [
-        367,
+        393,
         652,
-        289,
+        266,
         48
       ]
     },
@@ -94,7 +94,7 @@
         993,
         356,
         266,
-        30
+        40
       ]
     },
     {
@@ -103,7 +103,7 @@
       "label": "Buscar",
       "box": [
         993,
-        390,
+        400,
         266,
         30
       ]

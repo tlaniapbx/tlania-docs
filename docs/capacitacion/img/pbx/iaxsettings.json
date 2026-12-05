@@ -17,7 +17,7 @@
     {
      "number": 2,
      "section": "Codecs de Audio",
-     "label": "host caller disabled regonly",
+     "label": "la del servidor (host) la de quien llama (caller) desactivada (disabled) solo al registrarse (regonly)",
      "help": ""
     },
     {
@@ -64,7 +64,7 @@
     {
      "number": 4,
      "section": "Configuraciones Generales Avanzadas",
-     "label": "Puerto de Enalce",
+     "label": "Puerto de Enlace",
      "help": "Asterisk: bindport. Puerto a utilizar para conexiones IAX entrantes. El puerto IAX estandar es el 4569. No lo cambie a menos que sepa lo que está haciendo."
     },
     {

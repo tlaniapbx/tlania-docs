@@ -45,7 +45,7 @@
     {
       "number": 4,
       "selector": "tr:has([name=\"hostname\"]) > td:nth-child(2)",
-      "label": "Nombre del server",
+      "label": "Nombre del servidor",
       "box": [
         608,
         606,
