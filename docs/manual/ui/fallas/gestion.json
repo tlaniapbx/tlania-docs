@@ -4,7 +4,16 @@
   "media": "función degradada o contenido ilegible que afecta al uso",
   "baja": "texto, ortografía o estética"
  },
- "estado_parcial": [],
+ "estado_parcial": [
+  "AGE-004",
+  "PBA-003",
+  "PBZ-001",
+  "PBZ-014",
+  "REP-005",
+  "REP-010",
+  "SEG-001",
+  "SEG-013"
+ ],
  "ids": {
   "F-001": [
    "alta",
@@ -449,9 +458,61 @@
   "SEG-014": [
    "baja",
    "tlania-security"
+  ],
+  "SEG-015": [
+   "media",
+   "tlania-framework + tlania-security"
+  ],
+  "SEG-016": [
+   "baja",
+   "tlania-security"
+  ],
+  "PBA-021": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBA-022": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBA-023": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBA-024": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBZ-019": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBZ-020": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "SIS-015": [
+   "baja",
+   "tlania-framework"
+  ],
+  "SIS-016": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "COR-006": [
+   "baja",
+   "tlania-email_admin + tlaniaPBX"
   ]
  },
  "pendiente": {
-  "PBZ-004": "Medir la espera en `restart` y `sipsettings` y confirmar la causa; `weakpasswords` espera la respuesta del servidor."
+  "PBZ-004": "Medir la espera en `restart` y `sipsettings` y confirmar la causa; `weakpasswords` espera la respuesta del servidor.",
+  "REP-005": "El mes de «Filtro aplicado» sigue en inglés («04 Dec 2026») en los reportes que usan `date(\"d M Y\")` (regresión de la segunda ronda de QA).",
+  "REP-010": "Mismo mes en inglés en «Filtro aplicado» (regresión; vea REP-005).",
+  "SEG-013": "El mensaje del tipo PBX de la Auditoría sigue en inglés («User admin applied changes from …»).",
+  "SEG-001": "Las etiquetas del diálogo «Nueva Regla» tienen contraste 2.6:1 en el tema oscuro.",
+  "AGE-004": "Las etiquetas del diálogo «Nuevo Evento» tienen contraste 2.6:1 y sus controles no toman el tema oscuro.",
+  "PBA-003": "A 390 px el panel lateral tapa el formulario y 19 páginas PBX desbordan el marco.",
+  "PBZ-001": "A 390 px el panel lateral tapa el formulario (vea PBA-003).",
+  "PBZ-014": "Superfecta conserva en inglés 18 nombres de origen y destino («Send to …», «Abandon lookup», «Can411»…)."
  }
 }
