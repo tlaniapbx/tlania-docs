@@ -615,6 +615,54 @@
   "SEG-019": [
    "baja",
    "tlania-security"
+  ],
+  "SIS-021": [
+   "media",
+   "tlania-system"
+  ],
+  "SIS-022": [
+   "baja",
+   "tlania-system"
+  ],
+  "SIS-023": [
+   "baja",
+   "tlania-docs"
+  ],
+  "SEG-020": [
+   "media",
+   "tlania-docs"
+  ],
+  "SEG-021": [
+   "baja",
+   "tlania-docs"
+  ],
+  "SEG-022": [
+   "baja",
+   "tlania-docs"
+  ],
+  "COR-009": [
+   "baja",
+   "tlania-docs"
+  ],
+  "COR-010": [
+   "baja",
+   "tlania-docs"
+  ],
+  "PBX-009": [
+   "baja",
+   "tlania-docs"
+  ],
+  "F-019": [
+   "baja",
+   "tlania-docs"
+  ],
+  "F-020": [
+   "media",
+   "tlania-config_helpers"
+  ],
+  "F-021": [
+   "baja",
+   "tlania-framework"
   ]
  },
  "pendiente": {
@@ -627,6 +675,6 @@
   "PBA-003": "A 390 px el panel lateral tapa el formulario y 19 páginas PBX desbordan el marco.",
   "PBZ-001": "A 390 px el panel lateral tapa el formulario (vea PBA-003).",
   "PBZ-014": "Superfecta conserva en inglés 18 nombres de origen y destino («Send to …», «Abandon lookup», «Can411»…).",
-  "F-018": "Faltan los textos de D10 y D11 (ventana «Updating TlaniaPBX admin password», consola «Tlania PBX 0.1.0 alpha.4») y las pantallas nuevas de D7, D10 y D11 en la guía y el manual."
+  "F-018": "Faltan las capturas de las pantallas nuevas de D7, D10 y D11 (marcadas «CAPTURA PENDIENTE» en la guía)."
  }
 }

@@ -147,7 +147,7 @@ La página lleva además su propia tabla «Fuentes».
 | Restauración de `issabelbackup-*.tar` | `tlania-system/tests/backup_issabel5_restore_test.php` | trazado (prueba) |
 | `/etc/sasldb2` en el respaldo | `backupengine:277-279`; `debian13.conf:85` | código; pendiente: respaldo → restauración en otra VM |
 | Respaldos programados y borrado por antigüedad | `index.php:272-289` (`automatic_backup`, `createCronFile`) | código |
-| `/usr/share/tlania/privileged/backupengine --backup --backupfile tlaniabackup-manual-01.tar --tmpdir /var/www/backup --components all` | tlania-system `setup/usr/share/tlania/privileged/backupengine` (`be_main`, `validateOptions`, `be_is_valid_backup_filename`, `$BACKUP_PLAN`, `AUTOMATIC_BACKUP_COMPONENTS`, `be_autobackup_cron`, `action_restoreStatus`); `modules/backup_restore/index.php:596`, `libs/backupFiles.lib.php:158,167` | código; pendiente: validación en la VM (beta.1) |
+| `/usr/share/tlania/privileged/backupengine --backup --backupfile tlaniabackup-20261123101530-mn.tar --tmpdir /var/www/backup --components all` | tlania-system `setup/usr/share/tlania/privileged/backupengine` (`be_main`, `validateOptions`, `be_is_valid_backup_filename`, `$BACKUP_PLAN`, `AUTOMATIC_BACKUP_COMPONENTS`, `be_autobackup_cron`, `action_restoreStatus`); `modules/backup_restore/index.php:596`, `libs/backupFiles.lib.php:158,167` | código; pendiente: validación en la VM (beta.1) |
 | `/usr/share/tlania/privileged/create_rm_crons --backups 30` | tlania-system `setup/usr/share/tlania/privileged/create_rm_crons`; `modules/backup_restore/libs/paloSantoFTPBackup.class.php:309,324` | código; pendiente: validación en la VM (beta.1) |
 
 ## 09-firewall-fail2ban-portknock.md
@@ -179,8 +179,8 @@ La página lleva además su propia tabla «Fuentes».
 | Comando o hecho | Evidencia | Estado |
 |---|---|---|
 | `cat /sys/module/apparmor/parameters/enabled` | `iso/lib/guest-checks.sh:97` (`Y`, rondas 4-5) | trazado |
-| `aa-status` | `docs/debian/spikes/S-APPARMOR.md:22-69` (3 perfiles en enforce) | trazado (prueba de viabilidad sobre Debian 13); ISO: pendiente: ronda 6 |
-| `ps -eZ \| grep -E "apache2\|php-fpm\|mariadbd\|master"` | ídem | trazado (prueba de viabilidad); con `tlania-asterisk`: pendiente: ronda 6 |
+| `aa-status` | `docs/debian/spikes/S-APPARMOR.md:22-69` (3 perfiles en enforce sobre Debian 13); ISO de la beta.1: 9 perfiles de Debian en enforce, solo `chronyd` confinado (validación 2026-12-05, SEG-021) | trazado y probado en la ISO |
+| `ps -eZ \| grep -E "apache2\|php-fpm\|mariadbd\|master\|cyrmaster\|asterisk"` | ídem; ISO de la beta.1 (validación 2026-12-05): `apache2`, `asterisk`, `cyrmaster`, `mariadbd`, `master` y `php-fpm8.4` «unconfined» | trazado (prueba de viabilidad y ISO de la beta.1) |
 | `journalctl -k -b \| grep -i "apparmor.*DENIED"` | `iso/lib/guest-checks.sh:98-101` («AppArmor: 0 DENIED in this boot», rondas 4-5); `tlaniaPBX/tests/real-server/10_platform.sh:31-63` | trazado |
 | Sin perfil de Tlania en enforce | decisión de diseño: AppArmor tal como lo trae Debian, sin perfil propio | trazado |
 | Contenedor sin AppArmor | E1: `enabled` = `N` | ejecutado (2026-11-23) |
@@ -206,7 +206,7 @@ La página lleva además su propia tabla «Fuentes».
 | Comando o hecho | Evidencia | Estado |
 |---|---|---|
 | Campos de la troncal, pasarela, equivalencias | guía de laboratorio de la troncal GXW410x (tlaniaPBX, `11-troncal-gxw410x.md`) | trazado en la versión de desarrollo anterior; pendiente: troncal real (la pasarela está fuera de límites) |
-| Menús Conexiones → Líneas troncales / Rutas entrantes / Rutas Salientes | `tlaniaPBX/core/module.xml:37-40`; catálogos `es_ES`; pages 84/0 | trazado |
+| Menús Conectividad → Líneas troncales / Rutas entrantes / Rutas salientes | `tlaniaPBX/core/module.xml:37-40`; catálogos `es_ES`; pages 84/0 | trazado |
 | `asterisk -rx "pjsip show endpoint trunk2" \| grep -E "context\|allow\|direct_media"` | E1 con el endpoint `sipp`: `allow : (ulaw\|alaw)`, `context : test`, `direct_media : false`; `tlaniaPBX/tests/real-server/01_extensions.sh:36` | ejecutado (2026-11-23, otro endpoint); con `trunk2`: pendiente: troncal real |
 | `asterisk -rx "pjsip show aor trunk2" \| grep max_contacts` | E1 con `sipp`: sin salida (el endpoint de prueba no tiene AOR) | pendiente: troncal real |
 | `asterisk -rx "pjsip show identify trunk2"` | E1 con `sipp`: la orden responde | pendiente: troncal real |

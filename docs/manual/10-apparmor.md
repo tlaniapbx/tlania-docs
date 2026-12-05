@@ -1,22 +1,25 @@
 # AppArmor
 
 Tlania deja AppArmor tal como lo distribuye Debian 13: habilitado, con los perfiles de serie, y
-**sin ningún perfil propio en modo enforce** en esta alfa. Ningún servicio de la central (Apache,
-PHP-FPM, MariaDB, Postfix, Asterisk) queda confinado, así que AppArmor no debería bloquear nada de
-Tlania. No lo desactive: no hace falta.
+**sin ningún perfil propio** en esta alfa. Ningún servicio de la central (Apache, PHP-FPM,
+MariaDB, Postfix, Cyrus, Asterisk) queda confinado, así que AppArmor no debería bloquear nada de
+Tlania. Algunos programas de Debian sí tienen su perfil en modo enforce (por ejemplo `chronyd`, el
+servicio de hora). No lo desactive: no hace falta.
 
 ## Comprobar
 
 ```sh
 cat /sys/module/apparmor/parameters/enabled            # Y
-aa-status                                              # perfiles cargados; "0 processes have profiles defined."
-ps -eZ | grep -E "apache2|php-fpm|mariadbd|master"      # todos "unconfined"
+aa-status                                              # perfiles cargados; ninguno de Tlania
+ps -eZ | grep -E "apache2|php-fpm|mariadbd|master|cyrmaster|asterisk"   # todos "unconfined"
 journalctl -k -b | grep -i "apparmor.*DENIED"          # (sin salida)
 ```
 
-En un servidor Debian 13 recién instalado, con todo el conjunto de servicios de Tlania, se
-observaron 3 perfiles en modo enforce (los de `lsb_release` y `nvidia_modprobe`), ninguno de un
-servicio de la central, ningún proceso confinado y ninguna línea `DENIED`.
+En una central instalada desde la ISO (validación de la beta.1, 2026-12-05) `aa-status` mostró
+108 perfiles cargados y 9 en modo enforce, todos de Debian (`man`, `chronyd`, `kea-dhcp4`,
+`kea-lfc`, `lsb_release`, `nvidia_modprobe` y sus subperfiles); el único proceso confinado fue
+`chronyd` (2 procesos). Ningún servicio de la central quedó confinado y no hubo ninguna línea
+`DENIED`. El número exacto de perfiles puede cambiar con los paquetes de Debian instalados.
 
 ## Si aparece una denegación
 
