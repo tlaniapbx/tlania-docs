@@ -146,7 +146,7 @@ Crea, descarga, programa, sube, restaura y elimina respaldos de la configuració
 
 1. **Selecciona todas las opciones.** Marca todos los componentes.
 2. **Ejemplo de componente.** Cada sección (Endpoint, Fax, Correo Electrónico, Asterisk y otros) tiene su casilla *Seleccionar todo en esta sección* y una por componente; aquí, los archivos de configuración de Asterisk.
-3. **Procesar.** Crea el respaldo con lo marcado. Con el mensaje «Respaldo Completado» aparece el nombre del archivo, `tlaniabackup-AAAAMMDDhhmmss-xx.tar`.
+3. **Procesar.** Crea el respaldo con lo marcado. Con el mensaje «¡Respaldo completado!» aparece el nombre del archivo, `tlaniabackup-AAAAMMDDhhmmss-xx.tar`.
 4. **Cancelar.** Vuelve a la lista sin crear nada.
 
 Si se procesa sin marcar ningún componente aparece «Hecho» y no se crea ningún archivo (falla SIS-006).

@@ -1,9 +1,9 @@
 # Troncales: PJSIP con una pasarela FXO Grandstream GXW410x
 
 Esta guía conecta líneas telefónicas analógicas a Tlania con una pasarela FXO Grandstream
-GXW410x (GXW4104/4108, firmware 1.4.1.5 probado). Se crean dos troncales PJSIP: una **de entrada**,
-en la que la pasarela se registra con Tlania, y otra **de salida**, con la IP de la pasarela como
-servidor. Asterisk 24 solo tiene PJSIP (`chan_sip` no existe).
+GXW410x (GXW4104/4108, firmware 1.4.1.5 probado). Se crea una troncal PJSIP en la que la pasarela
+se registra con Tlania; la misma troncal recibe y hace las llamadas. Asterisk 24 solo tiene PJSIP
+(`chan_sip` no existe).
 
 Las troncales y rutas se configuran en **PBX → Configuración PBX** (*PBX → PBX Configuration*).
 Los nombres de los campos se citan como en la interfaz en inglés; en español aparecen traducidos
@@ -20,16 +20,17 @@ Valores de ejemplo (reemplácelos por los suyos):
 
 ## Ruta rápida
 
-1. Tlania: troncal de entrada `trunk2` (registro de la pasarela) y troncal de salida (abajo);
+1. Tlania: troncal `trunk2` (registro de la pasarela) con **Match (Permit)** = IP de la pasarela;
    **Aplicar Cambios** (*Apply Config*).
-2. Pasarela: cuenta 2 apuntando a Tlania, contraseña de `trunk2`; **reiniciar la pasarela**.
+2. Pasarela: respaldo de sus páginas de configuración; cuenta 2 apuntando a Tlania, contraseña de
+   `trunk2`; **reiniciar la pasarela**.
 3. Pasarela: entrantes de la línea a la cuenta 2.
-4. Tlania: ruta entrante para `<DID>` y ruta saliente por la troncal de salida.
+4. Tlania: ruta entrante para `<DID>` y ruta saliente por `trunk2`.
 5. Probar con la prueba de eco (`*43`) en ambos sentidos.
 6. Pasarela: tonos de ocupado y desconexión, para que Tlania cuelgue cuando cuelga la otra persona
    ([sección 6](#6-colgado-de-la-línea-analógica)).
 
-## 1. Troncal de entrada (la pasarela se registra)
+## 1. Troncal `trunk2` (la pasarela se registra)
 
 **Conexiones → Líneas troncales → Añadir línea troncal PJSIP** (*Connectivity → Trunks → Add
 PJSIP Trunk*):
@@ -53,10 +54,18 @@ PJSIP Trunk*):
 `From: <sip:unknown@...>` (el número de quien llama), no con `trunk2`. Sin Match, PJSIP no las
 asocia a la troncal y responde `401 Unauthorized` sin fin.
 
-## 2. Troncal de salida
+El campo `identify` que genera Match requiere la corrección de la falla PBZ-024 (tlaniaPBX #56);
+compruébelo con `pjsip show identify trunk2` ([sección 5](#5-verificar)).
 
-Una troncal `Receive` sin servidor no puede marcar ("Could not create dialog to invalid URI"). Cree
-una segunda troncal PJSIP, por ejemplo `gw-salida`:
+## 2. Llamadas salientes
+
+Con la pasarela registrada, `trunk2` también marca: Tlania envía la llamada al contacto desde el
+que la pasarela se registró. Así se hizo la llamada real de validación (2026-12-05): ruta
+`Por_pasarela` → `PJSIP/trunk2`, contestada y registrada en el CDR. No hace falta otra troncal.
+
+Si la pasarela no está registrada, `trunk2` no tiene contacto y no puede marcar ("Could not create
+dialog to invalid URI"). Solo si necesita marcar sin depender del registro, cree una segunda
+troncal PJSIP (por ejemplo `gw-salida`; no se usó en la validación):
 
 | Campo | Valor |
 |---|---|
@@ -64,7 +73,8 @@ una segunda troncal PJSIP, por ejemplo `gw-salida`:
 | SIP Server | `<IP-de-la-pasarela>` |
 | Context, DTMF, codecs | como la troncal de entrada |
 
-Úsela en **Conexiones → Rutas Salientes** (*Connectivity → Outbound Routes*).
+En ese caso úsela en **Conexiones → Rutas Salientes** (*Connectivity → Outbound Routes*) en lugar
+de `trunk2`.
 
 ## 3. Pasarela GXW410x
 
@@ -85,14 +95,15 @@ Cuidados:
 - En la página de usuarios están las contraseñas de las cuatro cuentas y se muestran vacías:
   envíe solo los campos que cambia, o borrará las de las otras cuentas.
 - Cada cuenta escucha en su propio puerto: 5060 = cuenta 1, 5062 = cuenta 2, 5064, 5066...
-- Haga un respaldo de las páginas de configuración de la pasarela antes de cambiarla.
+- **Antes de cambiarla**, haga un respaldo de las páginas de configuración de la pasarela (guarde
+  cada página desde el navegador o anote sus valores) para poder dejarla como estaba.
 
 ## 4. Rutas
 
 - **Conexiones → Rutas entrantes** (*Inbound Routes*): DID `<DID>`, destino el que corresponda
   (para la prueba, el código de función de la prueba de eco, `*43`).
-- **Conexiones → Rutas Salientes** (*Outbound Routes*): el patrón de marcado de su país, troncal
-  `gw-salida`.
+- **Conexiones → Rutas Salientes** (*Outbound Routes*): el patrón de marcado de su país (México:
+  `NXXXXXXXXX`), troncal `trunk2`. En la validación, la ruta se llamó `Por_pasarela`.
 
 ## 5. Verificar
 

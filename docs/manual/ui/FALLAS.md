@@ -12,29 +12,29 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **151** fallas (140 en `main`, 0 reparadas en rama, 1 reparada en parte, 8 abiertas, 2 no reproducibles).
+Total: **151** fallas (140 en `main`, 2 reparadas en rama, 1 reparada en parte, 6 abiertas, 2 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Transversal | 18 | 17 | 0 | 1 | 0 | 0 |
-| Sistema | 20 | 19 | 0 | 0 | 1 | 0 |
+| Sistema | 20 | 19 | 1 | 0 | 0 | 0 |
 | Mi extensión | 2 | 2 | 0 | 0 | 0 | 0 |
 | Extras | 2 | 1 | 0 | 0 | 0 | 1 |
 | Menú PBX | 8 | 7 | 0 | 0 | 1 | 0 |
 | Módulos PBX a-l | 31 | 30 | 0 | 0 | 1 | 0 |
-| Módulos PBX m-z | 27 | 23 | 0 | 0 | 4 | 0 |
+| Módulos PBX m-z | 27 | 23 | 1 | 0 | 3 | 0 |
 | Reportes | 12 | 12 | 0 | 0 | 0 | 0 |
 | Agenda | 4 | 4 | 0 | 0 | 0 | 0 |
 | Correo | 8 | 8 | 0 | 0 | 0 | 0 |
 | Seguridad | 19 | 17 | 0 | 0 | 1 | 1 |
-| **Total** | **151** | **140** | **0** | **1** | **8** | **2** |
+| **Total** | **151** | **140** | **2** | **1** | **6** | **2** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 9 | 8 | 0 | 0 | 1 | 0 |
-| Media | 37 | 36 | 0 | 0 | 1 | 0 |
-| Baja | 105 | 96 | 0 | 1 | 6 | 2 |
+| Media | 37 | 36 | 1 | 0 | 0 | 0 |
+| Baja | 105 | 96 | 1 | 1 | 5 | 2 |
 
 ## Para la próxima ISO
 
@@ -46,9 +46,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 ### tlania-docs
 
-- **PBZ-025** (media): Troncal SIP hacia la pasarela: el manual (12) y la guía (08/13) no coinciden (Validación de beta.1 (2026-12-05)) — Alinear la guía con el manual (o al revés) y marcar el orden de los pasos.
 - **F-018** (baja): Instalación y primer arranque: textos, duraciones y pantallas de la guía y del manual (D7, D10 y D11) (Validación de beta.1 (2026-12-05)) — Faltan los textos de D10 y D11 (ventana «Updating TlaniaPBX admin password», consola «Tlania PBX 0.1.0 alpha.4») y las pantallas nuevas de D7, D10 y D11 en la guía y el manual.
-- **SIS-020** (baja): Manual y guía citan «Respaldo Completado» (Validación de beta.1 (2026-12-05)) — Citar «¡Respaldo completado!» y revisar si alguna captura muestra el aviso anterior.
 
 ### tlania-pbx
 
@@ -515,7 +513,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Abrir los signos y añadir una prueba que revise todos los `es.lang`.
 - **Estado:** Reparada (validación beta.1, NEW-04): «¡Respaldo completado!», «¡Proceso de restauración completado!» y «¿Está seguro de eliminar los respaldos seleccionados?»; la misma revisión corrigió los demás repositorios. Pruebas `tests/lang_es_punctuation_test.php`. **En `main`**: [tlania-system #29](https://github.com/tlaniapbx/tlania-system/pull/29), [tlania-security #30](https://github.com/tlaniapbx/tlania-security/pull/30), [tlania-framework #42](https://github.com/tlaniapbx/tlania-framework/pull/42), [tlania-reports #22](https://github.com/tlaniapbx/tlania-reports/pull/22), [tlania-pbx #26](https://github.com/tlaniapbx/tlania-pbx/pull/26).
 
-#### SIS-020 · baja · Abierta
+#### SIS-020 · baja · Reparada en rama
 
 - **Página:** Manual y guía citan «Respaldo Completado» (Validación de beta.1 (2026-12-05))
 - **Repositorio:** tlania-docs
@@ -525,7 +523,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (texto de las páginas).
 - **Causa:** El aviso cambió de texto y las páginas no se actualizaron.
 - **Reparación:** Citar «¡Respaldo completado!» y revisar si alguna captura muestra el aviso anterior.
-- **Estado:** Abierta; repositorio probable: `tlania-docs`. Pendiente de corregir las dos páginas.
+- **Estado:** Reparada en rama `docs/fix-sis020-pbz025` de `tlania-docs`: el manual (`ui/01-sistema.md`) y la guía (`12-sistema/03-respaldar-y-restaurar.md`, `19-recetas/09-respaldar-y-restaurar.md`) citan «¡Respaldo completado!» y «¡Proceso de restauración completado!», como en `modules/backup_restore/lang/es.lang` de `tlania-system`. Las capturas `resp-02-completado.png` y `resp-06-restaurado.png` muestran el texto anterior: quedan marcadas «CAPTURA PENDIENTE» para tomarlas de nuevo.
 
 ### Mi extensión
 
@@ -1341,7 +1339,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Recorrer también las troncales que solo tienen `match`.
 - **Estado:** Reparada (validación beta.1): el bloque de identify recorre las troncales con servidor (salida idéntica) y después las que solo tienen `match`; una coincidencia vacía sigue sin generar sección. Prueba `framework/tests/pjsip_trunk_port_test.php`; probada en la VM. **En `main`**: [tlaniaPBX #56](https://github.com/tlaniapbx/tlaniaPBX/pull/56).
 
-#### PBZ-025 · media · Abierta
+#### PBZ-025 · media · Reparada en rama
 
 - **Página:** Troncal SIP hacia la pasarela: el manual (12) y la guía (08/13) no coinciden (Validación de beta.1 (2026-12-05))
 - **Repositorio:** tlania-docs
@@ -1351,7 +1349,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (texto de las páginas); comparación hecha al configurar la troncal de la prueba.
 - **Causa:** La guía se escribió antes de la prueba con la pasarela real.
 - **Reparación:** Alinear la guía con el manual (o al revés) y marcar el orden de los pasos.
-- **Estado:** Abierta; repositorio probable: `tlania-docs`.
+- **Estado:** Reparada en rama `docs/fix-sis020-pbz025` de `tlania-docs`: la guía pide el respaldo de las páginas de la pasarela (parte A) y «Coincidencia (permitir)» con la IP de la pasarela (parte B, paso 3 nuevo, con «CAPTURA PENDIENTE»). El manual y la guía usan una sola troncal, `trunk2`, también para salir, como en la llamada real de validación (ruta `Por_pasarela` → `PJSIP/trunk2`, 2026-12-05); la segunda troncal `gw-salida` queda en el manual solo como alternativa cuando la pasarela no está registrada.
 
 #### PBZ-026 · baja · Abierta
 

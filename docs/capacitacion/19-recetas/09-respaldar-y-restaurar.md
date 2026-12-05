@@ -15,9 +15,11 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 ## Cómo se ve al terminar
 
+<!-- CAPTURA PENDIENTE: aviso «¡Proceso de restauración completado!» con el texto corregido en SIS-019; la captura actual muestra el texto anterior (SIS-020) -->
+
 ![Restauración completada](../img/pasos/resp-06-restaurado.png)
 
-1. **Restauración completada.** La central quedó como estaba el día del respaldo.
+1. **¡Proceso de restauración completado!** La central quedó como estaba el día del respaldo.
 
 ## Cómo comprobar que funciona
 
