@@ -19,7 +19,7 @@ también marca por error más correo bueno; con 10 al revés. Si no está seguro
 1. **Guardar.** Aplica los cambios.
 2. **Qué hacer con el spam.** *Marcar asunto* le agrega un texto al asunto; *Capturar spam* lo
    aparta.
-3. **Texto del asunto.** Por ejemplo `[SPAM]`. Es obligatorio si eligió marcar el asunto.
+3. **Texto del asunto.** Por ejemplo `[SPAM]`. Es obligatorio si eligió marcar el asunto; si eligió capturar el spam, el campo se oculta y no se usa.
 
 ## Relay
 

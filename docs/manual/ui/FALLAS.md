@@ -12,7 +12,7 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **206** fallas (175 en `main`, 21 reparadas en rama, 1 reparada en parte, 6 abiertas, 3 no reproducibles).
+Total: **210** fallas (179 en `main`, 23 reparadas en rama, 1 reparada en parte, 4 abiertas, 3 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
@@ -22,19 +22,19 @@ SEG-000 solo remite a F-001 y no se cuenta dos veces.
 | Mi extensión | 2 | 2 | 0 | 0 | 0 | 0 |
 | Extras | 2 | 1 | 0 | 0 | 0 | 1 |
 | Menú PBX | 13 | 11 | 2 | 0 | 0 | 0 |
-| Módulos PBX a-l | 44 | 42 | 1 | 0 | 1 | 0 |
-| Módulos PBX m-z | 32 | 27 | 1 | 0 | 3 | 1 |
-| Reportes | 14 | 13 | 1 | 0 | 0 | 0 |
+| Módulos PBX a-l | 44 | 43 | 1 | 0 | 0 | 0 |
+| Módulos PBX m-z | 32 | 28 | 1 | 0 | 2 | 1 |
+| Reportes | 16 | 14 | 2 | 0 | 0 | 0 |
 | Agenda | 7 | 4 | 2 | 0 | 1 | 0 |
-| Correo | 12 | 8 | 4 | 0 | 0 | 0 |
-| Seguridad | 26 | 18 | 7 | 0 | 0 | 1 |
-| **Total** | **206** | **175** | **21** | **1** | **6** | **3** |
+| Correo | 13 | 9 | 4 | 0 | 0 | 0 |
+| Seguridad | 27 | 18 | 8 | 0 | 0 | 1 |
+| **Total** | **210** | **179** | **23** | **1** | **4** | **3** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 14 | 14 | 0 | 0 | 0 | 0 |
-| Media | 50 | 47 | 1 | 0 | 2 | 0 |
-| Baja | 142 | 114 | 20 | 1 | 4 | 3 |
+| Media | 52 | 50 | 1 | 0 | 1 | 0 |
+| Baja | 144 | 115 | 22 | 1 | 3 | 3 |
 
 ## Para la próxima ISO
 
@@ -58,10 +58,8 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 ### tlaniaPBX
 
-- **PBA-044** (media): Extensiones: borrar una extensión desde la barra de acciones (fax, dictado e idioma) — Aceptar `action=delete` en esos cuatro ganchos.
 - **PBZ-004** (baja): `display=restart`, `sipsettings`, `weakpasswords` — Medir la espera en `restart` y `sipsettings` y confirmar la causa; `weakpasswords` espera la respuesta del servidor.
 - **PBZ-030** (baja): Servidor PHPAGI y PIN Sets (`phpagiconf`, `pinsets`): erratas en la ayuda — Corregir las dos cadenas.
-- **PBZ-032** (baja): `/admin/config.php` (marco), parámetro `extdisplay` como arreglo — Aceptar solo cadenas en ese parámetro.
 
 ## Detalle de las fallas
 
@@ -1445,7 +1443,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Incluir `flags` en el `INSERT`; si falta la fila, tomar el canal de `devices.dial` (`DAHDI/<n>`); Eliminar (`action=delete`) omite la validación del navegador en el formulario de edición. Prueba con casos que fallaban antes del cambio.
 - **Estado:** Reparada (validación beta.1): la extensión DAHDI guarda su canal y lo muestra al editar. Verificada en la VM 110 (lote 7 de PR, 2026-12-05): una extensión existente muestra «Canal» con valor; una nueva con canal 7 crea las filas de `dahdi` (`channel`, `dial` y `flags`) sin nuevos errores; re-guardar sin cambios funciona; con el canal vacío Enviar queda bloqueado y Eliminar borra la extensión y sus filas. Verificador independiente y revisión nativa aprobados (toca datos guardados). **En `main`**: [tlaniaPBX #83](https://github.com/tlaniapbx/tlaniaPBX/pull/83) (fusión `442beaff`).
 
-#### PBA-044 · media · Abierta
+#### PBA-044 · media · En `main`
 
 - **Página:** Extensiones: borrar una extensión desde la barra de acciones (fax, dictado e idioma)
 - **Repositorio:** tlaniaPBX
@@ -1455,7 +1453,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; auditoría del código, seguimiento de PBA-039; aún sin prueba en la VM).
 - **Causa:** Los ganchos `fax_configprocess` (`fax/functions.inc.php:159-171`), `dictate_configprocess` (`:209`), `languages_configprocess` (`:232`) y `digium_phones_configprocess` solo reconocen `action=del`, pero la barra envía `action=delete`.
 - **Reparación:** Aceptar `action=delete` en esos cuatro ganchos. Prueba: 10 casos que fallaban antes del cambio.
-- **Estado:** Abierta; repositorio: `tlaniaPBX`, rama `fix/extension-delete-remaining-hooks`, [tlaniaPBX #84](https://github.com/tlaniapbx/tlaniaPBX/pull/84) (en revisión). Verificador independiente y revisión nativa aprobados; falta la prueba en la VM 110 (lote 8).
+- **Estado:** Reparada (validación beta.1): al borrar una extensión desde la barra no quedan datos de fax, dictado ni idioma, y la edición los conserva. Verificada en la VM 110 (lote 8 de PR, 2026-12-05): una extensión con fax, dictado e idioma se borró por la interfaz sin filas residuales y otra, editada, conservó sus datos. Verificador independiente y revisión nativa aprobados. **En `main`**: [tlaniaPBX #84](https://github.com/tlaniapbx/tlaniaPBX/pull/84) (fusión `08e77b10`).
 
 ### Módulos PBX m-z
 
@@ -1831,7 +1829,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Corregir la cadena del catálogo. Prueba: 5 casos que fallaban antes del cambio.
 - **Estado:** Reparada (validación beta.1, T3-33): la fila dice «La contraseña tiene dígitos consecutivos». Verificada en la VM 110 (lote 6 de PR, 2026-12-05) con una extensión de contraseña `kkkk7391`. **En `main`**: [tlaniaPBX #78](https://github.com/tlaniapbx/tlaniaPBX/pull/78) (fusión `8cab6a5d`).
 
-#### PBZ-032 · baja · Abierta
+#### PBZ-032 · baja · En `main`
 
 - **Página:** `/admin/config.php` (marco), parámetro `extdisplay` como arreglo
 - **Repositorio:** tlaniaPBX
@@ -1841,7 +1839,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; lote 7 de PR, comprobado por petición directa; entrada de `tlania-php/error.log`).
 - **Causa:** `admin/config.php:39` pasa `$_REQUEST['extdisplay']` a `urldecode()` sin comprobar que sea una cadena.
 - **Reparación:** Aceptar solo cadenas en ese parámetro.
-- **Estado:** Abierta; repositorio: `tlaniaPBX`, rama `fix/extdisplay-array`, [tlaniaPBX #85](https://github.com/tlaniapbx/tlaniaPBX/pull/85) (en revisión).
+- **Estado:** Reparada (validación beta.1): con `extdisplay[]=3` la página responde 200 y muestra la lista o el formulario «Añadir»; con una cadena abre el objeto como antes. Verificada en la VM 110 (lote 8 de PR, 2026-12-05). **En `main`**: [tlaniaPBX #85](https://github.com/tlaniapbx/tlaniaPBX/pull/85) (fusión `2bf8f5c3`).
 
 ### Reportes
 
@@ -2012,6 +2010,30 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** `libs/paloSantoBillingRates.class.php:217-229` hace un SELECT y después un INSERT sin índice único: dos peticiones simultáneas la crean dos veces.
 - **Reparación:** Crear la tarifa predeterminada de forma atómica y eliminar los duplicados.
 - **Estado:** Reparada (validación beta.1): la tarifa predeterminada se crea con una sola sentencia `INSERT … SELECT … WHERE NOT EXISTS` y el listado borra las copias exactas que ya existan; prueba `tests/r3_default_rate_test.php`. Verificada en la segunda central de laboratorio (VM 110, lote 3 de PR, 2026-12-05): con dos «*» idénticas queda una y las tarifas del usuario no cambian. **En `main`**: [tlania-reports #23](https://github.com/tlaniapbx/tlania-reports/pull/23) (fusión `a6ee5303`). El manual ya describe una sola fila.
+
+#### REP-015 · media · En `main`
+
+- **Página:** Logs de Asterisk (`menu=asterisk_log`): botón «Mostrar Filtro» (Validación de la guía en beta.1 (2026-12-05))
+- **Repositorio:** tlania-reports
+- **Pasos:** 1. Abrir Reportes › Logs de Asterisk. 2. Pulsar «Mostrar Filtro».
+- **Observado:** El filtro no se abre (no aparecen la fecha ni la búsqueda); la flecha junto al botón sí lo abre.
+- **Esperado:** «Mostrar Filtro» abre el filtro, como en Resumen, Facturación, Llamadas perdidas, Libreta de Direcciones y Reporte CDR.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-39).
+- **Causa:** La plantilla `loglist.tpl` del módulo no tiene el identificador ni el manejador del botón.
+- **Reparación:** Dar al botón de `loglist.tpl` el identificador y el manejador de los demás reportes. Prueba: 2 casos que fallaban antes del cambio.
+- **Estado:** Reparada (validación beta.1): «Mostrar Filtro» abre y cierra el filtro. Verificada en la VM 110 (lote 8 de PR, 2026-12-05). **En `main`**: [tlania-reports #24](https://github.com/tlaniapbx/tlania-reports/pull/24) (fusión `0ca6de24`).
+
+#### REP-016 · baja · Reparada en rama
+
+- **Página:** Uso de Canales (`menu=channelusage`): texto de la guía (Validación de la guía en beta.1 (2026-12-05))
+- **Repositorio:** tlania-docs
+- **Pasos:** 1. Abrir Reportes › Uso de Canales y comparar con la guía de capacitación, 16-reportes/01.
+- **Observado:** La guía dice «Muestra minuto a minuto cuántos canales estuvieron en uso»; el muestreador (`/etc/cron.d/tlania`, `sampler.php`) corre cada 5 minutos y la escala marca cada 10 minutos.
+- **Esperado:** Las páginas dicen lo que mide el reporte.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-40).
+- **Causa:** Texto de la guía y del manual anterior al muestreo cada 5 minutos.
+- **Reparación:** Decir que se muestrea cada 5 minutos, en la guía y en el manual 07.
+- **Estado:** Reparada en rama `docs/guia-walk2-fixes` de `tlania-docs`: la guía y el manual 07 dicen que el reporte muestrea cada 5 minutos.
 
 ### Agenda
 
@@ -2244,6 +2266,18 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** Textos del manual anteriores a los del producto.
 - **Reparación:** Actualizar los textos.
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el manual 09 los cita y añade la gráfica por hora.
+
+#### COR-013 · media · En `main`
+
+- **Página:** Antispam (`index.php?menu=antispam`): «Texto del asunto» (Validación de la guía en beta.1 (2026-12-05))
+- **Repositorio:** tlania-email_admin
+- **Pasos:** 1. Abrir Correo › Antispam. 2. Con «Marcar Asunto…» y «Texto del asunto» vacío, pulsar Guardar. 3. Elegir «Capturar Spam» (el campo se oculta) y pulsar Guardar.
+- **Observado:** Con «Marcar Asunto…» y el texto vacío sale «Error / Encabezado de reescritura inválido», sin nombrar el campo. Con «Capturar Spam» el campo se oculta y aun así el servidor exige el texto y da el mismo error.
+- **Esperado:** El error nombra el campo «Texto del asunto»; con «Capturar Spam» no se pide ni se valida el asunto.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-37).
+- **Causa:** Con «Capturar Spam» el formulario enviaba el asunto y `spamconfig` lo validaba; el mensaje no nombraba el campo.
+- **Reparación:** No enviar ni validar el asunto con «Capturar Spam» y nombrar el campo en los mensajes. Prueba: 13 casos que fallaban antes del cambio.
+- **Estado:** Reparada (validación beta.1): con «Capturar Spam» ya no se exige el «Texto del asunto» y con «Marcar Asunto» vacío el mensaje nombra el campo. Verificada en la VM 110 (lote 8 de PR, 2026-12-05). Verificador independiente y revisión nativa aprobados. **En `main`**: [tlania-email_admin #19](https://github.com/tlaniapbx/tlania-email_admin/pull/19) (fusión `200910cd`).
 
 ### Seguridad
 
@@ -2570,3 +2604,15 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** Descripción anterior al diseño actual de `tlania-portknock`.
 - **Reparación:** Corregir las dos frases.
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el manual 10 las corrige.
+
+#### SEG-027 · baja · Reparada en rama
+
+- **Página:** Reglas del cortafuegos: texto de la guía y del manual 10 (Validación de la guía en beta.1 (2026-12-05))
+- **Repositorio:** tlania-docs
+- **Pasos:** 1. Abrir Seguridad › Cortafuegos › Reglas del Cortafuegos. 2. Crear una regla y pulsar «Guardar». 3. Comparar con la guía de capacitación, 13-seguridad/03.
+- **Observado:** La guía no menciona «Aplicar Cambios» y aún remitía a SEG-001 y SEG-002 como no instaladas; la regla guardada no entra al cortafuegos hasta pulsar «Aplicar Cambios». El manual 10 tampoco lo decía.
+- **Esperado:** Las páginas dicen que los cambios de reglas se aplican con «Aplicar Cambios».
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-36).
+- **Causa:** Texto de la guía y del manual; el comportamiento es el heredado (SEG-020).
+- **Reparación:** Explicar «Aplicar Cambios» en la guía y en el manual 10 y quitar la nota de SEG-001 y SEG-002, ya en `main`.
+- **Estado:** Reparada en rama `docs/guia-walk2-fixes` de `tlania-docs`: la guía 13-seguridad/03 y el manual 10 dicen que la regla nueva o modificada, el orden, el interruptor y el borrado se aplican con «Aplicar Cambios»; se quitó la nota de SEG-001 y SEG-002.

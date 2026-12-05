@@ -99,7 +99,7 @@ Lista de reglas del cortafuegos que filtran el tráfico de la central: qué se a
 
 Cada renglón es una regla: se evalúan en orden de arriba abajo. Con (5) se activa o desactiva una regla sin borrarla; con (6) se edita; con (3) se crea una nueva. Marque las casillas y pulse (1) para borrar varias. El botón (2) apaga o enciende todo el cortafuegos.
 
-> **Nota.** Apagar el cortafuegos deja la central sin filtro: hágalo solo en una red de confianza. Una regla nueva se coloca antes de la regla final que descarta o rechaza el resto, para que tenga efecto.
+> **Nota.** Apagar el cortafuegos deja la central sin filtro: hágalo solo en una red de confianza. Una regla nueva se coloca antes de la regla final que descarta o rechaza el resto, para que tenga efecto. «Guardar» solo anota la regla en la lista: la regla nueva o modificada, el cambio de orden, el interruptor de una regla y el borrado entran al cortafuegos al pulsar **Aplicar Cambios**, el botón que aparece en la parte superior de la página después del cambio.
 
 ## Nueva regla
 
