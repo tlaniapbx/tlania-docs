@@ -6,15 +6,13 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 Al entrar aparece el escritorio (Sistema › Panel de control): un resumen del estado de la central.
 
-<!-- CAPTURA PENDIENTE: Escritorio con el menú principal sin Extras (S4) -->
-
 ![Escritorio de Tlania](../img/web/02-escritorio.png)
 
 1. **Logotipo: vuelve al inicio.** Desde cualquier pantalla, pulsar el logotipo regresa al
    escritorio.
 2. **Menú principal.** Los grandes apartados de Tlania: Sistema, Agenda, Correo Electrónico, **PBX**,
-   Reportes, Mi extensión y Seguridad. Al pulsar uno se despliegan sus opciones. La imagen todavía
-   muestra *Extras*, un apartado que ya no existe (vea [Extras](../17-extras/00-extras.md)).
+   Reportes, Mi extensión y Seguridad. Al pulsar uno se despliegan sus opciones. El antiguo apartado
+   *Extras* ya no existe (vea [Extras](../17-extras/00-extras.md)).
 3. **Buscar módulo.** Escriba parte del nombre de una pantalla (por ejemplo «colas») para ir
    directo a ella. También se abre con las teclas **Ctrl + K**.
 4. **Tema claro u oscuro.** Cambia los colores de la interfaz. Las imágenes de esta guía usan el

@@ -12,11 +12,9 @@ si algún servicio está detenido.
 **Dónde está.** Sistema › Panel de control (se abre solo al entrar; en versiones anteriores el menú
 decía «Dashboard»).
 
-<!-- CAPTURA PENDIENTE: Panel de control con el menú principal sin Extras (S4) -->
-
 ![Panel de control del sistema](../../manual/img/ui/sistema/01-dashboard.png)
 
-1. **Menú principal.** Las categorías de la interfaz: Sistema, Agenda, Correo Electrónico, PBX, Reportes, Mi extensión y Seguridad. La imagen todavía muestra *Extras*, que ya no existe (vea [Extras](../17-extras/00-extras.md)).
+1. **Menú principal.** Las categorías de la interfaz: Sistema, Agenda, Correo Electrónico, PBX, Reportes, Mi extensión y Seguridad. El antiguo apartado *Extras* ya no existe (vea [Extras](../17-extras/00-extras.md)).
 2. **Cuadrícula de applets.** Un «applet» es un recuadro pequeño con un dato. Hay *Recursos del Sistema* (procesador, memoria y tiempo encendida), *Estado de Procesos* (servidores telefónico, de mensajería, de correo, de base de datos y web), *Discos Duros*, *Gráfico de Rendimiento*, *Anuncios* y *Actividad de Comunicación* (llamadas, canales, extensiones y troncales registradas). Cada uno tiene un icono para actualizarse y se puede arrastrar a otra posición.
 3. **Obtener reporte de directorios.** Calcula cuánto espacio ocupan la configuración, los mensajes de voz, las grabaciones y los anuncios. Puede tardar y hacer más lenta la central mientras corre; úselo fuera del horario de más llamadas.
 

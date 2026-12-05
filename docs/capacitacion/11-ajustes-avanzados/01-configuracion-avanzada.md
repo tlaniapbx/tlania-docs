@@ -12,8 +12,6 @@ Solo para el técnico.
 
 ## Las opciones de la pantalla
 
-<!-- CAPTURA PENDIENTE: lista «Tonos de indicación de país» con los nombres de los países en español (la versión actual los muestra en inglés, por ejemplo «Mexico») -->
-
 ![Configuración avanzada, parte 1](../img/pbx/advancedsettings-01.png)
 
 La página muestra:
@@ -42,6 +40,11 @@ cámbielos así:
    español; por ejemplo, **México** (`mx`) o **Estados Unidos** (`us`).
 3. Pulse el ícono de guardar que aparece a la derecha del valor.
 4. Pulse **Aplicar Cambios** en la barra superior.
+
+![Tonos de indicación de país, con la lista de países en español](../../manual/img/ui/pbx-a-l/39-advancedsettings-tonos-pais.png)
+
+1. **Tonos de indicación de país.** La lista de países, con los nombres en español y en orden
+   alfabético; el país elegido aparece resaltado (en la imagen, **México**).
 
 > **Importante.** Si actualizó desde una versión anterior de Tlania, la central conserva el país
 > que ya tenía (puede ser `us`). Revise este ajuste después de actualizar.

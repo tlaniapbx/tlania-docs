@@ -9,8 +9,6 @@ Si alguien dice «no hay línea» o «mi teléfono no suena», este es un buen p
 
 **Dónde está.** PBX › Configuración PBX (es lo primero que se ve al entrar).
 
-<!-- CAPTURA PENDIENTE: recuadro «Estado del servidor» con «Aceptar» (la imagen muestra «OK») -->
-
 ![Estado del sistema de la PBX](../img/pbx/index-01.png)
 
 1. **Notificaciones de TlaniaPBX.** Avisos del sistema, con fecha (por ejemplo, módulos por

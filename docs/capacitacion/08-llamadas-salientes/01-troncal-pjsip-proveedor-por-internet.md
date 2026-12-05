@@ -73,8 +73,6 @@ Tenga a mano los datos que le entregó su proveedor. En este ejemplo usamos dato
     **Saliente** (la central se identifica ante el proveedor).
 15. **Registro.** Cuándo se usa el registro. Con un proveedor, lo habitual es **Enviar**.
 
-<!-- CAPTURA PENDIENTE: opciones 6 y 7 «Dominio de origen» y «Usuario de origen» (la imagen muestra «Dominio From» y «Usuario From») -->
-
 ![Troncal PJSIP (proveedor por Internet), parte 2](../img/pbx/trunks-pjsip-02.png)
 
 1. **Servidor SIP.** El nombre o la dirección del servidor de su proveedor, por ejemplo

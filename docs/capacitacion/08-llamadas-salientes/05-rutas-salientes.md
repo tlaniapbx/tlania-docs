@@ -24,7 +24,7 @@ El paso a paso para crear la ruta «Celulares_y_nacionales» está en la secció
 
 ## Las opciones de la pantalla
 
-<!-- CAPTURA PENDIENTE: opción 9 «Grabación de llamadas» (la imagen muestra «Grabación de LLamadas») -->
+<!-- CAPTURA PENDIENTE: opción 9 «Grabación de llamadas» (la imagen muestra «Grabación de LLamadas»); al retomar routing-01 con form_tour.py (13 campos en la VM, la secuencia de troncales incluida), renumerar la lista según el JSON nuevo -->
 
 ![Rutas salientes, parte 1](../img/pbx/routing-01.png)
 
@@ -62,6 +62,15 @@ El paso a paso para crear la ruta «Celulares_y_nacionales» está en la secció
     están congestionadas (todas las líneas ocupadas), por ejemplo un anuncio. Con **Congestión
     Normal** se oye el mensaje «todas las líneas están ocupadas» o el que defina en «Mensajes de
     ruta congestionada». Normalmente se deja en **Congestión Normal**.
+
+Entre el asistente y el destino en caso de congestión está la **Secuencia de troncal para rutas
+coincidentes**: la lista de troncales por las que sale la llamada, en orden. La central prueba la
+primera; si no puede usarla, pasa a la siguiente. Sin al menos una troncal, la ruta no saca
+ninguna llamada.
+
+> **Consejo.** **Conjunto de PIN** y **Grabación de llamadas** los agrega cada módulo a la pantalla,
+> y su lugar puede cambiar de una central a otra. Si en su central están en otra posición, búsquelos
+> por su nombre: hacen lo mismo.
 
 ---
 

@@ -66,9 +66,8 @@ El Panel de control (*Sistema › Panel de control*; en versiones anteriores, «
 ![Panel de control del sistema](../img/ui/sistema/01-dashboard.png)
 
 1. **Menú principal.** Las categorías de la interfaz: Sistema, Agenda, Correo Electrónico, PBX, Reportes, Mi extensión y Seguridad.
-   La imagen es anterior al retiro de Tlania Meet y todavía muestra la categoría *Extras*, que ya no aparece (véase [Extras](03-extras.md)).
+   La categoría *Extras* dejó de aparecer al retirarse Tlania Meet (véase [Extras](03-extras.md)).
 
-<!-- CAPTURA PENDIENTE: Panel de control con el menú principal sin la categoría Extras (S4) -->
 2. **Cuadrícula de applets.** *Recursos del Sistema* (CPU, memoria y swap, tiempo de actividad), *Estado de Procesos* (servidores telefónico, de mensajería, de correo, de base de datos y web, con su estado), *Discos Duros*, *Gráfico de Rendimiento*, *Anuncios* y *Actividad de Comunicación* (llamadas, canales, extensiones y troncales registradas y tráfico de red). Cada applet tiene un icono para actualizarse y se puede arrastrar a otra posición.
 3. **Obtener reporte de directorios.** Calcula el espacio que usan la configuración, los mensajes de voz, las grabaciones y los anuncios. Puede tardar y afectar el rendimiento mientras corre.
 
@@ -141,8 +140,6 @@ Crea, descarga, programa, sube, restaura y elimina respaldos de la configuració
 3. **Borrar backups más antiguos que.** Borra automáticamente los respaldos con más de 1, 7, 30, 60, 120 o 365 días.
 4. **Subir.** Sube un respaldo desde el equipo del usuario para poder restaurarlo.
 5. **Lista de respaldos.** Nombre, fecha y acciones de cada archivo: descargar y restaurar; la casilla de la izquierda con **Eliminar** borra los marcados.
-
-<!-- CAPTURA PENDIENTE: casilla «Seleccionar todas las opciones» (la imagen muestra «Selecciona todas las opciones») -->
 
 ![Componentes del respaldo](../img/ui/sistema/23-respaldo-componentes.png)
 

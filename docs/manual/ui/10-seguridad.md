@@ -14,8 +14,6 @@ Menú: **Seguridad ▸ Auditoría**
 
 Registro de los accesos a la interfaz web: quién entró, cuándo y qué páginas visitó. Sirve para detectar accesos que no reconoces.
 
-<!-- CAPTURA PENDIENTE: columna Tipo con «Inicio de sesión» y «Navegación» (la imagen muestra LOGIN y NAVIGATION) -->
-
 ![Auditoría](../img/ui/seguridad/01-auditoria.png)
 
 1. **Muestra u oculta el filtro por fecha, tipo y usuario.**

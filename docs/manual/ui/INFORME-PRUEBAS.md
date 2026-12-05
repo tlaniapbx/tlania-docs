@@ -9,7 +9,7 @@ Este informe resume la prueba completa de la interfaz web de Tlania hecha el 202
 ## Alcance
 
 - **Recorrido:** 7 menús, 75 páginas de menú y 69 páginas de módulos de la PBX (véase el [mapa](map.md)).
-- **Manual:** 10 capítulos ilustrados, con **161 figuras** (cuadros rojos numerados y lista que explica cada uno). La carpeta de imágenes tiene 243 PNG y 162 archivos con los recuadros de cada figura.
+- **Manual:** 10 capítulos ilustrados, con **161 figuras** (cuadros rojos numerados y lista que explica cada uno). La carpeta de imágenes tiene 244 PNG y 163 archivos con los recuadros de cada figura.
 - **Cómo se probó:** con el usuario administrador, sin llamadas reales (PSTN=0: ninguna troncal se registró contra un proveedor), con una instantánea de la central tomada antes. Todo objeto de prueba lleva el prefijo `uitest` y se borró al terminar.
 
 ## Funciones probadas
@@ -31,15 +31,15 @@ El detalle por función está en `pruebas/<área>.md`. «Falla» incluye las que
 
 ## Fallas
 
-Hay **163** fallas registradas ([registro](FALLAS.md)):
+Hay **168** fallas registradas ([registro](FALLAS.md)):
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
-| Alta | 9 | 8 | 0 | 0 | 1 | 0 |
-| Media | 40 | 37 | 2 | 0 | 1 | 0 |
-| Baja | 114 | 98 | 6 | 1 | 7 | 2 |
+| Alta | 10 | 10 | 0 | 0 | 0 | 0 |
+| Media | 41 | 38 | 2 | 0 | 1 | 0 |
+| Baja | 117 | 104 | 6 | 1 | 3 | 3 |
 
-Hay **152** fallas resueltas o reparadas. Las ramas de reparación son **65**, de 14 repositorios, con 113 commits: 66 ya fusionadas a `main` y -1 por fusionar ([ramas de reparación](REPARACIONES.md)).
+Hay **161** fallas resueltas o reparadas. Las ramas de reparación son **76**, de 14 repositorios, con 136 commits: 79 ya fusionadas a `main` y -3 por fusionar ([ramas de reparación](REPARACIONES.md)).
 
 ## Nota de la ronda 3 de QA (2026-12-05)
 
@@ -56,7 +56,7 @@ La central de laboratorio (VM 110) corre paquetes más antiguos que `main`, así
 
 ## Qué debe decidir el responsable
 
-1. **Revisar y fusionar las -1 ramas de reparación pendientes** a `main` de su repositorio (marcadas **En revisión** en [REPARACIONES.md](REPARACIONES.md)), con su integración continua.
+1. **Revisar y fusionar las -3 ramas de reparación pendientes** a `main` de su repositorio (marcadas **En revisión** en [REPARACIONES.md](REPARACIONES.md)), con su integración continua.
 2. **Generar los paquetes y reconstruir la ISO**: hasta entonces la ISO no lleva lo que las ramas fusionadas reparan.
 3. **Las decisiones de gravedad alta ya se tomaron** (véase *Decisiones del responsable del proyecto* en [REPARACIONES.md](REPARACIONES.md)): Tlania Meet se retiró (EXT-001) y la pantalla de DAHDI sigue ofreciendo escribir su configuración (PBA-004). Las fallas abiertas están ordenadas por repositorio en la sección *Para la próxima ISO* del [registro](FALLAS.md).
 4. **La central de laboratorio** tiene copiados a mano los archivos corregidos para comprobar las reparaciones; no hay que tratarla como referencia de la ISO.

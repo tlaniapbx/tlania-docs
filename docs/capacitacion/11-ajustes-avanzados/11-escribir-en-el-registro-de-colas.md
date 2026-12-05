@@ -12,8 +12,6 @@ una encuesta. Solo para el técnico.
 
 ## Las opciones de la pantalla
 
-<!-- CAPTURA PENDIENTE: opción 2 «Identificador único» (la imagen muestra «Uniqueid») -->
-
 ![Escribir en el registro de colas, parte 1](../img/pbx/writequeuelog-01.png)
 
 1. **Descripción.** Nombre para reconocer este elemento. Ejemplo: «Encuesta».

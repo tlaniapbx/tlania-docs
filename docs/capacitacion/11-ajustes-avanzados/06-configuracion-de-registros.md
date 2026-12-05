@@ -11,8 +11,6 @@ lo que pasa). El técnico los usa para investigar fallas. Solo para el técnico.
 
 ## Las opciones de la pantalla
 
-<!-- CAPTURA PENDIENTE: columna «Detallado» (la imagen muestra «Verbose») -->
-
 ![Configuración de registros, parte 1](../img/pbx/logfiles-settings-01.png)
 
 1. **Formato de Fecha.** Cómo se escribe la fecha y hora de cada línea del registro. En blanco usa el

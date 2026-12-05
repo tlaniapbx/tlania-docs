@@ -37,8 +37,6 @@ más cercano y habla.
 
 Si cambia algo del lote, pulse **Enviar** y después **Aplicar cambios**.
 
-<!-- CAPTURA PENDIENTE: opción 6 «Clase de Música en Espera» con el valor «predeterminado» (la imagen muestra «por defecto») -->
-
 ![Parqueo de llamadas, parte 1](../img/pbx/parking-01.png)
 
 1. **Extensión del Lote de Parqueo.** El número al que se transfiere una llamada para estacionarla.

@@ -18,8 +18,6 @@ tomen de una vez.
 
 ## Las opciones de la pantalla
 
-<!-- CAPTURA PENDIENTE: botón «Seleccionar todos» (la imagen muestra el texto anterior «Selecciones todos») -->
-
 ![Reinicio de teléfonos, parte 1](../img/pbx/restart-01.png)
 
 
