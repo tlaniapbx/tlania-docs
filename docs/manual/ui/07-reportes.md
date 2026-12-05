@@ -37,7 +37,7 @@ Con el periodo de ayer y hoy, la tabla muestra las ocho llamadas de ejemplo. Cad
 
 ## Uso de Canales
 
-Menú *Reportes > Uso de Canales*. Gráfica de líneas con el número de canales en uso minuto a minuto, separado por tecnología. Sirve para saber cuántas llamadas simultáneas tuvo la central y si se acerca al límite de canales.
+Menú *Reportes > Uso de Canales*. Gráfica de líneas con el número de canales en uso, medido cada 5 minutos, separado por tecnología. Sirve para saber cuántas llamadas simultáneas tuvo la central y si se acerca al límite de canales.
 
 Con la central sin llamadas, las líneas quedan en cero.
 

@@ -12,7 +12,7 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **206** fallas (175 en `main`, 21 reparadas en rama, 1 reparada en parte, 6 abiertas, 3 no reproducibles).
+Total: **209** fallas (175 en `main`, 22 reparadas en rama, 1 reparada en parte, 8 abiertas, 3 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
@@ -24,17 +24,17 @@ SEG-000 solo remite a F-001 y no se cuenta dos veces.
 | Menú PBX | 13 | 11 | 2 | 0 | 0 | 0 |
 | Módulos PBX a-l | 44 | 42 | 1 | 0 | 1 | 0 |
 | Módulos PBX m-z | 32 | 27 | 1 | 0 | 3 | 1 |
-| Reportes | 14 | 13 | 1 | 0 | 0 | 0 |
+| Reportes | 16 | 13 | 2 | 0 | 1 | 0 |
 | Agenda | 7 | 4 | 2 | 0 | 1 | 0 |
-| Correo | 12 | 8 | 4 | 0 | 0 | 0 |
+| Correo | 13 | 8 | 4 | 0 | 1 | 0 |
 | Seguridad | 26 | 18 | 7 | 0 | 0 | 1 |
-| **Total** | **206** | **175** | **21** | **1** | **6** | **3** |
+| **Total** | **209** | **175** | **22** | **1** | **8** | **3** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 14 | 14 | 0 | 0 | 0 | 0 |
-| Media | 50 | 47 | 1 | 0 | 2 | 0 |
-| Baja | 142 | 114 | 20 | 1 | 4 | 3 |
+| Media | 52 | 47 | 1 | 0 | 4 | 0 |
+| Baja | 143 | 114 | 21 | 1 | 4 | 3 |
 
 ## Para la próxima ISO
 
@@ -52,9 +52,17 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 - **F-018** (baja): Instalación y primer arranque: textos, duraciones y pantallas de la guía y del manual (D7, D10 y D11) (Validación de beta.1 (2026-12-05)) — Faltan las capturas de las pantallas nuevas de D7, D10 y D11 (marcadas «CAPTURA PENDIENTE» en la guía).
 
+### tlania-email_admin
+
+- **COR-013** (media): Antispam (`index.php?menu=antispam`): «Texto del asunto» (Validación de la guía en beta.1 (2026-12-05)) — No enviar ni validar el asunto con «Capturar Spam» y nombrar el campo en los mensajes.
+
 ### tlania-framework
 
 - **SIS-026** (baja): Ayuda (`/help/`): índice — Traducir el nombre de cada entrada en el índice de la ayuda con el catálogo del menú.
+
+### tlania-reports
+
+- **REP-015** (media): Logs de Asterisk (`menu=asterisk_log`): botón «Mostrar Filtro» (Validación de la guía en beta.1 (2026-12-05)) — Dar al botón de `loglist.tpl` el identificador y el manejador de los demás reportes.
 
 ### tlaniaPBX
 
@@ -2013,6 +2021,30 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Crear la tarifa predeterminada de forma atómica y eliminar los duplicados.
 - **Estado:** Reparada (validación beta.1): la tarifa predeterminada se crea con una sola sentencia `INSERT … SELECT … WHERE NOT EXISTS` y el listado borra las copias exactas que ya existan; prueba `tests/r3_default_rate_test.php`. Verificada en la segunda central de laboratorio (VM 110, lote 3 de PR, 2026-12-05): con dos «*» idénticas queda una y las tarifas del usuario no cambian. **En `main`**: [tlania-reports #23](https://github.com/tlaniapbx/tlania-reports/pull/23) (fusión `a6ee5303`). El manual ya describe una sola fila.
 
+#### REP-015 · media · Abierta
+
+- **Página:** Logs de Asterisk (`menu=asterisk_log`): botón «Mostrar Filtro» (Validación de la guía en beta.1 (2026-12-05))
+- **Repositorio:** tlania-reports
+- **Pasos:** 1. Abrir Reportes › Logs de Asterisk. 2. Pulsar «Mostrar Filtro».
+- **Observado:** El filtro no se abre (no aparecen la fecha ni la búsqueda); la flecha junto al botón sí lo abre.
+- **Esperado:** «Mostrar Filtro» abre el filtro, como en Resumen, Facturación, Llamadas perdidas, Libreta de Direcciones y Reporte CDR.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-39).
+- **Causa:** La plantilla `loglist.tpl` del módulo no tiene el identificador ni el manejador del botón.
+- **Reparación:** Dar al botón de `loglist.tpl` el identificador y el manejador de los demás reportes. Prueba: 2 casos que fallaban antes del cambio.
+- **Estado:** Abierta; repositorio: `tlania-reports`, rama `fix/asterisk-log-filter-button`, [tlania-reports #24](https://github.com/tlaniapbx/tlania-reports/pull/24) (en revisión). Falta la prueba en la VM 110.
+
+#### REP-016 · baja · Reparada en rama
+
+- **Página:** Uso de Canales (`menu=channelusage`): texto de la guía (Validación de la guía en beta.1 (2026-12-05))
+- **Repositorio:** tlania-docs
+- **Pasos:** 1. Abrir Reportes › Uso de Canales y comparar con la guía de capacitación, 16-reportes/01.
+- **Observado:** La guía dice «Muestra minuto a minuto cuántos canales estuvieron en uso»; el muestreador (`/etc/cron.d/tlania`, `sampler.php`) corre cada 5 minutos y la escala marca cada 10 minutos.
+- **Esperado:** Las páginas dicen lo que mide el reporte.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-40).
+- **Causa:** Texto de la guía y del manual anterior al muestreo cada 5 minutos.
+- **Reparación:** Decir que se muestrea cada 5 minutos, en la guía y en el manual 07.
+- **Estado:** Reparada en rama `docs/guia-walk2-fixes` de `tlania-docs`: la guía y el manual 07 dicen que el reporte muestrea cada 5 minutos.
+
 ### Agenda
 
 #### AGE-001 · media · En `main`
@@ -2244,6 +2276,18 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** Textos del manual anteriores a los del producto.
 - **Reparación:** Actualizar los textos.
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el manual 09 los cita y añade la gráfica por hora.
+
+#### COR-013 · media · Abierta
+
+- **Página:** Antispam (`index.php?menu=antispam`): «Texto del asunto» (Validación de la guía en beta.1 (2026-12-05))
+- **Repositorio:** tlania-email_admin
+- **Pasos:** 1. Abrir Correo › Antispam. 2. Con «Marcar Asunto…» y «Texto del asunto» vacío, pulsar Guardar. 3. Elegir «Capturar Spam» (el campo se oculta) y pulsar Guardar.
+- **Observado:** Con «Marcar Asunto…» y el texto vacío sale «Error / Encabezado de reescritura inválido», sin nombrar el campo. Con «Capturar Spam» el campo se oculta y aun así el servidor exige el texto y da el mismo error.
+- **Esperado:** El error nombra el campo «Texto del asunto»; con «Capturar Spam» no se pide ni se valida el asunto.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-37).
+- **Causa:** Con «Capturar Spam» el formulario enviaba el asunto y `spamconfig` lo validaba; el mensaje no nombraba el campo.
+- **Reparación:** No enviar ni validar el asunto con «Capturar Spam» y nombrar el campo en los mensajes. Prueba: 13 casos que fallaban antes del cambio.
+- **Estado:** Abierta; repositorio: `tlania-email_admin`, rama `fix/spam-subject-validation`, [tlania-email_admin #19](https://github.com/tlaniapbx/tlania-email_admin/pull/19) (en revisión). Verificador independiente y revisión nativa aprobados; falta la prueba en la VM 110.
 
 ### Seguridad
 

@@ -14,7 +14,7 @@ llamadas» a las 10:00, la gráfica muestra si en ese momento se llenaron las l�
 
 1. **Gráfica de canales en uso por tipo.** Una línea por tipo de conexión: **Total**, **DAHDI** (la
    línea analógica), **SIP** (los teléfonos y troncales por Internet), **IAX**, **H323** y **Local**.
-   Muestra minuto a minuto cuántos canales estuvieron en uso.
+   Muestra cuántos canales estuvieron en uso; la central lo mide cada 5 minutos.
 2. **Descarga la gráfica en PDF.** Guarda la gráfica en un archivo para enviarla o imprimirla.
 
 ## Cómo comprobar que funciona

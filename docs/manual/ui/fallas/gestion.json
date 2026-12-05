@@ -835,6 +835,18 @@
   "SIS-032": [
    "media",
    "tlania-system"
+  ],
+  "COR-013": [
+   "media",
+   "tlania-email_admin"
+  ],
+  "REP-015": [
+   "media",
+   "tlania-reports"
+  ],
+  "REP-016": [
+   "baja",
+   "tlania-docs"
   ]
  },
  "pendiente": {
