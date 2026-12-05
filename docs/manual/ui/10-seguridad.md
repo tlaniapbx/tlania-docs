@@ -72,6 +72,16 @@ Entra a la interfaz por un nombre de dominio que apunte a la central (no por la 
 
 > **Nota.** Si entras por la dirección IP la página solo muestra el aviso (1), porque Let's Encrypt valida el nombre de dominio. Esa es la situación de la figura.
 
+**Renovación automática.** Los certificados de Let's Encrypt vencen a los 90 días. Una vez emitido el primero, la tarea
+diaria `renewssl` (en `/etc/cron.daily/`) ejecuta `certbot renew`, que solo renueva el certificado cuando está por
+vencer, y copia el certificado vigente al archivo que usa Asterisk para TLS y para los teléfonos web (WSS). Mientras no
+se haya pedido un certificado desde esta página o no esté instalado el paquete `certbot` (lo recomienda
+`tlania-security`), la tarea no hace nada. Si la renovación falla, la central sigue usando el certificado anterior hasta
+que venza; el motivo aparece al ejecutar como root la misma tarea, `/etc/cron.daily/renewssl`, sin redirigir su salida
+de error.
+
+<!-- CAPTURA PENDIENTE: Certificado HTTPS entrando por un nombre de dominio, con el formulario de correo y dominio (S4) -->
+
 ## Reglas del cortafuegos
 
 Menú: **Seguridad ▸ Cortafuegos ▸ Reglas del Cortafuegos**
@@ -228,16 +238,27 @@ Elige el usuario, marca cada puerto que podrá abrir (1) y pulsa Aplicar cambios
 
 ## Clave de GeoIP
 
-Menú: **Seguridad ▸ Cortafuegos ▸ GeoIP KEY**
+Menú: **Seguridad ▸ Cortafuegos ▸ Clave de GeoIP**
 
-Guarda la clave de licencia de MaxMind que usan las reglas por país y el mapa de GeoIP.
+Guarda, si se quiere, una clave de licencia de MaxMind para las reglas por país y el mapa de GeoIP. Sin clave, la
+central usa los datos gratuitos de DB-IP.
 
 ![Clave de GeoIP](../img/ui/seguridad/14-geoip-clave.png)
 
 1. **Clave de licencia obtenida en maxmind.com.**
 2. **Guarda la clave.**
 
-Obtén una clave gratuita en el sitio de MaxMind, pégala en (1) y pulsa Guardar (2). Si la clave está vacía, la página muestra *Error de Validación: Clave de licencia no válida*, como en la figura.
+Para usar MaxMind, obtenga una clave gratuita en su sitio, péguela en (1) y pulse Guardar (2). Si pulsa Guardar con la
+clave vacía, la página muestra *Error de Validación: Clave de licencia no válida*, como en la figura; no hace falta
+guardar nada para que GeoIP funcione.
+
+**De dónde salen los datos.** La clave ya no es obligatoria. El servicio `tlania-geoip-update` (paquete
+`tlania-geoip`) descarga los datos de países unos 10 minutos después del arranque y después una vez al día. Si hay una
+clave de MaxMind guardada, usa GeoLite2 de MaxMind; si no la hay, o si la descarga de MaxMind falla, usa la base
+gratuita sin clave «IP to Country Lite» de DB-IP (licencia CC BY 4.0). La central necesita salida a internet para
+descargarlos; si falla, el motivo queda en `journalctl -u tlania-geoip-update.service` y como notificación de Tlania.
+
+<!-- CAPTURA PENDIENTE: Clave de GeoIP con el menú renombrado (S4) -->
 
 ## Mapa de GeoIP
 
@@ -247,9 +268,12 @@ Mapa de los países desde los que llegan conexiones a la central.
 
 ![Mapa de GeoIP](../img/ui/seguridad/15-geoip-mapa.png)
 
-1. **Sin datos GeoIP no hay mapa.** La página avisa *Datos GeoIP no instalados: las reglas por país no se aplican hasta que estén disponibles los datos GeoLite2 de países* y explica cómo obtenerlos: guardar la clave de licencia gratuita de MaxMind en *Seguridad > Cortafuegos > GeoIP KEY*, con un enlace a esa página.
+1. **Sin datos GeoIP no hay mapa.** Mientras los datos de países no se han descargado, la página avisa *Datos GeoIP no instalados: las reglas por país no se aplican hasta que estén disponibles los datos GeoLite2 de países*, con un enlace a la página de la clave.
 
-Abre la página después de guardar la clave de GeoIP.
+En una central nueva con salida a internet, los datos llegan solos unos minutos después del arranque, sin clave (véase
+*De dónde salen los datos* en [Clave de GeoIP](#clave-de-geoip)); después de eso el mapa aparece.
+
+<!-- CAPTURA PENDIENTE: Mapa de GeoIP con datos de DB-IP, sin clave (S4) -->
 
 > **Nota.** En la versión 0.1.0-alpha.4, sin la clave de GeoIP, la página mostraba un panel vacío, sin mapa ni mensaje (falla SEG-006, reparada).
 

@@ -4,12 +4,10 @@ SPDX-License-Identifier: GPL-3.0-or-later
 -->
 # Interfaz web: Extras
 
-**Meet no se incluye en esta versión.** La videoconferencia **Tlania Meet** se quitó de Tlania y el
-menú **Extras** ya no aparece. El paquete `tlania-extras` quedó como paquete de transición: al
-actualizar una instalación anterior, quita el menú; `tlania-release` ya no depende de él. La ISO no
-lleva `tlania-extras`; el paquete solo se publica en el repositorio APT de Tlania, para las
-instalaciones que se actualizan.
+**Meet no se incluye en esta versión.** La videoconferencia **Tlania Meet** se retiró de Tlania y el
+menú **Extras** ya no existe: el menú principal tiene siete categorías (véase [Sistema](01-sistema.md#dashboard)).
+Una central actualizada desde una versión anterior pierde el menú al actualizarse. Para reuniones por
+teléfono use las salas de **Conferencias** de la PBX ([módulos de la A a la L](05-pbx-modulos-a-l.md#conferencias)).
 
-Las fallas que se registraron de Meet (EXT-001 y EXT-002) siguen en [`fallas/extras.md`](fallas/extras.md),
-solo como historial. EXT-001 se resolvió retirando el módulo, por decisión del responsable del
-proyecto.
+Las fallas registradas de Meet (EXT-001 y EXT-002) quedan en [`fallas/extras.md`](fallas/extras.md) solo
+como historial.

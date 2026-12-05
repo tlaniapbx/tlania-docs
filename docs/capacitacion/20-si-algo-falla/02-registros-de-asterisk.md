@@ -31,4 +31,4 @@ técnico.
 
 ---
 
-[← Anterior](01-informacion-de-asterisk.md) · [Inicio](../README.md) · [El PBX: diagnóstico y estado](00-si-algo-falla.md) · [Siguiente →](03-informe-php.md)
+[← Anterior](01-informacion-de-asterisk.md) · [Inicio](../README.md) · [El PBX: diagnóstico y estado](00-si-algo-falla.md) · [Siguiente →](03-version-y-datos-del-sistema.md)

@@ -67,10 +67,13 @@ Entre a **Interfaces Golpeo de Puertos** y pulse **[Activar protección]** en la
 ## Cómo tocar desde la computadora del usuario
 
 El toque es un paquete cifrado con el usuario, su clave y los servicios que pide (por ejemplo
-`HTTPS`). Tlania trae el código de un cliente de ejemplo en `/usr/src/portknock-client-sample/`.
-Ese cliente averigua la dirección del usuario en un servicio de internet, así que solo sirve para
-tocar desde internet; dentro de la red local de la oficina el toque se rechaza, porque la dirección
-que viaja en el paquete no es la de la computadora.
+`HTTPS`); dentro va también la dirección desde la que la central ve llegar el paquete. Tlania trae
+el código de un cliente de ejemplo, escrito en Go, en `/usr/src/portknock-client-sample/`. Sus
+opciones son `-serverIP` (la central), `-serverPort` (el puerto de toque), `-user`, `-password` y
+`-servicios` (por ejemplo `HTTPS,SSH`). Dentro de la red de la oficina basta con eso: el cliente pone
+la dirección de la propia computadora. Desde internet, detrás de un módem o router, hay que darle la
+dirección pública con la opción `-ip`; si no, la dirección que viaja en el paquete no coincide y el
+toque se rechaza.
 
 > **Cómo comprobar que funciona.** En la central de prueba se protegió su única tarjeta de red: la
 > interfaz web dejó de responder a todas las computadoras. Después de un toque válido desde una
@@ -98,6 +101,17 @@ que viaja en el paquete no es la de la computadora.
 2. **Aplica los cambios.**
 
 Solo aparecen los usuarios de la central que todavía no tienen autorización.
+
+## Para el técnico
+
+- En la central, el servicio `tlania-portknock.service` arranca un `udp-portknock` (paquete
+  `tlania-portknock`, página de manual `udp-portknock(8)`) por cada interfaz protegida. Escucha los
+  toques en el puerto UDP de esa interfaz y pasa cada toque bien formado a `tlania-portknock-validate`,
+  que comprueba el usuario y la clave y abre los puertos autorizados.
+- `udp-portknock` no es un cliente: no sirve para tocar desde una computadora; para eso está el
+  cliente de ejemplo descrito arriba.
+- `tlania-portknock-cleanup` corre cada hora (`/etc/cron.d/tlania-portknock.cron`) y cierra las
+  autorizaciones que tienen más de un día: pasado ese tiempo, el usuario debe tocar de nuevo.
 
 ---
 

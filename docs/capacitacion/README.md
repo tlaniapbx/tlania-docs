@@ -250,7 +250,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 
 - [Información de Asterisk](20-si-algo-falla/01-informacion-de-asterisk.md)
 - [Registros de Asterisk](20-si-algo-falla/02-registros-de-asterisk.md)
-- [Informe PHP (retirado)](20-si-algo-falla/03-informe-php.md)
+- [Versión y datos del sistema](20-si-algo-falla/03-version-y-datos-del-sistema.md)
 - [El teléfono no suena o no puede llamar](20-si-algo-falla/04-el-telefono-no-funciona.md)
 - [No salen las llamadas a la calle](20-si-algo-falla/05-no-salen-llamadas.md)
 - [Llaman de fuera y nadie contesta](20-si-algo-falla/06-llaman-y-nadie-contesta.md)

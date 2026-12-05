@@ -50,6 +50,24 @@ compruébelo en esta misma pantalla).
 > **¿Qué es…?** **Capturar** una llamada es contestar desde su teléfono una llamada que está
 > sonando en el teléfono de un compañero, sin levantarse de su lugar.
 
+## Paso a paso: programar un despertador (`*68`)
+
+Sirve para que la central llame a una extensión a una hora fija, como despertador o recordatorio (por
+ejemplo, «llámame a las 4:30 para la junta»).
+
+1. Desde el teléfono que debe sonar, marque `*68`.
+2. Si ya tenía un despertador programado, la central le ofrece marcar `1` para programar otro o `2`
+   para cancelarlo.
+3. Escriba la hora con cuatro dígitos: `0430` para las 4:30. Si la hora es menor a `1300`, la central
+   le pregunta `1` para a. m. o `2` para p. m.
+4. A esa hora suena su teléfono. Si no contesta, la central vuelve a intentar hasta tres veces, cada
+   minuto.
+
+> **Importante.** El despertador solo llega a tiempo si la fecha y la hora del servidor son correctas
+> (vea [Preferencias](../12-sistema/07-preferencias.md)).
+
+<!-- CAPTURA PENDIENTE: prueba de *68 en la VM (pantalla del teléfono o reporte de llamadas con la llamada del despertador) (S4) -->
+
 ## Paso a paso: cambiar o apagar un código
 
 1. Abra **Códigos de función**.
