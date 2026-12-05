@@ -1,6 +1,6 @@
 {
  "slug": "did",
- "chapter": "03-llamadas-entrantes",
+ "chapter": "03",
  "query": "did",
  "title": "Rutas entrantes",
  "page_title": "Añadir ruta entrante",
@@ -70,15 +70,15 @@
     },
     {
      "number": 11,
-     "section": "Detectar Fax",
-     "label": "Detectar Fax",
-     "help": "Intentar detectar señar de fax en este DID.No: No se intentará detectar el tipo de llamada; todas las llamadas se enviarán al destino especificado abajo. Use esta opción si el DID se usa exclusivamente para voz o para fax, pero no ambos.Si: intentar detectar el tipo de llamada y enrutar la misma al destino de fax si se detecta como tal, de otro modo enviar al destino regular. Use esta opción para recibir llamadas de voz o fax en esta línea.Legado: lo mismo que SI, sólo que podrá ingresar una dirección de email como el destino. Esta opción su usa solamente para rutas de fax migradas heredadas. Debería actualizar esta ruta eligiendo SI y eligiendo un destino válido!"
+     "section": "Grabación de llamadas",
+     "label": "Grabación de llamadas",
+     "help": "Inicia o anula la grabación para llamados que ingresen en este DID. Permitir va a honrar las configuraciones de grabación subsiguientes. Grabar al atender comenzará la grabación cuando el llamado sea atendido ignorando otras configuraciones que puedan contradecirlo. Grabar inmediatamente comenzará la grabación inmediatamente, capturando sonidos de progreso, ring, música en espera, anunciones, etc. Nunca va a no permitir grabaciones no importa que otras configuraciones de grabación continúen en el flujo descendente."
     },
     {
      "number": 12,
-     "section": "Idioma",
-     "label": "Idioma",
-     "help": "Le permite seleccionar el idioma para este DID"
+     "section": "Búsqueda de CID",
+     "label": "Fuente",
+     "help": "Se pueden añadir fuentes en la sección de Fuentes de búsqueda de nombres de llamantes."
     }
    ]
   },
@@ -87,32 +87,32 @@
    "items": [
     {
      "number": 1,
-     "section": "Búsqueda de CID",
-     "label": "Fuente",
-     "help": "Se pueden añadir fuentes en la sección de Fuentes de búsqueda de nombres de llamantes."
+     "section": "Detectar Fax",
+     "label": "Detectar Fax",
+     "help": "Intentar detectar señar de fax en este DID.No: No se intentará detectar el tipo de llamada; todas las llamadas se enviarán al destino especificado abajo. Use esta opción si el DID se usa exclusivamente para voz o para fax, pero no ambos.Sí: intentar detectar el tipo de llamada y enrutar la misma al destino de fax si se detecta como tal, de otro modo enviar al destino regular. Use esta opción para recibir llamadas de voz o fax en esta línea.Legado: lo mismo que SI, sólo que podrá ingresar una dirección de email como el destino. Esta opción su usa solamente para rutas de fax migradas heredadas. Debería actualizar esta ruta eligiendo SI y eligiendo un destino válido!"
     },
     {
      "number": 2,
+     "section": "Idioma",
+     "label": "Idioma",
+     "help": "Le permite seleccionar el idioma para este DID"
+    },
+    {
+     "number": 3,
      "section": "Búsqueda CID Superfecta",
      "label": "Habilitar Superfecta CID",
      "help": "Fuentes pueden ser agregadas/removidas en la sección Superfecta CID"
     },
     {
-     "number": 3,
+     "number": 4,
      "section": "Búsqueda CID Superfecta",
      "label": "Esquema",
      "help": "Configuración de Esquemas en Sección Superfecta CID"
     },
     {
-     "number": 4,
-     "section": "Grabación de LLamadas",
-     "label": "Grabación de LLamadas",
-     "help": "Inicia o anula la grabación para llamados que ingresen en este DID. Permitir va a honrar las configuraciones de grabación subsiguientes. Grabar al atender comenzará la grabación cuando el llamado sea atendido ignorando otras configuraciones que puedan contradecirlo. Grabar inmediatamente comenzará la grabación inmediatamente, capturando sonidos de progreso, ring, música en espera, anunciones, etc. Nunca va a no permitir grabaciones no importa que otras configuraciones de grabación continúen en el flujo descendente."
-    },
-    {
      "number": 5,
      "section": "Establecer destino",
-     "label": "== elija uno ==AnunciosClase de servicioColasCondiciones horariasConferenciasControl de flujo de llamadasCorreo de Voz MasivoCódigos de funciónDISADestinos PersonalizadosDestinos variosDevolución de llamadaDirectorioDirectorio TelefónicoExtensionesGrabación de LLamadasGrupos de extensionesIVRIdiomasIntercom y VoceoPrioridades de ColaRutas DinámicasTerminar llamada == elija uno == Añadir nuevo Anuncios … Añadir nuevo Anuncios … Acceso interno total Acceso interno total Añadir nuevo Colas … Añadir nuevo Colas … Añadir nuevo Condiciones horarias … Añadir nuevo Condiciones horarias … Añadir nuevo Conferencias … Añadir nuevo Conferencias … Añadir nuevo Control de flujo de llamadas … Añadir nuevo Control de flujo de llamadas … Añadir nuevo Correo de Voz Masivo … Añadir nuevo Correo de Voz Masivo … Bloquear un número <*30>Eliminar un número de la lista de bloqueo <*31>ChanSpy <555>Simular llamada entrante <7777>Irrupción Zap <888>Marcar Fax del Sistema <666>Prueba de eco <*43>Decir fecha y hora <*60>Prefijo Captura Llamada Aparcada <*85>Directorio discado-por-nombre <411>Llamar al buzón de voz <*98> Bloquear un número <*30> Añadir nuevo DISA … Añadir nuevo DISA … Añadir nuevo Destinos Personalizados … Añadir nuevo Destinos Personalizados … Añadir nuevo Destinos varios … Añadir nuevo Destinos varios … Añadir nuevo Devolución de llamada … Añadir nuevo Devolución de llamada … Añadir nuevo Directorio … Añadir nuevo Directorio … Phonebook Directory Phonebook Directory Añadir nuevo Extensiones … Añadir nuevo Extensiones … Añadir nuevo Grabación de LLamadas … Añadir nuevo Grabación de LLamadas … Añadir nuevo Grupos de extensiones … Añadir nuevo Grupos de extensiones … Añadir nuevo IVR … Añadir nuevo IVR … Añadir nuevo Idiomas … Añadir nuevo Idiomas … Añadir nuevo Intercom y Voceo … Añadir nuevo Intercom y Voceo … Añadir nuevo Prioridades de Cola … Añadir nuevo Prioridades de Cola … Añadir nuevo Rutas Dinámicas … Añadir nuevo Rutas Dinámicas … ColgarCongestiónOcupadoReproducir Tono SIT (Zapateller)Poner al llamante es espera por siempreTimbrar hasta que cuelgue Colgar",
+     "label": "== elija uno ==AnunciosClase de servicioColasCondiciones horariasConferenciasControl de flujo de llamadasCorreo de Voz MasivoCódigos de funciónDISADestinos PersonalizadosDestinos variosDevolución de llamadaDirectorioDirectorio TelefónicoExtensionesGrabación de llamadasGrupos de extensionesIVRIdiomasIntercom y VoceoLíneas troncalesPrioridades de ColaRutas DinámicasTerminar llamada == elija uno == Añadir nuevo Anuncios … Añadir nuevo Anuncios … Acceso interno total Acceso interno total Añadir nuevo Colas … Añadir nuevo Colas … Añadir nuevo Condiciones horarias … Añadir nuevo Condiciones horarias … Añadir nuevo Conferencias … Añadir nuevo Conferencias … Añadir nuevo Control de flujo de llamadas … Añadir nuevo Control de flujo de llamadas … Añadir nuevo Correo de Voz Masivo … Añadir nuevo Correo de Voz Masivo … Bloquear un número <*30>Eliminar un número de la lista de bloqueo <*31>ChanSpy <555>Simular llamada entrante <7777>Irrupción Zap <888>Marcar Fax del Sistema <666>Prueba de eco <*43>Decir fecha y hora <*60>Prefijo Captura Llamada Aparcada <*85>Directorio discado-por-nombre <411>Llamar al buzón de voz <*98> Bloquear un número <*30> Añadir nuevo DISA … Añadir nuevo DISA … Añadir nuevo Destinos Personalizados … Añadir nuevo Destinos Personalizados … Añadir nuevo Destinos varios … Añadir nuevo Destinos varios … Añadir nuevo Devolución de llamada … Añadir nuevo Devolución de llamada … Añadir nuevo Directorio … Añadir nuevo Directorio … Phonebook Directory Phonebook Directory Añadir nuevo Extensiones … Añadir nuevo Extensiones … Añadir nuevo Grabación de llamadas … Añadir nuevo Grabación de llamadas … Añadir nuevo Grupos de extensiones … Añadir nuevo Grupos de extensiones … Añadir nuevo IVR … Añadir nuevo IVR … Añadir nuevo Idiomas … Añadir nuevo Idiomas … Añadir nuevo Intercom y Voceo … Añadir nuevo Intercom y Voceo … Pasarela Grandstream (pjsip) Pasarela Grandstream (pjsip) Añadir nuevo Prioridades de Cola … Añadir nuevo Prioridades de Cola … Añadir nuevo Rutas Dinámicas … Añadir nuevo Rutas Dinámicas … ColgarCongestiónOcupadoReproducir Tono SIT (Zapateller)Poner al llamante es espera por siempreTimbrar hasta que cuelgue Colgar",
      "help": ""
     }
    ]

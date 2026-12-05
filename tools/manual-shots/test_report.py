@@ -72,12 +72,14 @@ def figure_counts():
 
 def commits_and_branches():
     text = (UI / "REPARACIONES.md").read_text(encoding="utf-8")
-    item = re.compile(r"^- \*\*(tla[\w-]+)\*\* · `(fix/[^`]+)` · commits ((?:`[0-9a-f]{7,8}`(?:, )?)+):", re.M)
-    found = item.findall(text)
-    commits = sum(len(re.findall(r"`[0-9a-f]{7,8}`", c)) for _, _, c in found)
+    # una rama se anota con sus commits («commits `abc1234`, …») o, ya fusionada con squash, con su
+    # commit de fusión («fusión `abc1234`»); las dos formas cuentan como rama de reparación
+    item = re.compile(r"^- \*\*(tla[\w-]+)\*\* · `([a-z]+/[^`]+)` · (?:commits|fusión) ((?:`[0-9a-f]{7,8}`(?:, )?)+):.*$", re.M)
+    found = [(m.group(1), m.group(2), m.group(3), m.group(0)) for m in item.finditer(text)]
+    commits = sum(len(re.findall(r"`[0-9a-f]{7,8}`", c)) for _, _, c, _ in found)
     # una rama ya fusionada a main de su repositorio termina su línea con **En `main`.**
-    merged = len(re.findall(r"^- \*\*tla.*\*\*En `main`\.\*\*\s*$", text, re.M))
-    return len(found), commits, len({repo for repo, _, _ in found}), merged
+    merged = sum(1 for _, _, _, line in found if re.search(r"\*\*En `main`\.\*\*\s*$", line))
+    return len(found), commits, len({repo for repo, _, _, _ in found}), merged
 
 
 def build(old_pdf_block):

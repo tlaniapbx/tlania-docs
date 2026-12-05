@@ -68,34 +68,48 @@ Baje hasta **Establecer destino**:
    se deja vacío.
 10. **Gestor de privacidad.** Si la llamada llega sin número, pide a quien llama que marque su número
     de teléfono. Normalmente se deja en «No».
-11. **Detectar Fax.** Indica si la central debe escuchar si la llamada es un fax. «No»: todas las
-    llamadas van al destino de abajo (use esto si la línea es solo de voz o solo de fax). «Sí»:
-    separa los faxes y los envía a un destino de fax; el resto va al destino normal. «Legado» es para
-    rutas de fax antiguas; no lo use en rutas nuevas. Lo habitual es «No».
-12. **Idioma.** El idioma de los mensajes del sistema para las llamadas de esta ruta. Normalmente se
-    deja vacío (idioma por omisión de la central).
+11. **Grabación de llamadas.** Si las llamadas de esta ruta se graban. «Permitir» respeta lo que digan
+    después la extensión, la cola o el grupo; es el valor habitual. También puede grabar al contestar,
+    grabar desde el primer momento (incluye timbre, música y anuncios) o no grabar nunca.
+12. **Fuente.** Una fuente de búsqueda de nombres: la central busca el nombre de quien llama a partir
+    de su número. Las fuentes se crean en [Fuentes de identificador de llamante](17-fuentes-de-identificador-de-llamante.md).
+    Normalmente se deja en «Ninguno».
 
-> **Consejo.** Los campos **Detectar Fax**, **Idioma**, **Fuente**, **Habilitar Superfecta CID**,
-> **Esquema** y **Grabación de llamadas** los agrega cada módulo a la pantalla, y el orden en que
+> **Consejo.** Los campos **Grabación de llamadas**, **Fuente**, **Detectar Fax**, **Idioma**,
+> **Habilitar Superfecta CID** y **Esquema** los agrega cada módulo a la pantalla, y el orden en que
 > aparecen puede cambiar de una central a otra. Si en su central están en otro lugar, búsquelos por
 > su nombre: hacen lo mismo. Los números de esta página siguen el orden de las imágenes.
 
-<!-- CAPTURA PENDIENTE: sección y opción «Grabación de llamadas» (la imagen muestra «Grabación de LLamadas»); al retomar did-01/did-02 con form_tour.py, reordenar las listas numeradas según el JSON nuevo (el orden de los campos agregados por módulos cambia con cada instalación) -->
-
 ![Rutas entrantes, parte 2](../img/pbx/did-02.png)
 
-1. **Fuente.** Una fuente de búsqueda de nombres: la central busca el nombre de quien llama a partir
-   de su número. Las fuentes se crean en [Fuentes de identificador de llamante](17-fuentes-de-identificador-de-llamante.md).
-   Normalmente se deja en «Ninguno».
-2. **Habilitar Superfecta CID.** Activa la búsqueda del nombre de quien llama con CID Superfecta.
+1. **Detectar Fax.** Indica si la central debe escuchar si la llamada es un fax. «No»: todas las
+   llamadas van al destino de abajo (use esto si la línea es solo de voz o solo de fax). «Sí»:
+   separa los faxes y los envía a un destino de fax; el resto va al destino normal. «Legado» es para
+   rutas de fax antiguas; no lo use en rutas nuevas. Lo habitual es «No».
+2. **Idioma.** El idioma de los mensajes del sistema para las llamadas de esta ruta. Normalmente se
+   deja vacío (idioma por omisión de la central).
+3. **Habilitar Superfecta CID.** Activa la búsqueda del nombre de quien llama con CID Superfecta.
    Vea [CID Superfecta](18-cid-superfecta.md). Normalmente se deja apagado.
-3. **Esquema.** Qué esquema de Superfecta usar; los esquemas se configuran en CID Superfecta. Solo
+4. **Esquema.** Qué esquema de Superfecta usar; los esquemas se configuran en CID Superfecta. Solo
    importa si activó la opción anterior.
-4. **Grabación de llamadas.** Si las llamadas de esta ruta se graban. «Permitir» respeta lo que digan
-   después la extensión, la cola o el grupo; es el valor habitual. También puede grabar al contestar,
-   grabar desde el primer momento (incluye timbre, música y anuncios) o no grabar nunca.
 5. **Establecer destino.** A dónde va la llamada: extensión, IVR, condición horaria, grupo, cola,
    etc. Es el campo más importante de la ruta.
+
+Al elegir **Detectar Fax** en «Sí» aparecen tres campos más: **Tipo de Detección de Fax** (por ejemplo
+SIP), **Duración de Detección de Fax** (segundos que la central escucha) y **Destino de Fax**, a dónde
+va la llamada cuando se detecta un fax. El destino elegido se guarda y se vuelve a mostrar al abrir
+la ruta.
+
+![Rutas entrantes con Detectar Fax en «Sí» y su destino de fax](../img/pbx/did-fax-destino.png)
+
+1. **Detectar Fax.** En «Sí».
+2. **Tipo de Detección de Fax.** Cómo se reconoce el fax (aquí, SIP).
+3. **Duración de Detección de Fax.** Segundos de escucha (aquí, 4).
+4. **Destino de Fax.** A dónde van los faxes (aquí, la cola Soporte).
+5. **Idioma.** Opcional (aquí, «en»).
+6. **Habilitar Superfecta CID.** Opcional (aquí, activado).
+7. **Esquema.** Esquema de Superfecta (aquí, «Default»).
+8. **Establecer destino.** A dónde va el resto de las llamadas (aquí, el grupo de extensiones «Sonar todos»).
 
 ---
 
