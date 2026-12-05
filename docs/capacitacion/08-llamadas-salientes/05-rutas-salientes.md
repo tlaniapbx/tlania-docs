@@ -24,8 +24,6 @@ El paso a paso para crear la ruta «Celulares_y_nacionales» está en la secció
 
 ## Las opciones de la pantalla
 
-<!-- CAPTURA PENDIENTE: opción 9 «Grabación de llamadas» (la imagen muestra «Grabación de LLamadas»); al retomar routing-01 con form_tour.py (13 campos en la VM, la secuencia de troncales incluida), renumerar la lista según el JSON nuevo -->
-
 ![Rutas salientes, parte 1](../img/pbx/routing-01.png)
 
 1. **Nombre de Ruta.** Describe qué llamadas permite la ruta, por ejemplo «Celulares_y_nacionales»
@@ -46,11 +44,11 @@ El paso a paso para crear la ruta «Celulares_y_nacionales» está en la secció
    esas horas. Sin elegir, funciona siempre.
 7. **Posición.** En qué lugar de la lista de rutas se coloca esta. Recuerde que se revisan en
    orden.
-8. **Conjunto de PIN.** Una lista de PIN (claves numéricas) que el usuario debe marcar para usar
-   la ruta. Vea «Conjuntos de PIN». Normalmente **Ninguno**.
-9. **Grabación de llamadas.** Si se graban las llamadas de esta ruta. **Permitir** respeta lo que
+8. **Grabación de llamadas.** Si se graban las llamadas de esta ruta. **Permitir** respeta lo que
    diga cada extensión. **Grabar al atender** graba desde que contestan. **Grabar inmediatamente**
    graba desde el inicio, incluido el timbre. Normalmente **Permitir**.
+9. **Conjunto de PIN.** Una lista de PIN (claves numéricas) que el usuario debe marcar para usar
+   la ruta. Vea «Conjuntos de PIN». Normalmente **Ninguno**.
 10. **Patrones de marcación.** Los números que acepta esta ruta, con los cuadros **anteponer**,
     **prefijo**, **patrón de coincidencia** e **Identificador de llamada** (vea la tabla de
     símbolos al inicio del capítulo). Si el número coincide, ninguna ruta posterior se prueba.
@@ -58,17 +56,18 @@ El paso a paso para crear la ruta «Celulares_y_nacionales» está en la secció
 11. **Asistente de reglas de marcación.** Agrega patrones listos (locales, internacionales,
     emergencia) o los carga desde un archivo CSV. Los patrones que propone son de Norteamérica;
     revíselos antes de usarlos. Normalmente es más claro escribir el patrón a mano.
-12. **Destino opcional en caso de Congestión.** A dónde va la llamada si todas las troncales
-    están congestionadas (todas las líneas ocupadas), por ejemplo un anuncio. Con **Congestión
-    Normal** se oye el mensaje «todas las líneas están ocupadas» o el que defina en «Mensajes de
-    ruta congestionada». Normalmente se deja en **Congestión Normal**.
+12. **Secuencia de troncal para rutas coincidentes.** La lista de troncales por las que sale la
+    llamada, en orden. La central prueba la primera; si no puede usarla, pasa a la siguiente. Sin al
+    menos una troncal, la ruta no saca ninguna llamada.
 
-Entre el asistente y el destino en caso de congestión está la **Secuencia de troncal para rutas
-coincidentes**: la lista de troncales por las que sale la llamada, en orden. La central prueba la
-primera; si no puede usarla, pasa a la siguiente. Sin al menos una troncal, la ruta no saca
-ninguna llamada.
+![Rutas salientes, parte 2](../img/pbx/routing-02.png)
 
-> **Consejo.** **Conjunto de PIN** y **Grabación de llamadas** los agrega cada módulo a la pantalla,
+1. **Destino opcional en caso de Congestión.** A dónde va la llamada si todas las troncales
+   están congestionadas (todas las líneas ocupadas), por ejemplo un anuncio. Con **Congestión
+   Normal** se oye el mensaje «todas las líneas están ocupadas» o el que defina en «Mensajes de
+   ruta congestionada». Normalmente se deja en **Congestión Normal**.
+
+> **Consejo.** **Grabación de llamadas** y **Conjunto de PIN** los agrega cada módulo a la pantalla,
 > y su lugar puede cambiar de una central a otra. Si en su central están en otra posición, búsquelos
 > por su nombre: hacen lo mismo.
 

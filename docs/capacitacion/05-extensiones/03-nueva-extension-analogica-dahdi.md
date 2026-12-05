@@ -18,7 +18,9 @@ DAHDI y pulse **Enviar**. Solo sirve si la central tiene una tarjeta con puertos
 
 1. Entre a Extensiones, elija el tipo DAHDI y pulse **Enviar**.
 2. Escriba `150` en **Extensión del usuario** y `Vigilancia` en **Nombre para mostrar**.
-3. En **Canal**, elija el puerto donde está conectado el teléfono.
+3. En **Canal**, elija el puerto donde está conectado el teléfono. Si la central no tiene puertos FXS libres,
+   la lista no aparece: escriba el número del canal en el campo de texto **Canal**, que muestra el aviso
+   «No hay canales DAHDI libres».
 4. Pulse **Enviar** y luego **Aplicar Cambios**.
 5. Descuelgue el teléfono y llame a otra extensión para comprobarlo.
 
@@ -77,6 +79,11 @@ teléfonos analógicos. Esta extensión no tiene contraseña de dispositivo.
 12. **Localizador VmX™.** Menú en el saludo del buzón para que quien llama marque 0, 1 o 2 y vaya a otro destino. Viene **Deshabilitado**.
 13. **Usar cuando.** En qué saludo aparece ese menú: **No disponible**, **Ocupado** o ambos.
 14. **Instrucciones del buzón de voz.** Si se oyen las instrucciones normales del buzón tras el saludo, o solo un tono.
+
+Cuando la central no tiene canales FXS libres, **Canal** es un campo de texto, visible y obligatorio, donde se escribe
+el número del puerto (por ejemplo `7`); la central lo guarda como `DAHDI/7`.
+
+![Campo de texto Canal de una extensión DAHDI](../img/pbx/extensions-dahdi-canal.png)
 
 ![Nueva extensión analógica (DAHDI), parte 4](../img/pbx/extensions-dahdi-04.png)
 

@@ -204,16 +204,18 @@ Configura el servidor DHCP interno para entregar direcciones a teléfonos y equi
 3. **Guardar/Actualizar.** Valida y guarda la configuración; si falta algo muestra el error («Formato incorrecto», «Valor fuera del rango (1-50000)»).
 4. **Activar DHCP.** Inicia el servidor DHCP.
 
-No active el servicio en una red que ya tiene otro servidor DHCP: habría conflictos. En la prueba solo se comprobó la validación.
+No active el servicio en una red que ya tiene otro servidor DHCP: habría conflictos. En la prueba se comprobaron la validación, el guardado, el arranque y la detención del servicio con un rango aislado.
 
 **Cómo funciona.** El servidor DHCP de Tlania es Kea DHCPv4 (paquete `kea-dhcp4-server`). La página escribe su
-configuración en `/etc/kea/tlania-dhcp4.conf`; el archivo de fábrica de Kea, `/etc/kea/kea-dhcp4.conf`, no se modifica.
+configuración en `/etc/kea/kea-dhcp4.tlania`; el archivo de fábrica de Kea, `/etc/kea/kea-dhcp4.conf`, no se modifica.
 Mientras el servidor no se configure desde esta página, ese archivo no existe y el servicio `kea-dhcp4-server` no
 arranca (no es una falla). **Activar DHCP** inicia el servicio y lo deja habilitado para el siguiente arranque;
 **Desactivar DHCP** lo detiene y lo deshabilita. Las concesiones entregadas se guardan en `/var/lib/kea/kea-leases4.csv` y son
 las que muestra la *Lista de Clientes DHCP*. Si no indica un tiempo de concesión, se usan 7200 segundos.
 
-<!-- CAPTURA PENDIENTE: Servidor DHCP activado, con el rango de prueba guardado (S4) -->
+![Servidor DHCP en ejecución](../img/ui/sistema/09-servidor-dhcp-activo.png)
+
+Con el servicio en ejecución, la página muestra el estado **Activo** y el rango guardado.
 
 ### Lista de Clientes DHCP
 

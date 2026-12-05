@@ -394,8 +394,13 @@ nombre para los contactos de la agenda telefónica de Asterisk (módulos `phoneb
 `411` (código **Directorio discado-por-nombre**, en [Códigos de función](#códigos-de-función)) escribe con el teclado
 las primeras letras del nombre y la central marca el número guardado. La agenda guarda un nombre, un número y, si se
 quiere, un código de marcación rápida por contacto; también sirve como fuente del nombre de quien llama
-([Fuentes de CallerID](#fuentes-de-callerid)). Su página propia, **Agenda telefónica de Asterisk**, no aparece en el menú
-de Configuración PBX de esta versión. Los contactos que se administran desde la web están en **Agenda › Libreta de
+([Fuentes de CallerID](#fuentes-de-callerid)). Su página propia está en **PBX › Configuración PBX › Administración ›
+Agenda telefónica de Asterisk**: permite añadir un contacto (nombre, número y código de marcación rápida) o importar
+varios desde un archivo CSV.
+
+![Agenda telefónica de Asterisk: formulario para añadir una entrada](../img/ui/pbx-a-l/phonebook-01.png)
+
+Los contactos que se administran desde la web están en **Agenda › Libreta de
 Direcciones** ([Agenda](08-agenda.md)).
 
 ## DISA
@@ -536,18 +541,37 @@ programar despertadores para sí misma; el «modo operador», que permite progra
 solo para las extensiones `00` y `01`. Para que llegue a tiempo, la fecha, la hora y la zona horaria del servidor deben ser
 correctas (**Sistema › Preferencias › Fecha/Hora**).
 
-La página del módulo, donde se cambian esos valores y las extensiones de operador, no aparece en el menú de Configuración PBX de esta versión. Para que nadie use la función,
-ponga el código **Despertador de hotel** en **Inactivo** en [Códigos de función](#códigos-de-función).
+La página del módulo, donde se cambian esos valores y las extensiones de operador, está en **PBX › Configuración PBX ›
+Aplicaciones › Despertador de hotel**; también permite programar una llamada de despertador desde la web, con el
+destino y la fecha y hora. Para que nadie use la función, ponga el código **Despertador de hotel** en **Inactivo** en [Códigos de función](#códigos-de-función).
 
-<!-- CAPTURA PENDIENTE: prueba de *68 en la VM; si la página del módulo llega a mostrarse, su formulario (S4) -->
+![Despertador de hotel: formulario para añadir una llamada de despertador](../img/ui/pbx-a-l/hotelwakeup-01.png)
+
+<!-- CAPTURA PENDIENTE: prueba de *68 desde un teléfono (S4) -->
 
 ## DIDs a granel
 
 *Módulo `bulkdids`.* Crea, cambia o borra muchas rutas entrantes a la vez con un archivo CSV: una fila por ruta, con la
 acción (`add`, `edit` o `del`), el DID, la descripción, el destino (por ejemplo `app-daynight,0,1`) y, si se quieren,
 el resto de las opciones de la ruta entrante (identificador de llamante, prefijo, música en espera, detección de fax,
-idioma). Su página, que ofrece la plantilla CSV, **Exportar DIDs** y **Cargar archivo**, no aparece en el menú de
-Configuración PBX de esta versión. Las rutas entrantes se crean una por una en [Rutas entrantes](#rutas-entrantes).
+idioma). Su página está en **PBX › Configuración PBX › Configuración › DIDs a granel** y ofrece la plantilla CSV,
+**Exportar DIDs** y **Subir** el archivo; al procesarlo muestra la acción realizada en cada fila. Las rutas entrantes se
+crean una por una en [Rutas entrantes](#rutas-entrantes).
+
+![DIDs a granel: plantilla CSV, exportar y subir archivo](../img/ui/pbx-a-l/bulkdids-01.png)
+
+## Extensiones a granel
+
+*Módulo `bulkextensions`.* Crea, cambia o borra muchas extensiones a la vez con un archivo CSV, igual que
+[DIDs a granel](#dids-a-granel) lo hace con las rutas entrantes. Está en **PBX › Configuración PBX › Configuración ›
+Extensiones a granel**: descargue la plantilla CSV o pulse **Exportar extensiones**, edite el archivo, selecciónelo y
+pulse **Subir**; al terminar muestra la acción realizada en cada fila. Con muchas extensiones el proceso tarda (la propia
+página lo advierte). No confunda esta página con **Lote de Extensiones**
+([Menú PBX](04-pbx-menu.md#lote-de-extensiones)): **Extensiones a granel** forma parte de la Configuración PBX, exporta las
+extensiones existentes a un CSV para editarlas y aplica altas, cambios y bajas fila por fila; **Lote de Extensiones** es
+una página aparte del menú PBX que solo carga un CSV de altas y puede eliminar todas las extensiones creadas por lote.
+
+![Extensiones a granel: plantilla CSV, exportar y subir archivo](../img/ui/pbx-a-l/bulkextensions-01.png)
 
 ## Sígueme
 
