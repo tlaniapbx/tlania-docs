@@ -12,12 +12,12 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **220** fallas (184 en `main`, 28 reparadas en rama, 1 reparada en parte, 4 abiertas, 3 no reproducibles).
+Total: **221** fallas (184 en `main`, 28 reparadas en rama, 1 reparada en parte, 5 abiertas, 3 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
-| Transversal | 25 | 22 | 2 | 1 | 0 | 0 |
+| Transversal | 26 | 22 | 2 | 1 | 1 | 0 |
 | Sistema | 33 | 29 | 3 | 0 | 1 | 0 |
 | Mi extensión | 2 | 2 | 0 | 0 | 0 | 0 |
 | Extras | 2 | 1 | 0 | 0 | 0 | 1 |
@@ -28,13 +28,13 @@ SEG-000 solo remite a F-001 y no se cuenta dos veces.
 | Agenda | 8 | 5 | 2 | 0 | 1 | 0 |
 | Correo | 14 | 9 | 5 | 0 | 0 | 0 |
 | Seguridad | 28 | 19 | 8 | 0 | 0 | 1 |
-| **Total** | **220** | **184** | **28** | **1** | **4** | **3** |
+| **Total** | **221** | **184** | **28** | **1** | **5** | **3** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 14 | 14 | 0 | 0 | 0 | 0 |
 | Media | 52 | 50 | 1 | 0 | 1 | 0 |
-| Baja | 154 | 120 | 27 | 1 | 3 | 3 |
+| Baja | 155 | 120 | 27 | 1 | 4 | 3 |
 
 ## Para la próxima ISO
 
@@ -47,6 +47,10 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 ### tlania-agenda
 
 - **AGE-006** (media): Libreta de Direcciones (`menu=address_book`): mensaje de campos obligatorios — Quitar las llaves.
+
+### tlania-distro
+
+- **F-026** (baja): Primer arranque tras instalar desde la ISO: errores de `saslpasswd2` en el diario (reinstalación de la VM 110 con la ISO de `main`, 2026-12-05) — Localizar qué script llama a `saslpasswd2 -d` en el primer arranque y omitir el borrado cuando la entrada no exista.
 
 ### tlania-docs
 
@@ -267,7 +271,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05). Desviación D8 del registro de la instalación.
 - **Causa:** Algún proceso conserva archivos de `/target` abiertos al terminar la instalación y `umount -a` falla en silencio; `systemd-ssh-generator` intenta usar AF_VSOCK en una máquina virtual sin ese dispositivo.
 - **Reparación:** Detener los procesos que usan `/target` antes de desmontar y enmascarar `systemd-ssh-generator`.
-- **Estado:** Reparada (validación beta.1, D8): `iso/preseed/94tlania-quiesce` detiene los procesos con raíz en `/target` antes del desmontaje y el paso `ssh_generator` enmascara el generador. Falta comprobarlo en la próxima ISO (que no salga «recovering journal» ni el error de AF_VSOCK). **En `main`**: [tlania-distro #56](https://github.com/tlaniapbx/tlania-distro/pull/56).
+- **Estado:** Reparada (validación beta.1, D8): `iso/preseed/94tlania-quiesce` detiene los procesos con raíz en `/target` antes del desmontaje y el paso `ssh_generator` enmascara el generador. Comprobada en una reinstalación limpia de la VM 110 con la ISO de laboratorio construida desde `main` el 2026-12-05 (`tlania-distro` `407a4955c`): el diario de arranque no tiene «recovering journal»; la bitácora de la instalación registra «processes still running in /target, stopped before unmounting it: gpg-agent»; no hay errores de `systemd-ssh-generator` y `systemctl --failed` sale vacío. **En `main`**: [tlania-distro #56](https://github.com/tlaniapbx/tlania-distro/pull/56) (fusión `be164af`).
 
 #### F-018 · baja · Reparada en parte
 
@@ -364,6 +368,18 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** Nota de la guía anterior a la corrección de F-002.
 - **Reparación:** Quitar la nota del botón escondido.
 - **Estado:** Reparada en rama `docs/guia-final-walk` de `tlania-docs`: se quitó la nota del botón escondido de 03-interfaz-web/04; queda el aviso de clave incorrecta.
+
+#### F-026 · baja · Abierta
+
+- **Página:** Primer arranque tras instalar desde la ISO: errores de `saslpasswd2` en el diario (reinstalación de la VM 110 con la ISO de `main`, 2026-12-05)
+- **Repositorio:** tlania-distro
+- **Pasos:** 1. Instalar la ISO de laboratorio construida desde `main` en una máquina virtual. 2. Dejar que reinicie al terminar. 3. Ejecutar `journalctl -p err -b`.
+- **Observado:** Tres líneas «error deleting entry from sasldb: DB_NOTFOUND» de `saslpasswd2` en el primer arranque. No impidieron ningún servicio: `systemctl --failed` sale vacío.
+- **Esperado:** Primer arranque sin errores en el diario.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, reinstalación con la ISO de laboratorio, 2026-12-05). `journalctl -p err -b`.
+- **Causa:** Sin diagnosticar. Por ahora parece un intento de borrar de `sasldb` una entrada que aún no existe, sin efecto.
+- **Reparación:** Localizar qué script llama a `saslpasswd2 -d` en el primer arranque y omitir el borrado cuando la entrada no exista.
+- **Estado:** Abierta, sin diagnosticar. Sin efecto visible en los servicios.
 
 ### Sistema
 
