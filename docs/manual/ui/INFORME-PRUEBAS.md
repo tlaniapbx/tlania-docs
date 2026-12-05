@@ -31,15 +31,15 @@ El detalle por función está en `pruebas/<área>.md`. «Falla» incluye las que
 
 ## Fallas
 
-Hay **202** fallas registradas ([registro](FALLAS.md)):
+Hay **206** fallas registradas ([registro](FALLAS.md)):
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
-| Alta | 12 | 12 | 0 | 0 | 0 | 0 |
-| Media | 49 | 47 | 1 | 0 | 1 | 0 |
-| Baja | 141 | 114 | 20 | 1 | 3 | 3 |
+| Alta | 14 | 14 | 0 | 0 | 0 | 0 |
+| Media | 50 | 47 | 1 | 0 | 2 | 0 |
+| Baja | 142 | 114 | 20 | 1 | 4 | 3 |
 
-Hay **195** fallas resueltas o reparadas. Las ramas de reparación son **103**, de 16 repositorios, con 164 commits: las 103 ya fusionadas a `main` ([ramas de reparación](REPARACIONES.md)).
+Hay **197** fallas resueltas o reparadas. Las ramas de reparación son **105**, de 16 repositorios, con 166 commits: las 105 ya fusionadas a `main` ([ramas de reparación](REPARACIONES.md)).
 
 ## Nota de la ronda 3 de QA (2026-12-05)
 
