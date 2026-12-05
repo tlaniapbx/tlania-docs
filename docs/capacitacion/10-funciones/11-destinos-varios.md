@@ -15,7 +15,7 @@ celular de guardia; crea un destino vario con ese número y lo elige en el menú
 1. Abra **Destinos varios** y agregue uno nuevo.
 2. Escriba una **Descripción**, por ejemplo «Celular de guardia».
 3. En **Marcar** escriba el número tal como lo marcaría desde un teléfono de la oficina.
-4. Pulse **Enviar** y después **Aplicar cambios**.
+4. Pulse **Enviar** y después **Aplicar Cambios**.
 
 ## Las opciones de la pantalla
 

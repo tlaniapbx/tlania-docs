@@ -53,7 +53,7 @@ opción **Enviar mensajes del buzón de voz adjuntos en el email**.
 
 ### Paso 5. Aplique los cambios
 
-![Aplicar cambios](../img/pasos/ext-101-05-aplicar.png)
+![Aplicar Cambios](../img/pasos/ext-101-05-aplicar.png)
 
 1. **Aplicar Cambios.** El botón con letras rojas aparece al inicio del menú interno cuando hay
    cambios guardados que la central todavía no usa. Púlselo.

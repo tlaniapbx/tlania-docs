@@ -8,7 +8,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 ![Configuración PBX con una extensión abierta](../img/web/04-configuracion-pbx.png)
 
-1. **Aplicar cambios.** Aparece en rojo cuando hay cambios guardados sin aplicar. Púlselo y espere
+1. **Aplicar Cambios.** Aparece en rojo cuando hay cambios guardados sin aplicar. Púlselo y espere
    el aviso de que terminó.
 2. **Menú interno de la PBX.** Seis grupos que reúnen todos los módulos:
    - **Administración**: módulos, códigos de función, listas de bloqueo y otras herramientas de
@@ -30,7 +30,7 @@ Abajo a la derecha de cada formulario hay una barra con tres botones:
 
 | Botón | Qué hace |
 |---|---|
-| **Enviar** | Guarda el formulario (recuerde después **Aplicar cambios**). |
+| **Enviar** | Guarda el formulario (recuerde después **Aplicar Cambios**). |
 | **Eliminar** o **Restaurar** | Elimina el elemento abierto (pide confirmación), o deshace lo escrito y deja los valores con que se abrió la pantalla. |
 | **Volver** | Regresa sin guardar. |
 

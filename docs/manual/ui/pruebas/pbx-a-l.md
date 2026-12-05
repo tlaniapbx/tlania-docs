@@ -103,7 +103,7 @@ Resultados sobre la VM 205 (instalación limpia de la ISO con DAHDI). Resultado:
 | Configuración IAX | Alta, edición y baja | no probada | Configuración global: se abrió y se revisó; no se guardaron cambios para no alterar la central. |
 | Estado del sistema de TlaniaPBX | Abrir la página | funciona | Carga sin avisos de PHP |
 | Estado del sistema de TlaniaPBX | Estado del sistema | funciona | notificaciones, estadísticas de la PBX y del sistema visibles |
-| Estado del sistema de TlaniaPBX | Aplicar cambios (botón de la barra del marco) | funciona | Asterisk se recargó («Last reload: 14 seconds»); el botón reaparece mientras otras pruebas siguen creando cambios |
+| Estado del sistema de TlaniaPBX | Aplicar Cambios (botón de la barra del marco) | funciona | Asterisk se recargó («Last reload: 14 seconds»); el botón reaparece mientras otras pruebas siguen creando cambios |
 | Inventario | Abrir la página | funciona | Carga sin avisos de PHP |
 | Inventario | Alta, edición y baja | no probada | Formulario de inventario de 14 campos: se abrió y se revisó; no se probó el alta. |
 | Idiomas | Abrir la página | funciona | Carga sin avisos de PHP |

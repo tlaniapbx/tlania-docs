@@ -18,7 +18,7 @@ datos.
    pide.
 3. Pida al técnico que complete **Tipo de origen** y la consulta.
 4. Elija el **Destino predeterminado** y los destinos según el valor encontrado.
-5. Pulse **Enviar** y **Aplicar cambios**.
+5. Pulse **Enviar** y **Aplicar Cambios**.
 
 ## Las opciones de la pantalla
 

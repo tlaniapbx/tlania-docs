@@ -15,7 +15,7 @@ que el personal marque `*500` para escuchar el menú de bienvenida tal como lo o
 2. Escriba la **Descripción** y el **Código de función** (un número libre).
 3. Deje **Estado de función** activado.
 4. En **Destino** elija el menú de bienvenida.
-5. Pulse **Enviar** y después **Aplicar cambios**.
+5. Pulse **Enviar** y después **Aplicar Cambios**.
 
 ## Las opciones de la pantalla
 

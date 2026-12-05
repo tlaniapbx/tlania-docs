@@ -21,7 +21,7 @@ el lunes» y la central lo dice a quien llama.
 3. Elija el **Motor** (el programa que pone la voz).
 4. Escriba el mensaje en **Texto**.
 5. En **Destino** elija qué pasa al terminar el mensaje (por ejemplo, **Terminar llamada**).
-6. Pulse **Enviar** y después **Aplicar cambios**.
+6. Pulse **Enviar** y después **Aplicar Cambios**.
 
 ## Las opciones de la pantalla
 

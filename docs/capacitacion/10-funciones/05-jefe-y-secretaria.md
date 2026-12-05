@@ -19,7 +19,7 @@ importantes.
    de cada una).
 4. Si hay personas que deben poder llamar al jefe directamente, escriba sus extensiones en
    **Subjefes**.
-5. Pulse **Enviar** y después **Aplicar cambios**.
+5. Pulse **Enviar** y después **Aplicar Cambios**.
 6. El filtro se enciende con `*153` y se apaga con `*154` (vea «Códigos de función»).
 
 ## Las opciones de la pantalla

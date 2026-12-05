@@ -77,7 +77,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 
 ### [La PBX: primeros pasos](04-pbx-primeros-pasos/00-pbx-primeros-pasos.md)
 
-- [La regla de oro: Enviar y después Aplicar cambios](04-pbx-primeros-pasos/01-la-regla-de-oro-enviar-y-despues-aplicar-cambios.md)
+- [La regla de oro: Enviar y después Aplicar Cambios](04-pbx-primeros-pasos/01-la-regla-de-oro-enviar-y-despues-aplicar-cambios.md)
 - [La pantalla de Configuración PBX](04-pbx-primeros-pasos/02-la-pantalla-de-configuracion-pbx.md)
 - [El estado de la PBX](04-pbx-primeros-pasos/03-el-estado-de-la-pbx.md)
 - [Cómo seguir](04-pbx-primeros-pasos/04-como-seguir.md)

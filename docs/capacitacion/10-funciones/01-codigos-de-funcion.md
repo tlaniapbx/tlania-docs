@@ -75,7 +75,7 @@ ejemplo, «llámame a las 4:30 para la junta»).
 3. Para usar otro número, apague el interruptor del medio (usar el código predeterminado) y escriba
    el número nuevo en la casilla.
 4. Para que nadie pueda usar la función, pulse **Inactivo** en esa fila.
-5. Pulse **Enviar** y después **Aplicar cambios**.
+5. Pulse **Enviar** y después **Aplicar Cambios**.
 
 > **Consejo.** No repita un número que ya use una extensión u otro código. Si duda, deje el código
 > predeterminado.

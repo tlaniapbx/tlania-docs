@@ -19,7 +19,7 @@ DAHDI y pulse **Enviar**. Solo sirve si la central tiene una tarjeta con puertos
 1. Entre a Extensiones, elija el tipo DAHDI y pulse **Enviar**.
 2. Escriba `150` en **Extensión del usuario** y `Vigilancia` en **Nombre para mostrar**.
 3. En **Canal**, elija el puerto donde está conectado el teléfono.
-4. Pulse **Enviar** y luego **Aplicar cambios**.
+4. Pulse **Enviar** y luego **Aplicar Cambios**.
 5. Descuelgue el teléfono y llame a otra extensión para comprobarlo.
 
 ## Las opciones de la pantalla

@@ -35,7 +35,7 @@ Página de la categoría: `index.php?menu=sysdash`
 | Servidor DHCP | `index.php?menu=dhcp_server` | tlania-system | Configura el servidor DHCP interno: rangos, puerta de enlace y opciones para teléfonos. |  |
 | Lista de Clientes DHCP | `index.php?menu=dhcp_clientlist` | tlania-system | Lista los clientes que tienen una dirección asignada por el servidor DHCP. |  |
 | Asignar Dirección IP a Host | `index.php?menu=dhcp_by_mac` | tlania-system | Reserva una dirección IP fija para un equipo según su dirección MAC. |  |
-| Ping & Tracepath | `index.php?menu=ping` | tlania-system | Herramientas de diagnóstico de red: ping y tracepath hacia un destino. |  |
+| Ping y Tracepath | `index.php?menu=ping` | tlania-system | Herramientas de diagnóstico de red: ping y tracepath hacia un destino. |  |
 
 ### Usuarios
 
@@ -184,7 +184,7 @@ Se abren en el marco interno de `index.php?menu=pbxadmin`; la ruta es la del mar
 | Administración de módulos | `admin/config.php?display=modules` | tlaniaPBX/framework | Administración de módulos: instala, actualiza, habilita y desinstala módulos de la PBX. |  |
 | Administrar clases de servicio | `admin/config.php?display=customcontextsadmin` | tlaniaPBX/customcontexts | Crea y edita las clases de servicio. |  |
 | Búsqueda DUNDi | `admin/config.php?display=dundicheck` | tlaniaPBX/dundicheck | Búsqueda DUNDi: consulta números en la red de directorios distribuidos. |  |
-| CID Superfecta | `admin/config.php?display=superfecta` | tlaniaPBX/superfecta | CID Superfecta: esquemas de consulta de nombre por número con varias fuentes. |  |
+| Superfecta CID | `admin/config.php?display=superfecta` | tlaniaPBX/superfecta | Superfecta CID: esquemas de consulta de nombre por número con varias fuentes. |  |
 | Códigos de función | `admin/config.php?display=featurecodeadmin` | tlaniaPBX/featurecodeadmin | Códigos de función (marcación con *) y su activación. | sin encabezado |
 | Destinos personalizados | `admin/config.php?display=customdests` | tlaniaPBX/customappsreg | Destinos personalizados que se pueden elegir en cualquier lista de destinos. |  |
 | Extensiones personalizadas | `admin/config.php?display=customextens` | tlaniaPBX/customappsreg | Extensiones personalizadas que apuntan a un dispositivo o marcación externa. |  |

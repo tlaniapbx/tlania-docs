@@ -17,7 +17,7 @@ nombre, para que el vendedor sepa de dónde vienen.
    conserva el nombre original).
 3. Deje **Número de Identificador** como está.
 4. En **Destino** elija el grupo de ventas.
-5. Pulse **Enviar** y **Aplicar cambios**. En el IVR, la opción 1 debe ir a **Establecer CallerID** ›
+5. Pulse **Enviar** y **Aplicar Cambios**. En el IVR, la opción 1 debe ir a **Establecer CallerID** ›
    «Marca ventas» (así se llama este tipo de destino en la lista).
 
 ## Las opciones de la pantalla

@@ -14,7 +14,7 @@ Muchas fuentes son de otros países. Esta pantalla está en inglés.
 
 1. Pulse **Añadir**. En **Scheme Name** escriba un nombre.
 2. En **Sources** pase a «Enabled» las fuentes que quiera usar (por ejemplo, la agenda de Asterisk).
-3. Pulse **Enviar** y **Aplicar cambios**.
+3. Pulse **Enviar** y **Aplicar Cambios**.
 4. En la ruta entrante, active **Habilitar Superfecta CID** y elija el esquema.
 
 ## Las opciones de la pantalla

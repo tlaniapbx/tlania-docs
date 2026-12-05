@@ -15,7 +15,7 @@ extensión en la lista de la derecha.
 
 1. Entre a Administración de Buzones de Voz y elija la extensión.
 2. Marque **Eliminar** junto a lo que quiera borrar (por ejemplo, **Cantidad de Mensajes**).
-3. Pulse **Enviar** y luego **Aplicar cambios**.
+3. Pulse **Enviar** y luego **Aplicar Cambios**.
 
 ## Paso a paso: recibir los mensajes de voz por correo
 

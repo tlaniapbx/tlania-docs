@@ -27,7 +27,7 @@ Tenga a mano los datos que le entregó su proveedor. En este ejemplo usamos dato
    indique otra cosa.
 8. En **Servidor SIP** escriba la dirección del proveedor, por ejemplo «proveedor.ejemplo».
 9. En **Puerto Servidor SIP** escriba el puerto que indique el proveedor.
-10. Pulse **Enviar** y después **Aplicar cambios** en la barra superior.
+10. Pulse **Enviar** y después **Aplicar Cambios** en la barra superior.
 
 > **¿Qué es el registro?** Es el «aviso» que la central envía al proveedor para decirle «aquí
 > estoy, mándame las llamadas». Si el registro falla, no entran ni salen llamadas por esa troncal.

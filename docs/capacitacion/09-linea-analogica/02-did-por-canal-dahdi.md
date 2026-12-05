@@ -21,7 +21,7 @@ ventas a la recepcionista de ventas y la línea de cobranza a otra persona.
 2. Abra **DIDs de canales DAHDI** y llene **Canal**, **Descripción** y **DID**.
 3. Pulse **Enviar**.
 4. Cree una ruta entrante con ese mismo DID (capítulo de llamadas entrantes).
-5. Pulse **Aplicar cambios** en la barra superior.
+5. Pulse **Aplicar Cambios** en la barra superior.
 
 ## Las opciones de la pantalla
 
@@ -35,7 +35,7 @@ ventas a la recepcionista de ventas y la línea de cobranza a otra persona.
 > **Consejo.** Use como DID el número de teléfono de esa línea. Así es fácil saber cuál es cuál en las
 > rutas entrantes.
 
-Después de guardar, recuerde pulsar **Aplicar cambios** en la barra superior.
+Después de guardar, recuerde pulsar **Aplicar Cambios** en la barra superior.
 
 ---
 

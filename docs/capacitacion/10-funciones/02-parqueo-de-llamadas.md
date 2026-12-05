@@ -35,7 +35,7 @@ más cercano y habla.
 
 ## Las opciones de la pantalla
 
-Si cambia algo del lote, pulse **Enviar** y después **Aplicar cambios**.
+Si cambia algo del lote, pulse **Enviar** y después **Aplicar Cambios**.
 
 ![Parqueo de llamadas, parte 1](../img/pbx/parking-01.png)
 

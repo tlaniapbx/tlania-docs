@@ -14,7 +14,7 @@ la persona».
 
 1. Pulse **Añadir**. En **Nombre** escriba «Directorio general».
 2. Con **Añadir nueva entrada** agregue a cada persona.
-3. Pulse **Enviar** y **Aplicar cambios**.
+3. Pulse **Enviar** y **Aplicar Cambios**.
 4. En el IVR, añada una opción (por ejemplo `9`) con destino **Directorio** › «Directorio general».
 
 ## Las opciones de la pantalla
