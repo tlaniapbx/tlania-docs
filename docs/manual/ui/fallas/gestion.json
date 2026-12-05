@@ -763,6 +763,30 @@
   "SEG-026": [
    "baja",
    "tlania-docs"
+  ],
+  "PBA-036": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "F-022": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "SIS-030": [
+   "baja",
+   "tlania-system"
+  ],
+  "SIS-031": [
+   "baja",
+   "tlania-system"
+  ],
+  "PBX-011": [
+   "baja",
+   "tlania-pbx"
+  ],
+  "PBX-012": [
+   "baja",
+   "tlania-pbx"
   ]
  },
  "pendiente": {
