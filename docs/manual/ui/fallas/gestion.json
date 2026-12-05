@@ -4,7 +4,9 @@
   "media": "función degradada o contenido ilegible que afecta al uso",
   "baja": "texto, ortografía o estética"
  },
- "estado_parcial": [],
+ "estado_parcial": [
+  "F-018"
+ ],
  "ids": {
   "F-001": [
    "alta",
@@ -537,6 +539,82 @@
   "SIS-017": [
    "baja",
    "tlania-system"
+  ],
+  "F-016": [
+   "baja",
+   "tlania-docs"
+  ],
+  "F-017": [
+   "media",
+   "tlania-distro"
+  ],
+  "F-018": [
+   "baja",
+   "tlania-docs"
+  ],
+  "SIS-018": [
+   "baja",
+   "tlania-system"
+  ],
+  "SIS-019": [
+   "baja",
+   "tlania-system + tlania-security + tlania-framework + tlania-reports + tlania-pbx"
+  ],
+  "SIS-020": [
+   "baja",
+   "tlania-docs"
+  ],
+  "PBX-007": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBX-008": [
+   "baja",
+   "tlania-pbx"
+  ],
+  "PBA-029": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBA-030": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBA-031": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBZ-023": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBZ-024": [
+   "alta",
+   "tlaniaPBX"
+  ],
+  "PBZ-025": [
+   "media",
+   "tlania-docs"
+  ],
+  "PBZ-026": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBZ-027": [
+   "alta",
+   "tlaniaPBX"
+  ],
+  "COR-007": [
+   "baja",
+   "tlania-email_admin"
+  ],
+  "COR-008": [
+   "media",
+   "tlania-email_admin"
+  ],
+  "SEG-019": [
+   "baja",
+   "tlania-security"
   ]
  },
  "pendiente": {
@@ -548,6 +626,7 @@
   "AGE-004": "Las etiquetas del diálogo «Nuevo Evento» tienen contraste 2.6:1 y sus controles no toman el tema oscuro.",
   "PBA-003": "A 390 px el panel lateral tapa el formulario y 19 páginas PBX desbordan el marco.",
   "PBZ-001": "A 390 px el panel lateral tapa el formulario (vea PBA-003).",
-  "PBZ-014": "Superfecta conserva en inglés 18 nombres de origen y destino («Send to …», «Abandon lookup», «Can411»…)."
+  "PBZ-014": "Superfecta conserva en inglés 18 nombres de origen y destino («Send to …», «Abandon lookup», «Can411»…).",
+  "F-018": "Faltan los textos de D10 y D11 (ventana «Updating TlaniaPBX admin password», consola «Tlania PBX 0.1.0 alpha.4») y las pantallas nuevas de D7, D10 y D11 en la guía y el manual."
  }
 }
