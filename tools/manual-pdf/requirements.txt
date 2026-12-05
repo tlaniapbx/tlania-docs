@@ -5,3 +5,5 @@ weasyprint==70.0
 Markdown==3.11.4
 Pygments==2.21.0
 pypdf==7.2.0
+Pillow==13.0.0
+pydyf==0.13.0
