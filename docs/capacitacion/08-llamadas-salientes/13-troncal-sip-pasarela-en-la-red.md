@@ -20,7 +20,7 @@ compañía); cada puerto usa una **cuenta** (Account) de la pasarela.
 > llamadas.
 
 **Dónde está.** En la pasarela: su página web, menú **Accounts**. En Tlania: PBX › Configuración
-PBX › Conectividad › Líneas troncales › **Añadir Troncal PJSIP**.
+PBX › Conectividad › Líneas troncales › **Añadir línea troncal PJSIP**.
 
 **Antes de empezar.** Tenga a mano estos datos:
 
@@ -93,8 +93,8 @@ puertos, también las de la otra central.
 
 ### Paso 1. Nombre de la troncal
 
-Entre a **PBX › Configuración PBX › Conectividad › Líneas troncales** y pulse **Añadir Troncal
-PJSIP**.
+Entre a **PBX › Configuración PBX › Conectividad › Líneas troncales** y pulse **Añadir línea
+troncal PJSIP**.
 
 ![Nombre de la troncal hacia la pasarela](../img/pasos/troncal-sip-01-nombre.png)
 

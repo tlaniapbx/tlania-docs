@@ -140,8 +140,8 @@ La cuenta no se escribe: se elige en una ventana emergente con la lista de cuent
 ![Respuesta de vacaciones.](../img/ui/correo/12-vacaciones.png)
 
 1. **Habilitar mensaje de vacaciones.**
-2. **Primer día.** Desde cuándo se responde.
-3. **Último día.** Hasta cuándo.
+2. **Período: DESDE.** Desde cuándo se responde.
+3. **HASTA.** Hasta cuándo.
 4. **Cuenta elegida.** Campo de solo lectura que se llena al elegir la cuenta.
 5. **Escoger otra cuenta de correo.** Abre la ventana emergente con las cuentas.
 6. **Asunto.** Asunto de la respuesta automática.

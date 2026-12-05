@@ -22,8 +22,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 1. **Hora de inicio.** 9:00.
 2. **Hora de fin.** 18:00.
-3. **Día de inicio.** Lunes.
-4. **Día de fin.** Viernes.
+3. **Día de la semana de inicio.** Lunes.
+4. **Día de la semana de fin.** Viernes.
 
 ## Cómo comprobar que funciona
 

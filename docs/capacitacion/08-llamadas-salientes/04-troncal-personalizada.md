@@ -7,7 +7,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 **Para qué sirve.** Para equipos o servicios especiales que no son PJSIP, DAHDI ni IAX2. La usa
 casi siempre un técnico.
 
-**Dónde está.** PBX › Configuración PBX › Conectividad › Líneas troncales › **Añadir Troncal CUSTOM**.
+**Dónde está.** PBX › Configuración PBX › Conectividad › Líneas troncales › **Añadir línea troncal personalizada**.
 
 ## Las opciones de la pantalla
 

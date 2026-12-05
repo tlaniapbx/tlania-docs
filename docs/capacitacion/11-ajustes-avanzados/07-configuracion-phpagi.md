@@ -11,13 +11,15 @@ toman decisiones durante una llamada. Solo para el técnico; normalmente no se t
 
 ## Las opciones de la pantalla
 
+<!-- CAPTURA PENDIENTE: opción 4 «Nombre del servidor» (la imagen muestra «Nombre del server») -->
+
 ![Configuración PHPAGI, parte 1](../img/pbx/phpagiconf-01.png)
 
 1. **Depurar.** Activa los mensajes de depuración (detalle técnico) de PHPAGI. Normalmente apagado.
 2. **Manejador de errores.** Usa el manejador interno de errores de PHPAGI. Normalmente se deja como
    está.
 3. **Correo de errores a.** Correo al que se envían los errores.
-4. **Nombre del server.** Nombre de esta central.
+4. **Nombre del servidor.** Nombre de esta central.
 5. **Directorio temporal.** Carpeta donde se guardan archivos temporales. Normalmente se deja como está.
 6. **Ruta a text2wave.** Ubicación del programa que convierte texto en voz (Festival). Normalmente se
    deja como está.

@@ -64,7 +64,7 @@ teléfono que configurar).
 9. **Duración de Timbrado Redirección de Llamada.** Cuánto suena una llamada desviada. Normalmente **Por defecto**.
 10. **Límite Llamadas Salientes Simultáneas.** Máximo de llamadas hacia afuera al mismo tiempo; un número bajo protege contra abusos.
 11. **Llamada en espera.** Si avisa de una segunda llamada mientras habla. Normalmente **Habilitar**.
-12. **Auto Contestar Internas.** Con **Intercom**, las llamadas internas se contestan solas. Normalmente **Deshabilitar**.
+12. **Auto Contestar Internas.** Con **Intercomunicador**, las llamadas internas se contestan solas. Normalmente **Deshabilitar**.
 13. **Filtrado de llamadas.** Pide a quien llama su nombre antes de pasar la llamada. Normalmente **Deshabilitar**.
 14. **Marcado sin Pin.** Evita que esta extensión tenga que escribir el PIN de las rutas de salida. Normalmente **Deshabilitar**.
 15. **Descripción del DID.** Un nombre para la línea directa, por ejemplo «Fax».
@@ -77,10 +77,10 @@ teléfono que configurar).
 4. **Contraseña del buzón de voz.** Clave numérica para escuchar los mensajes; se cambia con *98.
 5. **Dirección de email.** El correo al que se envían los mensajes de voz.
 6. **Dirección Email Secundaria.** Un correo adicional que recibe un aviso corto de cada mensaje.
-7. **Enviar mensajes del buzón de voz adjuntos en el email.** Con **si**, el mensaje llega como archivo de audio en el correo.
-8. **Decir CID.** Con **si**, se dice el número de quien llamó antes de cada mensaje.
-9. **Decir fecha y hora.** Con **si**, se dice la fecha y la hora de cada mensaje.
-10. **Eliminar mensaje de voz.** Con **si**, borra el mensaje después de enviarlo por correo. Normalmente **no**.
+7. **Enviar mensajes del buzón de voz adjuntos en el email.** Con **sí**, el mensaje llega como archivo de audio en el correo.
+8. **Decir CID.** Con **sí**, se dice el número de quien llamó antes de cada mensaje.
+9. **Decir fecha y hora.** Con **sí**, se dice la fecha y la hora de cada mensaje.
+10. **Eliminar mensaje de voz.** Con **sí**, borra el mensaje después de enviarlo por correo. Normalmente **no**.
 11. **Opciones del buzón de voz.** Ajustes avanzados separados por «|». Normalmente vacío.
 12. **Contexto del buzón de voz.** Ajuste interno; normalmente «default». Normalmente se deja como está.
 13. **Código de idioma.** El idioma de las grabaciones de voz, por ejemplo «es». Vacío usa el idioma general.

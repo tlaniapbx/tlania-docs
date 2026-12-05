@@ -59,16 +59,16 @@ notificaciones y el menú del usuario.
 
 La ayuda se abre en una ventana aparte. La ayuda de todos los módulos está en español y sus imágenes son capturas de Tlania (corrige la falla SIS-009). La captura de esta página puede ser anterior a ese cambio.
 
-## Dashboard
+## Panel de control
 
-El Dashboard es la primera pantalla después de entrar. La franja superior es la presentación de Tlania; el panel de applets está más abajo.
+El Panel de control (*Sistema › Panel de control*; en versiones anteriores, «Dashboard») es la primera pantalla después de entrar. La franja superior es la presentación de Tlania; el panel de applets está más abajo.
 
-![Dashboard del sistema](../img/ui/sistema/01-dashboard.png)
+![Panel de control del sistema](../img/ui/sistema/01-dashboard.png)
 
 1. **Menú principal.** Las categorías de la interfaz: Sistema, Agenda, Correo Electrónico, PBX, Reportes, Mi extensión y Seguridad.
    La imagen es anterior al retiro de Tlania Meet y todavía muestra la categoría *Extras*, que ya no aparece (véase [Extras](03-extras.md)).
 
-<!-- CAPTURA PENDIENTE: Dashboard con el menú principal sin la categoría Extras (S4) -->
+<!-- CAPTURA PENDIENTE: Panel de control con el menú principal sin la categoría Extras (S4) -->
 2. **Cuadrícula de applets.** *Recursos del Sistema* (CPU, memoria y swap, tiempo de actividad), *Estado de Procesos* (servidores telefónico, de mensajería, de correo, de base de datos y web, con su estado), *Discos Duros*, *Gráfico de Rendimiento*, *Anuncios* y *Actividad de Comunicación* (llamadas, canales, extensiones y troncales registradas y tráfico de red). Cada applet tiene un icono para actualizarse y se puede arrastrar a otra posición.
 3. **Obtener reporte de directorios.** Calcula el espacio que usan la configuración, los mensajes de voz, las grabaciones y los anuncios. Puede tardar y afectar el rendimiento mientras corre.
 
@@ -76,13 +76,13 @@ En *Estado de Procesos* se puede iniciar, detener o reiniciar cada servicio con 
 
 ### Administrador de Applets
 
-Elige qué applets ve cada usuario en su Dashboard.
+Elige qué applets ve cada usuario en su Panel de control.
 
 ![Administrador de Applets](../img/ui/sistema/02-applets.png)
 
 1. **Seleccionar/Deseleccionar Todo.** Marca o desmarca todas las casillas.
-2. **Lista de applets.** Cada fila es un applet; la casilla *Activado* decide si aparece en el Dashboard del usuario.
-3. **Guardar.** Aplica la selección. El Dashboard cambia de inmediato.
+2. **Lista de applets.** Cada fila es un applet; la casilla *Activado* decide si aparece en el Panel de control del usuario.
+3. **Guardar.** Aplica la selección. El Panel de control cambia de inmediato.
 
 La selección es personal: cada usuario tiene la suya.
 
@@ -142,14 +142,16 @@ Crea, descarga, programa, sube, restaura y elimina respaldos de la configuració
 4. **Subir.** Sube un respaldo desde el equipo del usuario para poder restaurarlo.
 5. **Lista de respaldos.** Nombre, fecha y acciones de cada archivo: descargar y restaurar; la casilla de la izquierda con **Eliminar** borra los marcados.
 
+<!-- CAPTURA PENDIENTE: casilla «Seleccionar todas las opciones» (la imagen muestra «Selecciona todas las opciones») -->
+
 ![Componentes del respaldo](../img/ui/sistema/23-respaldo-componentes.png)
 
-1. **Selecciona todas las opciones.** Marca todos los componentes.
+1. **Seleccionar todas las opciones.** Marca todos los componentes.
 2. **Ejemplo de componente.** Cada sección (Endpoint, Fax, Correo Electrónico, Asterisk y otros) tiene su casilla *Seleccionar todo en esta sección* y una por componente; aquí, los archivos de configuración de Asterisk.
 3. **Procesar.** Crea el respaldo con lo marcado. Con el mensaje «¡Respaldo completado!» aparece el nombre del archivo, `tlaniabackup-AAAAMMDDhhmmss-xx.tar`.
 4. **Cancelar.** Vuelve a la lista sin crear nada.
 
-Si se procesa sin marcar ningún componente aparece «Hecho» y no se crea ningún archivo (falla SIS-006).
+Si se procesa sin marcar ningún componente aparece el aviso «Seleccione una opción para respaldar» y no se crea ningún archivo (corrige la falla SIS-006).
 
 ## Almacenamiento
 
@@ -195,7 +197,7 @@ Cambiar la dirección, la puerta de enlace o el DNS puede cortar el acceso a la 
 
 ### Servidor DHCP
 
-Configura el servidor DHCP interno para entregar direcciones a teléfonos y equipos. Los campos opcionales son DNS 1 y 2, WINS, puerta de enlace, servidor de arranque PXE y comentarios.
+Configura el servidor DHCP interno para entregar direcciones a teléfonos y equipos. Los campos opcionales son DNS 1 y 2, WINS, puerta de enlace y servidor de arranque PXE.
 
 ![Servidor DHCP](../img/ui/sistema/09-servidor-dhcp.png)
 
@@ -242,10 +244,12 @@ Reserva una dirección fija para un equipo según su MAC.
 
 Herramientas de diagnóstico de red.
 
+<!-- CAPTURA PENDIENTE: botón «Trazar» (la imagen muestra «Trace») -->
+
 ![Ping y Tracepath](../img/ui/sistema/12-ping-tracepath.png)
 
 1. **Destino del ping.** Escriba un nombre o una dirección y pulse *Ping*.
-2. **Destino del tracepath.** Escriba el destino y pulse *Trace* para ver los saltos hasta él.
+2. **Destino del tracepath.** Escriba el destino y pulse *Trazar* para ver los saltos hasta él.
 
 ![Resultado de un ping](../img/ui/sistema/28-ping-resultado.png)
 
@@ -308,7 +312,7 @@ Define a qué menús y pantallas puede entrar cada grupo.
 
 ![Idioma](../img/ui/sistema/16-idioma.png)
 
-1. **Seleccionar idioma.** Lista de más de treinta idiomas; el cambio es personal y se aplica al guardar.
+1. **Seleccionar idioma.** Lista de 29 idiomas; el cambio es personal y se aplica al guardar.
 2. **Guardar.** Guarda el idioma del usuario.
 
 ### Fecha/Hora

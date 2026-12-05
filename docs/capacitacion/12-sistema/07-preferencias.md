@@ -14,7 +14,7 @@ son personales; **Fecha/Hora** y **Moneda** valen para todo el sistema.
 
 ![Idioma](../../manual/img/ui/sistema/16-idioma.png)
 
-1. **Seleccionar idioma.** Lista de más de treinta idiomas. El cambio es solo suyo y se aplica al guardar.
+1. **Seleccionar idioma.** Lista de 29 idiomas. El cambio es solo suyo y se aplica al guardar.
 2. **Guardar.** Guarda el idioma de su usuario.
 
 ## Fecha/Hora

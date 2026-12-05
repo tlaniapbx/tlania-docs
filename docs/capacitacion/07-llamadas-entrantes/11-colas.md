@@ -92,8 +92,8 @@ Entre a **PBX › Configuración PBX › Aplicaciones › Colas**.
 17. **Anuncio de entrada.** Mensaje que escucha el cliente antes de entrar a la cola, por ejemplo «Todos
     nuestros asesores están ocupados». No se reproduce si hay un agente libre.
 18. **Grabación de llamadas.** Si se graban las llamadas que reciben los agentes.
-19. **Modo de Grabación.** Si la grabación empieza al entrar a la cola («Incluir tiempo de espera») o
-    al contestar el agente («Después de contestar»). Lo habitual es «Después de contestar».
+19. **Modo de Grabación.** Si la grabación empieza al entrar a la cola («Incluir Tiempo Esperando») o
+    al contestar el agente («Luego de Atendido»). Lo habitual es «Luego de Atendido».
 20. **Ajuste de Volúmen Llamante.** Sube o baja el volumen de quien llama. Normalmente se deja como
     está.
 

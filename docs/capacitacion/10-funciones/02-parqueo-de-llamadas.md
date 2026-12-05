@@ -37,6 +37,8 @@ más cercano y habla.
 
 Si cambia algo del lote, pulse **Enviar** y después **Aplicar cambios**.
 
+<!-- CAPTURA PENDIENTE: opción 6 «Clase de Música en Espera» con el valor «predeterminado» (la imagen muestra «por defecto») -->
+
 ![Parqueo de llamadas, parte 1](../img/pbx/parking-01.png)
 
 1. **Extensión del Lote de Parqueo.** El número al que se transfiere una llamada para estacionarla.
@@ -49,7 +51,7 @@ Si cambia algo del lote, pulse **Enviar** y después **Aplicar cambios**.
 5. **Tiempo Máximo de Parqueo (segundos).** Cuánto espera una llamada estacionada antes de volver a
    quien la estacionó. 45 segundos suele estar bien; súbalo si su oficina es grande.
 6. **Clase de Música en Espera.** La música que escucha quien está estacionado. Normalmente se deja
-   como está («por defecto»).
+   como está («predeterminado»).
 7. **Capacidad BLF.** Permite que los teléfonos con teclas de luz (BLF) muestren si una posición está
    ocupada. Conviene dejarlo en **Activar**.
 8. **Encontrar Posición.** Qué posición se usa para la siguiente llamada: **Primera** (la primera

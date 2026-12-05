@@ -38,11 +38,15 @@ central (**admin**) se crea después, en el [primer arranque](../02-primer-arran
 
 ## Paso 11. Nombre de usuario
 
+<!-- CAPTURA PENDIENTE: campo «Nombre de usuario para la cuenta» con el nombre propuesto por el instalador (D3) -->
+
 ![Nombre de usuario](../img/instalacion/11-nombre-usuario.png)
 
 1. **Ventana del nombre de usuario.** El nombre corto con el que esa persona entra al equipo.
-2. **Campo «Nombre de usuario para la cuenta».** Debe empezar con una letra minúscula y llevar solo
-   minúsculas y números, por ejemplo `soporte`. Pulse **Intro**.
+2. **Campo «Nombre de usuario para la cuenta».** El instalador lo propone ya escrito a partir del
+   nombre completo del paso 10, en minúsculas (por ejemplo `administrador`). Puede dejarlo o borrarlo
+   y escribir otro. Debe empezar con una letra minúscula y llevar solo minúsculas y números, por
+   ejemplo `soporte`. Pulse **Intro**.
 
 ## Paso 12. Contraseña del usuario
 

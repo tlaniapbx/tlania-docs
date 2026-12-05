@@ -14,6 +14,8 @@ Menú: **Seguridad ▸ Auditoría**
 
 Registro de los accesos a la interfaz web: quién entró, cuándo y qué páginas visitó. Sirve para detectar accesos que no reconoces.
 
+<!-- CAPTURA PENDIENTE: columna Tipo con «Inicio de sesión» y «Navegación» (la imagen muestra LOGIN y NAVIGATION) -->
+
 ![Auditoría](../img/ui/seguridad/01-auditoria.png)
 
 1. **Muestra u oculta el filtro por fecha, tipo y usuario.**
@@ -21,7 +23,7 @@ Registro de los accesos a la interfaz web: quién entró, cuándo y qué página
 3. **Número de página que se muestra.**
 4. **Columnas: fecha, tipo, usuario y mensaje.**
 
-Por defecto muestra el día de hoy. Usa el filtro (1) para elegir otra fecha, un tipo de evento (`LOGIN`, `NAVIGATION`) o un usuario. Con (3) avanzas entre páginas y con (2) descargas el resultado.
+Por defecto muestra el día de hoy. Usa el filtro (1) para elegir otra fecha, un tipo de evento («Inicio de sesión», «Navegación») o un usuario. Con (3) avanzas entre páginas y con (2) descargas el resultado.
 
 > **Nota.** Cada visita a una página genera un renglón, así que el registro crece rápido. Las direcciones IP aparecen enmascaradas en las figuras de este manual.
 

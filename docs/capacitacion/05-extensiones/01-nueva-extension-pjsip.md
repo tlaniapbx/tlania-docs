@@ -42,7 +42,7 @@ Baje hasta la sección **Buzón de voz**.
 2. **Contraseña del buzón de voz.** Escriba una clave numérica que no sea fácil de adivinar (evite
    1234 o el mismo número de la extensión).
 
-Si quiere recibir los mensajes por correo, escriba la **Dirección de email** y ponga en **si** la
+Si quiere recibir los mensajes por correo, escriba la **Dirección de email** y ponga en **sí** la
 opción **Enviar mensajes del buzón de voz adjuntos en el email**.
 
 ### Paso 4. Guarde la extensión
@@ -89,8 +89,8 @@ indispensables son el número, el nombre y, si lo desea, el buzón de voz.
 9. **Duración de Timbrado Redirección de Llamada.** Cuánto suena el teléfono cuando la llamada llegó desviada (por cualquier motivo), antes de seguir al buzón de voz o al destino que se haya indicado. **Siempre** hace que suene sin parar. Normalmente se deja en **Por defecto**.
 10. **Límite Llamadas Salientes Simultáneas.** El máximo de llamadas hacia afuera que esta extensión puede tener al mismo tiempo. Es una protección: si alguien se apodera de la extensión, no podrá hacer muchas llamadas a la vez. **Sin Límites** es el valor de fábrica; un número bajo da más protección.
 11. **Llamada en espera.** La llamada en espera avisa con un tono que entra una segunda llamada mientras usted ya está hablando. Aquí se elige si empieza encendida (**Habilitar**) o apagada. Para la mayoría de los puestos conviene **Habilitar**.
-12. **Auto Contestar Internas.** Con **Intercom**, las llamadas que vienen de otras extensiones se contestan solas en manos libres, como un intercomunicador, si el teléfono lo permite. Las llamadas de afuera, las transferencias y los desvíos suenan normal. Normalmente se deja en **Deshabilitar**.
-13. **Filtrado de llamadas.** Pide a quien llama que diga su nombre; usted lo escucha y decide si atiende o no. **Con memoria** lo pide una sola vez por cada número que llama; **sin memoria** lo pide cada vez. Normalmente se deja en **Deshabilitar**.
+12. **Auto Contestar Internas.** Con **Intercomunicador**, las llamadas que vienen de otras extensiones se contestan solas en manos libres, como un intercomunicador, si el teléfono lo permite. Las llamadas de afuera, las transferencias y los desvíos suenan normal. Normalmente se deja en **Deshabilitar**.
+13. **Filtrado de llamadas.** Pide a quien llama que diga su nombre; usted lo escucha y decide si atiende o no. **Filtrar llamante: con memoria** lo pide una sola vez por cada número que llama; **Filtrar llamante: sin memoria** lo pide cada vez. Normalmente se deja en **Deshabilitar**.
 14. **Marcado sin Pin.** Algunas rutas de salida piden un PIN (una clave numérica), por ejemplo para llamadas de larga distancia. Si activa esta opción, esta extensión no tendrá que escribirlo. Normalmente se deja en **Deshabilitar**.
 15. **CID de emergencia.** El número que se envía cuando esta extensión marca a un número de emergencia por una ruta de salida marcada como «de emergencia». Tiene prioridad sobre cualquier otro identificador. Llénelo solo si su proveedor o su técnico se lo indican.
 
@@ -106,10 +106,10 @@ indispensables son el número, el nombre y, si lo desea, el buzón de voz.
 8. **Contraseña del buzón de voz.** La clave numérica para escuchar los mensajes. La persona puede cambiarla después marcando *98 desde su teléfono.
 9. **Dirección de email.** El correo electrónico al que se envían los mensajes del buzón de voz.
 10. **Dirección Email Secundaria.** Un correo adicional que recibe un aviso corto cada vez que llega un mensaje nuevo, por ejemplo el correo que la persona revisa en su celular.
-11. **Enviar mensajes del buzón de voz adjuntos en el email.** Con **si**, el mensaje de voz llega como archivo de audio dentro del correo, y se puede escuchar sin marcar al buzón.
-12. **Decir CID.** Con **si**, antes de reproducir cada mensaje se dice el número de quien llamó, justo después de la fecha y la hora.
-13. **Decir fecha y hora.** Con **si**, se dice la fecha y la hora en que se dejó cada mensaje antes de reproducirlo.
-14. **Eliminar mensaje de voz.** Con **si**, el mensaje se borra del buzón en cuanto se envía por correo; la persona solo lo recibe por correo. Normalmente se deja en **no**.
+11. **Enviar mensajes del buzón de voz adjuntos en el email.** Con **sí**, el mensaje de voz llega como archivo de audio dentro del correo, y se puede escuchar sin marcar al buzón.
+12. **Decir CID.** Con **sí**, antes de reproducir cada mensaje se dice el número de quien llamó, justo después de la fecha y la hora.
+13. **Decir fecha y hora.** Con **sí**, se dice la fecha y la hora en que se dejó cada mensaje antes de reproducirlo.
+14. **Eliminar mensaje de voz.** Con **sí**, el mensaje se borra del buzón en cuanto se envía por correo; la persona solo lo recibe por correo. Normalmente se deja en **no**.
 15. **Opciones del buzón de voz.** Ajustes avanzados del buzón, separados por el símbolo «|», por ejemplo review=yes|maxmessage=60. Normalmente se deja vacío.
 
 ![Nueva extensión PJSIP, parte 3](../img/pbx/extensions-pjsip-03.png)
@@ -142,7 +142,7 @@ indispensables son el número, el nombre y, si lo desea, el buzón de voz.
 9. **Prefijo CID.** Igual que los prefijos anteriores, para las llamadas enviadas al destino de **Inalcanzable**. Normalmente vacío.
 
 
-> **Importante.** Si pone **Eliminar mensaje de voz** en **si** sin activar **Enviar mensajes del
+> **Importante.** Si pone **Eliminar mensaje de voz** en **sí** sin activar **Enviar mensajes del
 > buzón de voz adjuntos en el email**, los mensajes se pierden para siempre.
 
 ---

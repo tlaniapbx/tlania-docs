@@ -57,8 +57,8 @@ Entre a **Correo Electrónico › Cuentas**, elija el dominio y pulse **Crear un
 > [Webmail](02-webmail.md) funcionó.
 
 > **Si algo falla.** Si al entrar al Webmail sale que el usuario o la contraseña no son válidos,
-> vuelva a poner la contraseña desde la cuenta (pulse su nombre, escriba la contraseña dos veces y
-> **Guardar**). Al cambiar solo la cuota, la contraseña no cambia.
+> vuelva a poner la contraseña desde la cuenta (pulse su nombre, pulse **Editar**, escriba la
+> contraseña dos veces y pulse **Aplicar cambios**). Al cambiar solo la cuota, la contraseña no cambia.
 
 ---
 

@@ -5,8 +5,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 # Mi extensión
 
 **Para qué sirve.** Cada persona puede tener su propio usuario en Tlania asociado a su extensión.
-Desde **Mi extensión** ve y ajusta lo suyo (desvíos, buzón, no molestar) sin tocar la configuración de
-los demás.
+Desde **Mi extensión** ve y ajusta lo suyo (llamada en espera, no molestar, desvíos y grabación;
+también muestra un código QR para configurar el teléfono) sin tocar la configuración de los demás.
 
 **Dónde está.** Mi extensión. El administrador asocia primero la extensión al usuario.
 

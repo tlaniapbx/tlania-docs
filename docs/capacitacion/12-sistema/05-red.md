@@ -58,7 +58,7 @@ En el laboratorio se agregó un DNS secundario, se comprobó y se quitó de nuev
 ## Servidor DHCP
 
 El DHCP reparte direcciones automáticamente a los teléfonos y equipos que se conectan. Los campos
-opcionales son DNS 1 y 2, WINS, puerta de enlace, servidor de arranque PXE y comentarios;
+opcionales son DNS 1 y 2, WINS, puerta de enlace y servidor de arranque PXE;
 normalmente se dejan vacíos.
 
 ![Servidor DHCP](../../manual/img/ui/sistema/09-servidor-dhcp.png)
@@ -102,10 +102,12 @@ respuesta; «Tracepath» muestra los saltos que da el aviso hasta llegar.
 
 ### Paso 1. Escribir el destino
 
+<!-- CAPTURA PENDIENTE: botón «Trazar» (la imagen muestra «Trace») -->
+
 ![Ping y Tracepath](../../manual/img/ui/sistema/12-ping-tracepath.png)
 
 1. **Destino del ping.** Escriba un nombre o una dirección y pulse *Ping*.
-2. **Destino del tracepath.** Escriba el destino y pulse *Trace* para ver los saltos hasta él.
+2. **Destino del tracepath.** Escriba el destino y pulse *Trazar* para ver los saltos hasta él.
 
 ### Paso 2. Leer el resultado
 
