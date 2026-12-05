@@ -12,7 +12,7 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **110** fallas (106 en `main`, 0 reparadas en rama, 0 reparadas en parte, 2 abiertas, 2 no reproducibles).
+Total: **110** fallas (107 en `main`, 0 reparadas en rama, 0 reparadas en parte, 1 abierta, 2 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
@@ -27,14 +27,14 @@ SEG-000 solo remite a F-001 y no se cuenta dos veces.
 | Reportes | 12 | 12 | 0 | 0 | 0 | 0 |
 | Agenda | 4 | 4 | 0 | 0 | 0 | 0 |
 | Correo | 5 | 5 | 0 | 0 | 0 | 0 |
-| Seguridad | 14 | 12 | 0 | 0 | 1 | 1 |
-| **Total** | **110** | **106** | **0** | **0** | **2** | **2** |
+| Seguridad | 14 | 13 | 0 | 0 | 0 | 1 |
+| **Total** | **110** | **107** | **0** | **0** | **1** | **2** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 7 | 7 | 0 | 0 | 0 | 0 |
 | Media | 29 | 29 | 0 | 0 | 0 | 0 |
-| Baja | 74 | 70 | 0 | 0 | 2 | 2 |
+| Baja | 74 | 71 | 0 | 0 | 1 | 2 |
 
 ## Para la próxima ISO
 
@@ -43,10 +43,6 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 ### Prioridad alta
 
 - Ninguna.
-
-### tlania-security
-
-- **SEG-014** (baja): Auditoría (`menu=sec_accessaudit`), columna Fecha — Mostrar el mes en el idioma activo, igual que los tipos y mensajes de SEG-013.
 
 ### tlaniaPBX
 
@@ -1396,7 +1392,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Traducir los tipos y los mensajes de auditoría.
 - **Estado:** Reparada en la rama `fix/qa-dec04-ui` de `tlania-security` (commit `9069e73a`): la página traduce al mostrarlos el tipo y los mensajes conocidos; `audit.log` no cambia, porque Fail2Ban lo lee en inglés. Prueba: `tests/sec_accessaudit_spanish_test.php`. Comprobada en la segunda central de laboratorio (VM 110) el 2026-12-04; la imagen *después* es de esa central. Queda la fecha en inglés: SEG-014. **En `main`**: [tlania-security #21](https://github.com/tlaniapbx/tlania-security/pull/21).
 
-#### SEG-014 · baja · Abierta
+#### SEG-014 · baja · En `main`
 
 - **Página:** Auditoría (`menu=sec_accessaudit`), columna Fecha
 - **Repositorio:** tlania-security
@@ -1406,4 +1402,4 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [qa-002-auditoria-despues.png](../img/ui/seguridad/fallas/qa-002-auditoria-despues.png)
 - **Causa:** Sin confirmar: la fecha se toma tal como la escribe `audit.log` y no se traduce al mostrarla.
 - **Reparación:** Mostrar el mes en el idioma activo, igual que los tipos y mensajes de SEG-013.
-- **Estado:** Abierta (hallada al comprobar la reparación de SEG-013 en la segunda central de laboratorio, 2026-12-04). Sin rama de reparación.
+- **Estado:** Reparada: [tlania-security #22](https://github.com/tlaniapbx/tlania-security/pull/22) (`fix/seg-014-audit-month-es`); la columna Fecha muestra el mes en español («dic 04») al mostrarla y en la exportación, y `audit.log` no cambia (fail2ban lo lee en inglés). Prueba `tests/sec_accessaudit_spanish_test.php` (40/0) y comprobación en la central de laboratorio. **En `main`.**
