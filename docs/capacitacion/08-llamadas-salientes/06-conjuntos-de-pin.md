@@ -19,10 +19,12 @@ imagen son solo de ejemplo.
 
 Entre a **Configuración › Conjunto de PIN**.
 
+<!-- CAPTURA PENDIENTE: casilla «¿Registrar en el CDR?:» (la imagen muestra «Registrar en CDR?:») -->
+
 ![Nuevo conjunto de PIN](../img/pasos/pin-01-conjunto.png)
 
 1. **Descripción.** Escriba «Gerencia».
-2. **Registrar en CDR.** Actívelo para que el reporte de llamadas guarde qué PIN se usó.
+2. **¿Registrar en el CDR?** Actívelo para que el reporte de llamadas guarde qué PIN se usó.
 3. **Lista de PIN.** Un PIN por línea, uno por persona.
 4. **Enviar.** Púlselo.
 
@@ -62,10 +64,12 @@ intentos, cuelga.
 
 ## Las opciones de la pantalla
 
+<!-- CAPTURA PENDIENTE: opción 2 «¿Registrar en el CDR?:» (la imagen muestra «Registrar en CDR?:») -->
+
 ![Conjuntos de PIN, parte 1](../img/pbx/pinsets-01.png)
 
 1. **Descripción.** El nombre de esta lista de PIN, por ejemplo «Gerencia».
-2. **Registrar en CDR?** Si se marca, el PIN usado queda guardado en el registro de llamadas
+2. **¿Registrar en el CDR?** Si se marca, el PIN usado queda guardado en el registro de llamadas
    (CDR). Así puede saber quién hizo cada llamada.
 3. **Lista de PIN.** Los PIN permitidos, uno por línea. Use claves que no sean fáciles de adivinar.
 

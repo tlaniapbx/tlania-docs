@@ -15,6 +15,11 @@ SPDX-License-Identifier: GPL-3.0-or-later
    con las flechas y pulse la barra **Espacio**.
 3. **Botón Aceptar.** Pulse **Intro**.
 
+Después aparece unos segundos la ventana «Status» con «Restarting amportal...»: la central se
+reinicia con el idioma elegido. No pulse nada.
+
+<!-- CAPTURA PENDIENTE: ventana «Status» — «Restarting amportal...» (D11) -->
+
 ## Paso 9. La central está lista
 
 ![Pantalla final con la dirección web](../img/primer-arranque/09-listo-para-usar.png)

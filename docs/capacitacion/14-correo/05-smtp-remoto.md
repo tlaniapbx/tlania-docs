@@ -15,8 +15,8 @@ Arriba hay un interruptor de estado, apagado de fábrica. Enciéndalo después d
 ![SMTP remoto](../../manual/img/ui/correo/09-smtp-remoto.png)
 
 1. **Guardar.** Aplica los cambios.
-2. **Proveedor.** Elija uno de la lista para llenar el servidor solo, u *OTRO* para escribirlo.
-3. **Servidor de salida.** El nombre del servidor que le dio su proveedor de correo.
+2. **Servidor SMTP.** Elija uno de la lista para llenar el servidor solo, u *OTRO* para escribirlo.
+3. **Dominio.** El nombre del servidor que le dio su proveedor de correo.
 4. **Puerto.** El que indique su proveedor (de fábrica, 25).
 5. **Usuario.** La cuenta con la que se entra a ese servidor, por ejemplo `avisos@su-empresa.com`.
 6. **Contraseña.** La de esa cuenta. Debajo está la casilla para usar conexión segura (TLS).

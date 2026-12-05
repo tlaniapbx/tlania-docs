@@ -8,13 +8,14 @@ SPDX-License-Identifier: GPL-3.0-or-later
 oficina contrata diez líneas con un proveedor SIP para no depender de líneas físicas; con esta
 troncal, las llamadas a celulares salen por Internet.
 
-**Dónde está.** PBX › Configuración PBX › Conectividad › Líneas troncales › **Añadir Troncal PJSIP**.
+**Dónde está.** PBX › Configuración PBX › Conectividad › Líneas troncales › **Añadir línea troncal PJSIP**.
 
 ## Paso a paso: conectar un proveedor por Internet
 
 Tenga a mano los datos que le entregó su proveedor. En este ejemplo usamos datos ficticios.
 
-1. Entre en **Líneas troncales** y elija **Añadir Troncal PJSIP**.
+1. Entre en **Líneas troncales** y elija **Añadir línea troncal PJSIP** (la página que se abre se titula
+   «Añadir Troncal PJSIP»).
 2. En **Nombre de la línea troncal** (arriba) escriba un nombre claro, por ejemplo
    «Proveedor Internet».
 3. En **CallerID Saliente** escriba el número principal de la empresa, si su proveedor lo permite.
@@ -72,6 +73,8 @@ Tenga a mano los datos que le entregó su proveedor. En este ejemplo usamos dato
     **Saliente** (la central se identifica ante el proveedor).
 15. **Registro.** Cuándo se usa el registro. Con un proveedor, lo habitual es **Enviar**.
 
+<!-- CAPTURA PENDIENTE: opciones 6 y 7 «Dominio de origen» y «Usuario de origen» (la imagen muestra «Dominio From» y «Usuario From») -->
+
 ![Troncal PJSIP (proveedor por Internet), parte 2](../img/pbx/trunks-pjsip-02.png)
 
 1. **Servidor SIP.** El nombre o la dirección del servidor de su proveedor, por ejemplo
@@ -83,9 +86,9 @@ Tenga a mano los datos que le entregó su proveedor. En este ejemplo usamos dato
    el proveedor; casi siempre es **UDP**.
 5. **Modo DTMF.** Cómo se envían los tonos de las teclas (por ejemplo, cuando marca una opción de
    un menú). **Automático** funciona con la mayoría de los proveedores.
-6. **Dominio From.** Dominio que la central pone como remitente al llamar. Solo si el proveedor lo
+6. **Dominio de origen.** Dominio que la central pone como remitente al llamar. Solo si el proveedor lo
    pide.
-7. **Usuario From.** Usuario que la central pone como remitente al llamar. Solo si el proveedor lo
+7. **Usuario de origen.** Usuario que la central pone como remitente al llamar. Solo si el proveedor lo
    pide.
 8. **Usuario de contacto.** Extensión o usuario con que se identifican las llamadas que entran.
    Si se deja vacío, vale «s». Normalmente se deja como está.

@@ -35,23 +35,27 @@ Pulse **Crear un respaldo...**.
 Esta pantalla tiene varias partes; aquí solo se explican. Qué marcar y cuándo pulsar **Procesar**
 está en el paso 3: pulse **Procesar** una sola vez.
 
+<!-- CAPTURA PENDIENTE: casilla «Seleccionar todas las opciones» (la imagen muestra «Selecciona todas las opciones») -->
+
 ![Componentes del respaldo](../../manual/img/ui/sistema/23-respaldo-componentes.png)
 
-1. **Selecciona todas las opciones.** Marca todos los componentes. Para un respaldo general, conviene dejarlo marcado.
+1. **Seleccionar todas las opciones.** Marca todos los componentes. Para un respaldo general, conviene dejarlo marcado.
 2. **Ejemplo de componente.** Cada sección (Endpoint, Fax, Correo Electrónico, Asterisk y otras) tiene su casilla «Seleccionar todo en esta sección» y una casilla por componente; aquí, los archivos de configuración de la central.
 3. **Procesar.** Crea el respaldo con lo marcado.
 4. **Cancelar.** Vuelve a la lista sin crear nada.
 
-> **Nota.** Si pulsa **Procesar** sin marcar nada aparece «Hecho» pero no se crea ningún archivo
-> (falla SIS-006): marque al menos un componente. Con la alpha.4 la lista ofrece además componentes de
+> **Nota.** Si pulsa **Procesar** sin marcar nada aparece el aviso «Seleccione una opción para
+> respaldar» y no se crea ningún archivo: marque al menos un componente. Con la alpha.4 la lista ofrece además componentes de
 > productos que Tlania no incluye, como SugarCRM o VtigerCRM (falla SIS-007, reparada para la
 > siguiente versión; las imágenes ya no los muestran); ignórelos.
 
 ### Paso 3. Marcar todo y procesar
 
+<!-- CAPTURA PENDIENTE: casilla «Seleccionar todas las opciones» (la imagen muestra «Selecciona todas las opciones») -->
+
 ![Respaldo: marcar todos los componentes](../img/pasos/resp-01-componentes.png)
 
-1. **Selecciona todas las opciones.** Al marcarla se marcan solas todas las casillas de abajo.
+1. **Seleccionar todas las opciones.** Al marcarla se marcan solas todas las casillas de abajo.
 2. **Procesar.** Crea el respaldo. Espere sin cerrar la página: en la central de prueba tardó menos
    de un minuto y el archivo pesó unos 40 MB.
 
@@ -87,9 +91,11 @@ computadora, súbalo antes con **Subir** (**Upload** en la alpha.4).
 
 ### Paso 2. Marcar qué restaurar
 
+<!-- CAPTURA PENDIENTE: casilla «Seleccionar todas las opciones» (la imagen muestra «Selecciona todas las opciones») -->
+
 ![Restaurar: marcar todos los componentes](../img/pasos/resp-04-restaurar.png)
 
-1. **Selecciona todas las opciones.** Restaura todo lo que tiene el respaldo. Las casillas que el
+1. **Seleccionar todas las opciones.** Restaura todo lo que tiene el respaldo. Las casillas que el
    respaldo no trae aparecen apagadas.
 2. **Procesar.** Empieza la restauración.
 

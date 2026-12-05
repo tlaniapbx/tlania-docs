@@ -31,8 +31,9 @@ barra, sin asterisco), pero las opciones y la cuenta regresiva son las mismas.
 
 - El instalador es el de Debian 13 con las respuestas de la ISO de Tlania. Propone el nombre de
   equipo `debian`; si se deja así, `iso/late/in-target.sh` lo cambia a `tlania`.
-- El disco se particiona con LVM: partición EFI, `/boot` en ext4 y un grupo de volúmenes con la raíz
-  en ext4 y el intercambio.
+- El disco se particiona con LVM: `/boot` en ext4 y un grupo de volúmenes con la raíz en ext4 y el
+  intercambio. La partición EFI solo se crea cuando el equipo arranca en modo UEFI; con BIOS no
+  existe (por ejemplo, `sda1` es `/boot` y `sda5` el volumen LVM).
 
 ---
 

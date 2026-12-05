@@ -16,6 +16,8 @@ está detrás del router de la oficina y las llamadas se oyen de un solo lado. S
 
 ## Las opciones de la pantalla
 
+<!-- CAPTURA PENDIENTE: opciones 7 y 9 «Puerto de Enlace» y «Puerto de Enlace TLS» (la imagen muestra «Puerto de Enalce») -->
+
 ![Configuración PJSIP, parte 1](../img/pbx/pjsipsettings-01.png)
 
 1. **NAT.** Indica a la central si debe suponer que los equipos están detrás de un router con NAT
@@ -34,11 +36,11 @@ está detrás del router de la oficina y las llamadas se oyen de un solo lado. S
 6. **Dirección IP de Enlace** (Transporte TCP/UDP). La dirección de la central en la que escucha las
    conexiones de teléfonos y proveedores. Se recomienda dejarla en blanco o como está (escucha en
    todas).
-7. **Puerto de Enalce** (Transporte TCP/UDP). El «número de puerta» por el que escucha. El estándar es
+7. **Puerto de Enlace** (Transporte TCP/UDP). El «número de puerta» por el que escucha. El estándar es
    5060; en la mayoría de los casos no se cambia.
 8. **Dirección IP de Enlace** (Transporte TLS). Igual que el número 6, pero para las conexiones
    cifradas (TLS). Se recomienda dejarla como está.
-9. **Puerto de Enalce** (Transporte TLS). El puerto de las conexiones cifradas. Debe ser distinto del
+9. **Puerto de Enlace TLS** (Transporte TLS). El puerto de las conexiones cifradas. Debe ser distinto del
    número 7; el habitual es 5061.
 10. **Certificado.** El archivo de certificado que se usa para cifrar las conexiones TLS. Normalmente se
     deja como está.

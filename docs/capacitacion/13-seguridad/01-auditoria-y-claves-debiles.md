@@ -12,12 +12,14 @@ cuya contraseña es fácil de adivinar (por ejemplo, igual al número de la exte
 
 ## Auditoría
 
+<!-- CAPTURA PENDIENTE: columna Tipo con «Inicio de sesión» y «Navegación» (la imagen muestra LOGIN y NAVIGATION) -->
+
 ![Auditoría](../../manual/img/ui/seguridad/01-auditoria.png)
 
 1. **Muestra u oculta el filtro por fecha, tipo y usuario.** Por omisión se ve el día de hoy.
 2. **Descarga el registro de auditoría.** Para guardarlo o enviarlo.
 3. **Número de página que se muestra.** Para avanzar entre páginas.
-4. **Columnas: fecha, tipo, usuario y mensaje.** Los tipos son, por ejemplo, `LOGIN` (entrada) y `NAVIGATION` (visita a una página).
+4. **Columnas: fecha, tipo, usuario y mensaje.** Los tipos son, por ejemplo, «Inicio de sesión» (entrada) y «Navegación» (visita a una página).
 
 > **Nota.** Cada visita a una página genera un renglón, así que el registro crece rápido. Las
 > direcciones IP de las imágenes están tapadas.

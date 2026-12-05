@@ -25,10 +25,12 @@ derecha tapa los campos, pliéguelo con el botón **»**.
 
 **Paso 2.** Baje hasta el final del formulario.
 
+<!-- CAPTURA PENDIENTE: casilla «Dúplex» (la imagen muestra «Duplex») -->
+
 ![Extensiones ocupadas y dúplex](../img/pasos/voceo-02-opciones.png)
 
 1. **Extensiones Ocupadas.** Deje **Saltear**: no se vocea a quien está en una llamada.
-2. **Duplex.** Deje **No**: usted habla y los demás solo escuchan.
+2. **Dúplex.** Deje **No**: usted habla y los demás solo escuchan.
 3. **Enviar.** Guarda el grupo. Después pulse **Aplicar Cambios** en la barra superior.
 
 **Paso 3.** La pantalla muestra el grupo guardado.
@@ -53,6 +55,8 @@ llamada.
 
 ## Las opciones de la pantalla
 
+<!-- CAPTURA PENDIENTE: opción 4 «Dúplex» (la imagen muestra «Duplex») -->
+
 ![Intercom y voceo, parte 1](../img/pbx/paging-01.png)
 
 1. **Extensión de Voceo.** El número que se marca para hablar a este grupo.
@@ -61,7 +65,7 @@ llamada.
    los vocea (los demás sí); **Forzar** los vocea igual y puede interrumpir su conversación (útil
    para avisos de emergencia); **Susurro** intenta que solo lo escuche el usuario y no la persona con
    quien habla. Lo habitual es **Saltear**.
-4. **Duplex.** Normalmente el voceo es de una sola vía: usted habla y los demás escuchan. Con **Sí**,
+4. **Dúplex.** Normalmente el voceo es de una sola vía: usted habla y los demás escuchan. Con **Sí**,
    todos los teléfonos del grupo pueden hablar y escucharse, como una conferencia instantánea. Lo
    habitual es **No**.
 5. **Grupo de Voceo por defecto.** Marca este grupo como el grupo principal de la central (solo puede

@@ -9,6 +9,8 @@ Si alguien dice «no hay línea» o «mi teléfono no suena», este es un buen p
 
 **Dónde está.** PBX › Configuración PBX (es lo primero que se ve al entrar).
 
+<!-- CAPTURA PENDIENTE: recuadro «Estado del servidor» con «Aceptar» (la imagen muestra «OK») -->
+
 ![Estado del sistema de la PBX](../img/pbx/index-01.png)
 
 1. **Notificaciones de TlaniaPBX.** Avisos del sistema, con fecha (por ejemplo, módulos por
@@ -19,8 +21,8 @@ Si alguien dice «no hay línea» o «mi teléfono no suena», este es un buen p
 3. **Tiempo encendido.** Desde cuándo funciona el equipo, desde cuándo Asterisk (el motor telefónico)
    y cuándo se aplicaron cambios por última vez (**Última recarga**).
 4. **Estadísticas del sistema.** Uso del procesador, de la memoria, de los discos y de la red.
-5. **Estado del servidor.** Si **Asterisk** y el **Servidor web** están **OK**. Si Asterisk no dice
-   OK, no hay llamadas: avise al técnico.
+5. **Estado del servidor.** Si **Asterisk** y el **Servidor web** dicen **Aceptar** (todo en orden).
+   Si Asterisk no dice **Aceptar**, no hay llamadas: avise al técnico.
 
 ---
 

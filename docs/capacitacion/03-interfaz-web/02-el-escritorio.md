@@ -4,7 +4,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 -->
 # El escritorio
 
-Al entrar aparece el escritorio (Dashboard): un resumen del estado de la central.
+Al entrar aparece el escritorio (Sistema › Panel de control): un resumen del estado de la central.
 
 <!-- CAPTURA PENDIENTE: Escritorio con el menú principal sin Extras (S4) -->
 

@@ -4,6 +4,12 @@ SPDX-License-Identifier: GPL-3.0-or-later
 -->
 # Zona horaria y disco
 
+Después de la contraseña del usuario puede aparecer unos segundos la ventana «Configurando el reloj»
+con el texto «Obteniendo la hora de un servidor de hora en red...» y el botón **<Cancelar>**. El
+instalador toma la hora de un servidor de la red; no pulse nada.
+
+<!-- CAPTURA PENDIENTE: ventana «Configurando el reloj» — «Obteniendo la hora de un servidor de hora en red...» (D4) -->
+
 ## Paso 14. Zona horaria
 
 ![Zona horaria](../img/instalacion/14-zona-horaria.png)

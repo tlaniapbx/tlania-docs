@@ -15,7 +15,7 @@ dejan la central sin red o apagada.
 
 ## En esta parte
 
-1. [Tablero (Dashboard) y applets](01-dashboard-y-applets.md)
+1. [Panel de control y applets](01-dashboard-y-applets.md)
 2. [Cabecera, notificaciones y ayuda](02-cabecera-y-ayuda.md)
 3. [Respaldar y restaurar](03-respaldar-y-restaurar.md)
 4. [Hardware y almacenamiento](04-hardware-y-almacenamiento.md)
@@ -26,7 +26,7 @@ dejan la central sin red o apagada.
 
 ## Resumen
 
-- **Dashboard**: el estado de la central de un vistazo.
+- **Panel de control**: el estado de la central de un vistazo.
 - **Respaldar/Restaurar**: la copia de seguridad de la configuración.
 - **Red**: nombre del equipo, DHCP, reservas de direcciones y pruebas de conexión.
 - **Usuarios, Grupos y Permisos**: quién entra a la web y a qué pantallas.
