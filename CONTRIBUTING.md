@@ -25,8 +25,10 @@ SPDX-License-Identifier: GPL-3.0-or-later
 ## Cabeceras y licencias
 
 - Los archivos nuevos copian la cabecera de un archivo vecino del mismo tipo, con
+  <!-- REUSE-IgnoreStart -->
   `SPDX-FileCopyrightText: <año> Evert Daniel Romero Garrido <tlaniapbx@gmail.com>` y
   `SPDX-License-Identifier: GPL-3.0-or-later`.
+  <!-- REUSE-IgnoreEnd -->
 - Las imágenes y los PDF no llevan cabecera: se anotan en `REUSE.toml`.
 
 ## Pruebas
