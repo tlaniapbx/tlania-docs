@@ -12,29 +12,29 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **121** fallas (118 en `main`, 0 reparadas en rama, 0 reparadas en parte, 1 abierta, 2 no reproducibles).
+Total: **132** fallas (118 en `main`, 0 reparadas en rama, 0 reparadas en parte, 12 abiertas, 2 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
-| Transversal | 13 | 13 | 0 | 0 | 0 | 0 |
-| Sistema | 16 | 16 | 0 | 0 | 0 | 0 |
+| Transversal | 15 | 13 | 0 | 0 | 2 | 0 |
+| Sistema | 17 | 16 | 0 | 0 | 1 | 0 |
 | Mi extensión | 2 | 2 | 0 | 0 | 0 | 0 |
 | Extras | 2 | 1 | 0 | 0 | 0 | 1 |
 | Menú PBX | 6 | 6 | 0 | 0 | 0 | 0 |
-| Módulos PBX a-l | 24 | 24 | 0 | 0 | 0 | 0 |
-| Módulos PBX m-z | 20 | 19 | 0 | 0 | 1 | 0 |
+| Módulos PBX a-l | 28 | 24 | 0 | 0 | 4 | 0 |
+| Módulos PBX m-z | 22 | 19 | 0 | 0 | 3 | 0 |
 | Reportes | 12 | 12 | 0 | 0 | 0 | 0 |
 | Agenda | 4 | 4 | 0 | 0 | 0 | 0 |
 | Correo | 6 | 6 | 0 | 0 | 0 | 0 |
-| Seguridad | 16 | 15 | 0 | 0 | 0 | 1 |
-| **Total** | **121** | **118** | **0** | **0** | **1** | **2** |
+| Seguridad | 18 | 15 | 0 | 0 | 2 | 1 |
+| **Total** | **132** | **118** | **0** | **0** | **12** | **2** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 7 | 7 | 0 | 0 | 0 | 0 |
-| Media | 30 | 30 | 0 | 0 | 0 | 0 |
-| Baja | 84 | 81 | 0 | 0 | 1 | 2 |
+| Media | 34 | 30 | 0 | 0 | 4 | 0 |
+| Baja | 91 | 81 | 0 | 0 | 8 | 2 |
 
 ## Para la próxima ISO
 
@@ -44,9 +44,29 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 - Ninguna.
 
+### tlania-framework
+
+- **F-014** (media): Botones claros `is-light`, `is-info` y `is-link` de la PBX (`/admin`: Troncales, Anuncios, Lista negra, Callback, Reiniciar, Música en espera, Ruta dinámica y otras) (QA ronda 3, 2026-12-05, TEM-001) — Usar en el modo claro un color de texto oscuro (token de texto del tema) para `.button.is-light`, `.is-link.is-light` e `.is-info.is-light`, y comprobar 4.5:1 en *tania*…
+- **F-015** (baja): Texto de aviso ámbar en tema *tania* claro: Reglas del cortafuegos (`index.php?menu=sec_rules` y `sec_firewall`), Añadir IVR (`display=ivr&action=add`) y Configuración SIP (`display=sipsettings`) (QA ronda 3, 2026-12-05, TEM-004) — Aclarar el fondo del aviso (o usar texto negro puro) en *tania* claro hasta llegar a 4.5:1.
+
+### tlania-security
+
+- **SEG-017** (media): Mapa GeoIP (`index.php?menu=sec_geoip_map`): botones de zoom y de inicio (QA ronda 3, 2026-12-05, TEM-002) — Dar a `.jvm-zoom-btn` fondo y color de los tokens del tema (claro y oscuro).
+- **SEG-018** (media): Auditoría de acceso (`index.php?menu=sec_accessaudit`): bloque `PRE` (QA ronda 3, 2026-12-05, TEM-003) — Fijar para el `PRE` un par de colores de contraste suficiente en ambos modos.
+
+### tlania-system
+
+- **SIS-017** (baja): Respaldo y restauración (`index.php?menu=backup_restore`): «close» (QA ronda 3, 2026-12-05, TXT-003) — Pasar a la biblioteca de diálogos el texto «Cerrar».
+
 ### tlaniaPBX
 
+- **PBA-025** (media): Config Hardware DAHDi (`display=dahdi`): celdas `TD` en tema oscuro (QA ronda 3, 2026-12-05, PBX-001) — Quitar el fondo fijo de las celdas o usar el token de superficie del tema.
+- **PBA-026** (baja): Añadir IVR (`display=ivr&action=add`, página de aviso de seguridad): desbordamiento horizontal a 390 px (QA ronda 3, 2026-12-05, MOV-001) — Permitir que el texto parta línea (`overflow-wrap: anywhere`) o quitar el ancho fijo.
+- **PBA-027** (baja): Configuración avanzada (`display=advancedsettings`) y Administración de módulos (`display=modules`, capítulo m-z): desbordamiento de 2 px (QA ronda 3, 2026-12-05, MOV-002) — Compensar el margen de `.columns` en esas dos páginas o recortar el desbordamiento en el marco.
+- **PBA-028** (baja): Opciones de Registros de archivo (`display=logfiles_settings`): «Date Format» (QA ronda 3, 2026-12-05, TXT-001) — Envolver el literal en `__()` y agregar «Formato de fecha» al catálogo es_ES de `logfiles`.
 - **PBZ-004** (baja): `display=restart`, `sipsettings`, `weakpasswords` — Medir la espera en `restart` y `sipsettings` y confirmar la causa; `weakpasswords` espera la respuesta del servidor.
+- **PBZ-021** (baja): Imprimir extensiones (`display=printextensions`): «Default Lot» (QA ronda 3, 2026-12-05, TXT-001) — Mostrar el nombre mediante `__()` al imprimir, sin cambiar el valor guardado.
+- **PBZ-022** (baja): Configuración de PHPAGI (`display=phpagiconf`) y Troncal PJSIP (`display=trunks&tech=PJSIP`): «Nombre del server?», «Dominio From?» y «Usuario From?» (QA ronda 3, 2026-12-05, TXT-002) — Corregir las cadenas es_ES con signos ¿? completos y sin mezcla de idiomas.
 
 ## Detalle de las fallas
 
@@ -207,6 +227,30 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** Un script PHP usa `asterisk -rnx`. Por localizar (buscar `asterisk -rn` en `tlaniaPBX`, `tlania-reports` y `tlania-pbx`).
 - **Reparación:** Localizar la llamada y quitar la opción `-n`.
 - **Estado:** Reparada en la rama `fix/asterisk-cli-remote-option` de `tlania-pbx` (commit `4bdbe399`): la página *CLI de Asterisk* (`modules/asterisk_cli/index.php`) llama a `asterisk -rx` en lugar de `-rnx`; la salida es la misma. Prueba: `tests/modules_test.php`. **En `main`**: [tlania-pbx #18](https://github.com/tlaniapbx/tlania-pbx/pull/18).
+
+#### F-014 · media · Abierta
+
+- **Página:** Botones claros `is-light`, `is-info` y `is-link` de la PBX (`/admin`: Troncales, Anuncios, Lista negra, Callback, Reiniciar, Música en espera, Ruta dinámica y otras) (QA ronda 3, 2026-12-05, TEM-001)
+- **Repositorio:** tlania-framework
+- **Pasos:** 1. Cambiar el tema a *tania* o *tania2* en modo claro. 2. Abrir PBX › Configuración PBX › Troncales (también `announcement`, `blacklist`, `callback`, `dynroute`, `music`, `restart`). 3. Mirar los botones «Duplicar Troncal», «Restaurar», «Volver» y similares. 1366 y 390 px.
+- **Observado:** El texto de los botones claros es lila muy pálido sobre fondo lila pálido: contraste de 1.29:1 en *tania* (`rgb(226,198,255)` sobre `rgb(240,234,246)`), 1.31:1 en *tania2* (`rgb(120,231,221)` sobre `rgb(238,243,239)`) y 1.30:1 y 1.21:1 en Música en espera. Los botones casi no se leen y parecen deshabilitados. En *tania3* y en el modo oscuro no ocurre.
+- **Esperado:** Botones legibles, con contraste de al menos 4.5:1 en todos los temas y modos.
+- **Evidencia:** [qa3-f-014-trunks-tania-claro.png](../img/ui/pbx-m-z/fallas/qa3-f-014-trunks-tania-claro.png), [qa3-f-014-trunks-tania2-claro.png](../img/ui/pbx-m-z/fallas/qa3-f-014-trunks-tania2-claro.png). Medición del rastreo de la ronda 3.
+- **Causa:** `tlania-framework/framework/html/themes/tania/css/tania-pbx.css:141` y la misma regla en `tania2`: los botones `.is-light` usan `color: var(--tl-lilac-light)`, un color claro fijo, sobre `--tl-surface-raised`, que en el modo claro también es claro.
+- **Reparación:** Usar en el modo claro un color de texto oscuro (token de texto del tema) para `.button.is-light`, `.is-link.is-light` e `.is-info.is-light`, y comprobar 4.5:1 en *tania* y *tania2*.
+- **Estado:** Abierta (reparación en curso).
+
+#### F-015 · baja · Abierta
+
+- **Página:** Texto de aviso ámbar en tema *tania* claro: Reglas del cortafuegos (`index.php?menu=sec_rules` y `sec_firewall`), Añadir IVR (`display=ivr&action=add`) y Configuración SIP (`display=sipsettings`) (QA ronda 3, 2026-12-05, TEM-004)
+- **Repositorio:** tlania-framework
+- **Pasos:** 1. Cambiar el tema a *tania* en modo claro. 2. Abrir Seguridad › Cortafuegos › Reglas, PBX › IVR › Añadir y PBX › Configuración › Configuración SIP. 3. Mirar los textos de aviso sobre fondo ámbar. 1366 y 390 px.
+- **Observado:** El texto de los avisos es marrón oscuro (`rgb(42,24,0)`) sobre ámbar (`rgb(161,92,0)`): contraste de 3.29:1, por debajo de 4.5:1. Se lee con esfuerzo, sobre todo a 390 px.
+- **Esperado:** Contraste de al menos 4.5:1 en los avisos.
+- **Evidencia:** [qa3-f-015-sec-rules-tania-claro.png](../img/ui/seguridad/fallas/qa3-f-015-sec-rules-tania-claro.png), [qa3-f-015-sipsettings-tania-claro.png](../img/ui/pbx-m-z/fallas/qa3-f-015-sipsettings-tania-claro.png), [qa3-f-015-ivr-add-tania-claro-390.png](../img/ui/pbx-a-l/fallas/qa3-f-015-ivr-add-tania-claro-390.png).
+- **Causa:** Por localizar: el fondo ámbar del aviso en `tlania-framework/framework/html/themes/tania/` no se aclara o el texto no se oscurece en el modo claro.
+- **Reparación:** Aclarar el fondo del aviso (o usar texto negro puro) en *tania* claro hasta llegar a 4.5:1.
+- **Estado:** Abierta (reparación en curso).
 
 ### Sistema
 
@@ -401,6 +445,18 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** `tlaniaPBX` (archivos vacíos de F-010 en `install_amp`) o `modules.conf` de `tlania-asterisk`.
 - **Reparación:** Entregar un `smdi.conf` vacío o `noload => res_smdi.so`.
 - **Estado:** Reparada (QA ronda 2, NUEVA-11): `modules.conf` lleva `noload => res_smdi.so`, con un comentario que explica cómo activar SMDI; el arranque de Asterisk ya no emite el WARNING de `res_smdi.c`. Prueba `framework/tests/modules_smdi_test.sh`. Requiere reiniciar Asterisk. **En `main`**: [tlaniaPBX #42](https://github.com/tlaniapbx/tlaniaPBX/pull/42).
+
+#### SIS-017 · baja · Abierta
+
+- **Página:** Respaldo y restauración (`index.php?menu=backup_restore`): «close» (QA ronda 3, 2026-12-05, TXT-003)
+- **Repositorio:** tlania-system
+- **Pasos:** 1. Abrir Sistema › Respaldo y restauración. 2. Pulsar *Crear un respaldo...* y mirar el botón de cerrar del cuadro de diálogo.
+- **Observado:** El botón de cerrar del cuadro de diálogo dice «close» en inglés.
+- **Esperado:** «Cerrar».
+- **Evidencia:** [qa3-sis-017-backup-restore.png](../img/ui/sistema/fallas/qa3-sis-017-backup-restore.png).
+- **Causa:** Por localizar en `tlania-system/modules/backup_restore/`: el diálogo toma el texto por omisión de la biblioteca, sin `closeText` en español.
+- **Reparación:** Pasar a la biblioteca de diálogos el texto «Cerrar».
+- **Estado:** Abierta (reparación en curso).
 
 ### Mi extensión
 
@@ -818,6 +874,54 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Igualar el tamaño de letra del botón al de los demás y usar colores con contraste de 4.5:1.
 - **Estado:** Reparada (QA ronda 2, NUEVA-7): el botón «Añadir» del panel lateral recupera el tamaño y el relleno de un botón normal y, deshabilitado, queda opaco con contraste suficiente. Prueba `tests/pbx_qa2_ui_test.php`. **En `main`**: [tlaniaPBX #44](https://github.com/tlaniapbx/tlaniaPBX/pull/44).
 
+#### PBA-025 · media · Abierta
+
+- **Página:** Config Hardware DAHDi (`display=dahdi`): celdas `TD` en tema oscuro (QA ronda 3, 2026-12-05, PBX-001)
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Cambiar el tema a *tania* o *tania2* en modo oscuro. 2. Abrir PBX › Conectividad › Config Hardware DAHDi (tras el aviso de PBA-023). 3. Mirar la tabla de canales. 1366 y 390 px.
+- **Observado:** Las celdas `TD` tienen texto claro (`rgb(251,248,255)` en *tania*, `rgb(247,235,221)` en *tania2*) sobre fondo lila casi blanco (`rgb(238,230,255)`): 1.15:1 y 1.03:1. La tabla es ilegible. La captura muestra el aviso encima y la tabla queda detrás.
+- **Esperado:** Celdas legibles (4.5:1) en el modo oscuro.
+- **Evidencia:** [qa3-pba-025-dahdi-tania-oscuro.png](../img/ui/pbx-a-l/fallas/qa3-pba-025-dahdi-tania-oscuro.png), [qa3-pba-025-dahdi-tania2-oscuro.png](../img/ui/pbx-a-l/fallas/qa3-pba-025-dahdi-tania2-oscuro.png).
+- **Causa:** Por localizar en `tlaniaPBX/dahdi/` y `tania-pbx.css`: las celdas llevan un fondo claro que el modo oscuro no reemplaza, mientras el texto sí toma el color claro del tema.
+- **Reparación:** Quitar el fondo fijo de las celdas o usar el token de superficie del tema.
+- **Estado:** Abierta (reparación en curso).
+
+#### PBA-026 · baja · Abierta
+
+- **Página:** Añadir IVR (`display=ivr&action=add`, página de aviso de seguridad): desbordamiento horizontal a 390 px (QA ronda 3, 2026-12-05, MOV-001)
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Abrir PBX › IVR › Añadir con la ventana a 390 px. Cualquier tema, claro y oscuro.
+- **Observado:** Un elemento `B` (texto en negrita) mide 362 px en un marco de 336 px en *tania* (26 px de desbordamiento; el marco mide 352 px en *tania2* y 328 px en *tania3*). Aparece barra horizontal y se corta el texto.
+- **Esperado:** Ningún desbordamiento horizontal a 390 px.
+- **Evidencia:** [qa3-f-015-ivr-add-tania-claro-390.png](../img/ui/pbx-a-l/fallas/qa3-f-015-ivr-add-tania-claro-390.png).
+- **Causa:** Por localizar en `tlaniaPBX/ivr`: el texto en negrita no parte la línea (sin `overflow-wrap`) en esa página.
+- **Reparación:** Permitir que el texto parta línea (`overflow-wrap: anywhere`) o quitar el ancho fijo.
+- **Estado:** Abierta (reparación en curso).
+
+#### PBA-027 · baja · Abierta
+
+- **Página:** Configuración avanzada (`display=advancedsettings`) y Administración de módulos (`display=modules`, capítulo m-z): desbordamiento de 2 px (QA ronda 3, 2026-12-05, MOV-002)
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Abrir PBX › Configuración › Configuración avanzada y PBX › Administración de módulos. Cualquier tema, 1366 y 390 px.
+- **Observado:** Una fila `div.columns` (y el encabezado `modulelist-header` de módulos) mide 2 px más que el marco (963 contra 961 en *tania* a 1366 px; 338 contra 336 a 390 px): aparece una barra de desplazamiento horizontal de 2 px.
+- **Esperado:** Sin desplazamiento horizontal.
+- **Evidencia:** [qa3-pba-027-advancedsettings-390.png](../img/ui/pbx-a-l/fallas/qa3-pba-027-advancedsettings-390.png).
+- **Causa:** Por confirmar: el margen negativo de `.columns` (Bulma) sin compensar en el contenedor del marco de la PBX.
+- **Reparación:** Compensar el margen de `.columns` en esas dos páginas o recortar el desbordamiento en el marco.
+- **Estado:** Abierta (reparación en curso).
+
+#### PBA-028 · baja · Abierta
+
+- **Página:** Opciones de Registros de archivo (`display=logfiles_settings`): «Date Format» (QA ronda 3, 2026-12-05, TXT-001)
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Abrir PBX › Configuración › Registros de archivo › Configuración. 2. Mirar el campo del formato de fecha.
+- **Observado:** El marcador de posición del campo dice «Date Format» en inglés; el resto de la página está en español.
+- **Esperado:** «Formato de fecha».
+- **Evidencia:** [qa3-pba-028-logfiles-settings.png](../img/ui/pbx-a-l/fallas/qa3-pba-028-logfiles-settings.png).
+- **Causa:** `tlaniaPBX/logfiles/views/settings.php:18`: el `placeholder` es un literal en inglés, sin pasar por `__()`.
+- **Reparación:** Envolver el literal en `__()` y agregar «Formato de fecha» al catálogo es_ES de `logfiles`.
+- **Estado:** Abierta (reparación en curso).
+
 ### Módulos PBX m-z
 
 #### PBZ-001 · media · En `main`
@@ -1059,6 +1163,30 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** `tlaniaPBX/ttsadmin/` y `tania-pbx.css` (CodeMirror).
 - **Reparación:** Estilar CodeMirror con los tokens del tema claro.
 - **Estado:** Reparada (QA ronda 2, NUEVA-9): el editor CodeMirror usa `--tl-surface` en lugar de `--tl-obsidian`, que no se redefine en el tema claro. Prueba `tests/theme_qa2_dialog_hero_mobile_test.php`. **En `main`**: [tlania-framework #35](https://github.com/tlaniapbx/tlania-framework/pull/35).
+
+#### PBZ-021 · baja · Abierta
+
+- **Página:** Imprimir extensiones (`display=printextensions`): «Default Lot» (QA ronda 3, 2026-12-05, TXT-001)
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Abrir PBX › Herramientas › Imprimir extensiones. 2. Mirar las filas de estacionamiento.
+- **Observado:** Las filas dicen «ParkCall Default Lot» y «PickupSlot Default Lot» (con el número de cada ranura, de 71 a 78) en inglés.
+- **Esperado:** «Lote por omisión» u otro texto en español.
+- **Evidencia:** [qa3-pbz-021-printextensions.png](../img/ui/pbx-m-z/fallas/qa3-pbz-021-printextensions.png).
+- **Causa:** `tlaniaPBX/core/functions.inc.php:8593`: el nombre del lote por omisión se compara y se guarda como literal `'Default Lot'`; solo el elemento de lista se traduce con `__()`.
+- **Reparación:** Mostrar el nombre mediante `__()` al imprimir, sin cambiar el valor guardado.
+- **Estado:** Abierta (reparación en curso).
+
+#### PBZ-022 · baja · Abierta
+
+- **Página:** Configuración de PHPAGI (`display=phpagiconf`) y Troncal PJSIP (`display=trunks&tech=PJSIP`): «Nombre del server?», «Dominio From?» y «Usuario From?» (QA ronda 3, 2026-12-05, TXT-002)
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Abrir PBX › Configuración › Configuración PHPAGI. 2. Abrir una troncal PJSIP y mirar los campos de dominio y usuario *From*.
+- **Observado:** Las etiquetas mezclan inglés y llevan un signo de interrogación de cierre sin el de apertura: «Nombre del server?», «Dominio From?» y «Usuario From?».
+- **Esperado:** «¿Nombre del servidor?», «¿Dominio de origen (From)?» y «¿Usuario de origen (From)?», o sin signos de interrogación.
+- **Evidencia:** [qa3-pbz-022-phpagiconf.png](../img/ui/pbx-m-z/fallas/qa3-pbz-022-phpagiconf.png).
+- **Causa:** Por localizar: los catálogos es_ES de `phpagiconf` y de las troncales (`tlaniaPBX/framework/amp_conf/htdocs/admin/i18n/es_ES/LC_MESSAGES/amp.po:4544` y `:4550` solo tienen «Dominio From» y «Usuario From»).
+- **Reparación:** Corregir las cadenas es_ES con signos ¿? completos y sin mezcla de idiomas.
+- **Estado:** Abierta (reparación en curso).
 
 ### Reportes
 
@@ -1535,3 +1663,27 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** `tlania-security/modules/sec_rules/themes/default/js/dataTables.1.min.js:161` (`sEmptyTable`); a la tabla le falta la opción `language`.
 - **Reparación:** Pasar a la tabla GeoIP la opción `language` que ya usa la tabla de reglas.
 - **Estado:** Reparada (QA ronda 2, NUEVA-3): ambas tablas de Reglas del cortafuegos reciben la opción `language` (función `dtLanguage()`), de modo que la tabla GeoIP vacía ya no dice «No data available in table». **En `main`**: [tlania-security #24](https://github.com/tlaniapbx/tlania-security/pull/24).
+
+#### SEG-017 · media · Abierta
+
+- **Página:** Mapa GeoIP (`index.php?menu=sec_geoip_map`): botones de zoom y de inicio (QA ronda 3, 2026-12-05, TEM-002)
+- **Repositorio:** tlania-security
+- **Pasos:** 1. Abrir Seguridad › Cortafuegos › Mapa GeoIP. 2. Mirar los botones de acercar, alejar e inicio del mapa. Cualquier tema en modo claro, 1366 y 390 px.
+- **Observado:** Los botones de zoom (`.jvm-zoom-btn`) son casi del mismo color que el fondo: texto `rgb(33,21,47)` sobre `rgb(41,41,41)`, 1.19:1 en *tania*, y 1.08:1 en *tania2* y *tania3*. Casi no se ven.
+- **Esperado:** Botones visibles, con contraste de al menos 3:1 (componente de interfaz) y su símbolo a 4.5:1.
+- **Evidencia:** [qa3-seg-017-geoip-zoom-tania-claro.png](../img/ui/seguridad/fallas/qa3-seg-017-geoip-zoom-tania-claro.png), [qa3-seg-017-geoip-zoom-tania2-claro.png](../img/ui/seguridad/fallas/qa3-seg-017-geoip-zoom-tania2-claro.png).
+- **Causa:** `tlania-security/modules/sec_geoip_map/themes/default/vendor/jsvectormap/jsvectormap.min.css` (`.jvm-zoom-btn`): sin regla del tema claro en `themes/default/css/`.
+- **Reparación:** Dar a `.jvm-zoom-btn` fondo y color de los tokens del tema (claro y oscuro).
+- **Estado:** Abierta (reparación en curso).
+
+#### SEG-018 · media · Abierta
+
+- **Página:** Auditoría de acceso (`index.php?menu=sec_accessaudit`): bloque `PRE` (QA ronda 3, 2026-12-05, TEM-003)
+- **Repositorio:** tlania-security
+- **Pasos:** 1. Abrir Seguridad › Auditoría de acceso. 2. Mirar el bloque de texto con el registro. Temas *tania* y *tania2* en modo claro, 1366 y 390 px.
+- **Observado:** El bloque `PRE` usa texto casi igual a su fondo: 1.22:1 en *tania* (`rgb(33,21,47)` sobre `rgb(51,31,88)`) y 1.05:1 en *tania2* (`rgb(19,38,42)` sobre `rgb(12,34,43)`). El contenido es ilegible.
+- **Esperado:** Texto legible, de al menos 4.5:1.
+- **Evidencia:** [qa3-seg-018-accessaudit-tania-claro.png](../img/ui/seguridad/fallas/qa3-seg-018-accessaudit-tania-claro.png), [qa3-seg-018-accessaudit-tania2-claro.png](../img/ui/seguridad/fallas/qa3-seg-018-accessaudit-tania2-claro.png).
+- **Causa:** Por localizar en `tlania-security/modules/sec_accessaudit`: el `PRE` toma el fondo oscuro de la consola pero el color de texto del tema claro.
+- **Reparación:** Fijar para el `PRE` un par de colores de contraste suficiente en ambos modos.
+- **Estado:** Abierta (reparación en curso).
