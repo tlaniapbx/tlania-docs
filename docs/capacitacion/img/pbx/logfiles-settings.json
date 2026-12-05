@@ -11,7 +11,7 @@
     {
      "number": 1,
      "section": "Opciones generales",
-     "label": "Formato de Fecha",
+     "label": "Formato de fecha",
      "help": "Personalice las etiquetas de tiempo en el registro. Vea el manual de strftime(3) para más detalles. Tenga en cuenta que existe un parámetro de segundo fraccional que puede usar en este campo. Use %1q para décimos, %2q para centésimos, etc.Deje en blanco para el valor predeterminado: ISO 8601 yyyy-mm-dd HH:MM:SS (%F %T)"
     },
     {

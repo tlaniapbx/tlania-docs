@@ -55,8 +55,6 @@ llamada.
 
 ## Las opciones de la pantalla
 
-<!-- CAPTURA PENDIENTE: opción 4 «Dúplex» (la imagen muestra «Duplex») -->
-
 ![Intercom y voceo, parte 1](../img/pbx/paging-01.png)
 
 1. **Extensión de Voceo.** El número que se marca para hablar a este grupo.

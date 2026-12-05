@@ -43,5 +43,19 @@
    "label": "Botón Volver"
   }
  ],
- "masks": []
+ "masks": [],
+ "actions": [
+  {
+   "wait_ms": 4000
+  },
+  {
+   "click": "#sourcetype_chosen"
+  },
+  {
+   "click": "#sourcetype_chosen .active-result:has-text('Interna')"
+  },
+  {
+   "wait_ms": 400
+  }
+ ]
 }

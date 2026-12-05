@@ -663,6 +663,26 @@
   "F-021": [
    "baja",
    "tlania-framework"
+  ],
+  "PBZ-028": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBA-032": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBA-033": [
+   "media",
+   "tlaniaPBX"
+  ],
+  "PBA-034": [
+   "alta",
+   "tlaniaPBX"
+  ],
+  "SIS-024": [
+   "baja",
+   "tlania-system"
   ]
  },
  "pendiente": {

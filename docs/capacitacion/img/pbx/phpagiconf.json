@@ -29,7 +29,7 @@
     {
      "number": 4,
      "section": "Configuración Principal",
-     "label": "Nombre del server",
+     "label": "Nombre del servidor",
      "help": "Nombre de este server."
     },
     {
@@ -60,13 +60,13 @@
      "number": 9,
      "section": "Configuración API Asterisk",
      "label": "Usuario",
-     "help": "Username to connect to Asterisk Manager API (asmanager)."
+     "help": "Usuario para conectarse a la API del gestor de Asterisk (asmanager)."
     },
     {
      "number": 10,
      "section": "Configuración API Asterisk",
      "label": "Contraseña",
-     "help": "Secret to connect to Asterisk Manager API (asmanager)."
+     "help": "Contraseña para conectarse a la API del gestor de Asterisk (asmanager)."
     },
     {
      "number": 11,

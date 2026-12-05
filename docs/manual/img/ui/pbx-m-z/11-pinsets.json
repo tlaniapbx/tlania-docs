@@ -12,11 +12,11 @@
     {
       "number": 1,
       "selector": "tr:has([name=\"addtocdr\"]) > td:nth-child(2)",
-      "label": "Registrar en CDR?:",
+      "label": "¿Registrar en el CDR?:",
       "box": [
-        532,
+        561,
         514,
-        424,
+        453,
         54
       ]
     },
@@ -25,9 +25,9 @@
       "selector": "tr:has([name=\"passwords\"]) > td:nth-child(2)",
       "label": "Lista de PIN:",
       "box": [
-        532,
+        553,
         568,
-        424,
+        445,
         136
       ]
     },
@@ -61,7 +61,7 @@
         993,
         356,
         266,
-        30
+        40
       ]
     },
     {
@@ -70,7 +70,7 @@
       "label": "Buscar",
       "box": [
         993,
-        390,
+        400,
         266,
         30
       ]

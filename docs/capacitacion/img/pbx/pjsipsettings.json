@@ -47,7 +47,7 @@
     {
      "number": 7,
      "section": "Transporte TCP/UDP",
-     "label": "Puerto de Enalce",
+     "label": "Puerto de Enlace",
      "help": "Asterisk: bindport. Puerto UDP local en el que Asterisk enlazará para escuchar mensajes SIP. El estandar es 5060 y en la mayoría de los casos no debe modificarlo. Se recomienda dejar en blanco."
     },
     {
@@ -59,7 +59,7 @@
     {
      "number": 9,
      "section": "Transporte TLS",
-     "label": "Puerto de Enalce",
+     "label": "Puerto de Enlace",
      "help": "Asterisk: bindport. Puerto entrante local en el que Asterisk enlazará para escuchar mensajes PJSIP. Debe ser distinto al puerto regular UDP/TCP"
     },
     {

@@ -26,10 +26,18 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import annotate  # noqa: E402
-from capture import REDACT_JS, Session  # noqa: E402
+from capture import PIN_FIELDS, REDACT_JS, Session  # noqa: E402
 
 STRIP_MAX = 860      # franja más alta, para que una imagen quepa en una página del PDF con su pie
 MARGIN = 14
+
+# Recuadros, en coordenadas de la página completa, de los campos de PIN_FIELDS visibles y con valor: se
+# tapan con la misma máscara gris que usa capture.py antes de cortar las franjas.
+SECRET_BOXES_JS = r"""(sel) => {
+  const sx = window.scrollX, sy = window.scrollY;
+  return [...document.querySelectorAll(sel)].filter(el => el.value).map(el => el.getBoundingClientRect())
+      .filter(r => r.width > 0 && r.height > 0).map(r => [r.left + sx, r.top + sy, r.width, r.height]);
+}"""
 
 ROWS_JS = r"""() => {
   const out = [];
@@ -134,7 +142,10 @@ def tour(sess, slug, query, title, out, chapter=""):
     frame = page
     info = frame.evaluate(ROWS_JS)
     rows = sorted(info["rows"], key=lambda r: (r["box"][1], r["box"][0]))
+    secrets = frame.evaluate(SECRET_BOXES_JS, ", ".join(PIN_FIELDS))
     shot = Image.open(io.BytesIO(page.screenshot(full_page=True, type="png"))).convert("RGB")
+    for box in secrets:
+        shot = annotate.apply_mask(shot, box, "fill")
     record = {"slug": slug, "chapter": chapter, "query": query, "title": title or info["title"], "page_title": info["title"],
               "strips": []}
     if not rows:  # una página sin formulario (un reporte, una página de estado): una imagen de la parte de arriba

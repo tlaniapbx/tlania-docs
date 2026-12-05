@@ -1,0 +1,39 @@
+{
+ "id": "39-advancedsettings-tonos-pais",
+ "area": "pbx-a-l",
+ "title": "Configuración avanzada: tonos de indicación de país",
+ "url": "/index.php?menu=pbxadmin",
+ "menu": "PBX > Configuración PBX > Configuración avanzada",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=advancedsettings",
+ "wait": {
+  "selector": "body"
+ },
+ "boxes": [
+  {
+   "selector": "div.columns:has(#TONEZONE_chosen)",
+   "label": "Tonos de indicación de país"
+  }
+ ],
+ "masks": [],
+ "actions": [
+  {
+   "wait_ms": 4000
+  },
+  {
+   "fill": [
+    "#pagesearch",
+    "indicación de país"
+   ]
+  },
+  {
+   "wait_ms": 1200
+  },
+  {
+   "click": "#TONEZONE_chosen"
+  },
+  {
+   "wait_ms": 600
+  }
+ ]
+}

@@ -22,7 +22,7 @@
     },
     {
       "number": 2,
-      "selector": "tr:has-text(\"Formato de Fecha\")",
+      "selector": "tr:has-text(\"Formato de fecha\")",
       "label": "Formato de fecha",
       "box": [
         108,

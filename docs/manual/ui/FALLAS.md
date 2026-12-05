@@ -12,29 +12,29 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **163** fallas (143 en `main`, 8 reparadas en rama, 1 reparada en parte, 9 abiertas, 2 no reproducibles).
+Total: **168** fallas (152 en `main`, 8 reparadas en rama, 1 reparada en parte, 4 abiertas, 3 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Transversal | 21 | 18 | 1 | 1 | 1 | 0 |
-| Sistema | 23 | 20 | 1 | 0 | 2 | 0 |
+| Sistema | 24 | 21 | 1 | 0 | 2 | 0 |
 | Mi extensión | 2 | 2 | 0 | 0 | 0 | 0 |
 | Extras | 2 | 1 | 0 | 0 | 0 | 1 |
-| Menú PBX | 9 | 7 | 1 | 0 | 1 | 0 |
-| Módulos PBX a-l | 31 | 30 | 0 | 0 | 1 | 0 |
-| Módulos PBX m-z | 27 | 24 | 0 | 0 | 3 | 0 |
+| Menú PBX | 9 | 8 | 1 | 0 | 0 | 0 |
+| Módulos PBX a-l | 34 | 34 | 0 | 0 | 0 | 0 |
+| Módulos PBX m-z | 28 | 26 | 0 | 0 | 1 | 1 |
 | Reportes | 12 | 12 | 0 | 0 | 0 | 0 |
 | Agenda | 4 | 4 | 0 | 0 | 0 | 0 |
 | Correo | 10 | 8 | 2 | 0 | 0 | 0 |
-| Seguridad | 22 | 17 | 3 | 0 | 1 | 1 |
-| **Total** | **163** | **143** | **8** | **1** | **9** | **2** |
+| Seguridad | 22 | 18 | 3 | 0 | 0 | 1 |
+| **Total** | **168** | **152** | **8** | **1** | **4** | **3** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
-| Alta | 9 | 8 | 0 | 0 | 1 | 0 |
-| Media | 40 | 37 | 2 | 0 | 1 | 0 |
-| Baja | 114 | 98 | 6 | 1 | 7 | 2 |
+| Alta | 10 | 10 | 0 | 0 | 0 | 0 |
+| Media | 41 | 38 | 2 | 0 | 1 | 0 |
+| Baja | 117 | 104 | 6 | 1 | 3 | 3 |
 
 ## Para la próxima ISO
 
@@ -42,7 +42,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 ### Prioridad alta
 
-- **PBZ-027** (tlaniaPBX): Grabaciones (`display=recordings`): `$_SERVER['PHP_SELF']` sin escapar en el `action` de los formularios (XSS reflejado, anterior a beta.1) (Validación de beta.1 (2026-12-05)) — Escapar `PHP_SELF` con `htmlspecialchars(..., ENT_QUOTES)` en cada uso y añadir una prueba.
+- Ninguna.
 
 ### tlania-docs
 
@@ -52,14 +52,6 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 - **F-021** (baja): Resumen al iniciar sesión (`/etc/profile.d/login-info.sh`): uso de swap vacío (Validación del manual en beta.1 (2026-12-05)) — Ejecutar `free` con `LC_ALL=C` (o leer `/proc/meminfo`) y calcular el porcentaje con aritmética real, también sin swap.
 
-### tlania-pbx
-
-- **PBX-008** (baja): Festival (`menu=festival`): interruptor con «On» fijo en inglés (Validación de beta.1 (2026-12-05)) — Tomar la etiqueta del catálogo, como se hizo en Canal Beta.
-
-### tlania-security
-
-- **SEG-019** (baja): Fail2Ban (`menu=sec_fb_admin`): interruptores con «On» fijo en inglés (Validación de beta.1 (2026-12-05)) — Tomar las etiquetas del catálogo, como se hizo en Canal Beta.
-
 ### tlania-system
 
 - **SIS-021** (media): Respaldar/Restaurar (`menu=backup_restore`): subir un respaldo hecho en otro equipo (Validación del manual en beta.1 (2026-12-05)) — Quitar la comprobación del nombre en el navegador (el servidor valida y renombra) y tomar las alertas del catálogo.
@@ -67,10 +59,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 ### tlaniaPBX
 
-- **PBZ-027** (alta): Grabaciones (`display=recordings`): `$_SERVER['PHP_SELF']` sin escapar en el `action` de los formularios (XSS reflejado, anterior a beta.1) (Validación de beta.1 (2026-12-05)) — Escapar `PHP_SELF` con `htmlspecialchars(..., ENT_QUOTES)` en cada uso y añadir una prueba.
-- **PBA-031** (baja): CID Superfecta (`display=superfecta`): «NONE» en inglés (Validación de beta.1 (2026-12-05)) — Traducir la etiqueta si es un texto de la interfaz.
 - **PBZ-004** (baja): `display=restart`, `sipsettings`, `weakpasswords` — Medir la espera en `restart` y `sipsettings` y confirmar la causa; `weakpasswords` espera la respuesta del servidor.
-- **PBZ-026** (baja): Pinsets y Ring Groups: «?» doble en «¿Registrar en el CDR?:?» (Validación de beta.1 (2026-12-05)) — Quitar el signo repetido si viene del catálogo.
 
 ## Detalle de las fallas
 
@@ -606,6 +595,18 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Describir la copia de seguridad `safety/` en el manual 08.
 - **Estado:** Reparada en rama `docs/t3-block1-manual` de `tlania-docs`: el manual 08 explica que `/var/lib/tlania/backupengine/safety/` se conserva con el contenido anterior de cada directorio reemplazado, que la siguiente restauración lo sobrescribe y que se puede borrar.
 
+#### SIS-024 · baja · En `main`
+
+- **Página:** Respaldar/Restaurar (`index.php?menu=backup_restore`): la ayuda tutea («Selecciona todas las opciones») (Validación de beta.1 (2026-12-05))
+- **Repositorio:** tlania-system
+- **Pasos:** 1. Abrir Sistema › Respaldar/Restaurar. 2. Abrir la ayuda.
+- **Observado:** La ayuda trata de «tú» («Selecciona todas las opciones»).
+- **Esperado:** Trato de «usted»: «Seleccionar todas las opciones».
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05).
+- **Causa:** `backup_restore/help/es.hlp` usa la forma de «tú».
+- **Reparación:** Pasar la ayuda a «usted» y fijarlo con una prueba.
+- **Estado:** Reparada (validación beta.1): ayuda en «usted»; prueba `tests/help_es_test.php`. Verificada en la segunda central de laboratorio (VM 110, lote 1 de PR, 2026-12-05): el archivo instalado dice «Seleccionar todas las opciones». **En `main`**: [tlania-system #30](https://github.com/tlaniapbx/tlania-system/pull/30).
+
 ### Mi extensión
 
 #### MIE-001 · media · En `main`
@@ -742,9 +743,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05).
 - **Causa:** `show_syslog()` usaba `gmdate()`; `__()` toma la traducción «OK» igual al texto original como pendiente y recurre a `amp.po`, donde «OK» es el botón «Aceptar».
 - **Reparación:** Usar `date()` y traducir las palabras de estado solo con el catálogo del panel.
-- **Estado:** Reparada (validación beta.1, D12 y NEW-06): `dashboard_notice_date()` usa la zona horaria de PHP y `draw_status_box()` traduce las palabras de estado con `_gettext()`. Prueba `framework/tests/dashboard_status_time_test.php`. **En `main`**: [tlaniaPBX #54](https://github.com/tlaniapbx/tlaniaPBX/pull/54).
+- **Estado:** Reparada (validación beta.1, D12 y NEW-06): `dashboard_notice_date()` usa la zona horaria de PHP y `draw_status_box()` traduce las palabras de estado con `_gettext()`. Prueba `framework/tests/dashboard_status_time_test.php`. **En `main`**: [tlaniaPBX #54](https://github.com/tlaniapbx/tlaniaPBX/pull/54). Seguimiento: «OK» → «Aceptar» también en los catálogos `es_ES` del panel y de `cidlookup`, para que el estado no dependa de `amp.po`; prueba `tests/es_ok_aceptar_test.php`. **En `main`**: [tlaniaPBX #67](https://github.com/tlaniapbx/tlaniaPBX/pull/67).
 
-#### PBX-008 · baja · Abierta
+#### PBX-008 · baja · En `main`
 
 - **Página:** Festival (`menu=festival`): interruptor con «On» fijo en inglés (Validación de beta.1 (2026-12-05))
 - **Repositorio:** tlania-pbx
@@ -754,7 +755,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05).
 - **Causa:** `modules/festival/themes/default/js/javascript.js:4` fija `labelOn: "On"`.
 - **Reparación:** Tomar la etiqueta del catálogo, como se hizo en Canal Beta.
-- **Estado:** Abierta; repositorio probable: `tlania-pbx`.
+- **Estado:** Reparada (validación beta.1): el interruptor de Festival usa las etiquetas `LBL_SWITCH_ON/OFF` («Sí»/«No»); prueba `tests/festival_onoff_labels_test.php`. Verificada en la segunda central de laboratorio (VM 110, lote 1 de PR, 2026-12-05), con un binario de Festival simulado (el estado «activado» real no se probó: la VM no tiene el servicio). **En `main`**: [tlania-pbx #27](https://github.com/tlaniapbx/tlania-pbx/pull/27).
 
 #### PBX-009 · baja · Reparada en rama
 
@@ -924,7 +925,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Central de laboratorio alpha.4 (2026-12-04).
 - **Causa:** Nueve catálogos `es_ES` traducen `yes`/`Yes` como `si`/`Si`.
 - **Reparación:** Corregir esas traducciones.
-- **Estado:** Reparada en la rama `fix/pbx-es-yes-accent` de `tlaniaPBX` (commits `ba31a48c` y `17b8016f`), con la prueba nueva `tests/es_yes_accent_test.php`, que falla sobre `main` y pasa en la rama. Verificada en la central de laboratorio con `amp.po` compilado. En la segunda central de laboratorio (VM 110, 2026-12-04) seguía «Si» en Archivos de registro (`logfiles.po`, `msgid "On"`); se corrigió en el commit `1214d9fb` de la misma rama y la prueba se amplió. Verificada allí: 0 «Si» y 22 «Sí». **En `main`**: [tlaniaPBX #24](https://github.com/tlaniapbx/tlaniaPBX/pull/24).
+- **Estado:** Reparada en la rama `fix/pbx-es-yes-accent` de `tlaniaPBX` (commits `ba31a48c` y `17b8016f`), con la prueba nueva `tests/es_yes_accent_test.php`, que falla sobre `main` y pasa en la rama. Verificada en la central de laboratorio con `amp.po` compilado. En la segunda central de laboratorio (VM 110, 2026-12-04) seguía «Si» en Archivos de registro (`logfiles.po`, `msgid "On"`); se corrigió en el commit `1214d9fb` de la misma rama y la prueba se amplió. Verificada allí: 0 «Si» y 22 «Sí». **En `main`**: [tlaniaPBX #24](https://github.com/tlaniapbx/tlaniaPBX/pull/24). Seguimiento (validación beta.1): tres «Si» sin acento que quedaban en `amp.po`, `queues.po` y `fax.po` (por ejemplo, la opción «Sí + (ringinuse=no)» de colas); la prueba `tests/es_yes_accent_test.php` se amplió. Verificada en la segunda central de laboratorio (VM 110, lote 1 de PR, 2026-12-05). **En `main`**: [tlaniaPBX #68](https://github.com/tlaniapbx/tlaniaPBX/pull/68).
 
 #### PBA-014 · baja · En `main`
 
@@ -1130,7 +1131,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Mostrar el texto en español seguido de la palabra clave y conservar el `value`.
 - **Estado:** Reparada (validación beta.1, NEW-05): `advancedsettings_option_label()` muestra «extensiones (extensions)» y Ajustes IAX traduce la prioridad de códecs; el `value` no cambia. Prueba `tests/es_strings_qa_beta1_test.php`. **En `main`**: [tlaniaPBX #57](https://github.com/tlaniapbx/tlaniaPBX/pull/57).
 
-#### PBA-031 · baja · Abierta
+#### PBA-031 · baja · En `main`
 
 - **Página:** CID Superfecta (`display=superfecta`): «NONE» en inglés (Validación de beta.1 (2026-12-05))
 - **Repositorio:** tlaniaPBX
@@ -1140,7 +1141,43 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05).
 - **Causa:** Por localizar en `tlaniaPBX/superfecta/`; puede ser un dato del esquema y no una etiqueta.
 - **Reparación:** Traducir la etiqueta si es un texto de la interfaz.
-- **Estado:** Abierta; repositorio probable: `tlaniaPBX`. Confirmar si es una etiqueta o un dato.
+- **Estado:** Reparada (validación beta.1): la lista «Nivel de depuración» de CID Superfecta muestra Ninguno / INFO / WARN / ALL; prueba `tests/superfecta_debug_level_i18n_test.php`. Verificada en la segunda central de laboratorio (VM 110, lote 1 de PR, 2026-12-05). **En `main`**: [tlaniaPBX #62](https://github.com/tlaniapbx/tlaniaPBX/pull/62).
+
+#### PBA-032 · baja · En `main`
+
+- **Página:** Configuración avanzada (`display=advancedsettings`): países de «Tonos de indicación de país» en inglés (Validación de beta.1 (2026-12-05))
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Abrir PBX › Configuración PBX › Configuración › Configuración avanzada. 2. Buscar «Tonos». 3. Abrir la lista **Tonos de indicación de país**.
+- **Observado:** Los países salen en inglés (por ejemplo, «Mexico», «United States»).
+- **Esperado:** Los nombres en español (por ejemplo, «México», «Estados Unidos»).
+- **Evidencia:** Sin imagen del error; la imagen corregida es [39-advancedsettings-tonos-pais.png](../img/ui/pbx-a-l/39-advancedsettings-tonos-pais.png).
+- **Causa:** `core/install.php` llena la tabla `indications_zonelist` con los nombres originales en inglés en cada instalación y actualización.
+- **Reparación:** Instalar los nombres en español sin cambiar los códigos `iso` ni los tonos, y conservar los nombres que cambió el administrador.
+- **Estado:** Reparada (validación beta.1): `_initialize_zonelist()` instala los 54 nombres en español; al actualizar solo se traducen las filas que conservan el nombre original en inglés; prueba `tests/zonelist_es_names_test.php`. Verificada en la segunda central de laboratorio (VM 110, lote 1 de PR, 2026-12-05): 35 nombres pasan a español, una fila renombrada queda intacta, `iso` y tonos iguales y una segunda ejecución no cambia nada. **En `main`**: [tlaniaPBX #66](https://github.com/tlaniapbx/tlaniaPBX/pull/66).
+
+#### PBA-033 · media · En `main`
+
+- **Página:** Fuentes de CallerID (`display=cidlookup`) y CID Superfecta (`display=superfecta`): OpenCNAM desactivado o con la API anterior (Validación de beta.1 (2026-12-05))
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Abrir PBX › Administración › Fuentes de CallerID y pulsar Añadir. 2. Abrir la lista **Tipo de fuente**. 3. En CID Superfecta, revisar la fuente OpenCNAM.
+- **Observado:** Fuentes de CallerID no ofrecía OpenCNAM (la opción estaba comentada) y su código generaba la API v2, ya obsoleta, con el SID y el token dentro del plan de marcado; la variante «CDR userfield» escribía en un campo inexistente. La fuente OpenCNAM de Superfecta también usaba la API anterior.
+- **Esperado:** OpenCNAM disponible con la API vigente (v3), solo por HTTPS, sin credenciales en el plan de marcado y con un tiempo de espera corto.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05).
+- **Causa:** `cidlookup/views/main.html.php` (opción comentada), `cidlookup/functions.inc.php` (URL v2 en `CURL()`) y `superfecta/sources/source-OpenCNAM.module`.
+- **Reparación:** Reactivar OpenCNAM con la API v3 por medio de un AGI que lea las credenciales de la base de datos, y pasar la fuente de Superfecta a la v3.
+- **Estado:** Reparada (validación beta.1): AGI `tlaniapbx-opencnam-lookup.php` (solo HTTPS, sin seguir redirecciones, sin credenciales en el log) y fuente de Superfecta en la v3; pruebas `framework/tests/opencnam_lookup_test.php` y `framework/tests/superfecta_opencnam_test.php`. Verificada en la segunda central de laboratorio (VM 110, lote 1 de PR, 2026-12-05), sin cuenta real (solo la ruta de error). Observación: con un DNS lento (~5 s en la VM) la consulta vuelve a los 5,2 s en lugar de 3 s; la llamada no se cuelga ni falla. **En `main`**: [tlaniaPBX #69](https://github.com/tlaniapbx/tlaniaPBX/pull/69) y [tlaniaPBX #70](https://github.com/tlaniapbx/tlaniaPBX/pull/70).
+
+#### PBA-034 · alta · En `main`
+
+- **Página:** CID Superfecta (`display=superfecta`): nombre en caché sin escapar en la depuración del esquema (XSS) (Validación de beta.1 (2026-12-05))
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Guardar en la caché de Superfecta un nombre con HTML (por ejemplo `<img src=x onerror=alert(1)>`). 2. Ejecutar la depuración de un esquema con el procesador single o multi.
+- **Observado:** El navegador ejecuta el código del nombre (salta el `alert`).
+- **Esperado:** El nombre se muestra como texto, escapado.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05).
+- **Causa:** `superfecta_single.php` y `superfecta_multi.php` imprimen el nombre de la caché sin escapar.
+- **Reparación:** Escapar el nombre con `htmlspecialchars()` en la salida de depuración y añadir una prueba.
+- **Estado:** Reparada (validación beta.1): salida de depuración escapada; prueba `framework/tests/superfecta_debug_xss_test.php`. Verificada en la segunda central de laboratorio (VM 110, lote 1 de PR, 2026-12-05): con el código anterior salta el `alert` (2 de 2); con el nuevo no hay diálogos. **En `main`**: [tlaniaPBX #70](https://github.com/tlaniapbx/tlaniaPBX/pull/70).
 
 ### Módulos PBX m-z
 
@@ -1444,7 +1481,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Alinear la guía con el manual (o al revés) y marcar el orden de los pasos.
 - **Estado:** Reparada en rama `docs/fix-sis020-pbz025` de `tlania-docs`: la guía pide el respaldo de las páginas de la pasarela (parte A) y «Coincidencia (permitir)» con la IP de la pasarela (parte B, paso 3 nuevo, con «CAPTURA PENDIENTE»). El manual y la guía usan una sola troncal, `trunk2`, también para salir, como en la llamada real de validación (ruta `Por_pasarela` → `PJSIP/trunk2`, 2026-12-05); la segunda troncal `gw-salida` queda en el manual solo como alternativa cuando la pasarela no está registrada. En el recorrido del manual (T3-10, 2026-12-05) se señaló de nuevo la troncal `gw-salida` porque se leyó el texto anterior a esa solicitud; el texto de `main` ya coincide con la llamada real por `trunk2`. **En `main`**: [tlania-docs #15](https://github.com/tlaniapbx/tlania-docs/pull/15).
 
-#### PBZ-026 · baja · Abierta
+#### PBZ-026 · baja · No reproducible
 
 - **Página:** Pinsets y Ring Groups: «?» doble en «¿Registrar en el CDR?:?» (Validación de beta.1 (2026-12-05))
 - **Repositorio:** tlaniaPBX
@@ -1454,9 +1491,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05).
 - **Causa:** Por confirmar: puede ser el icono de ayuda de la etiqueta leído como texto (véase PBA-029) o el texto de la etiqueta con «?» propio más el de la plantilla.
 - **Reparación:** Quitar el signo repetido si viene del catálogo.
-- **Estado:** Abierta; repositorio probable: `tlaniaPBX`.
+- **Estado:** No reproducible (lote 1 de PR en la VM 110, 2026-12-05): la etiqueta es «¿Registrar en el CDR?:» con un solo «?»; el segundo «?» es el icono de ayuda de la etiqueta, no texto (como en PBA-029). Sin cambio en el código.
 
-#### PBZ-027 · alta · Abierta
+#### PBZ-027 · alta · En `main`
 
 - **Página:** Grabaciones (`display=recordings`): `$_SERVER['PHP_SELF']` sin escapar en el `action` de los formularios (XSS reflejado, anterior a beta.1) (Validación de beta.1 (2026-12-05))
 - **Repositorio:** tlaniaPBX
@@ -1466,7 +1503,19 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (revisión del código en `origin/main` de `tlaniaPBX`, 2026-12-05).
 - **Causa:** `recordings/page.recordings.php:360` (y las líneas 406, 522, 649 y 947) usan `$_SERVER['PHP_SELF']` directamente.
 - **Reparación:** Escapar `PHP_SELF` con `htmlspecialchars(..., ENT_QUOTES)` en cada uso y añadir una prueba.
-- **Estado:** Abierta; repositorio probable: `tlaniaPBX`. La línea se comprobó en `origin/main` de `tlaniaPBX`, no de `tlania-pbx`.
+- **Estado:** Reparada (validación beta.1): `recordings/page.recordings.php` y `popup.php` escapan `PHP_SELF` en los `action` y en los enlaces de reproducción; prueba `framework/tests/recordings_php_self_xss_safety_test.php`. Seguimientos con el mismo patrón: `PHP_SELF`, `QUERY_STRING` y `REQUEST_URI` escapados en los formularios, enlaces y scripts de 13 módulos más ([tlaniaPBX #63](https://github.com/tlaniapbx/tlaniaPBX/pull/63), prueba `framework/tests/modules_php_self_xss_safety_test.php`) y en las vistas compartidas del marco, la redirección y los avisos del panel ([tlaniaPBX #65](https://github.com/tlaniapbx/tlaniaPBX/pull/65), prueba `framework/tests/framework_php_self_xss_safety_test.php`). Verificada en la segunda central de laboratorio (VM 110, lote 1 de PR, 2026-12-05): 0 de 20 cargas hostiles reflejadas y 0 diálogos en el navegador. **En `main`**: [tlaniaPBX #61](https://github.com/tlaniapbx/tlaniaPBX/pull/61), [tlaniaPBX #63](https://github.com/tlaniapbx/tlaniaPBX/pull/63) y [tlaniaPBX #65](https://github.com/tlaniapbx/tlaniaPBX/pull/65).
+
+#### PBZ-028 · baja · En `main`
+
+- **Página:** Líneas troncales (`display=trunks`, troncal PJSIP): errata «Frecunecia Qualify» (Validación de beta.1 (2026-12-05))
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Abrir PBX › Conectividad › Líneas troncales. 2. Añadir una troncal PJSIP. 3. Leer la sección Configuración PJSIP Avanzada.
+- **Observado:** La etiqueta dice «Frecunecia Qualify».
+- **Esperado:** «Frecuencia Qualify».
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05).
+- **Causa:** Errata en la traducción de `amp.po` (`es_ES`; la misma en `pt_BR` y en `sipsettings` `pt_BR`).
+- **Reparación:** Corregir la cadena en los catálogos y fijarla con una prueba.
+- **Estado:** Reparada (validación beta.1): catálogos corregidos; pruebas `tests/es_strings_qa_beta1_test.php` y `tests/strings_typos_test.php`. Verificada en la segunda central de laboratorio (VM 110, lote 1 de PR, 2026-12-05): «Frecuencia Qualify» presente y «Frecunecia» ausente. **En `main`**: [tlaniaPBX #64](https://github.com/tlaniapbx/tlaniaPBX/pull/64).
 
 ### Reportes
 
@@ -2016,7 +2065,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Fijar para el `PRE` un par de colores de contraste suficiente en ambos modos.
 - **Estado:** Reparada (QA ronda 3): el fondo del `PRE` usa `var(--tl-sidebar)` en *tania* y *tania2* (`tania.css`). Prueba `tests/theme_parity_contrast_test.php`. Verificada en la segunda central de laboratorio (VM 110) el 2026-12-05. **En `main`**: [tlania-framework #41](https://github.com/tlaniapbx/tlania-framework/pull/41).
 
-#### SEG-019 · baja · Abierta
+#### SEG-019 · baja · En `main`
 
 - **Página:** Fail2Ban (`menu=sec_fb_admin`): interruptores con «On» fijo en inglés (Validación de beta.1 (2026-12-05))
 - **Repositorio:** tlania-security
@@ -2026,7 +2075,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05).
 - **Causa:** `modules/sec_fb_admin/themes/default/js/fb_allowed.js:3` y `remote.js:16`, `24` y `33` fijan `labelOn: "On"`.
 - **Reparación:** Tomar las etiquetas del catálogo, como se hizo en Canal Beta.
-- **Estado:** Abierta; repositorio probable: `tlania-security`.
+- **Estado:** Reparada (validación beta.1): se quitaron de Fail2Ban › Administrador y › IP bloqueadas las copias de `fb_allowed.js` y `remote.js` que fijaban «On» en inglés; pruebas `tests/fb_admin_switch_labels_test.php` y `tests/fb_banned_switch_labels_test.php`. Verificada en la segunda central de laboratorio (VM 110, lote 1 de PR, 2026-12-05): ambas páginas cargan sin errores. **En `main`**: [tlania-security #31](https://github.com/tlaniapbx/tlania-security/pull/31).
 
 #### SEG-020 · media · Reparada en rama
 

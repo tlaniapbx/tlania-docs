@@ -64,8 +64,6 @@ intentos, cuelga.
 
 ## Las opciones de la pantalla
 
-<!-- CAPTURA PENDIENTE: opción 2 «¿Registrar en el CDR?:» (la imagen muestra «Registrar en CDR?:») -->
-
 ![Conjuntos de PIN, parte 1](../img/pbx/pinsets-01.png)
 
 1. **Descripción.** El nombre de esta lista de PIN, por ejemplo «Gerencia».

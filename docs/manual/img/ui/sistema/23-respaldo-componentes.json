@@ -12,10 +12,10 @@
     {
       "number": 1,
       "selector": "[name=backup_total]",
-      "label": "Selecciona todas las opciones",
+      "label": "Seleccionar todas las opciones",
       "box": [
         104,
-        352,
+        360,
         13,
         13
       ]
@@ -25,8 +25,8 @@
       "selector": "[name=as_config_files]",
       "label": "Respalda los archivos de configuración de Asterisk",
       "box": [
-        115,
-        767,
+        117,
+        657,
         13,
         13
       ]

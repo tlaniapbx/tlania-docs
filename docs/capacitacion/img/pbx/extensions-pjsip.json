@@ -124,19 +124,19 @@
     {
      "number": 4,
      "section": "Opciones del dispositivo",
-     "label": "secret",
+     "label": "Contraseña",
      "help": "Contraseña (secreta) para este dispositivo. Debe ser alfanumérica con al menos 2 letras y 2 números."
     },
     {
      "number": 5,
      "section": "Opciones del dispositivo",
-     "label": "dtmfmode",
+     "label": "Modo DTMF",
      "help": "La señalización DTMF a utilizar en este dispositivo, usualmente rfc2833 para la mayoría de los teléfonos."
     },
     {
      "number": 6,
      "section": "Opciones del dispositivo",
-     "label": "nat",
+     "label": "NAT",
      "help": "Configuración NAT, revise la documentación de Asterisk para detalles. Poner 'Si' funciona por lo general para dispositivos tanto internos como externso. Si pone 'No' el dispositivo será considerado siempre interno."
     },
     {

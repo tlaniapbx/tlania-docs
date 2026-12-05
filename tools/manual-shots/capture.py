@@ -57,7 +57,9 @@ REDACT_JS = r"""() => {
 # Campos de texto que guardan un PIN o la contraseña numérica de un buzón, una conferencia, un DISA, un
 # conjunto de PIN, una cola, un modo día/noche o un mensaje masivo de buzón: el PIN nunca aparece en una
 # imagen. Cada uno con valor recibe una máscara sólida (como el modo "fill" de las especificaciones), aunque
-# la especificación no la pida; un campo vacío queda a la vista para que se vea dónde se escribe.
+# la especificación no la pida; un campo vacío queda a la vista para que se vea dónde se escribe. También la
+# contraseña (secret) de un dispositivo PJSIP, SIP o IAX2 (devinfo_secret): es un campo de texto con el valor
+# que el sistema genera al crear la extensión, y nunca aparece en claro.
 PIN_FIELDS = (
     "textarea[name=passwords]",
     "input[name=userpin]",
@@ -65,6 +67,7 @@ PIN_FIELDS = (
     "input[name=pin]",
     "#vmpwd",
     "input[type=text][name=password]",
+    "input[name=devinfo_secret]",
 )
 
 

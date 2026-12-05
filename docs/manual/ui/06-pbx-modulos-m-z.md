@@ -149,8 +149,6 @@ de datos, pero no generan ninguna troncal. Para conectar la central a un proveed
 
 *Módulo `phpagiconf`, código de `tlaniaPBX/phpagiconf`.* Configuración de PHPAGI para los scripts AGI.
 
-<!-- CAPTURA PENDIENTE: opción 4 «Nombre del servidor» (la imagen muestra «Nombre del server») -->
-
 ![Configuración  PHPAGI](../img/ui/pbx-m-z/09-phpagiconf.png)
 
 1. **Depurar.** Habilitar depuración PHPAGI.
@@ -175,8 +173,6 @@ Para saber qué versión hay instalada use *Versión* en el menú de informació
 ## Conjunto de PIN
 
 *Módulo `pinsets`, código de `tlaniaPBX/pinsets`.* Conjuntos de PIN que protegen rutas salientes.
-
-<!-- CAPTURA PENDIENTE: opción 1 «¿Registrar en el CDR?:» (la imagen muestra «Registrar en CDR?:») -->
 
 ![Conjunto de PIN](../img/ui/pbx-m-z/11-pinsets.png)
 
@@ -545,8 +541,6 @@ Revisa las extensiones y señala las que usan contraseñas débiles.
 ## Escribir en Queue Log
 
 *Módulo `writequeuelog`, código de `tlaniaPBX/writequeuelog`.* Escribe eventos personalizados en el registro de colas.
-
-<!-- CAPTURA PENDIENTE: opción 2 «Identificador único» (la imagen muestra «Uniqueid») -->
 
 ![Escribir en Queue Log](../img/ui/pbx-m-z/33-writequeuelog.png)
 

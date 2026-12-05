@@ -68,24 +68,29 @@ Baje hasta **Establecer destino**:
    se deja vacío.
 10. **Gestor de privacidad.** Si la llamada llega sin número, pide a quien llama que marque su número
     de teléfono. Normalmente se deja en «No».
-11. **Fuente.** Una fuente de búsqueda de nombres: la central busca el nombre de quien llama a partir
-    de su número. Las fuentes se crean en [Fuentes de identificador de llamante](17-fuentes-de-identificador-de-llamante.md).
-    Normalmente se deja en «Ninguno».
+11. **Detectar Fax.** Indica si la central debe escuchar si la llamada es un fax. «No»: todas las
+    llamadas van al destino de abajo (use esto si la línea es solo de voz o solo de fax). «Sí»:
+    separa los faxes y los envía a un destino de fax; el resto va al destino normal. «Legado» es para
+    rutas de fax antiguas; no lo use en rutas nuevas. Lo habitual es «No».
 12. **Idioma.** El idioma de los mensajes del sistema para las llamadas de esta ruta. Normalmente se
     deja vacío (idioma por omisión de la central).
 
-<!-- CAPTURA PENDIENTE: sección y opción «Grabación de llamadas» (la imagen muestra «Grabación de LLamadas») -->
+> **Consejo.** Los campos **Detectar Fax**, **Idioma**, **Fuente**, **Habilitar Superfecta CID**,
+> **Esquema** y **Grabación de llamadas** los agrega cada módulo a la pantalla, y el orden en que
+> aparecen puede cambiar de una central a otra. Si en su central están en otro lugar, búsquelos por
+> su nombre: hacen lo mismo. Los números de esta página siguen el orden de las imágenes.
+
+<!-- CAPTURA PENDIENTE: sección y opción «Grabación de llamadas» (la imagen muestra «Grabación de LLamadas»); al retomar did-01/did-02 con form_tour.py, reordenar las listas numeradas según el JSON nuevo (el orden de los campos agregados por módulos cambia con cada instalación) -->
 
 ![Rutas entrantes, parte 2](../img/pbx/did-02.png)
 
-1. **Habilitar Superfecta CID.** Activa la búsqueda del nombre de quien llama con CID Superfecta.
+1. **Fuente.** Una fuente de búsqueda de nombres: la central busca el nombre de quien llama a partir
+   de su número. Las fuentes se crean en [Fuentes de identificador de llamante](17-fuentes-de-identificador-de-llamante.md).
+   Normalmente se deja en «Ninguno».
+2. **Habilitar Superfecta CID.** Activa la búsqueda del nombre de quien llama con CID Superfecta.
    Vea [CID Superfecta](18-cid-superfecta.md). Normalmente se deja apagado.
-2. **Esquema.** Qué esquema de Superfecta usar; los esquemas se configuran en CID Superfecta. Solo
+3. **Esquema.** Qué esquema de Superfecta usar; los esquemas se configuran en CID Superfecta. Solo
    importa si activó la opción anterior.
-3. **Detectar Fax.** Indica si la central debe escuchar si la llamada es un fax. «No»: todas las
-   llamadas van al destino de abajo (use esto si la línea es solo de voz o solo de fax). «Si»:
-   separa los faxes y los envía a un destino de fax; el resto va al destino normal. «Legado» es para
-   rutas de fax antiguas; no lo use en rutas nuevas. Lo habitual es «No».
 4. **Grabación de llamadas.** Si las llamadas de esta ruta se graban. «Permitir» respeta lo que digan
    después la extensión, la cola o el grupo; es el valor habitual. También puede grabar al contestar,
    grabar desde el primer momento (incluye timbre, música y anuncios) o no grabar nunca.

@@ -171,6 +171,7 @@ FIXTURE_HOME = """<!doctype html><html lang="es"><head><meta charset="utf-8"><ti
 <input id="host-in" type="text" value="203.0.113.9" style="position:absolute;left:300px;top:300px">
 <input id="pin-user" name="userpin" type="text" value="4321" style="position:absolute;left:900px;top:600px;width:200px;height:30px">
 <textarea id="pin-empty" name="passwords" style="position:absolute;left:900px;top:700px;width:200px;height:60px;background:#fff"></textarea>
+<input id="dev-secret" name="devinfo_secret" type="text" value="f3a9c2e7b1d4" style="position:absolute;left:900px;top:800px;width:200px;height:30px">
 <button id="low">Abajo</button></body></html>"""
 
 FIXTURE_OUTER = """<!doctype html><html><head><meta charset="utf-8"><title>Marco</title></head><body style="margin:0">
@@ -178,6 +179,14 @@ FIXTURE_OUTER = """<!doctype html><html><head><meta charset="utf-8"><title>Marco
 FIXTURE_INNER = """<!doctype html><html><head><meta charset="utf-8"><title>Interior</title></head><body style="margin:0">
 <h1 id="inner-title" style="position:absolute;left:20px;top:30px">Interior %s</h1><textarea id="inner-pins" name="passwords" style="position:absolute;left:300px;top:200px;width:200px;height:60px">7350
 4821</textarea><button id="inner-btn" style="position:absolute;left:40px;top:100px;width:120px;height:30px">Dentro</button></body></html>"""
+
+# Formulario de dispositivo como el de TlaniaPBX (config.php?display=extensions): filas etiqueta + control y la
+# contraseña del dispositivo (devinfo_secret) con un valor generado y un fondo verde puro fácil de buscar.
+FIXTURE_FORM = """<!doctype html><html><head><meta charset="utf-8"><title>Extensión</title></head><body style="margin:0">
+<table style="width:900px"><tr><td>Descripción</td><td><input name="description" type="text" value="Recepción"></td></tr>
+<tr><td>Contraseña</td><td><input id="dev-secret" name="devinfo_secret" type="text" value="f3a9c2e7b1d4"
+ style="width:300px;height:30px;background:#00ff00;color:#00ff00;border:0"></td></tr>
+<tr><td>Modo DTMF</td><td><select name="dtmfmode"><option>RFC 2833</option></select></td></tr></table></body></html>"""
 
 FIXTURE_LOGIN = """<!doctype html><html><head><meta charset="utf-8"><title>Ingreso</title></head><body>
 <form method="post" action="/login"><input type="text" name="input_user" id="input_user">
@@ -204,6 +213,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, FIXTURE_OUTER if authed else FIXTURE_LOGIN)
         elif self.path.startswith("/inner.html"):
             self._send(200, FIXTURE_INNER % ("dos" if "x=2" in self.path else "uno") if authed else FIXTURE_LOGIN)
+        elif self.path.startswith("/admin/config.php"):
+            self._send(200, FIXTURE_FORM if authed else FIXTURE_LOGIN)
         elif self.path.startswith("/home.html") or self.path == "/":
             self._send(200, FIXTURE_HOME if authed else FIXTURE_LOGIN)
         else:
@@ -334,6 +345,32 @@ class CaptureTests(unittest.TestCase):
             img = Image.open(out2 / "demo" / "01-demo.png").convert("RGB")
             vals = {img.getpixel((x, y)) for x in range(352, 548, 7) for y in range(282, 338, 5)}
             self.assertEqual(vals, {annotate.MASK_GRAY}, "también dentro del iframe de la PBX")
+
+    def test_device_secret_is_masked_in_capture(self):
+        import annotate
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "out"
+            r = self.run_tool(["capture", self.spec(d, "a.json", self.base_spec()), "--out", str(out)])
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            img = Image.open(out / "demo" / "01-demo.png").convert("RGB")
+            vals = {img.getpixel((x, y)) for x in range(902, 1098, 7) for y in range(802, 828, 4)}
+            self.assertEqual(vals, {annotate.MASK_GRAY}, "la contraseña del dispositivo queda bajo una máscara sólida")
+
+    def test_device_secret_is_masked_in_form_tour(self):
+        import annotate
+        with tempfile.TemporaryDirectory() as d:
+            env = dict(os.environ, MANUAL_SHOTS_URL=f"http://127.0.0.1:{self.port}",
+                       MANUAL_SHOTS_PW_FILE=str(self.pwfile), MANUAL_SHOTS_CHROMIUM=CHROMIUM)
+            r = subprocess.run([sys.executable, "-I", str(TOOL / "form_tour.py"), "--out", d, "extensions"],
+                               env=env, capture_output=True, text=True, timeout=120)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            strips = sorted(Path(d).glob("extensions-*.png"))
+            self.assertTrue(strips, r.stdout)
+            colors = set()
+            for p in strips:
+                colors |= {c for _, c in Image.open(p).convert("RGB").getcolors(1 << 24)}
+            self.assertNotIn((0, 255, 0), colors, "la contraseña del dispositivo no se ve en el recorrido")
+            self.assertIn(annotate.MASK_GRAY, colors, "se tapa con el mismo gris que las demás máscaras")
 
     def test_redaction_rewrites_the_page_before_the_picture(self):
         import capture

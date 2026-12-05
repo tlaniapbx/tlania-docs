@@ -39,7 +39,7 @@
         993,
         356,
         266,
-        30
+        40
       ]
     },
     {
@@ -56,7 +56,7 @@
     {
       "number": 5,
       "selector": "tr:has([name=\"cache\"])",
-      "label": "Guardar en caché",
+      "label": "Cachear resultados",
       "box": [
         108,
         598,

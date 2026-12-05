@@ -12,8 +12,6 @@ cuya contraseña es fácil de adivinar (por ejemplo, igual al número de la exte
 
 ## Auditoría
 
-<!-- CAPTURA PENDIENTE: columna Tipo con «Inicio de sesión» y «Navegación» (la imagen muestra LOGIN y NAVIGATION) -->
-
 ![Auditoría](../../manual/img/ui/seguridad/01-auditoria.png)
 
 1. **Muestra u oculta el filtro por fecha, tipo y usuario.** Por omisión se ve el día de hoy.

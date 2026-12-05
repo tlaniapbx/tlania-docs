@@ -35,8 +35,6 @@ Pulse **Crear un respaldo...**.
 Esta pantalla tiene varias partes; aquí solo se explican. Qué marcar y cuándo pulsar **Procesar**
 está en el paso 3: pulse **Procesar** una sola vez.
 
-<!-- CAPTURA PENDIENTE: casilla «Seleccionar todas las opciones» (la imagen muestra «Selecciona todas las opciones») -->
-
 ![Componentes del respaldo](../../manual/img/ui/sistema/23-respaldo-componentes.png)
 
 1. **Seleccionar todas las opciones.** Marca todos los componentes. Para un respaldo general, conviene dejarlo marcado.

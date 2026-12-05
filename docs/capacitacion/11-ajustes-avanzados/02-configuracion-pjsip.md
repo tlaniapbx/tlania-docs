@@ -16,8 +16,6 @@ está detrás del router de la oficina y las llamadas se oyen de un solo lado. S
 
 ## Las opciones de la pantalla
 
-<!-- CAPTURA PENDIENTE: opciones 7 y 9 «Puerto de Enlace» y «Puerto de Enlace TLS» (la imagen muestra «Puerto de Enalce») -->
-
 ![Configuración PJSIP, parte 1](../img/pbx/pjsipsettings-01.png)
 
 1. **NAT.** Indica a la central si debe suponer que los equipos están detrás de un router con NAT

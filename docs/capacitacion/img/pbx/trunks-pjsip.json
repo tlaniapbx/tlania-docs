@@ -136,13 +136,13 @@
     {
      "number": 6,
      "section": "Configuración PJSIP Avanzada",
-     "label": "Dominio From",
+     "label": "Dominio de origen",
      "help": "Dominio que se usará en la cabecera From de las solicitudes a esta troncal."
     },
     {
      "number": 7,
      "section": "Configuración PJSIP Avanzada",
-     "label": "Usuario From",
+     "label": "Usuario de origen",
      "help": "Nombre de usuario que se usará en la cabecera From de las solicitudes a esta troncal."
     },
     {
@@ -172,7 +172,7 @@
     {
      "number": 12,
      "section": "Configuración PJSIP Avanzada",
-     "label": "Frecunecia Qualify",
+     "label": "Frecuencia Qualify",
      "help": "Intervalo entre comprobaciones qualify."
     },
     {

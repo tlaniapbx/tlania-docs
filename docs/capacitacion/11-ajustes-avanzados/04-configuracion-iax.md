@@ -25,8 +25,6 @@ hay nada que cambiar. Solo para el técnico.
 5. **Tiempos de Registro.** Mínimo y máximo de segundos que un equipo IAX puede pedir entre registros.
    Normalmente se deja como está.
 
-<!-- CAPTURA PENDIENTE: «Búfer de jitter» y opción 4 «Puerto de Enlace» (la imagen muestra «Jitter Buffer» y «Puerto de Enalce») -->
-
 ![Configuración IAX, parte 2](../img/pbx/iaxsettings-02.png)
 
 1. **Búfer de jitter.** Una «reserva» que compensa los retrasos variables de la red en el audio que

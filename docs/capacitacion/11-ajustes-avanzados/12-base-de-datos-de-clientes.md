@@ -12,8 +12,6 @@ hacen las llamadas.
 
 ## Las opciones de la pantalla
 
-<!-- CAPTURA PENDIENTE: botón 16 «Enviar cambios» (la imagen muestra «Submit Changes») -->
-
 ![Base de datos de clientes, parte 1](../img/pbx/customerdb-01.png)
 
 1. **Nombre.** Nombre de la empresa o la persona. Obligatorio.
