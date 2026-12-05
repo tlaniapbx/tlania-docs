@@ -26,8 +26,84 @@ Para restaurar: en la misma página, elija un respaldo del servidor (o súbalo) 
 Para pasar una central Issabel completa a Tlania, use la [migración](07-migracion-desde-issabel.md):
 copia también buzones, grabaciones, correo y reglas del firewall.
 
+## El motor de respaldo (`backupengine`)
+
+La página de la interfaz no respalda por sí misma: llama, como `root` y a través de
+`tlania-helper`, al motor `/usr/share/tlania/privileged/backupengine` (paquete `tlania-system`).
+El mismo motor sirve desde la terminal, como `root`:
+
+```sh
+/usr/share/tlania/privileged/backupengine --backup --backupfile tlaniabackup-manual-01.tar --tmpdir /var/www/backup --components all
+```
+
+| Opción | Qué hace |
+|---|---|
+| `--backup` | Crea un respaldo con `--backupfile`, `--tmpdir` y `--components` |
+| `--restore` | Restaura los componentes de `--components` del respaldo `--backupfile` que está en `--tmpdir` |
+| `--restore --detach` | Igual, pero como la unidad temporal de systemd `tlania-restore` (una sola a la vez); así la usa la interfaz web para que una restauración larga no corte la página. La salida va a `/run/tlania-restore.log` |
+| `--restore-status` | Estado de la última restauración con `--detach`: primera línea `STATE running`, `ok`, `failed` o `none`, y después la salida |
+| `--automatic` | El respaldo programado: crea `tlaniabackup-<AAAAMMDDhhmmss>-ab.tar` en `/var/www/backup` |
+| `--autobackup off\|daily\|weekly\|monthly` | Escribe o borra la tarea del respaldo automático (abajo) |
+| `--tmpdir DIR` | Directorio del respaldo; solo se acepta `/var/www/backup` |
+| `--backupfile NOMBRE` | Nombre simple (letras, números, `.`, `_`, `-`) terminado en `.tar`, `.tgz` o `.tar.gz` |
+| `--components LISTA` | Lista separada por comas: `all`, un grupo o un componente (tabla siguiente). Un nombre desconocido detiene el motor |
+
+| Grupo | Componentes |
+|---|---|
+| `asterisk` | `as_db` (bases `asterisk` y `asteriskcdrdb`), `as_config_files`, `as_monitor` (grabaciones), `as_voicemail`, `as_sounds`, `as_mohmp3` (música en espera), `as_dahdi` |
+| `fax` | `fx_db`, `fx_pdf` |
+| `email` | `em_db` (cuentas), `em_mailbox` (buzones) |
+| `endpoint` | `ep_db`, `ep_config_files` |
+| `otros` | `callcenter_db`, `asternic_db`, `FOP2_settings_db`, `sugar_db`, `vtiger_db`, `a2billing_db`, `mysql_db`, `menus_permissions`, `fop_config` |
+| `otros_new` | `calendar_db`, `address_db`, `conference_db`, `eop_db` |
+
+- Dentro del `.tar` van, además de los componentes, `a_options.xml` (lo que se eligió) y
+  `versions.xml` (los paquetes instalados).
+- Los archivos de trabajo van a `/var/lib/tlania/backupengine`, solo de `root`, y se borran al
+  terminar.
+- La restauración del correo necesita el paquete `tlania-email-admin`; sin él, `em_db` y
+  `em_mailbox` se omiten con un aviso.
+- Al restaurar se conserva la contraseña actual del usuario web `admin`.
+
+<!-- CAPTURA PENDIENTE: Sistema → Respaldar/Restaurar durante una restauración, con la salida de backupengine en la página (S4) -->
+
+## Tareas programadas
+
+Las dos opciones de la página escriben tareas de `cron`:
+
+| Opción de la página | Archivo | Qué ejecuta |
+|---|---|---|
+| **Establecer Respaldo Automático**: diario, semanal o mensual | `/etc/cron.d/tlania-automatic-backup` | `backupengine --automatic` como `root` a las 23:59: cada día, cada domingo o el día 30 de cada mes (en febrero no hay respaldo mensual). Apagado, el archivo se borra |
+| **Borrar backups más antiguos que** N días | `/etc/cron.daily/rm_backups` | Borra, como `asterisk`, los `*.tar` de `/var/www/backup` con más de N días. Con 0 se quita la tarea |
+
+El respaldo automático incluye `as_db`, `as_config_files`, `as_sounds`, `as_mohmp3`, `as_dahdi` y
+los grupos `email`, `fax`, `endpoint`, `otros` y `otros_new`: **no incluye las grabaciones
+(`as_monitor`) ni los buzones de voz (`as_voicemail`)**. Para guardarlos, haga un respaldo a mano
+que los incluya.
+
+La tarea de borrado la escribe `/usr/share/tlania/privileged/create_rm_crons`, que también sabe
+crear `/etc/cron.daily/rm_recordings` (grabaciones de `/var/spool/asterisk/monitor`) y
+`/etc/cron.daily/rm_faxes` (`/var/www/faxes`):
+
+```sh
+/usr/share/tlania/privileged/create_rm_crons --backups 30
+```
+
+| Opción | Días (0 a 36500; 0 quita la tarea) |
+|---|---|
+| `--backups DÍAS` | Respaldos `*.tar` de `/var/www/backup` |
+| `--recordings DÍAS` | Grabaciones de `/var/spool/asterisk/monitor` |
+| `--faxes DÍAS` | Faxes de `/var/www/faxes` |
+
+Una versión anterior escribía el respaldo automático en `/etc/cron.d/automatic_backup.cron`, que
+el `cron` de Debian ignora por el punto en el nombre; al instalar o actualizar `tlania-system` ese
+archivo se pasa al nombre nuevo cuando solo contiene órdenes del motor, y el motor lo borra cada
+vez que escribe el horario.
+
 ## Recomendaciones
 
 - Copie los respaldos a otro equipo: un respaldo que solo vive en el servidor se pierde con él.
 - Antes de actualizar o migrar, haga un respaldo completo.
 - Pruebe una restauración de vez en cuando en un equipo aparte.
+- Si usa el respaldo automático, copie también a mano las grabaciones y los buzones de voz, que
+  ese respaldo no incluye.
