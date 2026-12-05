@@ -493,6 +493,50 @@
   "COR-006": [
    "baja",
    "tlania-email_admin + tlaniaPBX"
+  ],
+  "F-014": [
+   "media",
+   "tlania-framework"
+  ],
+  "F-015": [
+   "baja",
+   "tlania-framework"
+  ],
+  "SEG-017": [
+   "media",
+   "tlania-security"
+  ],
+  "SEG-018": [
+   "media",
+   "tlania-security"
+  ],
+  "PBA-025": [
+   "media",
+   "tlaniaPBX"
+  ],
+  "PBA-026": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBA-027": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBA-028": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBZ-021": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "PBZ-022": [
+   "baja",
+   "tlaniaPBX"
+  ],
+  "SIS-017": [
+   "baja",
+   "tlania-system"
   ]
  },
  "pendiente": {

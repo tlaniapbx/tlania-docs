@@ -138,6 +138,11 @@ def build(old_pdf_block):
           "ninguna fusionada todavía" if not nmerged else
           "las %d ya fusionadas a `main`" % nmerged if nmerged == nbranches else
           "%d ya fusionadas a `main` y %d por fusionar" % (nmerged, nbranches - nmerged)))
+    w("## Nota de la ronda 3 de QA (2026-12-05)\n")
+    w("La central de laboratorio (VM 110) corre paquetes más antiguos que `main`, así que la ronda 3 mostró elementos que solo existen "
+      "en lo desplegado: la página PHP Info (retirada en `main`) y PBZ-018, PBA-022, COR-006, PBZ-014, PBA-016, PBA-017 y PBA-018. "
+      "**No son fallas de `main`**: se resuelven al instalar los paquetes nuevos. Las fallas reales de `main` de esa ronda están en "
+      "el [registro](FALLAS.md) con la marca *Abierta (reparación en curso)*.\n")
     w("## Lo que no se pudo probar\n")
     w("%d de las %d filas de prueba quedaron sin probar, siempre con el motivo escrito en su fila. Los motivos se repiten:\n" % (tot["sin probar"], all_rows))
     w("- **Acciones que cortan la central o la dejan inservible:** apagar o reiniciar el servidor, cambiar la dirección de red, "

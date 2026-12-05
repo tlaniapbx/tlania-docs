@@ -9,7 +9,7 @@ Este informe resume la prueba completa de la interfaz web de Tlania hecha el 202
 ## Alcance
 
 - **Recorrido:** 7 menús, 75 páginas de menú y 69 páginas de módulos de la PBX (véase el [mapa](map.md)).
-- **Manual:** 10 capítulos ilustrados, con **161 figuras** (cuadros rojos numerados y lista que explica cada uno). La carpeta de imágenes tiene 227 PNG y 162 archivos con los recuadros de cada figura.
+- **Manual:** 10 capítulos ilustrados, con **161 figuras** (cuadros rojos numerados y lista que explica cada uno). La carpeta de imágenes tiene 243 PNG y 162 archivos con los recuadros de cada figura.
 - **Cómo se probó:** con el usuario administrador, sin llamadas reales (PSTN=0: ninguna troncal se registró contra un proveedor), con una instantánea de la central tomada antes. Todo objeto de prueba lleva el prefijo `uitest` y se borró al terminar.
 
 ## Funciones probadas
@@ -31,15 +31,19 @@ El detalle por función está en `pruebas/<área>.md`. «Falla» incluye las que
 
 ## Fallas
 
-Hay **121** fallas registradas ([registro](FALLAS.md)):
+Hay **132** fallas registradas ([registro](FALLAS.md)):
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 7 | 7 | 0 | 0 | 0 | 0 |
-| Media | 30 | 30 | 0 | 0 | 0 | 0 |
-| Baja | 84 | 81 | 0 | 0 | 1 | 2 |
+| Media | 34 | 30 | 0 | 0 | 4 | 0 |
+| Baja | 91 | 81 | 0 | 0 | 8 | 2 |
 
 Hay **118** fallas resueltas o reparadas. Las ramas de reparación son **65**, de 14 repositorios, con 113 commits: las 65 ya fusionadas a `main` ([ramas de reparación](REPARACIONES.md)).
+
+## Nota de la ronda 3 de QA (2026-12-05)
+
+La central de laboratorio (VM 110) corre paquetes más antiguos que `main`, así que la ronda 3 mostró elementos que solo existen en lo desplegado: la página PHP Info (retirada en `main`) y PBZ-018, PBA-022, COR-006, PBZ-014, PBA-016, PBA-017 y PBA-018. **No son fallas de `main`**: se resuelven al instalar los paquetes nuevos. Las fallas reales de `main` de esa ronda están en el [registro](FALLAS.md) con la marca *Abierta (reparación en curso)*.
 
 ## Lo que no se pudo probar
 
