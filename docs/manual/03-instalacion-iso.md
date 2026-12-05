@@ -10,7 +10,7 @@ El instalador es el de Debian (debian-installer), con los valores de Tlania ya p
 ## Ruta rápida
 
 1. Arranque el equipo desde la ISO (UEFI o BIOS, con o sin Secure Boot).
-2. En el menú de arranque pulse `Enter` sobre **Install Tlania 0.1.0 alpha** (la entrada
+2. En el menú de arranque pulse `Enter` sobre **Install Tlania PBX 0.1.0 alpha.4** (la entrada
    predeterminada; arranca sola a los 10 segundos).
 3. Responda las preguntas del instalador (abajo): idioma, teclado, nombre del equipo, contraseñas,
    zona horaria y disco.
@@ -19,13 +19,26 @@ El instalador es el de Debian (debian-installer), con los valores de Tlania ya p
 
 ## Menú de arranque
 
-El mismo menú aparece con BIOS y con UEFI.
+Las dos formas de arranque ofrecen las mismas tres entradas, con el nombre y la versión de la ISO
+(aquí, Tlania PBX 0.1.0 alpha.4):
 
 | Entrada | Uso |
 |---|---|
-| **Install Tlania 0.1.0 alpha** | Predeterminada. Instalador en modo texto |
-| **Install Tlania 0.1.0 alpha (graphical)** | El mismo instalador en modo gráfico |
+| **Install Tlania PBX 0.1.0 alpha.4** | Predeterminada. Instalador en modo texto |
+| **Install Tlania PBX 0.1.0 alpha.4 (graphical)** | El mismo instalador en modo gráfico |
 | **Rescue** | Modo de rescate del instalador de Debian, para reparar un sistema ya instalado |
+
+El aspecto del menú cambia según cómo arranque el equipo:
+
+| | BIOS (o CSM) | UEFI |
+|---|---|---|
+| Programa del menú | isolinux, sobre el fondo de Debian 13 | GRUB |
+| Título | **Tlania PBX 0.1.0 alpha.4**, centrado sobre las entradas | **GNU GRUB version 2.12-…** (la versión de GRUB de Debian) |
+| Entrada elegida | Resaltada con una barra, sin marca | Marcada con un asterisco (`*`) |
+| Cuenta regresiva | «Automatic boot in 10 seconds...» | «The highlighted entry will be executed automatically in 10s.» |
+| Teclas | Flechas e `Intro`; `I`, `G` y `R` eligen cada entrada | Flechas e `Intro`; `I`, `G` y `R` eligen cada entrada |
+
+<!-- CAPTURA PENDIENTE: menú BIOS (S4) -->
 
 **Secure Boot:** la cadena de arranque (shim, GRUB y núcleo) es la de Debian, firmada por Debian y
 sin modificar, así que la ISO y el sistema instalado arrancan con Secure Boot activo.
