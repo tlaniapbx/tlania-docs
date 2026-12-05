@@ -33,7 +33,7 @@ La página de la interfaz no respalda por sí misma: llama, como `root` y a trav
 El mismo motor sirve desde la terminal, como `root`:
 
 ```sh
-/usr/share/tlania/privileged/backupengine --backup --backupfile tlaniabackup-manual-01.tar --tmpdir /var/www/backup --components all
+/usr/share/tlania/privileged/backupengine --backup --backupfile tlaniabackup-20261123101530-mn.tar --tmpdir /var/www/backup --components all
 ```
 
 | Opción | Qué hace |
@@ -45,7 +45,7 @@ El mismo motor sirve desde la terminal, como `root`:
 | `--automatic` | El respaldo programado: crea `tlaniabackup-<AAAAMMDDhhmmss>-ab.tar` en `/var/www/backup` |
 | `--autobackup off\|daily\|weekly\|monthly` | Escribe o borra la tarea del respaldo automático (abajo) |
 | `--tmpdir DIR` | Directorio del respaldo; solo se acepta `/var/www/backup` |
-| `--backupfile NOMBRE` | Nombre simple (letras, números, `.`, `_`, `-`) terminado en `.tar`, `.tgz` o `.tar.gz` |
+| `--backupfile NOMBRE` | Nombre simple (letras, números, `.`, `_`, `-`) terminado en `.tar`, `.tgz` o `.tar.gz`. Para que la página **Respaldar/Restaurar** lo muestre con su fecha y lo pueda eliminar, use la forma `tlaniabackup-<AAAAMMDDhhmmss>-<dos caracteres>.tar` |
 | `--components LISTA` | Lista separada por comas: `all`, un grupo o un componente (tabla siguiente). Un nombre desconocido detiene el motor |
 
 | Grupo | Componentes |
@@ -60,7 +60,10 @@ El mismo motor sirve desde la terminal, como `root`:
 - Dentro del `.tar` van, además de los componentes, `a_options.xml` (lo que se eligió) y
   `versions.xml` (los paquetes instalados).
 - Los archivos de trabajo van a `/var/lib/tlania/backupengine`, solo de `root`, y se borran al
-  terminar.
+  terminar. Se conserva a propósito `/var/lib/tlania/backupengine/safety/`: antes de reemplazar
+  un directorio, la restauración guarda ahí su contenido anterior (por ejemplo,
+  `etc.asterisk.tgz` o `var.lib.asterisk.moh.tgz`) por si algo sale mal. La siguiente restauración
+  del mismo directorio sobrescribe esa copia; si ya no la necesita, puede borrar la carpeta.
 - La restauración del correo necesita el paquete `tlania-email-admin`; sin él, `em_db` y
   `em_mailbox` se omiten con un aviso.
 - Al restaurar se conserva la contraseña actual del usuario web `admin`.

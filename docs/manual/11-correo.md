@@ -2,14 +2,14 @@
 
 Tlania incluye un servidor de correo para los buzones de los usuarios: Postfix (SMTP), Cyrus IMAP
 y el webmail Roundcube, todos paquetes de Debian 13 configurados por el módulo
-`tlania-email-admin`. Se administra en el menú **Email**. Úselo, por ejemplo, para recibir los
+`tlania-email-admin`. Se administra en el menú **Correo Electrónico** (*Email*). Úselo, por ejemplo, para recibir los
 mensajes de voz y los faxes por correo.
 
 ## Ruta rápida
 
-1. **Email → Dominios** (*Domains*): cree el dominio de correo.
-2. **Email → Cuentas** (*Accounts*): cree los buzones (usuario `buzón@dominio`).
-3. Los usuarios leen el correo en **Email → Webmail** o en `https://<servidor>/mail/`.
+1. **Correo Electrónico → Dominios** (*Domains*): cree el dominio de correo.
+2. **Correo Electrónico → Cuentas** (*Accounts*): cree los buzones (usuario `buzón@dominio`).
+3. Los usuarios leen el correo en **Correo Electrónico → Webmail** o en `https://<servidor>/mail/`.
 
 ## Servicios y puertos
 
@@ -53,14 +53,13 @@ Tlania salvo que se excluyan las recomendaciones.
 - La ruta `/mail/` la publica `/etc/apache2/conf-available/zz-tlania-webmail.conf`.
 - El complemento de Roundcube `tlania_webmail` (en `/usr/share/roundcube/plugins/tlania_webmail`)
   pone sobre el formulario de acceso el aviso «Inicie sesión con su cuenta de correo (por ejemplo,
-  usuario@dominio). No es el usuario de la consola de Tlania.» y aplica los colores de Tlania. Llega
-  con los paquetes de la próxima versión; en la 0.1.0-alpha.4 el formulario no tiene el aviso.
+  usuario@dominio). No es el usuario de la consola de Tlania.» y aplica los colores de Tlania.
 - Los inicios de sesión fallidos los vigila la jaula de fail2ban `roundcube-auth` (5 intentos,
   baneo de 12 horas).
 
 ## Filtro antispam (SpamAssassin)
 
-El filtro se activa en **Email → Antispam**. Clasifica cada mensaje con reglas locales, el filtro
+El filtro se activa en **Correo Electrónico → Antispam**. Clasifica cada mensaje con reglas locales, el filtro
 bayesiano y la lista automática de remitentes, sin consultar servicios externos.
 
 Las pruebas de red de SpamAssassin vienen **apagadas**: las listas negras DNS (DNSBL, por ejemplo
@@ -90,7 +89,7 @@ limitan el uso comercial: revise sus condiciones antes de encenderlas.
 ## Correo hacia Internet
 
 Para enviar correo a otros dominios, configure un relay de salida (el servidor SMTP de su
-proveedor) en **Email → SMTP Remoto** (*Remote SMTP*).
+proveedor) en **Correo Electrónico → SMTP Remoto** (*Remote SMTP*).
 
 > El envío hacia Internet **no se ha probado** (falta un relay de salida en el laboratorio). Ver
 > [Límites conocidos](15-limites-conocidos.md).

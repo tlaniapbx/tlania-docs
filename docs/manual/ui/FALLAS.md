@@ -12,29 +12,29 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **151** fallas (140 en `main`, 2 reparadas en rama, 1 reparada en parte, 6 abiertas, 2 no reproducibles).
+Total: **163** fallas (143 en `main`, 8 reparadas en rama, 1 reparada en parte, 9 abiertas, 2 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
-| Transversal | 18 | 17 | 0 | 1 | 0 | 0 |
-| Sistema | 20 | 19 | 1 | 0 | 0 | 0 |
+| Transversal | 21 | 18 | 1 | 1 | 1 | 0 |
+| Sistema | 23 | 20 | 1 | 0 | 2 | 0 |
 | Mi extensión | 2 | 2 | 0 | 0 | 0 | 0 |
 | Extras | 2 | 1 | 0 | 0 | 0 | 1 |
-| Menú PBX | 8 | 7 | 0 | 0 | 1 | 0 |
+| Menú PBX | 9 | 7 | 1 | 0 | 1 | 0 |
 | Módulos PBX a-l | 31 | 30 | 0 | 0 | 1 | 0 |
-| Módulos PBX m-z | 27 | 23 | 1 | 0 | 3 | 0 |
+| Módulos PBX m-z | 27 | 24 | 0 | 0 | 3 | 0 |
 | Reportes | 12 | 12 | 0 | 0 | 0 | 0 |
 | Agenda | 4 | 4 | 0 | 0 | 0 | 0 |
-| Correo | 8 | 8 | 0 | 0 | 0 | 0 |
-| Seguridad | 19 | 17 | 0 | 0 | 1 | 1 |
-| **Total** | **151** | **140** | **2** | **1** | **6** | **2** |
+| Correo | 10 | 8 | 2 | 0 | 0 | 0 |
+| Seguridad | 22 | 17 | 3 | 0 | 1 | 1 |
+| **Total** | **163** | **143** | **8** | **1** | **9** | **2** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 9 | 8 | 0 | 0 | 1 | 0 |
-| Media | 37 | 36 | 1 | 0 | 0 | 0 |
-| Baja | 105 | 96 | 1 | 1 | 5 | 2 |
+| Media | 40 | 37 | 2 | 0 | 1 | 0 |
+| Baja | 114 | 98 | 6 | 1 | 7 | 2 |
 
 ## Para la próxima ISO
 
@@ -46,7 +46,11 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 ### tlania-docs
 
-- **F-018** (baja): Instalación y primer arranque: textos, duraciones y pantallas de la guía y del manual (D7, D10 y D11) (Validación de beta.1 (2026-12-05)) — Faltan los textos de D10 y D11 (ventana «Updating TlaniaPBX admin password», consola «Tlania PBX 0.1.0 alpha.4») y las pantallas nuevas de D7, D10 y D11 en la guía y el manual.
+- **F-018** (baja): Instalación y primer arranque: textos, duraciones y pantallas de la guía y del manual (D7, D10 y D11) (Validación de beta.1 (2026-12-05)) — Faltan las capturas de las pantallas nuevas de D7, D10 y D11 (marcadas «CAPTURA PENDIENTE» en la guía).
+
+### tlania-framework
+
+- **F-021** (baja): Resumen al iniciar sesión (`/etc/profile.d/login-info.sh`): uso de swap vacío (Validación del manual en beta.1 (2026-12-05)) — Ejecutar `free` con `LC_ALL=C` (o leer `/proc/meminfo`) y calcular el porcentaje con aritmética real, también sin swap.
 
 ### tlania-pbx
 
@@ -55,6 +59,11 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 ### tlania-security
 
 - **SEG-019** (baja): Fail2Ban (`menu=sec_fb_admin`): interruptores con «On» fijo en inglés (Validación de beta.1 (2026-12-05)) — Tomar las etiquetas del catálogo, como se hizo en Canal Beta.
+
+### tlania-system
+
+- **SIS-021** (media): Respaldar/Restaurar (`menu=backup_restore`): subir un respaldo hecho en otro equipo (Validación del manual en beta.1 (2026-12-05)) — Quitar la comprobación del nombre en el navegador (el servidor valida y renombra) y tomar las alertas del catálogo.
+- **SIS-022** (baja): Respaldar/Restaurar: respaldo creado desde la terminal con un nombre sin fecha (Validación del manual en beta.1 (2026-12-05)) — Alinear las dos reglas de nombre (o hacer que el motor exija la forma con fecha) y borrar los válidos de una selección mixta.
 
 ### tlaniaPBX
 
@@ -281,7 +290,43 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05). Desviaciones D7, D10 y D11 del registro de la instalación.
 - **Causa:** Las páginas se escribieron con la alpha.3 y alpha.4 anteriores.
 - **Reparación:** Corregir los textos de las ventanas y de la consola y describir las pantallas nuevas; las duraciones ya están.
-- **Estado:** Reparada en parte (validación beta.1): las duraciones de la instalación y del primer arranque ya están en `main` ([tlania-docs #13](https://github.com/tlaniapbx/tlania-docs/pull/13)); faltan los textos de D10 y D11 y las pantallas nuevas de D7, D10 y D11.
+- **Estado:** Reparada en parte (validación beta.1): las duraciones de la instalación y del primer arranque ya están en `main` ([tlania-docs #13](https://github.com/tlaniapbx/tlania-docs/pull/13)); los textos de D7, D10 y D11 de la guía, en `main` ([tlania-docs #16](https://github.com/tlaniapbx/tlania-docs/pull/16)); el texto de D11 del manual 06 (nombre y versión de la consola, `tlania login:`) en la rama `docs/t3-block1-manual` de `tlania-docs` (recorrido del manual, T3-01). Faltan las capturas de las pantallas nuevas de D7, D10 y D11.
+
+#### F-019 · baja · En `main`
+
+- **Página:** Manual 15 «Límites conocidos»: fallas ya corregidas anunciadas como pendientes (Validación del manual en beta.1 (2026-12-05))
+- **Repositorio:** tlania-docs
+- **Pasos:** 1. Seguir las filas de «Problemas conocidos de esta alfa» en la central de beta.1.
+- **Observado:** Ya corregidas en la ISO: el aviso «intente más tarde» (F-005; el plan de marcado ya no pide `pls-try-call-later`), el botón «Actualizar» del cambio de clave (F-002), el idioma de Texto a Voz (PBA-009; `page.announcement.php:31` propone `es-ES`) y `apt update` (el repositorio ya está publicado). La fila del primer arranque decía «esta versión lleva 5.0.0.19» y la central tiene `tlania-firstboot` 5.0.0.20; la fila de F-004 decía «todavía no incluida en la ISO».
+- **Esperado:** La página solo lista problemas vigentes y las versiones de la ISO.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-12).
+- **Causa:** La página se escribió con la alpha.4 y no se actualizó al fusionar las reparaciones.
+- **Reparación:** Quitar las filas de F-002, F-005, PBA-009 y `apt-get update`; corregir la versión de `tlania-firstboot` y el estado de F-004.
+- **Estado:** Reparada en rama `docs/t3-block1-manual` de `tlania-docs`: se quitaron las cuatro filas, la versión dice 5.0.0.20 y la fila de F-004 dice que está en `main` y en la ISO, todavía sin comprobar en la central (la validación no la probó).
+
+#### F-020 · media · Reparada en rama
+
+- **Página:** `tlania-change-language`: Asterisk sigue en el idioma anterior (Validación del manual en beta.1 (2026-12-05))
+- **Repositorio:** tlania-config_helpers
+- **Pasos:** 1. Como root: `tlania-change-language en`. 2. `asterisk -rx 'core show settings' | grep 'Default language'`.
+- **Observado:** `/etc/asterisk/asterisk.conf` queda en `defaultlanguage=en`, pero Asterisk sigue diciendo `es` hasta que se reinicia.
+- **Esperado:** La comprobación del manual 06 da el idioma nuevo.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-13).
+- **Causa:** `tlania-change-language` termina con `amportal a r`, que no relee `asterisk.conf`.
+- **Reparación:** Pedir a Asterisk que se reinicie cuando no haya llamadas (`core restart when convenient`) si su idioma difiere, y decirlo en el manual 06.
+- **Estado:** Reparada en la rama `fix/change-language-asterisk-reload` de `tlania-config_helpers` ([PR #12](https://github.com/tlaniapbx/tlania-config_helpers/pull/12)), con la prueba `tests/asterisk_language_test.sh`; falta fusionarla y comprobarla en la central. El manual 06 ya describe el reinicio (rama `docs/t3-block1-manual` de `tlania-docs`).
+
+#### F-021 · baja · Abierta
+
+- **Página:** Resumen al iniciar sesión (`/etc/profile.d/login-info.sh`): uso de swap vacío (Validación del manual en beta.1 (2026-12-05))
+- **Repositorio:** tlania-framework
+- **Pasos:** 1. Entrar por consola o SSH como root con el sistema en es_MX.
+- **Observado:** «Swap usage:» sale vacío, aunque el equipo tiene 7,8 GB de swap.
+- **Esperado:** El porcentaje de swap usado, como dice el manual 06.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-14).
+- **Causa:** `additionals/etc/profile.d/login-info.sh:11` de `tlania-framework` busca la línea `/Swap/` en la salida de `free`, que en es_MX dice «Inter:»; además el `printf` recibe una cadena en lugar de un número.
+- **Reparación:** Ejecutar `free` con `LC_ALL=C` (o leer `/proc/meminfo`) y calcular el porcentaje con aritmética real, también sin swap.
+- **Estado:** Abierta; repositorio probable: `tlania-framework`.
 
 ### Sistema
 
@@ -513,7 +558,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Abrir los signos y añadir una prueba que revise todos los `es.lang`.
 - **Estado:** Reparada (validación beta.1, NEW-04): «¡Respaldo completado!», «¡Proceso de restauración completado!» y «¿Está seguro de eliminar los respaldos seleccionados?»; la misma revisión corrigió los demás repositorios. Pruebas `tests/lang_es_punctuation_test.php`. **En `main`**: [tlania-system #29](https://github.com/tlaniapbx/tlania-system/pull/29), [tlania-security #30](https://github.com/tlaniapbx/tlania-security/pull/30), [tlania-framework #42](https://github.com/tlaniapbx/tlania-framework/pull/42), [tlania-reports #22](https://github.com/tlaniapbx/tlania-reports/pull/22), [tlania-pbx #26](https://github.com/tlaniapbx/tlania-pbx/pull/26).
 
-#### SIS-020 · baja · Reparada en rama
+#### SIS-020 · baja · En `main`
 
 - **Página:** Manual y guía citan «Respaldo Completado» (Validación de beta.1 (2026-12-05))
 - **Repositorio:** tlania-docs
@@ -523,7 +568,43 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (texto de las páginas).
 - **Causa:** El aviso cambió de texto y las páginas no se actualizaron.
 - **Reparación:** Citar «¡Respaldo completado!» y revisar si alguna captura muestra el aviso anterior.
-- **Estado:** Reparada en rama `docs/fix-sis020-pbz025` de `tlania-docs`: el manual (`ui/01-sistema.md`) y la guía (`12-sistema/03-respaldar-y-restaurar.md`, `19-recetas/09-respaldar-y-restaurar.md`) citan «¡Respaldo completado!» y «¡Proceso de restauración completado!», como en `modules/backup_restore/lang/es.lang` de `tlania-system`. Las capturas `resp-02-completado.png` y `resp-06-restaurado.png` muestran el texto anterior: quedan marcadas «CAPTURA PENDIENTE» para tomarlas de nuevo.
+- **Estado:** Reparada en rama `docs/fix-sis020-pbz025` de `tlania-docs`: el manual (`ui/01-sistema.md`) y la guía (`12-sistema/03-respaldar-y-restaurar.md`, `19-recetas/09-respaldar-y-restaurar.md`) citan «¡Respaldo completado!» y «¡Proceso de restauración completado!», como en `modules/backup_restore/lang/es.lang` de `tlania-system`. Las capturas `resp-02-completado.png` y `resp-06-restaurado.png` muestran el texto anterior: quedan marcadas «CAPTURA PENDIENTE» para tomarlas de nuevo. **En `main`**: [tlania-docs #15](https://github.com/tlaniapbx/tlania-docs/pull/15).
+
+#### SIS-021 · media · Abierta
+
+- **Página:** Respaldar/Restaurar (`menu=backup_restore`): subir un respaldo hecho en otro equipo (Validación del manual en beta.1 (2026-12-05))
+- **Repositorio:** tlania-system
+- **Pasos:** 1. Abrir Sistema › Respaldar/Restaurar. 2. Subir un `.tar` cuyo nombre no tenga la forma `x-<14 dígitos>-y.tar` (por ejemplo `respaldo.tar`).
+- **Observado:** La página lo rechaza con la alerta en inglés «Invalid file name» antes de enviarlo; solo un nombre como `x-20261123101530-y.tar` se acepta y se guarda como `tlaniabackup-<fecha y hora>-up.tar`. Las alertas «Are you sure?» y «Maximum allowed file size is 3 GB» también salen en inglés.
+- **Esperado:** Como dice el manual 08: cualquier `.tar` subido desde otro equipo se guarda como `tlaniabackup-<fecha y hora>-up.tar`; las alertas en español.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-02).
+- **Causa:** `modules/backup_restore/themes/default/js/jquery3.upload.js:39-44` exige el patrón `([^-]*)-(\d{14})-([^\.]*).tar` en el navegador, aunque el servidor ya renombra la subida (`libs/backupFiles.lib.php:104-113`); las alertas son textos fijos sin `_tr`.
+- **Reparación:** Quitar la comprobación del nombre en el navegador (el servidor valida y renombra) y tomar las alertas del catálogo.
+- **Estado:** Abierta; repositorio probable: `tlania-system`.
+
+#### SIS-022 · baja · Abierta
+
+- **Página:** Respaldar/Restaurar: respaldo creado desde la terminal con un nombre sin fecha (Validación del manual en beta.1 (2026-12-05))
+- **Repositorio:** tlania-system
+- **Pasos:** 1. Como root: `backupengine --backup --backupfile tlaniabackup-manual-01.tar --tmpdir /var/www/backup --components all` (el ejemplo que daba el manual 08). 2. Abrir Sistema › Respaldar/Restaurar. 3. Marcarlo junto con otros respaldos y pulsar «Eliminar».
+- **Observado:** El respaldo aparece en la lista sin fecha y «Eliminar» rechaza toda la selección con «Los archivos seleccionados para eliminar no son válidos».
+- **Esperado:** La página muestra y elimina cualquier respaldo que el motor acepta, o el motor rechaza los nombres que la página no maneja; un nombre no válido no bloquea el borrado de los demás.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-03).
+- **Causa:** El motor acepta cualquier nombre simple (`--backupfile`), pero la página solo reconoce los nombres con fecha (`BACKUP_RESTORE_ENGINE_NAME_REGEX` en `libs/backupFiles.lib.php`) y rechaza la selección completa si uno no coincide.
+- **Reparación:** Alinear las dos reglas de nombre (o hacer que el motor exija la forma con fecha) y borrar los válidos de una selección mixta. Mientras tanto, el manual 08 usa en su ejemplo un nombre con fecha.
+- **Estado:** Abierta; repositorio probable: `tlania-system`. El ejemplo del manual 08 ya usa un nombre con fecha (rama `docs/t3-block1-manual` de `tlania-docs`).
+
+#### SIS-023 · baja · Reparada en rama
+
+- **Página:** Manual 08: archivos de trabajo del motor de respaldo (Validación del manual en beta.1 (2026-12-05))
+- **Repositorio:** tlania-docs
+- **Pasos:** 1. Restaurar un respaldo desde Sistema › Respaldar/Restaurar. 2. Listar `/var/lib/tlania/backupengine`.
+- **Observado:** Queda `safety/` con `etc.asterisk.tgz`, `var.lib.asterisk.moh.tgz` (28 MB) y `sounds.custom.tgz`; el manual decía que los archivos de trabajo «se borran al terminar».
+- **Esperado:** El manual dice qué queda y por qué.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-04).
+- **Causa:** Es a propósito: `privileged/backupengine` (función de restauración, líneas 2979-2994 en `main`) guarda el contenido anterior de cada directorio que reemplaza, por si la restauración sale mal; la siguiente restauración del mismo directorio lo sobrescribe. El manual no lo decía.
+- **Reparación:** Describir la copia de seguridad `safety/` en el manual 08.
+- **Estado:** Reparada en rama `docs/t3-block1-manual` de `tlania-docs`: el manual 08 explica que `/var/lib/tlania/backupengine/safety/` se conserva con el contenido anterior de cada directorio reemplazado, que la siguiente restauración lo sobrescribe y que se puede borrar.
 
 ### Mi extensión
 
@@ -674,6 +755,18 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** `modules/festival/themes/default/js/javascript.js:4` fija `labelOn: "On"`.
 - **Reparación:** Tomar la etiqueta del catálogo, como se hizo en Canal Beta.
 - **Estado:** Abierta; repositorio probable: `tlania-pbx`.
+
+#### PBX-009 · baja · Reparada en rama
+
+- **Página:** Manual 12: sección «Conexiones» del menú de la PBX (Validación del manual en beta.1 (2026-12-05))
+- **Repositorio:** tlania-docs
+- **Pasos:** 1. Abrir PBX › Configuración PBX en español. 2. Buscar las troncales y las rutas.
+- **Observado:** La sección se llama «Conectividad» (y la página «Rutas salientes», con minúscula); el manual 12 decía **Conexiones → Líneas troncales / Rutas Salientes / Rutas entrantes**.
+- **Esperado:** El manual cita los nombres tal como salen.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-09).
+- **Causa:** Los catálogos `es_ES` de `tlaniaPBX` traen dos traducciones de *Connectivity* («Conectividad» y «Conexiones»); la interfaz muestra «Conectividad».
+- **Reparación:** Usar «Conectividad» y «Rutas salientes» en el manual 12.
+- **Estado:** Reparada en rama `docs/t3-block1-manual` de `tlania-docs`: el manual 12 y `TRACE.md` dicen **Conectividad → Líneas troncales / Rutas salientes / Rutas entrantes**.
 
 ### Módulos PBX a-l
 
@@ -1339,7 +1432,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Recorrer también las troncales que solo tienen `match`.
 - **Estado:** Reparada (validación beta.1): el bloque de identify recorre las troncales con servidor (salida idéntica) y después las que solo tienen `match`; una coincidencia vacía sigue sin generar sección. Prueba `framework/tests/pjsip_trunk_port_test.php`; probada en la VM. **En `main`**: [tlaniaPBX #56](https://github.com/tlaniapbx/tlaniaPBX/pull/56).
 
-#### PBZ-025 · media · Reparada en rama
+#### PBZ-025 · media · En `main`
 
 - **Página:** Troncal SIP hacia la pasarela: el manual (12) y la guía (08/13) no coinciden (Validación de beta.1 (2026-12-05))
 - **Repositorio:** tlania-docs
@@ -1349,7 +1442,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (texto de las páginas); comparación hecha al configurar la troncal de la prueba.
 - **Causa:** La guía se escribió antes de la prueba con la pasarela real.
 - **Reparación:** Alinear la guía con el manual (o al revés) y marcar el orden de los pasos.
-- **Estado:** Reparada en rama `docs/fix-sis020-pbz025` de `tlania-docs`: la guía pide el respaldo de las páginas de la pasarela (parte A) y «Coincidencia (permitir)» con la IP de la pasarela (parte B, paso 3 nuevo, con «CAPTURA PENDIENTE»). El manual y la guía usan una sola troncal, `trunk2`, también para salir, como en la llamada real de validación (ruta `Por_pasarela` → `PJSIP/trunk2`, 2026-12-05); la segunda troncal `gw-salida` queda en el manual solo como alternativa cuando la pasarela no está registrada.
+- **Estado:** Reparada en rama `docs/fix-sis020-pbz025` de `tlania-docs`: la guía pide el respaldo de las páginas de la pasarela (parte A) y «Coincidencia (permitir)» con la IP de la pasarela (parte B, paso 3 nuevo, con «CAPTURA PENDIENTE»). El manual y la guía usan una sola troncal, `trunk2`, también para salir, como en la llamada real de validación (ruta `Por_pasarela` → `PJSIP/trunk2`, 2026-12-05); la segunda troncal `gw-salida` queda en el manual solo como alternativa cuando la pasarela no está registrada. En el recorrido del manual (T3-10, 2026-12-05) se señaló de nuevo la troncal `gw-salida` porque se leyó el texto anterior a esa solicitud; el texto de `main` ya coincide con la llamada real por `trunk2`. **En `main`**: [tlania-docs #15](https://github.com/tlaniapbx/tlania-docs/pull/15).
 
 #### PBZ-026 · baja · Abierta
 
@@ -1669,6 +1762,30 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Renombrar a `tlania-checkspamfolder` y migrar el archivo anterior.
 - **Estado:** Reparada (validación beta.1): el archivo es `/etc/cron.d/tlania-checkspamfolder`; `spamconfig` y `postinst` renombran el anterior y `postrm` borra ambos. Prueba `tests/e2_spam_vacation_test.php`. Entra en la próxima ISO. **En `main`**: [tlania-email_admin #17](https://github.com/tlaniapbx/tlania-email_admin/pull/17).
 
+#### COR-009 · baja · Reparada en rama
+
+- **Página:** Manual 11: aviso del formulario de webmail «no está en la alpha.4» (Validación del manual en beta.1 (2026-12-05))
+- **Repositorio:** tlania-docs
+- **Pasos:** 1. Abrir `https://<servidor>/mail/`.
+- **Observado:** El formulario ya muestra «Inicie sesión con su cuenta de correo (por ejemplo, usuario@dominio). No es el usuario de la consola de Tlania.»; el manual decía que en la 0.1.0-alpha.4 no lo tenía.
+- **Esperado:** El manual no anuncia como futuro lo que ya trae la ISO.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-07).
+- **Causa:** El complemento `tlania_webmail` ya viene en la ISO; la frase del manual era de la alpha.4.
+- **Reparación:** Quitar la frase del manual 11.
+- **Estado:** Reparada en rama `docs/t3-block1-manual` de `tlania-docs`: se quitó la frase «Llega con los paquetes de la próxima versión; en la 0.1.0-alpha.4 el formulario no tiene el aviso».
+
+#### COR-010 · baja · Reparada en rama
+
+- **Página:** Manual 11: el menú se llama «Email» (Validación del manual en beta.1 (2026-12-05))
+- **Repositorio:** tlania-docs
+- **Pasos:** 1. Con la interfaz en español, buscar el menú de correo.
+- **Observado:** El menú es «Correo Electrónico»; el manual 11 decía **Email → Dominios**, **Cuentas**, **Webmail**, **Antispam** y **SMTP Remoto**.
+- **Esperado:** El manual usa los nombres en español, como `ui/09-correo.md`.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-08).
+- **Causa:** El manual 11 citaba el nombre en inglés.
+- **Reparación:** Usar «Correo Electrónico» en el manual 11.
+- **Estado:** Reparada en rama `docs/t3-block1-manual` de `tlania-docs`: el manual 11 dice **Correo Electrónico** (*Email*) y **Correo Electrónico → Dominios / Cuentas / Webmail / Antispam / SMTP Remoto**.
+
 ### Seguridad
 
 #### SEG-000 · alta · En `main`
@@ -1910,3 +2027,39 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** `modules/sec_fb_admin/themes/default/js/fb_allowed.js:3` y `remote.js:16`, `24` y `33` fijan `labelOn: "On"`.
 - **Reparación:** Tomar las etiquetas del catálogo, como se hizo en Canal Beta.
 - **Estado:** Abierta; repositorio probable: `tlania-security`.
+
+#### SEG-020 · media · Reparada en rama
+
+- **Página:** Manual 09: una regla nueva del cortafuegos «tiene efecto de inmediato» (Validación del manual en beta.1 (2026-12-05))
+- **Repositorio:** tlania-docs
+- **Pasos:** 1. Abrir Seguridad › Cortafuegos › Reglas. 2. Crear una regla y pulsar «Guardar». 3. Mirar `nft list table inet tlania`.
+- **Observado:** La regla aparece en la tabla de la página, pero no en nftables hasta pulsar «Aplicar Cambios»; entonces queda justo antes del `reject` de su cadena.
+- **Esperado:** El manual dice que hace falta «Aplicar Cambios».
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-05).
+- **Causa:** `modules/sec_rules/index.php` de `tlania-security`: «Guardar» solo escribe la regla en la base (`saveRule`/`updateRule`); `activateRules` corre solo con «Aplicar Cambios». Comportamiento heredado y correcto.
+- **Reparación:** Corregir el manual 09.
+- **Estado:** Reparada en rama `docs/t3-block1-manual` de `tlania-docs`: el manual 09 dice que la regla nueva o modificada (y el cambio de orden o el borrado) tiene efecto al pulsar «Aplicar Cambios».
+
+#### SEG-021 · baja · Reparada en rama
+
+- **Página:** Manual 10: perfiles de AppArmor en modo enforce (Validación del manual en beta.1 (2026-12-05))
+- **Repositorio:** tlania-docs
+- **Pasos:** 1. En la central, ejecutar `aa-status` y `ps -eZ`.
+- **Observado:** 9 perfiles en modo enforce (`man`, `chronyd`, `kea-dhcp4`, `kea-lfc`, `lsb_release`, `nvidia_modprobe` y subperfiles) y `chronyd` confinado (2 procesos); el manual decía 3 perfiles, «0 processes have profiles defined» y ningún proceso confinado.
+- **Esperado:** El manual describe lo que muestra una central instalada desde la ISO.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-06).
+- **Causa:** El manual se escribió con una prueba de viabilidad sobre Debian 13 sin los paquetes de hora y DHCP que trae la ISO. Ningún servicio de Tlania está confinado.
+- **Reparación:** Actualizar el manual 10 con los valores de la ISO.
+- **Estado:** Reparada en rama `docs/t3-block1-manual` de `tlania-docs`: el manual 10 dice que algunos programas de Debian (como `chronyd`) tienen perfil en enforce, da los valores medidos en la ISO de la beta.1 y quita «0 processes have profiles defined»; `TRACE.md` actualizado.
+
+#### SEG-022 · baja · Reparada en rama
+
+- **Página:** Manual 15: GeoIP «necesita los datos de MaxMind» (Validación del manual en beta.1 (2026-12-05))
+- **Repositorio:** tlania-docs
+- **Pasos:** 1. Comparar la fila GeoIP de `15-limites-conocidos.md` con la sección GeoIP de `09-firewall-fail2ban-portknock.md`. 2. En la central sin clave de MaxMind, ejecutar `systemctl start tlania-geoip-update.service`.
+- **Observado:** Sin clave, la central descarga la base de DB-IP y carga los países; el manual 15 decía que hacía falta la clave gratuita de MaxMind y que sin ella se omitían las reglas por país.
+- **Esperado:** El manual 15 coincide con el 09 y con el paquete.
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-11).
+- **Causa:** `tlania-geoip` (`geoip-update`) usa DB-IP cuando no hay `LICENSE_KEY`; la fila del manual 15 era anterior a ese cambio.
+- **Reparación:** Corregir la fila del manual 15 y enlazar la sección GeoIP del 09.
+- **Estado:** Reparada en rama `docs/t3-block1-manual` de `tlania-docs`: la fila GeoIP del manual 15 explica DB-IP sin clave y MaxMind con clave, y enlaza el capítulo 09.

@@ -39,7 +39,9 @@ administrador. La tabla cubre IPv4 e IPv6.
 **Recomendación:** limite SSH, la web y SIP a las redes que los necesitan (oficinas, proveedor
 SIP) en lugar de "cualquier origen".
 
-Una regla nueva se inserta antes del rechazo general de su cadena, así tiene efecto de inmediato.
+Una regla nueva o modificada se guarda con **Guardar**, pero no tiene efecto hasta que pulse
+**Aplicar Cambios** en la lista de reglas; entonces se inserta antes del rechazo general de su
+cadena. Lo mismo vale al cambiar el orden de las reglas o borrar una.
 
 ### Comprobar
 

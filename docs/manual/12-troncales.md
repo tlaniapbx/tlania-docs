@@ -32,7 +32,7 @@ Valores de ejemplo (reemplácelos por los suyos):
 
 ## 1. Troncal `trunk2` (la pasarela se registra)
 
-**Conexiones → Líneas troncales → Añadir línea troncal PJSIP** (*Connectivity → Trunks → Add
+**Conectividad → Líneas troncales → Añadir línea troncal PJSIP** (*Connectivity → Trunks → Add
 PJSIP Trunk*):
 
 | Campo | Valor |
@@ -73,7 +73,7 @@ troncal PJSIP (por ejemplo `gw-salida`; no se usó en la validación):
 | SIP Server | `<IP-de-la-pasarela>` |
 | Context, DTMF, codecs | como la troncal de entrada |
 
-En ese caso úsela en **Conexiones → Rutas Salientes** (*Connectivity → Outbound Routes*) en lugar
+En ese caso úsela en **Conectividad → Rutas salientes** (*Connectivity → Outbound Routes*) en lugar
 de `trunk2`.
 
 ## 3. Pasarela GXW410x
@@ -100,9 +100,9 @@ Cuidados:
 
 ## 4. Rutas
 
-- **Conexiones → Rutas entrantes** (*Inbound Routes*): DID `<DID>`, destino el que corresponda
+- **Conectividad → Rutas entrantes** (*Inbound Routes*): DID `<DID>`, destino el que corresponda
   (para la prueba, el código de función de la prueba de eco, `*43`).
-- **Conexiones → Rutas Salientes** (*Outbound Routes*): el patrón de marcado de su país (México:
+- **Conectividad → Rutas salientes** (*Outbound Routes*): el patrón de marcado de su país (México:
   `NXXXXXXXXX`), troncal `trunk2`. En la validación, la ruta se llamó `Por_pasarela`.
 
 ## 5. Verificar

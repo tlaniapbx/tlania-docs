@@ -17,8 +17,9 @@ hay contraseñas predeterminadas: hasta completar este paso nadie puede entrar a
    aplica las contraseñas, crea el certificado, carga el firewall y reinicia Asterisk.
    El primer arranque no sigue hasta que responda: mientras tanto `systemctl is-system-running` dice `starting`
    (la interfaz web ya funciona, pero los módulos no se terminan de cargar). Con `Enter` sigue en unos 30 segundos.
-4. La consola muestra `Tlania 0.1.0 alpha` y la dirección de la interfaz web
-   (`Interfaz web: https://<servidor>/`).
+4. La consola muestra el nombre y la versión del producto (por ejemplo,
+   `Tlania PBX 0.1.0 alpha.4 (basada en Issabel) - tlania`), la dirección de la interfaz web
+   (`Interfaz web: https://<servidor>/`) y el indicador `tlania login:`.
 5. En un navegador, abra esa dirección y entre con el usuario `admin` y la contraseña que acaba de
    escribir. Acepte el certificado: es autofirmado y se genera en cada equipo (abajo).
 
@@ -181,6 +182,17 @@ DAHDI (`/etc/asterisk/chan_dahdi.conf`), el idioma por defecto de Asterisk
 Al final recarga la PBX con `amportal a r`. Se ejecuta como `root` y toma la contraseña de MariaDB
 de `/etc/tlania.conf`.
 
+La recarga no relee `asterisk.conf`, así que el idioma por defecto de Asterisk no cambia solo con
+ella. Por eso, si el idioma que usa Asterisk en ese momento es distinto del elegido,
+`tlania-change-language` le pide reiniciarse cuando no haya llamadas activas
+(`core restart when convenient`) y lo avisa con la línea
+`NOTICE: Asterisk will restart when there are no active calls to apply the default language '<idioma>'.`
+Ninguna llamada en curso se corta: Asterisk espera a que terminen todas. Si Asterisk ya usa ese
+idioma, o no está en marcha, no se reinicia. Este comportamiento llega con
+[tlania-config_helpers #12](https://github.com/tlaniapbx/tlania-config_helpers/pull/12); con una
+versión anterior, reinicie Asterisk a mano (`systemctl restart asterisk`) para que el idioma nuevo
+se aplique.
+
 | Argumento | Idioma |
 |---|---|
 | `es` | Español |
@@ -201,7 +213,7 @@ de `/etc/tlania.conf`.
 Comprobación:
 
 ```sh
-asterisk -rx 'core show settings' | grep 'Default language'   # es
+asterisk -rx 'core show settings' | grep 'Default language'   # es (tras el reinicio de Asterisk)
 asterisk -rx 'core show sound vm-intro'                       # Language es: gsm,ulaw,alaw,g722
 ```
 
