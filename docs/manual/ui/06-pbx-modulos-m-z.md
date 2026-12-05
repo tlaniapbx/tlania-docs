@@ -153,7 +153,7 @@ En Tlania los módulos se actualizan con `apt`: la página lo indica y no ofrece
 
 ## Informe PHP (retirado)
 
-*Módulo `phpinfo`, código de `tlaniaPBX/phpinfo`.* Se quitó del menú de Configuración PBX por seguridad: mostraba, en inglés, las rutas y las variables internas del servidor (falla PBZ-018; decisión del responsable del proyecto del 2026-12-04). El módulo ya no declara elemento de menú y la dirección `display=phpinfo` responde que no hay acceso. El cambio llega con los paquetes de la próxima versión; en 0.1.0-alpha.4 la página todavía aparece en **Informes**: si la abre, no comparta su contenido fuera de la empresa.
+*Módulo `phpinfo`, código de `tlaniaPBX/phpinfo`.* Se quitó del menú de Configuración PBX por seguridad: mostraba, en inglés, las rutas y las variables internas del servidor (falla PBZ-018; decisión del responsable del proyecto del 2026-12-04). El módulo ya no declara elemento de menú y la dirección `display=phpinfo` responde que no hay acceso. Además, el módulo ya no existe en el código: [tlaniaPBX #46](https://github.com/tlaniapbx/tlaniaPBX/pull/46) lo retiró por completo y ya no se instala. Una central que ya lo tenía instalado conserva la copia en el servidor web, sin acceso; se puede desinstalar desde **Administración › Módulos**. El cambio llega con los paquetes de la próxima versión; en 0.1.0-alpha.4 la página todavía aparece en **Informes**: si la abre, no comparta su contenido fuera de la empresa.
 
 ## Conjunto de PIN
 
@@ -448,6 +448,8 @@ Para una troncal PJSIP hay que rellenar el nombre de la troncal y también el ca
 ## Motores de texto al habla
 
 *Módulo `ttsadmin`, código de `tlaniaPBX/tts`.* Motores de texto a voz y sus claves.
+
+> **Paquete opcional.** Los módulos `tts` (Texto al habla y su administración) y `digium_phones` ya no vienen en el paquete `tlaniapbx`: son los paquetes opcionales `tlaniapbx-module-tts` y `tlaniapbx-module-digium-phones` ([tlaniaPBX #45](https://github.com/tlaniapbx/tlaniaPBX/pull/45)), porque su licencia (GPL-2.0-only) no se puede combinar con el resto. La ISO no los incluye ([tlania-distro #49](https://github.com/tlaniapbx/tlania-distro/pull/49)); el repositorio de paquetes sí los publica. Para usarlos: `sudo apt install tlaniapbx-module-tts`. Una central que ya tenía `tts` conserva el módulo al actualizar.
 
 ![Motores de texto al habla](../img/ui/pbx-m-z/29-ttsadmin.png)
 

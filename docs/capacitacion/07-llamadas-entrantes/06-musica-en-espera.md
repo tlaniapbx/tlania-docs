@@ -10,6 +10,9 @@ categoría con anuncios de promociones para la cola de ventas.
 
 **Dónde está.** PBX › Configuración PBX › Configuración › Música en espera.
 
+> **Música de ejemplo.** Las pistas que trae la central son de Kevin MacLeod (incompetech.com), con
+> licencia CC BY 3.0, que pide dar el crédito al autor. Si usa su propia música, asegúrese de tener permiso.
+
 ## Paso a paso: crear una categoría con sus propios audios
 
 Prepare antes el audio en un archivo **WAV** o **MP3** (una canción con permiso de uso o un anuncio
