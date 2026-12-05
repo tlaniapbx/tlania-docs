@@ -1404,7 +1404,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Observado:** La extensión desaparece pero sigue en colas, grupos de timbrado, `voicemail.conf`, vmblast, directorio, voceo y userman.
 - **Esperado:** Al borrar la extensión se quita de todos esos módulos.
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; hallazgo del escritor de PBA-038, comprobado en el código).
-- **Causa:** Los módulos que guardan la extensión (colas, grupos de timbrado, buzón, vmblast, directorio, voceo y userman) no reconocen la acción de borrado que envía la barra de acciones; colas y grupos de timbrado esperan `del`.
+- **Causa:** Los módulos que guardan la extensión (colas, grupos de timbrado, buzón, vmblast, directorio, voceo y userman) solo reconocen `action=del`, pero el botón Eliminar de la barra de acciones envía `action=delete`.
 - **Reparación:** Aceptar la acción de borrado de la barra en esos módulos. El buzón se borra como `del`, con protección contra nombres vacíos, «/» y «.»; los miembros ya guardados en las colas no se limpian porque no se distinguen de números externos. Prueba: 2 casos más de seguridad del borrado del buzón.
 - **Estado:** Abierta; repositorio: `tlaniaPBX`, rama `fix/extension-delete-queue-members`, [tlaniaPBX #77](https://github.com/tlaniapbx/tlaniaPBX/pull/77) (en revisión) Revisión nativa aprobada (toca datos guardados).
 
