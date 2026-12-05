@@ -12,7 +12,7 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **209** fallas (175 en `main`, 22 reparadas en rama, 1 reparada en parte, 8 abiertas, 3 no reproducibles).
+Total: **210** fallas (175 en `main`, 23 reparadas en rama, 1 reparada en parte, 8 abiertas, 3 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
@@ -27,14 +27,14 @@ SEG-000 solo remite a F-001 y no se cuenta dos veces.
 | Reportes | 16 | 13 | 2 | 0 | 1 | 0 |
 | Agenda | 7 | 4 | 2 | 0 | 1 | 0 |
 | Correo | 13 | 8 | 4 | 0 | 1 | 0 |
-| Seguridad | 26 | 18 | 7 | 0 | 0 | 1 |
-| **Total** | **209** | **175** | **22** | **1** | **8** | **3** |
+| Seguridad | 27 | 18 | 8 | 0 | 0 | 1 |
+| **Total** | **210** | **175** | **23** | **1** | **8** | **3** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 14 | 14 | 0 | 0 | 0 | 0 |
 | Media | 52 | 47 | 1 | 0 | 4 | 0 |
-| Baja | 143 | 114 | 21 | 1 | 4 | 3 |
+| Baja | 144 | 114 | 22 | 1 | 4 | 3 |
 
 ## Para la próxima ISO
 
@@ -2614,3 +2614,15 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** Descripción anterior al diseño actual de `tlania-portknock`.
 - **Reparación:** Corregir las dos frases.
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el manual 10 las corrige.
+
+#### SEG-027 · baja · Reparada en rama
+
+- **Página:** Reglas del cortafuegos: texto de la guía y del manual 10 (Validación de la guía en beta.1 (2026-12-05))
+- **Repositorio:** tlania-docs
+- **Pasos:** 1. Abrir Seguridad › Cortafuegos › Reglas del Cortafuegos. 2. Crear una regla y pulsar «Guardar». 3. Comparar con la guía de capacitación, 13-seguridad/03.
+- **Observado:** La guía no menciona «Aplicar Cambios» y aún remitía a SEG-001 y SEG-002 como no instaladas; la regla guardada no entra al cortafuegos hasta pulsar «Aplicar Cambios». El manual 10 tampoco lo decía.
+- **Esperado:** Las páginas dicen que los cambios de reglas se aplican con «Aplicar Cambios».
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-36).
+- **Causa:** Texto de la guía y del manual; el comportamiento es el heredado (SEG-020).
+- **Reparación:** Explicar «Aplicar Cambios» en la guía y en el manual 10 y quitar la nota de SEG-001 y SEG-002, ya en `main`.
+- **Estado:** Reparada en rama `docs/guia-walk2-fixes` de `tlania-docs`: la guía 13-seguridad/03 y el manual 10 dicen que la regla nueva o modificada, el orden, el interruptor y el borrado se aplican con «Aplicar Cambios»; se quitó la nota de SEG-001 y SEG-002.

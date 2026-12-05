@@ -28,10 +28,6 @@ tráfico se acepta, cuál se descarta y desde dónde. Las reglas se leen de arri
 > **Nota.** El aviso naranja de la imagen («no tiene soporte para localización GeoIP») aparece
 > mientras no se configure GeoIP; vea [GeoIP](06-geoip.md).
 
-> **Nota.** Falla SEG-002: en esta versión el formulario de regla puede no dejar pulsar **Guardar**
-> con el ratón. Existe una reparación, pero todavía no viene en la instalación; consulte al técnico
-> antes de crear reglas. También hay textos poco legibles en el formulario (SEG-001).
-
 ## El formulario de una regla
 
 ![Nueva regla](../../manual/img/ui/seguridad/06-regla-nueva.png)
@@ -47,6 +43,10 @@ tráfico se acepta, cuál se descarta y desde dónde. Las reglas se leen de arri
 
 Una regla nueva se coloca antes de la regla final que descarta el resto, para que tenga efecto. Para
 limitarla a un puerto, defínalo antes en [Puertos y lista blanca](04-puertos-y-lista-blanca.md).
+
+> **Importante.** **Guardar** solo anota la regla en la lista. La regla nueva o modificada, el cambio
+> de orden, el interruptor de una regla y el borrado tienen efecto en el cortafuegos hasta que usted
+> pulsa **Aplicar Cambios**, el botón que aparece en la parte superior de la página después del cambio.
 
 ---
 
