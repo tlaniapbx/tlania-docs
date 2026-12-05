@@ -12,11 +12,11 @@
   },
   {
    "selector": "#SMTP_Server",
-   "label": "Proveedor predefinido"
+   "label": "Servidor SMTP"
   },
   {
    "selector": "#relayhost",
-   "label": "Servidor de salida"
+   "label": "Dominio"
   },
   {
    "selector": "#port",

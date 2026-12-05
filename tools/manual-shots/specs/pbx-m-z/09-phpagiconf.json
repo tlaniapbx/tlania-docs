@@ -24,7 +24,7 @@
   },
   {
    "selector": "tr:has([name=\"hostname\"]) > td:nth-child(2)",
-   "label": "Nombre del server"
+   "label": "Nombre del servidor"
   },
   {
    "selector": "tr:has([name=\"tempdir\"]) > td:nth-child(2)",

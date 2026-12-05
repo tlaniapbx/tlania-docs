@@ -15,7 +15,7 @@
    "label": "Título de la página"
   },
   {
-   "selector": "tr:has-text(\"Formato de Fecha\")",
+   "selector": "tr:has-text(\"Formato de fecha\")",
    "label": "Formato de fecha"
   },
   {

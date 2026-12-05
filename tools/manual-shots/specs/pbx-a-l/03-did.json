@@ -32,7 +32,7 @@
   },
   {
    "selector": "tr:has([name=\"cidnum\"])",
-   "label": "Número de identificador de llamante"
+   "label": "Número de Identificador CID"
   },
   {
    "selector": "#mainformsubmit",

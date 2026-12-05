@@ -32,7 +32,7 @@
   },
   {
    "selector": "tr:has([name=\"sleep\"])",
-   "label": "Retardo"
+   "label": "Retardo antes de devolver la llamada"
   },
   {
    "selector": "#mainformsubmit",

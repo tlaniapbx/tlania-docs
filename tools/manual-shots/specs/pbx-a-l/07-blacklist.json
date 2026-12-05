@@ -24,7 +24,7 @@
   },
   {
    "selector": "tr:has([name=\"blocked\"])",
-   "label": "Bloquear CallerID desconocidos"
+   "label": "Bloquear Caller ID Desconocidos"
   },
   {
    "selector": "tr:has([name=\"number\"])",

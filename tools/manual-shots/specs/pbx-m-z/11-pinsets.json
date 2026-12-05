@@ -12,7 +12,7 @@
  "boxes": [
   {
    "selector": "tr:has([name=\"addtocdr\"]) > td:nth-child(2)",
-   "label": "Registrar en CDR?:"
+   "label": "¿Registrar en el CDR?:"
   },
   {
    "selector": "tr:has([name=\"passwords\"]) > td:nth-child(2)",

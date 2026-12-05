@@ -169,12 +169,15 @@ FIXTURE_HOME = """<!doctype html><html lang="es"><head><meta charset="utf-8"><ti
 <div id="panel">Panel abierto</div><div id="secret-area">cadena secreta</div><div id="hidden">oculto</div>
 <input id="pw" type="password" value="hunter2-visible" style="position:absolute;left:100px;top:300px">
 <input id="host-in" type="text" value="203.0.113.9" style="position:absolute;left:300px;top:300px">
+<input id="pin-user" name="userpin" type="text" value="4321" style="position:absolute;left:900px;top:600px;width:200px;height:30px">
+<textarea id="pin-empty" name="passwords" style="position:absolute;left:900px;top:700px;width:200px;height:60px;background:#fff"></textarea>
 <button id="low">Abajo</button></body></html>"""
 
 FIXTURE_OUTER = """<!doctype html><html><head><meta charset="utf-8"><title>Marco</title></head><body style="margin:0">
 <div style="height:60px">barra</div><iframe name="myframe" id="myframe" src="/inner.html?x=1" style="position:absolute;left:50px;top:80px;width:900px;height:500px;border:0"></iframe></body></html>"""
 FIXTURE_INNER = """<!doctype html><html><head><meta charset="utf-8"><title>Interior</title></head><body style="margin:0">
-<h1 id="inner-title" style="position:absolute;left:20px;top:30px">Interior %s</h1><button id="inner-btn" style="position:absolute;left:40px;top:100px;width:120px;height:30px">Dentro</button></body></html>"""
+<h1 id="inner-title" style="position:absolute;left:20px;top:30px">Interior %s</h1><textarea id="inner-pins" name="passwords" style="position:absolute;left:300px;top:200px;width:200px;height:60px">7350
+4821</textarea><button id="inner-btn" style="position:absolute;left:40px;top:100px;width:120px;height:30px">Dentro</button></body></html>"""
 
 FIXTURE_LOGIN = """<!doctype html><html><head><meta charset="utf-8"><title>Ingreso</title></head><body>
 <form method="post" action="/login"><input type="text" name="input_user" id="input_user">
@@ -311,6 +314,26 @@ class CaptureTests(unittest.TestCase):
             blob = (out / "demo" / "01-demo.json").read_text()
             for secret in ("192.0.2.77", "00:11:22:33:44:55", "1234567890", "203.0.113.9", "hunter2", PASSWORD):
                 self.assertNotIn(secret, blob)
+
+    def test_pin_fields_are_masked_even_without_a_spec_entry(self):
+        import annotate
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "out"
+            r = self.run_tool(["capture", self.spec(d, "a.json", self.base_spec()), "--out", str(out)])
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            img = Image.open(out / "demo" / "01-demo.png").convert("RGB")
+            vals = {img.getpixel((x, y)) for x in range(902, 1098, 7) for y in range(602, 628, 4)}
+            self.assertEqual(vals, {annotate.MASK_GRAY}, "un PIN con valor queda bajo una máscara sólida")
+            self.assertNotEqual(img.getpixel((1000, 730)), annotate.MASK_GRAY, "un campo de PIN vacío no se cubre")
+            out2 = Path(d) / "out2"
+            sp = self.spec(d, "b.json", self.base_spec(
+                url="/outer.html", wait={"selector": "#inner-btn"}, frame="iframe#myframe",
+                boxes=[{"selector": "#inner-btn", "label": "Dentro del marco"}]))
+            r = self.run_tool(["capture", sp, "--out", str(out2)])
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            img = Image.open(out2 / "demo" / "01-demo.png").convert("RGB")
+            vals = {img.getpixel((x, y)) for x in range(352, 548, 7) for y in range(282, 338, 5)}
+            self.assertEqual(vals, {annotate.MASK_GRAY}, "también dentro del iframe de la PBX")
 
     def test_redaction_rewrites_the_page_before_the_picture(self):
         import capture

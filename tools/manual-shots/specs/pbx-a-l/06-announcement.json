@@ -32,11 +32,11 @@
   },
   {
    "selector": "tr:has([name=\"return_ivr\"])",
-   "label": "Regresar al IVR"
+   "label": "Volver al IVR"
   },
   {
    "selector": "tr:has([name=\"noanswer\"])",
-   "label": "No contestar la llamada"
+   "label": "No contestar canal"
   },
   {
    "selector": "#mainformsubmit",
