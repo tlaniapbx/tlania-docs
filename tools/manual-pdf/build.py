@@ -14,6 +14,7 @@ import argparse
 import datetime
 import hashlib
 import html
+import io
 import ipaddress
 import os
 import random
@@ -29,10 +30,16 @@ from markdown.extensions.toc import slugify as md_slugify
 from pygments.style import Style
 from pygments.token import (Comment, Error, Generic, Keyword, Name, Number, Operator, String, Token)
 from pygments.formatters import HtmlFormatter
+import pydyf
+from PIL import Image
 from weasyprint import CSS, HTML
+from weasyprint.images import RasterImage
 from weasyprint.text.fonts import FontConfiguration
 
 HERE = Path(__file__).resolve().parent
+# Tope de tamaño del PDF: GitHub avisa desde 50 MB y rechaza archivos de más de 100 MB. .github/ci/docs-tests.sh
+# aplica el mismo límite a los PDF versionados.
+MAX_PDF_BYTES = 40_000_000
 LINK_RE = re.compile(r"\]\(([^)\s#]+\.md)(?:#[^)]*)?\)")
 
 
@@ -340,15 +347,105 @@ def build(args) -> Path:
     # fontTools pone la hora actual en head.modified salvo que SOURCE_DATE_EPOCH esté definida
     os.environ["SOURCE_DATE_EPOCH"] = str(int(datetime.datetime.fromisoformat(date + "T00:00:00+00:00").timestamp()))
     random.seed(ident)  # WeasyPrint sortea el prefijo de cada subconjunto de fuente: misma entrada, mismos bytes
+    if not shutil.which("pngquant"):
+        die("falta pngquant, que reduce las imágenes del PDF a 256 colores (instálelo: apt-get install pngquant)", 2)
+    RasterImage.get_x_object = indexed_x_object  # imágenes con paleta; véase indexed_x_object
     fonts = FontConfiguration()  # necesario para que surtan efecto las reglas @font-face de manual.css
     HTML(string=doc, base_url=str(manual) + "/").write_pdf(
         str(out), stylesheets=[CSS(filename=str(HERE / "manual.css"), font_config=fonts)],
         font_config=fonts, pdf_identifier=ident, pdf_tags=True)
+    print(f"imágenes: {IMAGE_STATS['indexed']} de {IMAGE_STATS['images']} RGB guardadas con paleta, "
+          f"{IMAGE_STATS['rgb_bytes']} -> {IMAGE_STATS['pdf_bytes']} bytes")
     st = ctx["stats"]
     print(f"construido {out} ({out.stat().st_size} bytes): {len(pages)} capítulos, {ctx['fig']} figuras, "
           f"{len(st['images'])} archivos de imagen, {st['unlinked']} enlaces al repositorio pasados a texto, "
           f"{st['unresolved']} fragmentos sin resolver")
     return out
+
+
+# ----------------------------------------------------------------------------- compresión de imágenes
+def png_parts(data: bytes):
+    """Devuelve (profundidad de bits, paleta PLTE, datos IDAT) de un PNG con paleta (de Pillow o de pngquant)."""
+    pos, depth, plte, idat = 8, None, b"", []
+    while pos < len(data):
+        n = int.from_bytes(data[pos:pos + 4], "big")
+        kind, body = data[pos + 4:pos + 8], data[pos + 8:pos + 8 + n]
+        if kind == b"IHDR":
+            depth = body[8]
+        elif kind == b"PLTE":
+            plte = body
+        elif kind == b"IDAT":
+            idat.append(body)
+        elif kind == b"tRNS":  # no se espera: el origen es RGB sin transparencia
+            return None, b"", b""
+        pos += 12 + n
+    return depth, plte, b"".join(idat)
+
+
+class HexString(pydyf.Object):
+    """Cadena binaria de PDF en hexadecimal (en una cadena literal, un byte 0x0d se leería como 0x0a)."""
+    def __init__(self, raw: bytes):
+        super().__init__()
+        self.raw = raw
+
+    @property
+    def data(self):
+        return b"<" + self.raw.hex().encode() + b">"
+
+
+# 256 colores, sin tramado (--nofs), sin metadatos; lee y escribe por la entrada y la salida estándar
+PNGQUANT = ["pngquant", "--nofs", "--strip", "256", "-"]
+IMAGE_STATS = {"images": 0, "indexed": 0, "rgb_bytes": 0, "pdf_bytes": 0}
+_rgb_x_object = RasterImage.get_x_object
+
+
+def indexed_x_object(self, interpolate, dpi_ratio):
+    """RasterImage.get_x_object de WeasyPrint 70, pero con las imágenes RGB guardadas con paleta (/Indexed).
+
+    WeasyPrint incrusta cada PNG como RGB de 24 bits; las capturas de la interfaz tienen pocos colores y con
+    paleta ocupan cerca de un tercio. Si la imagen tiene 256 colores o menos, la paleta son sus colores exactos
+    y no se pierde nada; si tiene más, pngquant la reduce a 256 sin tramado (el tramado ensucia el texto). Solo
+    cambia lo que se escribe en el PDF: los PNG de docs/ no se tocan. Las imágenes con transparencia, JPEG o en
+    gris, y las que no se reducen, quedan como las deja WeasyPrint.
+    """
+    stream = _rgb_x_object(self, interpolate, dpi_ratio)
+    extra = stream.extra
+    if self.format != "PNG" or self.mode != "RGB" or "SMask" in extra or extra.get("ColorSpace") != "/DeviceRGB":
+        return stream
+    rgb_size = sum(len(part.data if isinstance(part, pydyf.Object) else part) for part in stream.stream)
+    im = Image.open(io.BytesIO(self.image_data.data)).convert("RGB")
+    colors = im.getcolors(256)
+    if colors:  # sin pérdida: la paleta son exactamente los colores de la imagen
+        # se asigna el índice a mano: Image.quantize(palette=...) aproxima y puede mover un color unos niveles
+        palette = sorted(bytes(c) for _, c in colors)
+        index = {c: i for i, c in enumerate(palette)}
+        raw = im.tobytes()
+        q = Image.frombytes("P", im.size, bytes(index[raw[i:i + 3]] for i in range(0, len(raw), 3)))
+        q.putpalette(b"".join(palette))
+        buf = io.BytesIO()
+        q.save(buf, format="PNG", optimize=True)
+        png = buf.getvalue()
+    else:
+        buf = io.BytesIO()
+        im.save(buf, format="PNG")
+        res = subprocess.run(PNGQUANT, input=buf.getvalue(), capture_output=True)
+        if res.returncode != 0:
+            die(f"pngquant falló ({res.returncode}): {res.stderr.decode(errors='replace').strip()}")
+        png = res.stdout
+    depth, plte, idat = png_parts(png)
+    IMAGE_STATS["images"] += 1
+    IMAGE_STATS["rgb_bytes"] += rgb_size
+    if not idat or len(idat) >= rgb_size:
+        IMAGE_STATS["pdf_bytes"] += rgb_size
+        return stream
+    IMAGE_STATS["indexed"] += 1
+    IMAGE_STATS["pdf_bytes"] += len(idat)
+    extra = pydyf.Dictionary(extra)
+    extra["ColorSpace"] = pydyf.Array(["/Indexed", "/DeviceRGB", len(plte) // 3 - 1, HexString(plte)])
+    extra["BitsPerComponent"] = depth
+    extra["DecodeParms"] = pydyf.Dictionary({"Predictor": 15, "Colors": 1, "BitsPerComponent": depth,
+                                             "Columns": im.width})
+    return pydyf.Stream([idat], extra)
 
 
 # ----------------------------------------------------------------------------- comprobaciones
@@ -369,6 +466,10 @@ def check(pdf: Path, args) -> int:
         errors.append("menos de 3 páginas")
     if not title:
         errors.append("el PDF no tiene título")
+    size = pdf.stat().st_size
+    print(f"check: {size} bytes (tope {MAX_PDF_BYTES})")
+    if size > MAX_PDF_BYTES:
+        errors.append(f"el PDF pesa {size} bytes, más que el tope de {MAX_PDF_BYTES} (tamaño)")
 
     def count(o):
         return sum(count(x) if isinstance(x, list) else 1 for x in o)

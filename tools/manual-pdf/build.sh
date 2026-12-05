@@ -13,8 +13,9 @@
 #   --audit-dir DIR (listas de términos y de permitidos de tools/audit-personal-data.sh; por omisión
 #   $TLANIA_AUDIT_DIR y, si existe, ~/tlania-lab/audit).
 # Los paquetes de Python están fijados en requirements.txt y se instalan una vez en
-# $TLANIA_PDF_VENV (por omisión ~/.cache/tlania-manual-pdf/venv); ese paso necesita red. --check
-# necesita las herramientas del sistema pdfinfo, pdffonts, pdftotext y pdfimages (poppler-utils).
+# $TLANIA_PDF_VENV (por omisión ~/.cache/tlania-manual-pdf/venv); ese paso necesita red. La construcción
+# necesita pngquant (reduce las imágenes del PDF a 256 colores; véase README.md) y --check necesita las
+# herramientas del sistema pdfinfo, pdffonts, pdftotext y pdfimages (poppler-utils).
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../.." && pwd)
 venv=${TLANIA_PDF_VENV:-${XDG_CACHE_HOME:-$HOME/.cache}/tlania-manual-pdf/venv}
