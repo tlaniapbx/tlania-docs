@@ -54,6 +54,19 @@ REDACT_JS = r"""() => {
   return count;
 }"""
 
+# Campos de texto que guardan un PIN o la contraseña numérica de un buzón, una conferencia, un DISA, un
+# conjunto de PIN, una cola, un modo día/noche o un mensaje masivo de buzón: el PIN nunca aparece en una
+# imagen. Cada uno con valor recibe una máscara sólida (como el modo "fill" de las especificaciones), aunque
+# la especificación no la pida; un campo vacío queda a la vista para que se vea dónde se escribe.
+PIN_FIELDS = (
+    "textarea[name=passwords]",
+    "input[name=userpin]",
+    "input[name=adminpin]",
+    "input[name=pin]",
+    "#vmpwd",
+    "input[type=text][name=password]",
+)
+
 
 class LoginError(Exception):
     pass
@@ -183,7 +196,27 @@ class Session:
                 problems.append(str(exc))
         if problems:
             raise CheckError("; ".join(problems))
+        masks.extend((box, "fill") for box in self._pin_boxes(spec, full))
         return boxes, masks
+
+    def _pin_boxes(self, spec, full):
+        """Recuadros de los campos de PIN visibles y con valor (PIN_FIELDS); no exige que la página tenga alguno."""
+        found = []
+        for el in self._scope(spec).locator(", ".join(PIN_FIELDS)).all():
+            try:
+                if not el.is_visible() or not el.input_value():
+                    continue
+                box = el.bounding_box()
+            except Exception:  # noqa: BLE001  un elemento que desaparece no tiene nada que ocultar
+                continue
+            if not box:
+                continue
+            x, y = box["x"], box["y"]
+            if full:
+                sx, sy = self.page.evaluate("[window.scrollX, window.scrollY]")
+                x, y = x + sx, y + sy
+            found.append((x, y, box["width"], box["height"]))
+        return found
 
     def _bbox_any(self, spec, selector, full):
         """Una máscara puede quedar en parte fuera del viewport: solo se exige que exista y tenga recuadro."""
