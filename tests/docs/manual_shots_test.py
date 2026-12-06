@@ -375,7 +375,8 @@ class CaptureTests(unittest.TestCase):
     def test_redaction_rewrites_the_page_before_the_picture(self):
         import capture
         self.assertTrue(hasattr(capture, "REDACT_JS"))
-        for needle in ("password", "\\d{1,3}", "[0-9a-f]{2}"):
+        # IPv4 (F-037: octetos de 0 a 255, véase RedactTests), MAC y contraseñas
+        for needle in ("password", "IPV4", "25[0-5]", "[0-9a-f]{2}"):
             self.assertIn(needle, capture.REDACT_JS)
 
     def test_actions_run_before_the_capture(self):
@@ -439,6 +440,65 @@ class CaptureTests(unittest.TestCase):
             self.assertNotIn("127.0.0.1", blob)
             self.assertNotIn(str(self.port), blob)
             self.assertIn("/home.html", blob)
+
+
+FIXTURE_VERSIONS = """<!doctype html><html><head><meta charset="utf-8"><title>Versiones</title></head><body>
+<p id="ver-text">Versión 2.12.0.51</p>
+<table><thead><tr><th>Módulo</th><th>Versión</th></tr></thead>
+<tbody><tr><td>core</td><td id="ver-column">2.12.0.5</td></tr></tbody></table>
+<table><tr><td>Versión de la PBX</td><td id="ver-row">2.12.0.51</td></tr></table>
+<p id="ip-text">Último acceso desde 192.0.2.10</p>
+<p id="ip-end">La central responde en 198.51.100.7.</p>
+<table><thead><tr><th>Nombre</th><th>Lista blanca</th></tr></thead>
+<tbody><tr><td>asterisk</td><td id="ip-column">203.0.113.9 ::1</td></tr></tbody></table>
+<p id="dotted">1.2.3.4.5</p>
+<p id="not-ip">999.1.1.1</p>
+<input id="ip-field" type="text" value="203.0.113.44">
+</body></html>"""
+
+
+@unittest.skipUnless(HAVE_BROWSER, "Playwright o Chromium no disponible: se omiten las pruebas de captura")
+class RedactTests(unittest.TestCase):
+    """F-037: REDACT_JS tapa las direcciones IPv4 y conserva las versiones de cuatro números (2.12.0.51)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from playwright.sync_api import sync_playwright
+        import capture
+        cls.pw = sync_playwright().start()
+        cls.browser = cls.pw.chromium.launch(executable_path=CHROMIUM)
+        page = cls.browser.new_page()
+        page.set_content(FIXTURE_VERSIONS)
+        cls.count = page.evaluate(capture.REDACT_JS)
+        cls.text = page.evaluate("""() => Object.fromEntries([...document.querySelectorAll('[id]')]
+            .map(e => [e.id, e.tagName === 'INPUT' ? e.value : e.textContent]))""")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close()
+        cls.pw.stop()
+
+    def test_a_version_after_the_word_version_is_kept(self):
+        self.assertEqual(self.text["ver-text"], "Versión 2.12.0.51")
+
+    def test_a_version_in_a_version_column_is_kept(self):
+        self.assertEqual(self.text["ver-column"], "2.12.0.5")
+
+    def test_a_version_next_to_a_version_label_is_kept(self):
+        self.assertEqual(self.text["ver-row"], "2.12.0.51")
+
+    def test_ip_addresses_are_still_masked(self):
+        self.assertEqual(self.text["ip-text"], "Último acceso desde x.x.x.x")
+        self.assertEqual(self.text["ip-end"], "La central responde en x.x.x.x.")
+        self.assertEqual(self.text["ip-column"], "x.x.x.x ::1")
+        self.assertEqual(self.text["ip-field"], "x.x.x.x")
+
+    def test_longer_dotted_numbers_and_out_of_range_octets_are_not_addresses(self):
+        self.assertEqual(self.text["dotted"], "1.2.3.4.5")
+        self.assertEqual(self.text["not-ip"], "999.1.1.1")
+
+    def test_only_the_addresses_are_counted(self):
+        self.assertEqual(self.count, 4)
 
 
 class MapTests(unittest.TestCase):
