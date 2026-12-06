@@ -1,46 +1,48 @@
 {
- "id": "ruta-sip-01-troncal",
- "area": "pasos",
- "title": "Patrón y troncal de la ruta por la pasarela",
- "image": "pasos/ruta-sip-01-troncal.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 4,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "#pattern_pass_0",
-   "label": "patrón de coincidencia",
-   "box": [
-    355,
-    423,
-    220,
-    28
-   ]
-  },
-  {
-   "number": 2,
-   "selector": "#trunkpri0_chosen",
-   "label": "Secuencia de troncal",
-   "box": [
-    140,
-    617,
-    182,
-    34
-   ]
-  },
-  {
-   "number": 3,
-   "selector": "#mainformsubmit",
-   "label": "Enviar",
-   "box": [
-    1020,
-    747,
-    65,
-    30
-   ]
-  }
- ]
+  "id": "ruta-sip-01-troncal",
+  "area": "pasos",
+  "title": "ruta-sip-01-troncal",
+  "image": "pasos/ruta-sip-01-troncal.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 4,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#pattern_pass_0",
+      "label": "Patrón de coincidencia",
+      "box": [
+        593,
+        399,
+        216,
+        25
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#trunkpri0_chosen",
+      "label": "Secuencia de troncal",
+      "box": [
+        341,
+        579,
+        182,
+        34
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#mainformsubmit",
+      "label": "Enviar",
+      "box": [
+        1111,
+        747,
+        60,
+        26
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=routing"
 }

@@ -1,0 +1,25 @@
+{
+ "id": "pin-02-creado",
+ "area": "pasos",
+ "title": "pin-02-creado",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=pinsets",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "wait_ms": 800
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "nav.rnav a:has-text('Gerencia')",
+   "label": "Gerencia"
+  }
+ ]
+}

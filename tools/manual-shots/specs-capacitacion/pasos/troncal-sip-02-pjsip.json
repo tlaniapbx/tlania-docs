@@ -1,0 +1,94 @@
+{
+ "id": "troncal-sip-02-pjsip",
+ "area": "pasos",
+ "title": "troncal-sip-02-pjsip",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=trunks",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Añadir')"
+  },
+  {
+   "wait_ms": 500
+  },
+  {
+   "click": "a:has-text(\"Añadir línea troncal PJSIP\")"
+  },
+  {
+   "wait_ms": 1800
+  },
+  {
+   "fill": [
+    "input[name=trunk_name]",
+    "Pasarela Grandstream"
+   ]
+  },
+  {
+   "fill": [
+    "#pjsip_channelid",
+    "trunk2"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=pjsip_secret]",
+    "Gx7-pasarela-ejemplo"
+   ]
+  },
+  {
+   "set": [
+    "#pjsip_authentication",
+    "inbound"
+   ]
+  },
+  {
+   "set": [
+    "#pjsip_registration",
+    "receive"
+   ]
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:not(:has(tr)):has(#pjsip_channelid)",
+   "label": "Nombre de la línea troncal"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(#pjsip_username)",
+   "label": "Usuario"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(input[name=pjsip_secret])",
+   "label": "Contraseña"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(#pjsip_authentication)",
+   "label": "Autenticación"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(#pjsip_registration)",
+   "label": "Registro"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(#pjsip_server)",
+   "label": "Servidor SIP"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(#pjsip_port)",
+   "label": "Puerto Servidor SIP"
+  },
+  {
+   "selector": "#mainformsubmit",
+   "label": "Enviar"
+  }
+ ],
+ "full_page": true,
+ "badge": "left"
+}

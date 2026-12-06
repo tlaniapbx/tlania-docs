@@ -1,60 +1,59 @@
 {
- "id": "pin-01-conjunto",
- "area": "pasos",
- "title": "Nuevo conjunto de PIN",
- "image": "pasos/pin-01-conjunto.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 2,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "tr:has(input[name=description])",
-   "label": "Descripción",
-   "box": [
-    108,
-    466,
-    848,
-    48
-   ]
-  },
-  {
-   "number": 2,
-   "selector": "tr:has(input[name=addtocdr])",
-   "label": "¿Registrar en el CDR?",
-   "box": [
-    108,
-    514,
-    848,
-    54
-   ]
-  },
-  {
-   "number": 3,
-   "selector": "tr:has(textarea[name=passwords])",
-   "label": "Lista de PIN",
-   "box": [
-    108,
-    568,
-    848,
-    136
-   ]
-  },
-  {
-   "number": 4,
-   "selector": "#mainformsubmit",
-   "label": "Enviar",
-   "box": [
-    1020,
-    724,
-    65,
-    30
-   ]
-  }
- ],
- "url": "/index.php?menu=pbxadmin",
- "menu": "PBX > Configuración PBX > Conjunto de PIN",
- "frame_goto": "/admin/config.php?display=pinsets"
+  "id": "pin-01-conjunto",
+  "area": "pasos",
+  "title": "pin-01-conjunto",
+  "image": "pasos/pin-01-conjunto.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:not(:has(tr)):has(input[name=description])",
+      "label": "Descripción",
+      "box": [
+        290,
+        353,
+        741,
+        42
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:not(:has(tr)):has(input[name=addtocdr])",
+      "label": "¿Registrar en el CDR?",
+      "box": [
+        290,
+        395,
+        741,
+        47
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "tr:not(:has(tr)):has(textarea[name=passwords])",
+      "label": "Lista de PIN",
+      "box": [
+        290,
+        442,
+        741,
+        119
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "#mainformsubmit",
+      "label": "Enviar",
+      "box": [
+        1111,
+        729,
+        60,
+        26
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=pinsets"
 }
