@@ -62,7 +62,7 @@ está en el paso 3: pulse **Procesar** una sola vez.
 
 ![Respaldo completado](../img/pasos/resp-02-completado.png)
 
-1. **¡Respaldo completado!** El mensaje dice el nombre del archivo nuevo, con la forma
+1. **Respaldo completado!** El mensaje dice el nombre del archivo nuevo, con la forma
    `tlaniabackup-AAAAMMDDhhmmss-xx.tar` (en las capturas, la fecha aparece tapada con `#`).
 
 ### Paso 5. Descargar la copia
@@ -127,7 +127,7 @@ Si al elegir el respaldo la central avisa que las versiones a restaurar son dist
 
 ![Restauración completada](../img/pasos/resp-06-restaurado.png)
 
-1. **¡Proceso de restauración completado!** La central ya tiene la configuración del respaldo. En la
+1. **Proceso de restauración completado!** La central ya tiene la configuración del respaldo. En la
    central de prueba tardó un poco más de un minuto. Si aparece «No se pudo restaurar desde el archivo
    de respaldo», el mensaje trae el detalle: cópielo y envíelo a soporte.
 

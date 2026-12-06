@@ -22,11 +22,11 @@
     },
     {
       "number": 2,
-      "selector": "tr:not(:has(tr)):has(input[name='auth_port[1]'])",
+      "selector": "tr:not(:has(tr)):has(input[name='auth_port[2]'])",
       "label": "HTTPS",
       "box": [
         281,
-        289,
+        341,
         1052,
         52
       ]

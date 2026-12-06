@@ -1,0 +1,25 @@
+{
+ "id": "pk-04-protegida",
+ "area": "pasos",
+ "title": "pk-04-protegida",
+ "url": "/index.php?menu=sec_portknock_if",
+ "actions": [
+  {
+   "wait_ms": 1000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:not(:has(tr)):has(td:text-is('ens18')) td:nth-child(3)",
+   "label": "Protección"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(td:text-is('ens18')) a[href*=setport]",
+   "label": "Puerto a tocar"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(td:text-is('ens18')) a[href*=viewauths]",
+   "label": "[Ver autorizaciones]"
+  }
+ ]
+}

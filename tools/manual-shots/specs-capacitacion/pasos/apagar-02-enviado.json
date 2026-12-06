@@ -1,0 +1,26 @@
+{
+ "id": "apagar-02-enviado",
+ "area": "pasos",
+ "title": "apagar-02-enviado",
+ "url": "/index.php?menu=shutdown",
+ "actions": [
+  {
+   "click": "input[name=shutdown_mode][value='2']"
+  },
+  {
+   "dialog": "accept"
+  },
+  {
+   "click": "input[name=submit_accept]"
+  },
+  {
+   "wait_ms": 3000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "text=/señal de reinicio/i",
+   "label": "Aviso"
+  }
+ ]
+}
