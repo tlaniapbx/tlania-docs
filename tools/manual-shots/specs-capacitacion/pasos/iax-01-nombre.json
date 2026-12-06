@@ -1,0 +1,44 @@
+{
+ "id": "iax-01-nombre",
+ "area": "pasos",
+ "title": "iax-01-nombre",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=trunks",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Añadir')"
+  },
+  {
+   "wait_ms": 500
+  },
+  {
+   "click": "a:has-text(\"Añadir línea troncal IAX2\")"
+  },
+  {
+   "wait_ms": 1800
+  },
+  {
+   "fill": [
+    "input[name=trunk_name]",
+    "Sucursal 208"
+   ]
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:not(:has(tr)):has(input[name=trunk_name])",
+   "label": "Nombre de la línea troncal"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(input[name=outcid])",
+   "label": "CallerID Saliente"
+  }
+ ]
+}

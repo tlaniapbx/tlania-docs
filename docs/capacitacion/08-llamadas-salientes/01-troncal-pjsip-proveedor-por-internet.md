@@ -10,27 +10,118 @@ troncal, las llamadas a celulares salen por Internet.
 
 **Dónde está.** PBX › Configuración PBX › Conectividad › Líneas troncales › **Añadir línea troncal PJSIP**.
 
-## Paso a paso: conectar un proveedor por Internet
+## Paso a paso: conectar un proveedor por Internet (ejemplo con netelip)
 
-Tenga a mano los datos que le entregó su proveedor. En este ejemplo usamos datos ficticios.
+Este ejemplo usa una **Línea SIP** de netelip, un proveedor por Internet que se probó en la central
+de laboratorio. Con otro proveedor los pasos son los mismos; cambian los datos.
 
-1. Entre en **Líneas troncales** y elija **Añadir línea troncal PJSIP** (la página que se abre se titula
-   «Añadir Troncal PJSIP»).
-2. En **Nombre de la línea troncal** (arriba) escriba un nombre claro, por ejemplo
-   «Proveedor Internet».
-3. En **CallerID Saliente** escriba el número principal de la empresa, si su proveedor lo permite.
-4. En **Configuración PJSIP**, en **Nombre de la línea troncal** escriba un nombre corto sin
-   espacios, por ejemplo «proveedor-internet».
-5. En **Usuario** escriba «usuario-del-proveedor» (el usuario real que le dio el proveedor).
-6. En **Contraseña** escriba la contraseña que le dio el proveedor.
-7. Deje **Autenticación** en **Saliente** y **Registro** en **Enviar**, salvo que el proveedor
-   indique otra cosa.
-8. En **Servidor SIP** escriba la dirección del proveedor, por ejemplo «proveedor.ejemplo».
-9. En **Puerto Servidor SIP** escriba el puerto que indique el proveedor.
-10. Pulse **Enviar** y después **Aplicar Cambios** en la barra superior.
+**Antes de empezar.** Tenga a mano lo que le entregó el proveedor. En el panel de netelip están en
+el **Configurador de Dispositivos** de la Línea SIP:
+
+| Dato | En este ejemplo |
+|---|---|
+| Usuario | el usuario de la Línea SIP (un número largo) |
+| Contraseña | la contraseña de la Línea SIP |
+| Servidor | `sip-am.netelip.com` (servidor de netelip para América) |
+| Llamadas simultáneas contratadas | 10 |
+
+Entre a **PBX › Configuración PBX › Conectividad › Líneas troncales** y pulse **Añadir línea
+troncal PJSIP**.
+
+### Paso 1. Nombre de la troncal
+
+![Nombre de la troncal del proveedor](../img/pasos/netelip-01-nombre.png)
+
+1. **Nombre de la línea troncal.** Escriba `netelip`.
+2. **CallerID Saliente.** Déjelo vacío: netelip muestra el número de su cuenta. Al guardar, el
+   navegador pregunta si desea continuar sin CallerID; pulse **Aceptar**.
+3. **Canales máximos.** Escriba `10`, las llamadas simultáneas que contrató. Así la central nunca
+   intenta una llamada que el proveedor va a rechazar.
+
+### Paso 2. Datos de la conexión
+
+Baje hasta **Configuración PJSIP**.
+
+![Datos PJSIP del proveedor](../img/pasos/netelip-02-pjsip.png)
+
+1. **Nombre de la línea troncal.** Un nombre corto sin espacios: `netelip`.
+2. **Usuario.** El usuario de la Línea SIP. En la imagen está difuminado.
+3. **Contraseña.** La contraseña de la Línea SIP. La pantalla la muestra con puntos.
+4. **Autenticación.** Déjela en **Saliente**: la central se identifica ante el proveedor.
+5. **Registro.** Déjelo en **Enviar**: la central avisa al proveedor dónde está.
+6. **Servidor SIP.** Escriba `sip-am.netelip.com`.
+7. **Puerto Servidor SIP.** Escriba `5060`.
+8. **Enviar.** Guarda la troncal.
+
+### Paso 3. Aplique los cambios
+
+![Aplicar la troncal del proveedor](../img/pasos/netelip-03-aplicar.png)
+
+1. **Aplicar Cambios.** Púlselo.
+2. **netelip (pjsip).** La troncal ya está en la lista.
 
 > **¿Qué es el registro?** Es el «aviso» que la central envía al proveedor para decirle «aquí
 > estoy, mándame las llamadas». Si el registro falla, no entran ni salen llamadas por esa troncal.
+
+### Paso 4. Compruebe el registro
+
+Entre a **PBX › Herramientas › Asterisk-Cli**.
+
+![La troncal registrada con el proveedor](../img/pasos/netelip-04-registro.png)
+
+1. **Comando.** Escriba `pjsip show registrations`.
+2. **Ejecutar.** Púlselo.
+3. **Registered.** La línea de `netelip` dice **Registered** (registrada). Si dice **Rejected** o
+   **Unregistered**, revise el usuario, la contraseña y el servidor del paso 2.
+
+> **Importante.** En esta versión, la página **Información sobre Asterisk › Registros** corta la
+> tabla y no deja ver la columna del estado. Use **Asterisk-Cli** como se muestra arriba.
+
+## Paso a paso: la ruta «Por_netelip»
+
+Entre a **Conectividad › Rutas salientes** y pulse **Añadir**.
+
+### Paso 1. Nombre de la ruta
+
+![Nombre de la ruta por el proveedor](../img/pasos/netelip-05-ruta-nombre.png)
+
+1. **Nombre de Ruta.** Escriba `Por_netelip` (sin espacios ni acentos).
+
+### Paso 2. Qué números usan la ruta
+
+![Patrón de la ruta por el proveedor](../img/pasos/netelip-06-ruta-patron.png)
+
+1. **anteponer.** Déjelo vacío.
+2. **prefijo.** Déjelo vacío.
+3. **patrón de coincidencia.** Escriba `NXXXXXXXXX`: diez dígitos, como los celulares y fijos de
+   México.
+
+### Paso 3. Por dónde salen
+
+![Troncal de la ruta por el proveedor](../img/pasos/netelip-07-ruta-troncal.png)
+
+1. **Secuencia de troncal.** Elija `netelip`.
+2. **Enviar.** Guarda la ruta. Después pulse **Aplicar Cambios**.
+
+![Ruta por el proveedor creada](../img/pasos/netelip-08-ruta-aplicada.png)
+
+1. **Por_netelip.** La ruta ya está en la lista.
+
+> **Consejo.** Si la troncal del proveedor es la primera que crea, Tlania también la asigna a la
+> ruta de fábrica `9_outside`: marcar `9` antes del número saca la llamada por ella.
+
+## Cómo comprobar que funciona
+
+- **Salida.** Desde una extensión, marque un celular de 10 dígitos. Debe sonar, y en **Reportes ›
+  Reporte CDR** la llamada aparece con el canal `PJSIP/netelip`.
+- **Entrada.** Llame desde un celular al número que le dio el proveedor. Para que la llamada llegue
+  por el registro, en el panel de netelip el número debe estar **asociado a la Línea SIP**. Si está
+  en **SIP Trunking**, netelip lo manda a la dirección IP pública de la oficina y el router tiene
+  que pasar esas llamadas a la central.
+
+> **Importante.** Cada llamada de salida usa minutos o saldo del proveedor. En el laboratorio la
+> cuenta tiene una bolsa de minutos solo para celulares de México; las llamadas de entrada no se
+> descuentan.
 
 ## Las opciones de la pantalla
 

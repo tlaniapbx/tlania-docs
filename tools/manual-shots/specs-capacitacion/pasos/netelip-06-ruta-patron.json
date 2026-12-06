@@ -1,0 +1,45 @@
+{
+ "id": "netelip-06-ruta-patron",
+ "area": "pasos",
+ "title": "netelip-06-ruta-patron",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=routing",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "fill": [
+    "input[name=routename]",
+    "Por_netelip"
+   ]
+  },
+  {
+   "fill": [
+    "#pattern_pass_0",
+    "NXXXXXXXXX"
+   ]
+  },
+  {
+   "scroll_to": "#pattern_pass_0"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#prepend_digit_0",
+   "label": "anteponer"
+  },
+  {
+   "selector": "#pattern_prefix_0",
+   "label": "prefijo"
+  },
+  {
+   "selector": "#pattern_pass_0",
+   "label": "patrón de coincidencia"
+  }
+ ]
+}

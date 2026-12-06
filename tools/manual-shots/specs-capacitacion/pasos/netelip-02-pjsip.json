@@ -1,0 +1,122 @@
+{
+ "id": "netelip-02-pjsip",
+ "area": "pasos",
+ "title": "netelip-02-pjsip",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=trunks",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Añadir')"
+  },
+  {
+   "wait_ms": 500
+  },
+  {
+   "click": "a:has-text(\"Añadir línea troncal PJSIP\")"
+  },
+  {
+   "wait_ms": 1800
+  },
+  {
+   "fill": [
+    "input[name=trunk_name]",
+    "netelip"
+   ]
+  },
+  {
+   "fill": [
+    "#pjsip_channelid",
+    "netelip"
+   ]
+  },
+  {
+   "fill": [
+    "#pjsip_username",
+    "5614941867"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=pjsip_secret]",
+    "contrasena-del-proveedor"
+   ]
+  },
+  {
+   "set": [
+    "#pjsip_authentication",
+    "outbound"
+   ]
+  },
+  {
+   "set": [
+    "#pjsip_registration",
+    "send"
+   ]
+  },
+  {
+   "fill": [
+    "#pjsip_server",
+    "sip-am.netelip.com"
+   ]
+  },
+  {
+   "fill": [
+    "#pjsip_port",
+    "5060"
+   ]
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:not(:has(tr)):has(#pjsip_channelid)",
+   "label": "Nombre de la línea troncal"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(#pjsip_username)",
+   "label": "Usuario"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(input[name=pjsip_secret])",
+   "label": "Contraseña"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(#pjsip_authentication)",
+   "label": "Autenticación"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(#pjsip_registration)",
+   "label": "Registro"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(#pjsip_server)",
+   "label": "Servidor SIP"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(#pjsip_port)",
+   "label": "Puerto Servidor SIP"
+  },
+  {
+   "selector": "#mainformsubmit",
+   "label": "Enviar"
+  }
+ ],
+ "masks": [
+  {
+   "selector": "#pjsip_username",
+   "mode": "blur"
+  },
+  {
+   "selector": "input[name=pjsip_secret]",
+   "mode": "blur"
+  }
+ ],
+ "full_page": true,
+ "badge": "left"
+}

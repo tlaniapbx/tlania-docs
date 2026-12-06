@@ -1,0 +1,26 @@
+{
+  "id": "netelip-05-ruta-nombre",
+  "area": "pasos",
+  "title": "netelip-05-ruta-nombre",
+  "image": "pasos/netelip-05-ruta-nombre.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 4,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has(input[name=routename])",
+      "label": "Nombre de Ruta",
+      "box": [
+        290,
+        353,
+        741,
+        42
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=routing"
+}

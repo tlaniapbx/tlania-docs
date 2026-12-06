@@ -1,0 +1,37 @@
+{
+  "id": "iax-02-saliente",
+  "area": "pasos",
+  "title": "iax-02-saliente",
+  "image": "pasos/iax-02-saliente.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 6,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:not(:has(tr)):has(input[name=channelid])",
+      "label": "Nombre de la línea troncal",
+      "box": [
+        290,
+        381,
+        741,
+        42
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:not(:has(tr)):has(textarea[name=peerdetails])",
+      "label": "Detalles del par",
+      "box": [
+        290,
+        453,
+        741,
+        119
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=trunks"
+}

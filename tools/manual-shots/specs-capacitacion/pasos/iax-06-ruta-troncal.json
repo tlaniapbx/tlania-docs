@@ -1,0 +1,41 @@
+{
+ "id": "iax-06-ruta-troncal",
+ "area": "pasos",
+ "title": "iax-06-ruta-troncal",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=routing",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "fill": [
+    "input[name=routename]",
+    "A_sucursal_208"
+   ]
+  },
+  {
+   "set": [
+    "#trunkpri0",
+    "2"
+   ]
+  },
+  {
+   "scroll_to": "#trunkpri0_chosen"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#trunkpri0_chosen",
+   "label": "Secuencia de troncal"
+  },
+  {
+   "selector": "#mainformsubmit",
+   "label": "Enviar"
+  }
+ ]
+}
