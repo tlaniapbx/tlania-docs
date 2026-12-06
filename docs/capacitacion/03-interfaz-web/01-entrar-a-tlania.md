@@ -38,10 +38,10 @@ certificado propio, que el navegador no conoce. La conexión sí va cifrada.
 > computadora desde la que se intentó (protección contra ataques). Si le pasa, espere o pida al
 > técnico que la desbloquee en **Seguridad**.
 
-> **Importante.** En esta versión la lista de excepciones de Fail2Ban no incluye la red de la oficina
-> al instalar (falla SEG-005). Si el bloqueo se repite desde una computadora de la oficina, pida al
-> técnico que agregue su red local a las excepciones (vea [Fail2Ban](../13-seguridad/07-fail2ban.md)).
-> Se corrige en una compilación posterior.
+> **Nota.** La red local de la oficina está en las excepciones de Fail2Ban desde el primer arranque,
+> así que equivocar la contraseña desde una computadora de la oficina no debería bloquearla. Si el
+> bloqueo se repite, pida al técnico que revise las excepciones (vea
+> [Fail2Ban](../13-seguridad/07-fail2ban.md)).
 
 ---
 

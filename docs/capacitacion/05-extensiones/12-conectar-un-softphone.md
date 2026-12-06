@@ -94,9 +94,9 @@ Si después de guardar el teléfono no muestra la extensión registrada, revise 
 de varios intentos fallidos, la central bloquea la dirección del teléfono por un tiempo (vea
 [Fail2ban](../13-seguridad/07-fail2ban.md)).
 
-> **Importante.** En esta versión la red de la oficina no está en las excepciones de Fail2Ban al
-> instalar (falla SEG-005); si un teléfono se bloquea, pida al técnico que lo desbloquee y que agregue
-> su red local. Se corrige en una compilación posterior.
+> **Nota.** La central agrega la red de la oficina a las excepciones de Fail2Ban en el primer arranque,
+> así que un teléfono de su red no debería bloquearse por equivocar la contraseña. Si se bloquea, pida
+> al técnico que lo desbloquee.
 
 ---
 

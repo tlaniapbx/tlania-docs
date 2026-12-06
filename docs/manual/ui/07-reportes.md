@@ -92,7 +92,7 @@ Las columnas de la tabla son: extensión, nombre de usuario, número de llamadas
 
 Menú *Reportes > Llamadas Perdidas*. Lista las llamadas que no se contestaron, con el tiempo desde la última llamada y el número de intentos. Los usuarios con el privilegio *viewany* («ver las llamadas perdidas de todos los usuarios», que trae el grupo administrador) ven las llamadas de todas las extensiones. Los demás solo ven las de su extensión asociada; si no la tienen, la página muestra «No hay extensión para llamadas perdidas. Contacte a su administrador.».
 
-> **Aviso (falla REP-017; se corrige en una compilación posterior).** Con muchos registros, un periodo largo (por ejemplo un mes en una central con cientos de miles de llamadas) puede agotar el tiempo del servidor web y mostrar «Gateway Timeout». Consulte periodos cortos, de unos pocos días.
+> **Nota (falla REP-017, reparada).** Con muchos registros, un periodo largo (por ejemplo un mes en una central con cientos de miles de llamadas) ya no agota el tiempo del servidor web: la consulta no usa subconsultas correlacionadas y `cdr.dstchannel` tiene un índice ([tlania-reports #28](https://github.com/tlaniapbx/tlania-reports/pull/28) y [#30](https://github.com/tlaniapbx/tlania-reports/pull/30), [tlaniaPBX #91](https://github.com/tlaniapbx/tlaniaPBX/pull/91)). En un banco de 752 mil llamadas la consulta bajó de 66,9 s a 1,4 s; en la VM 110 solo se probó la primera mejora (72,9 s, sin «Gateway Timeout») y falta comprobar el tiempo final.
 
 Las columnas son: fecha, origen, destino, tiempo desde la última llamada, número de intentos y estado.
 

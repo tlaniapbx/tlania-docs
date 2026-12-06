@@ -90,18 +90,23 @@ manual). Issabel 4 y Elastix no tienen soporte en esta versión.
 > (F-027 a F-031); pruébela antes en un equipo aparte, nunca en una central en uso. Se corrige en una
 > compilación posterior.
 
-> **Importante.** En esta versión, si sube un respaldo de Issabel, en su fila aparece **Migrar desde
-> Issabel 4** en lugar de **Restaurar**. No lo pulse: termina en error y deja en pantalla el aviso
-> «POR FAVOR ESPERE» (fallas SIS-034 y SIS-035). Además, el respaldo no guarda las funciones ni los
-> procedimientos propios de la base de datos (falla SIS-038); si su central los usa, pida al técnico
-> que los guarde aparte. Se corrige en una compilación posterior.
+> **Nota.** El respaldo incluye las funciones y los procedimientos propios de la base de datos, y al
+> restaurar se vuelven a crear.
 
 ### Paso 1. Elegir el respaldo
 
 En la lista, pulse **Restaurar** en la fila del respaldo elegido. Si el archivo está en su
 computadora, súbalo antes con **Subir** (**Upload** en la alpha.4).
 
-Si en la fila aparece **Migrar desde…** en lugar de **Restaurar**, no lo pulse: consulte a soporte.
+La fila del respaldo muestra una de tres cosas:
+
+- **Respaldo de Tlania:** el botón **Restaurar**.
+- **Respaldo de Issabel 5:** un aviso («Los respaldos de Issabel 5 no se restauran aquí: migre la
+  central con tlania-export y tlania-import») y ningún botón de restaurar. Esa central se pasa con una
+  importación; vea la [migración desde Issabel](../../manual/07-migracion-desde-issabel.md).
+- **Respaldo de otro sistema** (Issabel 4, Elastix, FreePBX): «Respaldo no compatible: esta versión solo
+  restaura respaldos de Tlania».
+
 Si al elegir el respaldo la central avisa que las versiones a restaurar son distintas, pulse
 **Cancelar** y consulte a soporte.
 

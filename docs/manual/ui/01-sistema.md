@@ -152,13 +152,7 @@ sistemas no tienen soporte en esta versión.
 5. **Lista de respaldos.** Nombre (un clic lo descarga), fecha y un botón de acción por archivo: *Restaurar* en los
    respaldos de Tlania; la casilla de la izquierda con **Eliminar** borra los marcados.
 
-> **Aviso (falla SIS-034; se corrige en una compilación posterior).** Si en la carpeta de respaldos hay un archivo que
-> no es de Tlania, esta versión todavía muestra en su fila un botón de migración en lugar de *Restaurar*: *Migrar desde
-> Issabel 4* (también con un respaldo de Issabel 5), *Migrar desde Elastix*, *Migrar desde FreePBX* o *Desencriptar*
-> (respaldo en la nube de Issabel). Esas vías no tienen soporte: no las use. Con un respaldo de Issabel 5 la página
-> además puede quedarse en «--POR FAVOR ESPERE HASTA QUE FINALICE--» después del mensaje «Versión de Elastix no
-> compatible o archivo de backup incorrecto» (falla SIS-035). En la compilación corregida, un respaldo de Issabel 5
-> muestra un aviso para usar la importación y los de otros sistemas aparecen como «no compatible».
+> **Nota (fallas SIS-034 y SIS-035, reparadas).** La fila de cada respaldo depende de su origen: *Restaurar* en un respaldo de Tlania; en uno de Issabel 5, un aviso para usar `tlania-export` y `tlania-import`, sin botón; en uno de otro sistema (Issabel 4, Elastix, FreePBX), «Respaldo no compatible». Ya no hay botones *Migrar desde…* ([tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41), comprobado en la VM 110).
 
 ![Componentes del respaldo](../img/ui/sistema/23-respaldo-componentes.png)
 
@@ -169,9 +163,7 @@ sistemas no tienen soporte en esta versión.
 
 Si se procesa sin marcar ningún componente aparece el aviso «Seleccione una opción para respaldar» y no se crea ningún archivo (corrige la falla SIS-006).
 
-> **Aviso (falla SIS-038; se corrige en una compilación posterior).** El respaldo no incluye las funciones
-> ni los procedimientos almacenados de las bases de datos (por ejemplo `FIRST_DAY` de `asteriskcdrdb`). Al restaurar,
-> las vistas que dependen de ellos no se pueden crear.
+> **Nota (falla SIS-038, reparada).** El respaldo incluye las funciones y los procedimientos almacenados de las bases de datos (por ejemplo `FIRST_DAY` de `asteriskcdrdb`) y al restaurar se recrean junto con las vistas que dependen de ellos ([tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41); en la VM 110 se restauraron 21 rutinas y 54 vistas).
 
 ## Almacenamiento
 

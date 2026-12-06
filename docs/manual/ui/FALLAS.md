@@ -12,29 +12,29 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **245** fallas (184 en `main`, 28 reparadas en rama, 1 reparada en parte, 29 abiertas, 3 no reproducibles).
+Total: **245** fallas (191 en `main`, 28 reparadas en rama, 1 reparada en parte, 22 abiertas, 3 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
-| Transversal | 38 | 22 | 2 | 1 | 13 | 0 |
-| Sistema | 40 | 30 | 3 | 0 | 7 | 0 |
+| Transversal | 38 | 23 | 2 | 1 | 12 | 0 |
+| Sistema | 40 | 34 | 3 | 0 | 3 | 0 |
 | Mi extensión | 2 | 2 | 0 | 0 | 0 | 0 |
 | Extras | 2 | 1 | 0 | 0 | 0 | 1 |
 | Menú PBX | 13 | 11 | 2 | 0 | 0 | 0 |
 | Módulos PBX a-l | 48 | 44 | 2 | 0 | 2 | 0 |
 | Módulos PBX m-z | 33 | 28 | 2 | 0 | 2 | 1 |
-| Reportes | 18 | 14 | 2 | 0 | 2 | 0 |
+| Reportes | 18 | 15 | 2 | 0 | 1 | 0 |
 | Agenda | 9 | 5 | 2 | 0 | 2 | 0 |
 | Correo | 14 | 9 | 5 | 0 | 0 | 0 |
-| Seguridad | 28 | 18 | 8 | 0 | 1 | 1 |
-| **Total** | **245** | **184** | **28** | **1** | **29** | **3** |
+| Seguridad | 28 | 19 | 8 | 0 | 0 | 1 |
+| **Total** | **245** | **191** | **28** | **1** | **22** | **3** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
-| Alta | 21 | 14 | 0 | 0 | 7 | 0 |
-| Media | 61 | 49 | 1 | 0 | 11 | 0 |
-| Baja | 163 | 121 | 27 | 1 | 11 | 3 |
+| Alta | 21 | 17 | 0 | 0 | 4 | 0 |
+| Media | 61 | 52 | 1 | 0 | 8 | 0 |
+| Baja | 163 | 122 | 27 | 1 | 10 | 3 |
 
 ## Para la próxima ISO
 
@@ -45,9 +45,6 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **F-027** (tlania-framework): `tlania-import --dry-run`, precondiciones (Recorrido con el tema tlania (2026-12-06), R-04) — Parche `R-04-tlania-framework-export-validator-installonly.patch`: con la exportación original, `--dry-run` termina con «preconditions: all met».
 - **F-028** (tlania-framework): `tlania-import`, paso `schema` (Recorrido con el tema tlania (2026-12-06), R-07) — Parche `R-07-tlania-framework-import-sqlite-before-schema.patch`: `sqlite` antes de `schema`.
 - **F-029** (tlania-framework): `tlania-import`, paso `mail` (Recorrido con el tema tlania (2026-12-06), R-08) — Parche `R-08-tlania-framework-import-sasldb-bdb-suffix.patch` (sobre R-07, F-028): la copia de trabajo se renombra a `.db` antes de leerla.
-- **F-030** (tlania-framework): `tlania-import`, paso `dialplan` (Recorrido con el tema tlania (2026-12-06), R-09) — Parche `R-09-tlania-framework-import-align-collations.patch` (sobre R-08, F-029; `alignCollations()` al final de `stepSchema`): las tablas creadas durante la importación…
-- **REP-017** (tlania-reports): Llamadas perdidas (`menu=missed_calls`) con un mes de datos (Recorrido con el tema tlania (2026-12-06), R-15) — Parche `R-15-tlania-reports-missed-calls-in-subquery.patch`: `IN` sin correlación, que se materializa una vez.
-- **SIS-034** (tlania-system): `index.php?menu=backup_restore` (Recorrido con el tema tlania (2026-12-06), R-02) — Cambiada por la decisión del 2026-12-06 (R-27): en `modules/backup_restore/index.php`, ofrecer «Restaurar» solo si `versions.xml` nombra `tlaniapbx`; si nombra `issabelp…
 - **SIS-037** (tlania-system + tlania-framework): Respaldar/Restaurar (`menu=backup_restore`) y `tlania-import`: vistas de `asteriskcdrdb` (Recorrido con el tema tlania (2026-12-06), R-11) — Dos parches.
 
 ### tlania-agenda
@@ -65,16 +62,11 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **F-018** (baja): Instalación y primer arranque: textos, duraciones y pantallas de la guía y del manual (D7, D10 y D11) (Validación de beta.1 (2026-12-05)) — Faltan las capturas de las pantallas nuevas de D7, D10 y D11 (marcadas «CAPTURA PENDIENTE» en la guía).
 - **F-037** (baja): Herramienta de capturas (`tools/manual-shots/capture.py`): versiones tapadas como IP (Recorrido con el tema tlania (2026-12-06), R-25) — Exigir que cada grupo sea de 0 a 255 y que no haya otro punto y número pegado (`(?<![\d.])`…`(?![\d.])`) o excluir los textos que siguen a «versión»; agregar una prueba…
 
-### tlania-firstboot
-
-- **SEG-005** (media): Fail2Ban > Administrador — Regresión: tras instalar desde la ISO los jails de Fail2Ban vuelven a tener solo `127.0.0.1 ::1`; que `start_fail2ban` de `tlania-firstboot` llame a `fb_client localnets` (parche R-01).
-
 ### tlania-framework
 
 - **F-027** (alta): `tlania-import --dry-run`, precondiciones (Recorrido con el tema tlania (2026-12-06), R-04) — Parche `R-04-tlania-framework-export-validator-installonly.patch`: con la exportación original, `--dry-run` termina con «preconditions: all met».
 - **F-028** (alta): `tlania-import`, paso `schema` (Recorrido con el tema tlania (2026-12-06), R-07) — Parche `R-07-tlania-framework-import-sqlite-before-schema.patch`: `sqlite` antes de `schema`.
 - **F-029** (alta): `tlania-import`, paso `mail` (Recorrido con el tema tlania (2026-12-06), R-08) — Parche `R-08-tlania-framework-import-sasldb-bdb-suffix.patch` (sobre R-07, F-028): la copia de trabajo se renombra a `.db` antes de leerla.
-- **F-030** (alta): `tlania-import`, paso `dialplan` (Recorrido con el tema tlania (2026-12-06), R-09) — Parche `R-09-tlania-framework-import-align-collations.patch` (sobre R-08, F-029; `alignCollations()` al final de `stepSchema`): las tablas creadas durante la importación…
 - **SIS-037** (alta): Respaldar/Restaurar (`menu=backup_restore`) y `tlania-import`: vistas de `asteriskcdrdb` (Recorrido con el tema tlania (2026-12-06), R-11) — Dos parches.
 - **F-031** (media): `tlania-import`, paso `verify` (Recorrido con el tema tlania (2026-12-06), R-10) — Sin parche.
 - **F-033** (media): Menú PBX › Panel de operador, `menu.db` y `acl.db` (Recorrido con el tema tlania (2026-12-06), R-14) — Parche `R-14-tlania-framework-menumerge-dedupe.patch` (`dedupe_menu_resources()`): deja una fila por menú y un recurso por nombre (el de id menor) y le pasa permisos, ac…
@@ -83,23 +75,14 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 ### tlania-reports
 
-- **REP-017** (alta): Llamadas perdidas (`menu=missed_calls`) con un mes de datos (Recorrido con el tema tlania (2026-12-06), R-15) — Parche `R-15-tlania-reports-missed-calls-in-subquery.patch`: `IN` sin correlación, que se materializa una vez.
 - **REP-018** (baja): Llamadas perdidas (`menu=missed_calls`) (Recorrido con el tema tlania (2026-12-06), R-18) — Quitar el ancho fijo de la columna de fecha o permitir que la celda crezca (`white-space: nowrap` con `min-width`).
-
-### tlania-security
-
-- **SEG-005** (media): Fail2Ban > Administrador — Regresión: tras instalar desde la ISO los jails de Fail2Ban vuelven a tener solo `127.0.0.1 ::1`; que `start_fail2ban` de `tlania-firstboot` llame a `fb_client localnets` (parche R-01).
 
 ### tlania-system
 
-- **SIS-034** (alta): `index.php?menu=backup_restore` (Recorrido con el tema tlania (2026-12-06), R-02) — Cambiada por la decisión del 2026-12-06 (R-27): en `modules/backup_restore/index.php`, ofrecer «Restaurar» solo si `versions.xml` nombra `tlaniapbx`; si nombra `issabelp…
 - **SIS-037** (alta): Respaldar/Restaurar (`menu=backup_restore`) y `tlania-import`: vistas de `asteriskcdrdb` (Recorrido con el tema tlania (2026-12-06), R-11) — Dos parches.
 - **F-034** (media): Respaldo de Issabel que desaparece de la carpeta de respaldos (Recorrido con el tema tlania (2026-12-06), R-06; por confirmar) — Reproducir: copiar el respaldo, intentar migrar, revisar la carpeta; luego ejecutar `tlania-import` y revisar de nuevo.
-- **SIS-036** (media): Importación con `tlania-import`, paso `mariadb`, base `asteriskcdrdb` (Recorrido con el tema tlania (2026-12-06), R-05) — La cuenta temporal recibe `CREATE/ALTER ROUTINE` y `EXECUTE`, el `DEFINER` de funciones y procedimientos pasa a `CURRENT_USER` y al final quedan con `SQL SECURITY INVOKE…
-- **SIS-038** (media): Respaldar/Restaurar: contenido del respaldo de MariaDB (Recorrido con el tema tlania (2026-12-06), R-12) — Agregar `--routines` al volcado de esquema.
 - **SIS-039** (media): Respaldar/Restaurar (`menu=backup_restore`): botón «Subir» (Recorrido con el tema tlania (2026-12-06), R-20) — Dar al contenedor `div.jfilestyle` el mismo alto que los botones y quitar el posicionamiento absoluto del complemento dentro del tema.
 - **SIS-040** (media): Panel de control (`menu=dashboard`) (Recorrido con el tema tlania (2026-12-06), R-22) — (a) Reservar un margen para la leyenda (`legend.container` de flot o una columna aparte).
-- **SIS-035** (baja): `index.php?menu=backup_restore`, botón «Migrar desde Issabel 4» (Recorrido con el tema tlania (2026-12-06), R-03) — Mostrar el estado final y quitar el aviso de espera.
 
 ### tlania-theme
 
@@ -472,7 +455,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Parche `R-08-tlania-framework-import-sasldb-bdb-suffix.patch` (sobre R-07, F-028): la copia de trabajo se renombra a `.db` antes de leerla. Probado: paso `mail` correcto. Prueba por agregar: un `sasldb2` Berkeley DB sin extensión (fixture creado con `db_load` o `saslpasswd2 -f`) se lee.
 - **Estado:** Abierta. Parche probado en una central de laboratorio; falta la rama del repositorio con su prueba.
 
-#### F-030 · alta · Abierta
+#### F-030 · alta · En `main`
 
 - **Página:** `tlania-import`, paso `dialplan` (Recorrido con el tema tlania (2026-12-06), R-09)
 - **Repositorio:** tlania-framework
@@ -482,7 +465,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen en el repositorio (segunda central de laboratorio, VM 110, 2026-12-06; las capturas y las salidas quedan en el laboratorio).
 - **Causa:** `tlania-framework` `TlaniaImport.class.php`: Superfecta crea su tabla con `DEFAULT CHARSET=utf8mb4` sin `COLLATE` y MariaDB 11.8 le da `utf8mb4_uca1400_ai_ci`; las 126 tablas importadas usan `utf8mb4_general_ci`.
 - **Reparación:** Parche `R-09-tlania-framework-import-align-collations.patch` (sobre R-08, F-029; `alignCollations()` al final de `stepSchema`): las tablas creadas durante la importación pasan a la intercalación de su base; compara por prefijo porque en MariaDB 10.10 y posteriores el nombre es «uca1400_ai_ci». Probado: `dialplan`, `firewall` y `services` correctos. Prueba por agregar: tabla creada con `DEFAULT CHARSET=utf8mb4` junto a una importada `general_ci` queda en `general_ci`; las importadas no cambian. Decisión abierta: después de migrar, cualquier módulo que se instale o actualice vuelve a crear tablas `uca1400`; de fondo, fijar `character_set_collations` en el MariaDB de Tlania o poner `COLLATE` en los `CREATE TABLE` de los módulos.
-- **Estado:** Abierta. Parche probado en una central de laboratorio; falta la rama del repositorio con su prueba. Queda abierta la decisión sobre la intercalación del servidor.
+- **Estado:** **En `main`**: [tlania-framework #53](https://github.com/tlaniapbx/tlania-framework/pull/53) (fusionado el 2026-12-06): el servidor de Tlania fija `utf8mb4_general_ci` con `character_set_collations`, de modo que las tablas que crea un módulo (como la de Superfecta) ya no salen con `utf8mb4_uca1400_ai_ci`. Pendiente: comprobarlo en la VM 110 (lote 2). El ajuste del importador (`alignCollations()`) va en la solicitud [tlania-framework #52](https://github.com/tlaniapbx/tlania-framework/pull/52), todavía abierta.
 
 #### F-031 · media · Abierta
 
@@ -978,7 +961,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Agregar la clave al catálogo del applet «Correos».
 - **Estado:** Reparada (validación beta.1): el applet «Correos» muestra «No hay cuenta de email asociada con este usuario.» Verificada en la VM 110 (2026-12-05) con un usuario del grupo Operator sin webmail; sin errores de PHP ni de JS. **En `main`**: [tlania-system #36](https://github.com/tlaniapbx/tlania-system/pull/36) (fusión `d0d97745`).
 
-#### SIS-034 · alta · Abierta
+#### SIS-034 · alta · En `main`
 
 - **Página:** `index.php?menu=backup_restore` (Recorrido con el tema tlania (2026-12-06), R-02)
 - **Repositorio:** tlania-system
@@ -988,9 +971,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen en el repositorio (segunda central de laboratorio, VM 110, 2026-12-06; las capturas y las salidas quedan en el laboratorio).
 - **Causa:** `tlania-system` `modules/backup_restore/index.php:203-216` busca el programa `tlaniapbx` en `backup/versions.xml`; el respaldo de Issabel trae `issabelpbx` (2.12.0), la versión queda vacía y `version_compare('', actual, '!=')` es verdadero, así que se ofrece la migración.
 - **Reparación:** Cambiada por la decisión del 2026-12-06 (R-27): en `modules/backup_restore/index.php`, ofrecer «Restaurar» solo si `versions.xml` nombra `tlaniapbx`; si nombra `issabelpbx`, mostrar el aviso «Este respaldo es de Issabel 5: para migrar use `tlania-export` y `tlania-import`» sin botón; en cualquier otro caso, «no compatible», sin los botones *Migrar desde Elastix*, *Migrar desde Issabel 4* ni *Migrar desde FreePBX*. El parche anterior `R-02-tlania-system-backup-restore-issabelpbx.patch` (ofrecía «Restaurar») queda descartado. Pruebas por agregar en `tests/`: `versions.xml` con `tlaniapbx` → «Restaurar»; con `issabelpbx` 5.x → aviso de importación y sin botón; sin `tlaniapbx` ni `issabelpbx` → «no compatible».
-- **Estado:** Abierta. Reparación cambiada el 2026-12-06; sin parche nuevo.
+- **Estado:** **En `main`**: [tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41) (fusionado el 2026-12-06). Respaldar/Restaurar ofrece «Restaurar» solo en un respaldo de Tlania; uno de Issabel 5 muestra el aviso de usar `tlania-export` y `tlania-import`, sin botón, y el servidor rechaza restaurarlo; uno de otro sistema (Issabel 4, Elastix, FreePBX) muestra «no compatible». Verificada en la VM 110 (2026-12-06): aviso sin botón, un POST falsificado de restauración vuelve a la lista y `--restore-status` sigue en `STATE none`.
 
-#### SIS-035 · baja · Abierta
+#### SIS-035 · baja · En `main`
 
 - **Página:** `index.php?menu=backup_restore`, botón «Migrar desde Issabel 4» (Recorrido con el tema tlania (2026-12-06), R-03)
 - **Repositorio:** tlania-system
@@ -1000,9 +983,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen en el repositorio (segunda central de laboratorio, VM 110, 2026-12-06; las capturas y las salidas quedan en el laboratorio).
 - **Causa:** `tlania-system` `modules/backup_restore` (vista de progreso y textos): no quita el aviso de espera tras el error. Sin diagnosticar a fondo.
 - **Reparación:** Mostrar el estado final y quitar el aviso de espera. La etiqueta deja de importar: con la reparación de SIS-034 (decisión del 2026-12-06) se retiran los botones de migración. Sin parche. Prueba por agregar: tras «Versión no compatible… Error!» el aviso de espera no queda en pantalla.
-- **Estado:** Abierta. Sin parche. Con la reparación de SIS-034 un respaldo de Issabel 5 ya no pasa por esta migración.
+- **Estado:** **En `main`**: [tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41) (fusionado el 2026-12-06). Se quitaron los botones «Migrar desde Issabel 4», «Migrar desde Elastix» y «Migrar desde FreePBX», su vista de progreso y los auxiliares de migración. Verificada en la VM 110 (2026-12-06): `restore.php`, `migration.tpl` y `tlania_migration*.sh` ya no existen tras instalar el paquete.
 
-#### SIS-036 · media · Abierta
+#### SIS-036 · media · En `main`
 
 - **Página:** Importación con `tlania-import`, paso `mariadb`, base `asteriskcdrdb` (Recorrido con el tema tlania (2026-12-06), R-05)
 - **Repositorio:** tlania-system
@@ -1012,7 +995,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen en el repositorio (segunda central de laboratorio, VM 110, 2026-12-06; las capturas y las salidas quedan en el laboratorio).
 - **Causa:** `tlania-system` `setup/usr/share/tlania/privileged/backupengine` (lo usa `tlania-import`): el volcado de `asteriskcdrdb` trae más de 15 rutinas propias (`FIRST_DAY`, `AUDIO`, `Encuesta*`) con `DEFINER=root@localhost`, y la cuenta temporal de la importación no tiene `CREATE/ALTER ROUTINE`.
 - **Reparación:** La cuenta temporal recibe `CREATE/ALTER ROUTINE` y `EXECUTE`, el `DEFINER` de funciones y procedimientos pasa a `CURRENT_USER` y al final quedan con `SQL SECURITY INVOKER`. Parche `R-11a-tlania-system-backupengine-view-definers.patch` (incluye R-05 y reemplaza a `R-05-tlania-system-backupengine-routine-definers.patch`): en la central de laboratorio se cargaron y quedaron las 21 rutinas. Prueba por agregar: un volcado con una función y un procedimiento con `DEFINER=root@localhost` se carga con la cuenta temporal, queda como `SECURITY INVOKER` y la cuenta se borra.
-- **Estado:** Abierta. Parche probado en una central de laboratorio; falta la rama del repositorio con su prueba.
+- **Estado:** **En `main`**: [tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41) (fusionado el 2026-12-06): el `DEFINER` de rutinas y vistas pasa a `CURRENT_USER` con `SQL SECURITY INVOKER`, la cuenta temporal recibe `CREATE/ALTER ROUTINE` y `EXECUTE`, y las vistas van en un segundo archivo con aviso por cada una que falla. Verificada en la VM 110 (2026-12-06) con la importación del paquete de prueba: 54 vistas y 21 rutinas en `asteriskcdrdb`.
 
 #### SIS-037 · alta · Abierta
 
@@ -1026,7 +1009,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Dos parches. `R-11a-tlania-system-backupengine-view-definers.patch`: `DEFINER` de las vistas a `CURRENT_USER` con `SQL SECURITY INVOKER`, `EXECUTE` para la cuenta temporal y vistas en un segundo archivo cargado con `--force`, con un aviso con el nombre de cada vista que falla. `R-11b-tlania-framework-import-keep-views.patch` (sobre R-09, F-030): solo el esquema `mysql` pierde sus vistas. Probados en una central de laboratorio: «Restaurar» terminó con 53 de 54 vistas y el aviso con el nombre de la que falta; `tlania-import` dejó las 54 vistas y 21 rutinas. Pruebas por agregar: vista con `DEFINER` (se crea como `INVOKER`); vista que llama a una función del mismo volcado (se crea); vista que llama a una función ausente (aviso con el nombre y restauración correcta); vistas de una base importada existen después.
 - **Estado:** Abierta. Parche probado en una central de laboratorio; falta la rama del repositorio con su prueba.
 
-#### SIS-038 · media · Abierta
+#### SIS-038 · media · En `main`
 
 - **Página:** Respaldar/Restaurar: contenido del respaldo de MariaDB (Recorrido con el tema tlania (2026-12-06), R-12)
 - **Repositorio:** tlania-system
@@ -1036,7 +1019,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (se vio en el código del respaldo; sin prueba en la central).
 - **Causa:** `tlania-system` `setup/usr/share/tlania/privileged/backupengine` (respaldo de MariaDB, cerca de la línea 2448): llama a `mysqldump` sin `--routines`.
 - **Reparación:** Agregar `--routines` al volcado de esquema. Sin parche. Prueba por agregar: respaldar y restaurar una base con una función propia; comprobar en el recorrido de Respaldar.
-- **Estado:** Abierta. Sin reparar.
+- **Estado:** **En `main`**: [tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41) (fusionado el 2026-12-06): el respaldo de MariaDB llama a `mysqldump` con `--routines`. Verificada en la VM 110 (2026-12-06): el respaldo web trae `asteriskcdrdb.sql` con 21 rutinas y su restauración termina con «¡Proceso de restauración completado!» (54 vistas, 21 rutinas).
 
 #### SIS-039 · media · Abierta
 
@@ -2442,7 +2425,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Decir que se muestrea cada 5 minutos, en la guía y en el manual 07.
 - **Estado:** Reparada en rama `docs/guia-walk2-fixes` de `tlania-docs`: la guía y el manual 07 dicen que el reporte muestrea cada 5 minutos.
 
-#### REP-017 · alta · Abierta
+#### REP-017 · alta · En `main`
 
 - **Página:** Llamadas perdidas (`menu=missed_calls`) con un mes de datos (Recorrido con el tema tlania (2026-12-06), R-15)
 - **Repositorio:** tlania-reports
@@ -2452,7 +2435,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen en el repositorio (segunda central de laboratorio, VM 110, 2026-12-06; las capturas y las salidas quedan en el laboratorio).
 - **Causa:** `tlania-reports` `modules/missed_calls/libs/paloSantoMissedCalls.class.php` (`_notMemberLegCondition`): `EXISTS` correlacionado sobre `leg.dstchannel` (sin índice) por cada `Local/%;2`.
 - **Reparación:** Parche `R-15-tlania-reports-missed-calls-in-subquery.patch`: `IN` sin correlación, que se materializa una vez. Probado con los mismos datos: cinco días de 138 s a 0,15 s con el mismo resultado; un mes en la página, 72 s. Prueba por agregar: un CDR con pares Local ;1/;2 da el mismo conteo que la consulta anterior. Decisión abierta: índice en `asteriskcdrdb.cdr.dstchannel` (cambia el esquema de datos existentes) para bajar los 72 s a pocos segundos.
-- **Estado:** Abierta. Parche probado en una central de laboratorio; falta la rama del repositorio con su prueba. Queda abierta la decisión sobre el índice de `cdr.dstchannel`.
+- **Estado:** **En `main`**: [tlania-reports #28](https://github.com/tlaniapbx/tlania-reports/pull/28) y [#30](https://github.com/tlaniapbx/tlania-reports/pull/30) (consulta sin `EXISTS` correlacionado) y [tlaniaPBX #91](https://github.com/tlaniapbx/tlaniaPBX/pull/91) (índice en `cdr.dstchannel`), fusionados el 2026-12-06. En un banco de 752 mil llamadas la consulta bajó de 66,9 s a 1,4 s. En la VM 110 solo se probó la consulta de #28, sin #30 ni el índice: un mes tardó 72,9 s, sin «Gateway Timeout». Pendiente: comprobar el tiempo con #30 y #91 en la VM.
 
 #### REP-018 · baja · Abierta
 
@@ -2808,7 +2791,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Añadirlas al archivo de idioma `es` y corregir las erratas.
 - **Estado:** Reparada en las ramas `fix/security-ui-pending` de `tlania-security` (commits `b6c4bc5`, `694b40e` y la fusión `fc75743` con la PR #14, PR #15), con las pruebas `tests/sec_rules_modal_test.sh` y `tests/sec_spanish_notices_test.php`: la confirmación para desbloquear dice «¿Seguro que desea desbloquear las direcciones marcadas?» y las de la lista blanca y de las reglas llevan «¿». Verificada en la segunda central de laboratorio (VM 110) el 2026-12-04. **En `main`**: [tlania-security #15](https://github.com/tlaniapbx/tlania-security/pull/15).
 
-#### SEG-005 · media · Abierta
+#### SEG-005 · media · En `main`
 
 - **Página:** Fail2Ban > Administrador
 - **Repositorio:** tlania-security + tlania-firstboot
@@ -2818,7 +2801,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [16-fail2ban-administrador.png](../img/ui/seguridad/16-fail2ban-administrador.png)
 - **Causa:** Valor por defecto del módulo. Regresión: `fb_client localnets` solo corre en el postinst del paquete, que en la instalación desde la ISO se ejecuta sin red, y `tlania-firstboot` (`start_fail2ban`) no lo llama.
 - **Reparación:** Documentarlo en el manual y valorar que el primer arranque pida una red de confianza. Regresión (R-01): que `start_fail2ban` de `tlania-firstboot` llame a `fb_client localnets` antes de arrancar fail2ban (ya lo recarga y cubre `sshd`); parche `R-01-tlania-firstboot-fail2ban-localnets.patch`. Prueba por agregar en `tests/`: con `fb_client` simulado, `start_fail2ban` lo llama con `localnets`; comprobar en una instalación desde la ISO.
-- **Estado:** Abierta (regresión, 2026-12-06). Parche probado en una central de laboratorio (agregó la red local a los 15 jails, incluido `sshd`, y recargó fail2ban); falta la rama de `tlania-firstboot` con su prueba. Antes: reparada. Decisión del responsable del proyecto (2026-12-04): «si agrega la red local». La instalación y cada actualización agregan las redes privadas IPv4 de las interfaces del equipo a las listas blancas de Fail2Ban que siguen siendo las de fábrica (`127.0.0.1 ::1`); las listas que cambió el administrador se conservan. Rama `fix/security-fail2ban-local-network` de `tlania-security` (commits `d83db30a`, `35a017c7` y `01ddcf41`), con pruebas en `tests/f2b_client_test.php` y `tests/spec_setup_modules_test.php`. [tlania-security #17](https://github.com/tlaniapbx/tlania-security/pull/17). Esa reparación sigue fusionada en main y funciona al instalar o actualizar el paquete, pero no en una instalación desde la ISO.
+- **Estado:** **En `main`**: [tlania-firstboot #18](https://github.com/tlaniapbx/tlania-firstboot/pull/18) (fusionado el 2026-12-06): `start_fail2ban` llama a `fb_client localnets` antes de arrancar Fail2Ban, con un límite de 60 s (`TLANIA_FB_CLIENT_TIMEOUT`) y un mensaje en el registro del sistema si falla. Verificada en la VM 110 (2026-12-06) con el paquete de la solicitud: 15 de 15 líneas `ignoreip` con la red local y 15 de 16 cárceles activas con ella (`roundcube-auth` no tiene línea en `jail.d/tlania.conf`). Antes: reparada con [tlania-security #17](https://github.com/tlaniapbx/tlania-security/pull/17) (decisión del 2026-12-04: «si agrega la red local»), que solo actuaba al instalar o actualizar el paquete.
 
 #### SEG-006 · baja · En `main`
 
