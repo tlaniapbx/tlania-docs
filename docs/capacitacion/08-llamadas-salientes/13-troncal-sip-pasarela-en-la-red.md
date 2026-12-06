@@ -81,12 +81,9 @@ canal (un canal es un puerto de la pasarela). Llene la fila del **canal 2**.
 4. **SIP Account.** Qué cuenta usa este canal. Elija **Account 2**.
 5. **Save.** Guarda la fila.
 
-> **Cuidado.** No toque las filas de los otros canales: el canal 1 es de la otra central.
-
-> **Importante.** La pasarela muestra vacías las contraseñas de todos los canales. Al pulsar **Save**,
-> envíe solo los campos que cambia en la fila del canal 2: si guarda la página con las otras
-> contraseñas vacías, puede borrar las de las otras cuentas. Si tiene dudas, pida ayuda a quien
-> administra la otra central.
+> **Importante.** No toque las filas de los otros canales: el canal 1 es de la otra central. La
+> pasarela muestra vacías las contraseñas de todos los canales; envíe solo los campos que cambia en
+> la fila del canal 2, o puede borrar las de las otras cuentas.
 
 ### Paso 4. Reinicie la pasarela
 
@@ -183,11 +180,10 @@ Pulse **Aplicar Cambios**. La ruta aparece en la lista de rutas salientes.
 
 ### Paso 7. Las llamadas que entran
 
-Hasta aquí la pasarela solo saca llamadas. Para recibirlas por la línea 2, en la pasarela entre a
-**Settings › Channels Settings › Unconditional Call Forward to VoIP** y envíe la línea 2 a la cuenta 2
-(las demás líneas conservan su valor). Después, en Tlania, cree una ruta para su número en
-[Rutas entrantes](../07-llamadas-entrantes/02-rutas-entrantes.md). Pida al técnico los valores
-exactos; están en el [manual de troncales](../../manual/12-troncales.md).
+Para recibir llamadas por la línea 2, en la pasarela entre a **Settings › Channels Settings ›
+Unconditional Call Forward to VoIP** y envíe la línea 2 a la cuenta 2 (las demás líneas conservan su
+valor). Después cree una ruta para su número en [Rutas entrantes](../07-llamadas-entrantes/02-rutas-entrantes.md).
+Los valores exactos están en el [manual de troncales](../../manual/12-troncales.md).
 
 ## Parte C: que la pasarela note cuando la otra persona cuelga
 
