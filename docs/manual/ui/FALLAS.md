@@ -58,7 +58,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 ### tlania-distro
 
 - **F-026** (baja): Primer arranque tras instalar desde la ISO: errores de `saslpasswd2` en el diario (reinstalación de la VM 110 con la ISO de `main`, 2026-12-05) — Localizar qué script llama a `saslpasswd2 -d` en el primer arranque y omitir el borrado cuando la entrada no exista.
-- **F-038** (baja): Módulo TTS (`tlaniaPBX`, paquete `tlaniapbx-module-tts`) (Recorrido con el tema tlania (2026-12-06), R-26) — **Decisión pendiente del responsable: incluir o marcar opcional.** Si se incluye: agregar el paquete a la ISO.
+- **F-038** (baja): Módulo TTS (`tlaniaPBX`, paquete `tlaniapbx-module-tts`) (Recorrido con el tema tlania (2026-12-06), R-26) — **Decidido por el responsable (2026-12-06):** «el modulo tts se va a cambias dejalo como deuda tecnica».
 
 ### tlania-docs
 
@@ -114,7 +114,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 ### tlaniaPBX
 
-- **F-038** (baja): Módulo TTS (`tlaniaPBX`, paquete `tlaniapbx-module-tts`) (Recorrido con el tema tlania (2026-12-06), R-26) — **Decisión pendiente del responsable: incluir o marcar opcional.** Si se incluye: agregar el paquete a la ISO.
+- **F-038** (baja): Módulo TTS (`tlaniaPBX`, paquete `tlaniapbx-module-tts`) (Recorrido con el tema tlania (2026-12-06), R-26) — **Decidido por el responsable (2026-12-06):** «el modulo tts se va a cambias dejalo como deuda tecnica».
 - **PBA-047** (baja): Config Hardware DAHDi (`display=dahdi`), tema `tlania` (Recorrido con el tema tlania (2026-12-06), R-21) — Quitar los anchos fijos de los encabezados o permitir salto de línea; confirmar en la VM.
 - **PBA-048** (baja): Control de flujo (`display=daynight`) y Grupos horarios (`display=timegroups`) (Recorrido con el tema tlania (2026-12-06), R-23) — Hacer la barra `position: sticky; bottom: 0` dentro del marco, o ajustar la altura del contenedor.
 - **PBZ-004** (baja): `display=restart`, `sipsettings`, `weakpasswords` — Medir la espera en `restart` y `sipsettings` y confirmar la causa; `weakpasswords` espera la respuesta del servidor.
@@ -574,11 +574,11 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Repositorio:** tlania-distro + tlaniaPBX
 - **Pasos:** 1. Instalar la ISO. 2. Buscar PBX › Configuración PBX › TTS y Administración TTS. 3. Comparar con el manual (06, módulos m-z) y la guía.
 - **Observado:** El módulo no viene en la ISO: es el paquete opcional `tlaniapbx-module-tts` (tlaniaPBX #45, tlania-distro #49), pero el manual 06 y las imágenes `28-tts` y `29-ttsadmin` lo describen como parte de la central.
-- **Esperado:** Una decisión: incluir el módulo en la ISO, o marcar sus páginas del manual y de la guía como «opcional» con la orden `sudo apt install tlaniapbx-module-tts`.
+- **Esperado:** Las páginas del manual y de la guía marcan el módulo como opcional y como deuda técnica: se va a sustituir en una versión posterior.
 - **Evidencia:** [28-tts.png](../img/ui/pbx-m-z/28-tts.png), [29-ttsadmin.png](../img/ui/pbx-m-z/29-ttsadmin.png); ya lo avisa `../15-limites-conocidos.md`
 - **Causa:** `tlaniaPBX` `debian/control` y `tlania-distro` (lista de paquetes de la ISO): `tlaniapbx-module-tts` no está entre los paquetes instalados.
-- **Reparación:** **Decisión pendiente del responsable: incluir o marcar opcional.** Si se incluye: agregar el paquete a la ISO. Si es opcional: poner el aviso «módulo opcional» en las páginas del manual y de la guía que lo describen y en los pies de las dos imágenes.
-- **Estado:** Abierta. Decisión pendiente; sin cambios de código.
+- **Reparación:** **Decidido por el responsable (2026-12-06):** «el modulo tts se va a cambias dejalo como deuda tecnica». No se agrega a la ISO; el manual (06 y 15) y la guía (10, Texto a voz) lo marcan como opcional y deuda técnica. El reemplazo del módulo queda para una versión posterior.
+- **Estado:** Abierta como deuda técnica. Documentación al día; sin cambios de código.
 
 ### Sistema
 

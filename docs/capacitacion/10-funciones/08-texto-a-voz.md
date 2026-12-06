@@ -13,6 +13,10 @@ el lunes» y la central lo dice a quien llama.
 > **Paquete opcional.** Texto al habla viene en el paquete opcional `tlaniapbx-module-tts`, que la ISO
 > no incluye. Si no ve esta opción en el menú, pida a su técnico que lo instale (vea «Para el
 > técnico»). Una central que ya la tenía la conserva al actualizar.
+>
+> **Se va a sustituir.** Este módulo es deuda técnica: se cambiará por otro en una versión
+> posterior de Tlania. Úselo si ya lo tiene; para mensajes nuevos, prefiera grabarlos en
+> **Grabaciones del sistema**.
 
 ## Paso a paso: crear un mensaje hablado
 

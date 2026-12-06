@@ -199,13 +199,13 @@ Al recorrer la migración y los reportes con el tema tlania en la VM 110 se hall
 | PBA-048 (R-23) | `tlaniaPBX` `form_action_bar()` y `tlania-theme` `css/tlania-pbx.css` | Barra de acciones visible sin desplazar. | Capturas de Control de flujo y Grupos horarios. |
 | F-036 (R-24) | `tlania-framework` `framework/html/help/` y `tlania-theme` `_common/help.tpl` | Ilustraciones de la ayuda del tema actual. | Ayuda en modo claro sin imágenes oscuras. |
 | F-037 (R-25) | `tlania-docs` `tools/manual-shots/capture.py` línea 23 | No enmascarar versiones como `2.12.0.51`. | `2.12.0.51` se conserva y `172.16.20.1` se tapa. |
-| F-038 (R-26) | `tlaniaPBX` y `tlania-distro` (paquete `tlaniapbx-module-tts`) | **Decisión:** incluir en la ISO o marcar el manual y la guía como «opcional». | Sin prueba hasta decidir. |
+| F-038 (R-26) | `tlaniaPBX` y `tlania-distro` (paquete `tlaniapbx-module-tts`) | **Decidido (2026-12-06):** deuda técnica; no entra en la ISO y el manual y la guía lo marcan como opcional. | Sin prueba: no cambia código. |
 
-**Decisiones abiertas antes de compilar**
+**Decisiones tomadas antes de compilar** (el responsable, 2026-12-06)
 
-- **F-038 (R-26)**: ¿se incluye `tlaniapbx-module-tts` en la ISO o se marca como opcional en el manual y la guía?
-- **Índice en `asteriskcdrdb.cdr.dstchannel`** (REP-017): cambia el esquema de datos existentes; bajaría Llamadas perdidas de un mes de 72 segundos a pocos.
-- **Intercalación de MariaDB 11.8** (F-030): fijar `character_set_collations` del servidor de Tlania o poner `COLLATE` explícito en los `CREATE TABLE` de cada módulo; la reparación de la importación solo corrige lo que se importa.
+- **F-038 (R-26)**: «el modulo tts se va a cambias dejalo como deuda tecnica». No entra en la ISO; queda documentado como opcional y deuda técnica.
+- **Índice en `asteriskcdrdb.cdr.dstchannel`** (REP-017): «el indice cdr.dstchanel reparalo y optimisa consultas». Índice en [tlaniaPBX #91](https://github.com/tlaniapbx/tlaniaPBX/pull/91); la consulta de Llamadas perdidas, que era la causa de los 72 segundos, en [tlania-reports #29](https://github.com/tlaniapbx/tlania-reports/pull/29) (66,9 s → 1,4 s en un banco de 752 mil llamadas). Pendientes de la prueba en la central de laboratorio.
+- **Intercalación de MariaDB 11.8** (F-030): «arregla los problemas de la db y valida que funcione el importador funcionar con esa estructura». El servidor de Tlania fija `utf8mb4_general_ci` con `character_set_collations` ([tlania-framework #53](https://github.com/tlaniapbx/tlania-framework/pull/53)); el importador se probó con y sin el ajuste y no necesita cambios. Pendiente de la prueba en la central de laboratorio.
 - **F-034 (R-06), por confirmar**: el respaldo de Issabel desapareció de la carpeta de respaldos entre el intento de migración y la importación; reproducirlo antes de compilar y decidir junto con F-031.
 
 Al compilar con estas reparaciones deben quitarse los avisos «se corrige en una compilación posterior» del manual y de la guía que las mencionan.
