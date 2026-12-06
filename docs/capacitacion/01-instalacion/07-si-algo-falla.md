@@ -21,7 +21,7 @@ barra, sin asterisco), pero las opciones y la cuenta regresiva son las mismas.
 |---|---|
 | El equipo arranca el sistema que tenía antes y no el instalador | En el menú de arranque del equipo (normalmente con **F12**, **F11** o **Esc** al encender) elija la memoria USB. En una máquina virtual, ponga el CD primero en el orden de arranque. |
 | En un arranque UEFI desde el CD aparece «Device Error» y no sale el instalador | Reinicie el equipo: el siguiente intento arranca normal. Es un problema conocido de esta versión ([límites conocidos](../../manual/15-limites-conocidos.md)). |
-| No aparece la pantalla de la red ni se pregunta el dominio | El equipo no tenía red. La instalación sigue igual; el equipo queda con el nombre `<equipo>.localdomain`. Conecte la red y siga; para enviar correo a Internet, el técnico debe fijar el nombre completo después. |
+| No aparece la pantalla de la red ni se pregunta el dominio | El equipo no tenía red. La instalación sigue igual; el equipo queda con un nombre provisional. Conecte la red y siga; para enviar correo a Internet, el técnico debe fijar el nombre completo después. |
 | Aparece «¿Eliminar todos los datos de los volúmenes lógicos?» | El disco tenía una instalación anterior. Si quiere conservar esos datos, apague el equipo y respáldelos antes. Si no, elija **Sí** ([paso 15](05-zona-horaria-y-disco.md)). |
 | Las contraseñas no coinciden | El instalador vuelve a pedir las dos. Revise que el teclado elegido sea el de su equipo ([paso 4](02-idioma-ubicacion-teclado.md)). |
 | La barra de avance se queda mucho tiempo en el mismo programa | Es normal en algunos programas (por ejemplo, el soporte de tarjetas analógicas). Espere: no apague el equipo. |
@@ -34,6 +34,7 @@ barra, sin asterisco), pero las opciones y la cuenta regresiva son las mismas.
 - El disco se particiona con LVM: `/boot` en ext4 y un grupo de volúmenes con la raíz en ext4 y el
   intercambio. La partición EFI solo se crea cuando el equipo arranca en modo UEFI; con BIOS no
   existe (por ejemplo, `sda1` es `/boot` y `sda5` el volumen LVM).
+- Si el equipo no tenía red durante la instalación, queda con el nombre `<equipo>.localdomain`.
 
 ---
 

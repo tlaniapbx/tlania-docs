@@ -14,7 +14,8 @@ Al crear una extensión se elige con qué tipo de aparato se va a usar:
 - **PJSIP**: para teléfonos IP (teléfonos de escritorio que se conectan a la red como una
   computadora) y para softphones (programas que convierten la computadora o el celular en teléfono).
   Es el tipo más común.
-- **WebRTC**: para hablar directamente desde el navegador de internet, sin instalar nada.
+- **WebRTC**: para hablar desde el navegador de internet, con una página de teléfono que deja lista el
+  técnico.
 - **DAHDI**: para teléfonos analógicos (los teléfonos tradicionales de cable) conectados a una
   tarjeta telefónica instalada en la central.
 - **Virtual**: una extensión sin teléfono. Sirve, por ejemplo, para tener solo un buzón de voz o

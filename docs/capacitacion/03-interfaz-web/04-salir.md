@@ -7,7 +7,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 **Para qué sirve.** Cerrar la sesión impide que otra persona use la central desde su computadora.
 Úselo siempre al terminar, sobre todo en computadoras compartidas.
 
-**Dónde está.** Arriba a la derecha, en el círculo con la figura de persona (el menú del usuario).
+**Dónde está.** Arriba a la derecha, en el botón con su inicial y su nombre de usuario (el menú
+del usuario).
 
 ![Menú del usuario abierto](../img/web/05-menu-usuario.png)
 

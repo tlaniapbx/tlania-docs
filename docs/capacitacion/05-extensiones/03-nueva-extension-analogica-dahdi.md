@@ -31,7 +31,7 @@ teléfonos analógicos. Esta extensión no tiene contraseña de dispositivo.
 
 ![Nueva extensión analógica (DAHDI), parte 1](../img/pbx/extensions-dahdi-01.png)
 
-1. **Extensión del usuario.** El número interno de la extensión, por ejemplo 102. Debe ser único.
+1. **Extensión del usuario.** El número interno de la extensión, por ejemplo 150. Debe ser único.
 2. **Nombre para mostrar.** El nombre que verán los demás en su pantalla. Solo un nombre, no un número.
 3. **Alias de CallerID numérico.** Otro número para mostrar en llamadas internas. Normalmente vacío.
 4. **Alias SIP.** Un nombre fácil para llamar a la extensión por dirección SIP. Normalmente vacío.
@@ -81,7 +81,7 @@ teléfonos analógicos. Esta extensión no tiene contraseña de dispositivo.
 14. **Instrucciones del buzón de voz.** Si se oyen las instrucciones normales del buzón tras el saludo, o solo un tono.
 
 Cuando la central no tiene canales FXS libres, **Canal** es un campo de texto, visible y obligatorio, donde se escribe
-el número del puerto (por ejemplo `7`); la central lo guarda como `DAHDI/7`.
+el número del puerto (por ejemplo `7`).
 
 ![Campo de texto Canal de una extensión DAHDI](../img/pbx/extensions-dahdi-canal.png)
 

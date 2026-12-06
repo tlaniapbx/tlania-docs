@@ -23,10 +23,12 @@ escrito y no guardado) y **Volver**.
 
 ![Botón Aplicar Cambios](../img/pasos/ext-101-05-aplicar.png)
 
-1. **Aplicar Cambios.** El botón con letras rojas al inicio del menú interno. Púlselo; tarda unos
+1. **Aplicar Cambios.** El botón con letras rojas en la barra superior de
+   Configuración PBX. Púlselo; tarda unos
    segundos y después desaparece.
-2. **Lo guardado.** En la lista de la derecha ya aparece lo que acaba de crear (en la imagen, la
-   extensión 101), aunque la central todavía no lo use.
+2. **Lo guardado.** Antes de aplicar, lo que acaba de crear (en la imagen, la extensión 101) ya está
+   en la lista de la derecha, pero la central todavía no lo usa; al pulsar **Aplicar Cambios** empieza
+   a usarlo.
 
 Así puede preparar varios cambios con calma (por ejemplo, tres extensiones y una ruta) y ponerlos en
 marcha todos juntos al final.

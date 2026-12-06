@@ -58,7 +58,7 @@ abre la página y escribe su extensión. El cliente pide estos datos:
 | Dominio | La dirección de la central |
 
 > **Importante.** El navegador solo se conecta si confía en el certificado de la central. Con el
-> certificado que trae Tlania al instalarse, cada navegador debe aceptar una vez la excepción en
+> certificado que Tlania crea en el primer arranque, cada navegador debe aceptar una vez la excepción en
 > `https://<dirección de la central>:8089/`. El técnico tiene los detalles en el
 > [manual de WebRTC](../../manual/13-webrtc.md).
 

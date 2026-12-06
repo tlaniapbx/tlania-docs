@@ -34,6 +34,10 @@ Abajo a la derecha de cada formulario hay una barra con tres botones:
 | **Eliminar** o **Restaurar** | Elimina el elemento abierto (pide confirmación), o deshace lo escrito y deja los valores con que se abrió la pantalla. |
 | **Volver** | Regresa sin guardar. |
 
+> **Importante.** En **Control de flujo de llamadas** y **Grupos horarios**, en esta versión, la barra
+> de botones puede quedar bajo el borde inferior de la pantalla: baje con la rueda del ratón hasta
+> verla. Se corrige en una compilación posterior.
+
 > **Consejo.** Junto a cada campo hay un signo **?**. Al pasar el ratón por encima aparece una ayuda
 > breve. Esta guía explica todos esos campos con palabras sencillas.
 

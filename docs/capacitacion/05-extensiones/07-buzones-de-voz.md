@@ -57,7 +57,7 @@ dejar uno usted). Luego abra el correo; en el ejemplo, en **Correo Electrónico 
 ![El aviso en la bandeja](../img/pasos/vm-correo-06-mensaje.png)
 
 1. **El aviso.** Llega de «Tlania PBX» con el asunto «Nuevo mensaje de voz en el buzón 300».
-2. **El mensaje.** Dice quién llamó, cuánto duró y cuándo, y trae el audio adjunto (`msg0002.wav`).
+2. **El mensaje.** Dice quién llamó, cuánto duró y cuándo, y trae el audio adjunto (un archivo de sonido).
 
 > **Cómo comprobar que funciona.** En la central de prueba, la 104 dejó un mensaje en el buzón 300 y
 > el correo llegó al momento a `recepcion@oficina.example` con el audio adjunto. Con la alpha.4 el

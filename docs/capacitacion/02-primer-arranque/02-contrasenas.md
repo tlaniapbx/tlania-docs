@@ -41,8 +41,8 @@ propio sistema; usted casi nunca la necesitará, pero guárdela.
    web). No pulse nada.
 
 Antes de esta ventana pasan otras ventanas «Status» de unos segundos, por ejemplo «The password for
-MariaDB was successfully changed!» (la contraseña quedó guardada) y «Applying MariaDB script
-/var/spool/tlania-mysqldbscripts/02-asteriskuser-password.sql ...». Tampoco hay que pulsar nada.
+MariaDB was successfully changed!» (la contraseña quedó guardada) y un aviso que empieza con «Applying MariaDB
+script…» (se está preparando la base de datos). Tampoco hay que pulsar nada.
 
 <!-- CAPTURA PENDIENTE: ventanas «Status» «The password for MariaDB was successfully changed!» y «Applying MariaDB script …» (D9) -->
 
