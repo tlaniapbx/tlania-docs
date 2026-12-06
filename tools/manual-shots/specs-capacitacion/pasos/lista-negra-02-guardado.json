@@ -1,0 +1,22 @@
+{
+ "id": "lista-negra-02-guardado",
+ "area": "pasos",
+ "title": "lista-negra-02-guardado",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=blacklist",
+ "wait": {
+  "selector": "nav.rnav"
+ },
+ "actions": [
+  {
+   "wait_ms": 800
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "nav.rnav a:has-text('5551234')",
+   "label": "El número bloqueado"
+  }
+ ]
+}

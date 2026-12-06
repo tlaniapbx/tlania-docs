@@ -21,17 +21,17 @@
  ],
  "boxes": [
   {
-   "selector": "tr:has(select[name=extdisplay])",
+   "selector": "tr:not(:has(tr)):has-text(\"Indice de Control\")",
    "label": "Índice"
   },
   {
-   "selector": "tr:has(input[name=fc_description])",
+   "selector": "tr:not(:has(tr)):has(input[name=fc_description])",
    "label": "Descripción"
   },
   {
-   "selector": "tr:has(select[name=state])",
+   "selector": "tr:not(:has(tr)):has(select[name=state])",
    "label": "Modo actual"
   }
  ],
- "full_page": true
+ "full_page": false
 }

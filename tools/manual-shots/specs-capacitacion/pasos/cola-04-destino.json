@@ -37,7 +37,10 @@
    "scroll_to": "#goto0_chosen"
   },
   {
-   "wait_ms": 500
+   "scroll_by": -100
+  },
+  {
+   "wait_ms": 400
   }
  ],
  "boxes": [
@@ -53,5 +56,7 @@
    "selector": "#mainformsubmit",
    "label": "Enviar"
   }
- ]
+ ],
+ "full_page": false,
+ "badge": "left"
 }

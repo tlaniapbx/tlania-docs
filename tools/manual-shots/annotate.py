@@ -23,7 +23,7 @@ def _font(size=16):
         return ImageFont.load_default()
 
 
-def draw_boxes(img, boxes):
+def draw_boxes(img, boxes, badge="top"):
     """Devuelve una copia de img con un marco rojo por recuadro y una insignia numerada (1, 2, ...) en su esquina
     superior izquierda: tan arriba del recuadro como lo permita la imagen (dentro solo cuando toca el borde superior)."""
     out = img.convert("RGB").copy()
@@ -50,8 +50,12 @@ def draw_boxes(img, boxes):
         bh = BADGE_MIN
         # tan arriba de la esquina superior izquierda como lo permita la imagen, para que el contenido bajo el recuadro se siga leyendo
         by = max(0, y - bh)
-        draw.rounded_rectangle([x, by, x + bw - 1, by + bh - 1], radius=5, fill=RED)
-        draw.text((x + (bw - tw) / 2 - left, by + (bh - th) / 2 - top), text, font=font, fill=WHITE)
+        bx = x
+        if badge == "left":
+            # filas apretadas: la insignia va a la izquierda del recuadro, centrada, para no invadir la fila vecina
+            bx, by = max(0, x - bw - 2), max(0, y + (h - bh) // 2)
+        draw.rounded_rectangle([bx, by, bx + bw - 1, by + bh - 1], radius=5, fill=RED)
+        draw.text((bx + (bw - tw) / 2 - left, by + (bh - th) / 2 - top), text, font=font, fill=WHITE)
     return out
 
 

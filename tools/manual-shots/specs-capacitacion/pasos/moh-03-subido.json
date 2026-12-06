@@ -1,0 +1,49 @@
+{
+ "id": "moh-03-subido",
+ "area": "pasos",
+ "title": "moh-03-subido",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=music",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('promociones')"
+  },
+  {
+   "wait_ms": 1200
+  },
+  {
+   "upload": [
+    "#mohfile",
+    "promocion-tono.wav"
+   ]
+  },
+  {
+   "wait_ms": 600
+  },
+  {
+   "click": "#mainformsubmit"
+  },
+  {
+   "wait_ms": 4000
+  },
+  {
+   "click": "nav.rnav a:has-text('promociones')"
+  },
+  {
+   "wait_ms": 1500
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "text=wav_promocion-tono.wav",
+   "label": "Archivos de Música"
+  }
+ ]
+}

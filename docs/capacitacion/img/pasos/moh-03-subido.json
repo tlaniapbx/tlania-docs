@@ -1,24 +1,26 @@
 {
- "id": "moh-03-subido",
- "area": "pasos",
- "title": "Música en espera: audio en la categoría",
- "image": "pasos/moh-03-subido.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 0,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "text=wav_promocion-tono.wav",
-   "label": "Archivo",
-   "box": [
-    112,
-    723,
-    500,
-    46
-   ]
-  }
- ]
+  "id": "moh-03-subido",
+  "area": "pasos",
+  "title": "moh-03-subido",
+  "image": "pasos/moh-03-subido.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "text=wav_promocion-tono.wav",
+      "label": "Archivos de Música",
+      "box": [
+        320,
+        634,
+        352,
+        33
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=music"
 }

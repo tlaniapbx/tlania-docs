@@ -1,0 +1,103 @@
+{
+  "id": "did-fax-destino",
+  "area": "pbx",
+  "title": "did-fax-destino",
+  "image": "pbx/did-fax-destino.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "td:not(:has(td)):has(#faxenabled_yes)",
+      "label": "Detectar Fax",
+      "box": [
+        660,
+        264,
+        370,
+        35
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "td:not(:has(td)):has(select[name=faxdetection])",
+      "label": "Tipo de Detección de Fax",
+      "box": [
+        660,
+        300,
+        370,
+        41
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "td:not(:has(td)):has(select[name=faxdetectionwait])",
+      "label": "Duración de Detección de Fax",
+      "box": [
+        660,
+        341,
+        370,
+        41
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "td:not(:has(td)):has(#gotoFAX_chosen)",
+      "label": "Destino de Fax",
+      "box": [
+        660,
+        382,
+        370,
+        75
+      ]
+    },
+    {
+      "number": 5,
+      "selector": "td:not(:has(td)):has(input[name=language])",
+      "label": "Idioma",
+      "box": [
+        660,
+        523,
+        370,
+        42
+      ]
+    },
+    {
+      "number": 6,
+      "selector": "td:not(:has(td)):has(#enable_superfecta)",
+      "label": "Habilitar Superfecta CID",
+      "box": [
+        660,
+        632,
+        370,
+        30
+      ]
+    },
+    {
+      "number": 7,
+      "selector": "td:not(:has(td)):has(select[name=superfecta_scheme])",
+      "label": "Esquema",
+      "box": [
+        660,
+        662,
+        370,
+        41
+      ]
+    },
+    {
+      "number": 8,
+      "selector": "td:not(:has(td)):has(#goto0_chosen)",
+      "label": "Establecer destino",
+      "box": [
+        290,
+        769,
+        741,
+        75
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=did"
+}
