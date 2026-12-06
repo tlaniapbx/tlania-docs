@@ -27,9 +27,10 @@ Estado en vivo de las extensiones, agrupadas en áreas, con las extensiones cone
 2. **Extensiones en línea.** Resumen de extensiones registradas.
 3. **Extensiones fuera de línea.** Resumen de extensiones sin registrar.
 
-> **Aviso (falla F-033; se corrige en una compilación posterior).** En una central importada desde Issabel 5 la entrada
-> *Panel del Operador* puede aparecer dos veces en el menú PBX, y sus permisos de grupo quedar repartidos entre las dos
-> entradas. La duplicación ya viene del Issabel de origen.
+> **Nota (falla F-033, corregida en `main`).** El `menu.db` de un Issabel 5 puede traer la entrada *Panel del Operador*
+> repetida, con los permisos repartidos entre las dos. Al importar, `tlania-menumerge` deja una sola entrada de cada
+> menú y de cada recurso, reúne en ella los permisos de las dos (también los de usuario y de grupo de cada privilegio).
+> Una segunda ejecución no cambia nada. Con una compilación anterior a esa corrección, la entrada sigue apareciendo dos veces.
 
 ## Correo de Voz
 

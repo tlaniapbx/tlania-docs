@@ -11,29 +11,15 @@ Elastix, FreePBX y otros sistemas no tienen soporte. Un respaldo de Issabel 5 no
 [Respaldar/Restaurar no migra](#respaldarrestaurar-no-migra)).
 
 > **Ensayado en laboratorio, no en producción.** El procedimiento se ensayó con un sistema Tlania de
-> desarrollo y con los respaldos de un Issabel 5 de laboratorio con PHP 8. Después se ensayó la
-> importación de un Issabel 5 real sobre Rocky Linux 8, que con esta versión falla (vea el aviso
-> siguiente). Haga primero una prueba completa en un equipo aparte.
-
-> **Importante.** Fallas conocidas de `tlania-import` en esta versión (0.1.0-alpha.4), corregidas
-> para una compilación posterior. Con la exportación de un Issabel 5 sobre Rocky Linux 8 la
-> importación se detiene:
->
-> - rechaza la exportación si el origen tiene varios kernels instalados («packages has a duplicate
->   name: "kernel"», falla F-027);
-> - no carga `asteriskcdrdb` si la base trae funciones o procedimientos propios («alter routine
->   command denied», falla SIS-036);
-> - falla en el paso `schema` («duplicate column name: password_hash», F-028), en el paso `mail`
->   («cannot open the sasldb as bdb: error», F-029) y en el paso `dialplan` («Illegal mix of
->   collations», F-030);
-> - las vistas propias de `asteriskcdrdb` (por ejemplo, las de los reportes) se pierden sin aviso:
->   quedan como tablas vacías (SIS-037);
-> - el paso `verify` termina con error por diferencias que son migraciones normales de los módulos
->   (F-031; vea [Comprobaciones](#4-comprobaciones-después-de-importar)).
->
-> Hasta que instale una compilación posterior, no importe un origen real en una central en uso:
-> pruebe en un equipo aparte y, si un paso falla, vuelva al estado anterior con
-> `tlania-import --rollback`.
+> desarrollo y con los respaldos de un Issabel 5 de laboratorio con PHP 8. El primer ensayo de la
+> importación de un Issabel 5 real sobre Rocky Linux 8 se detuvo en varios pasos; esas fallas (F-027 a
+> F-033 y SIS-037) ya están corregidas en `main` de tlania-framework
+> ([#52](https://github.com/tlaniapbx/tlania-framework/pull/52), fusionada el 2026-12-06) y llegan en la
+> próxima compilación. **La corrección todavía no se comprobó en la máquina virtual de laboratorio con
+> los paquetes de `main`**; con una instalación anterior a esa compilación la importación puede detenerse
+> como en el ensayo (por ejemplo, «packages has a duplicate name: "kernel"» o «duplicate column name:
+> password_hash»). Haga primero una prueba completa en un equipo aparte y, si un paso falla, vuelva al
+> estado anterior con `tlania-import --rollback`.
 
 ## Ruta rápida
 
@@ -56,8 +42,8 @@ Elastix, FreePBX y otros sistemas no tienen soporte. Un respaldo de Issabel 5 no
 |---|---|
 | Tlania de desarrollo (anterior a Debian 13) | Ensayado de extremo a extremo (exportación, importación, comprobaciones) |
 | Issabel 5 de laboratorio con PHP 8 | Ensayado a partir de sus respaldos (bases de datos, SQLite y `/etc/asterisk`); `tlania-export` no se ejecutó en ese sistema |
-| Issabel 5 sobre Rocky Linux 8 | `tlania-export` probado en contenedores y en un Issabel 5 real; la importación de ese sistema real falla con esta versión (vea el aviso al inicio de la página) |
-| Issabel 4 sobre CentOS 7 | Sin soporte en esta versión |
+| Issabel 5 sobre Rocky Linux 8 | `tlania-export` probado en contenedores y en un Issabel 5 real; la importación de ese sistema real se corrigió en `main` (próxima compilación) y falta comprobarla en la máquina virtual de laboratorio (vea el aviso al inicio de la página) |
+| Issabel 4 sobre CentOS 7 | Sin soporte en esta versión: `tlania-import` rechaza la exportación (vea [Análisis por elemento](#análisis-por-elemento)) |
 | Elastix, FreePBX u otros sistemas | Sin soporte: `tlania-export` se niega si no encuentra `/etc/issabel.conf` ni `/etc/tlania.conf` |
 
 ## Qué se migra y qué no
@@ -180,7 +166,7 @@ regenerar, solo informar, omitir), las advertencias de la exportación y las sen
 tlania-import --dry-run /home/<usuario>/tlania-export
 ```
 
-Lea las líneas `WARNING` y `ITEM`. Después, la importación:
+Lea las líneas `WARNING`, `ITEM` y `ANALYSIS`. Después, la importación:
 
 ```sh
 tlania-import /home/<usuario>/tlania-export
@@ -203,7 +189,7 @@ Opciones de `tlania-import` (texto de `tlania-import --help`):
 | `--rollback` | Vuelve al punto de restauración (bases de datos, archivos, reglas de nftables), reinicia los servicios que estaban en marcha y borra el estado |
 | `-h`, `--help` | La ayuda |
 
-Qué hace, en orden. La exportación se trata como entrada no confiable: primero se copia a
+Qué hace, en este orden (`restore-point`, `mariadb`, `names`, `sqlite`, `schema`, `files`, `mail`, `dialplan`, `firewall`, `services`, `verify`). La exportación se trata como entrada no confiable: primero se copia a
 `/var/tmp/tlania-import` (solo `root`) y cada archivo se comprueba contra el manifiesto y
 `SHA256SUMS`, cada miembro de los archivos contra el mapa de rutas y cada volcado de base de datos
 contra órdenes del cliente de MariaDB, antes de cambiar nada. Después:
@@ -211,30 +197,57 @@ contra órdenes del cliente de MariaDB, antes de cambiar nada. Después:
 | Paso | Qué hace |
 |---|---|
 | `restore-point` | Detiene Asterisk y guarda volcados y copias de todo lo que la importación va a escribir en `/var/lib/tlania/import/restore-point` |
-| `mariadb` | Borra y carga cada base de datos |
+| `mariadb` | Borra y carga cada base de datos; las vistas de cada base (por ejemplo, las de los reportes en `asteriskcdrdb`) se conservan, solo se quitan las de la base `mysql` |
 | `names` | Sentencias de renombre de Issabel a Tlania, antes del esquema |
-| `schema` | Actualizaciones de los módulos desde las versiones de origen, `install_amp` |
-| `sqlite` | `/var/www/db`; menús ajustados a los módulos instalados aquí |
+| `sqlite` | `/var/www/db`; menús ajustados a los módulos instalados aquí (los menús repetidos se juntan en uno) |
+| `schema` | Actualizaciones de los módulos desde las versiones de origen, `install_amp`; después, las tablas que crearon los módulos pasan a la intercalación de su base |
 | `files` | Archivos según el mapa de rutas, propietario por nombre |
 | `mail` | Cuentas de sasldb, buzones, `reconstruct` |
 | `dialplan` | Regenerado, nunca copiado |
 | `firewall` | `iptables.db` aplicado, salvo que cortara esta conexión SSH; `ignoreip` de fail2ban |
 | `services` | Arranque de servicios |
-| `verify` | Informe en `/var/lib/tlania/import/report` |
+| `verify` | Compara con el manifiesto e imprime el informe en `/var/lib/tlania/import/report` |
+
+### Análisis por elemento
+
+Antes de cambiar nada, `tlania-import` analiza la exportación elemento por elemento: **adapta lo que se
+puede y rechaza lo que no**, y un elemento rechazado no detiene lo demás. Cada elemento queda en una de
+tres categorías, y `--dry-run`, la salida de la importación y el informe la dicen en una línea
+`ANALYSIS<TAB>elemento<TAB>categoría<TAB>detalle`:
+
+| Categoría | Qué significa | Ejemplos |
+|---|---|---|
+| `imported` | Se importa tal cual | Una base de datos o un archivo con ruta en el mapa |
+| `adapted` | Se importa con un cambio, que el detalle dice | Nombres de Issabel a Tlania, ruta del origen a la de Debian, cuentas del `sasldb2` recreadas con `saslpasswd2`, buzones reconstruidos, listas `ignoreip` de cada jail |
+| `rejected` | No se importa; este sistema conserva el suyo, y el detalle dice por qué | Sin fila en el mapa de rutas, solo informe, lo regenera este sistema, astdb en otro formato, `sasldb2` que no es GNU dbm ni Berkeley DB |
+
+Un elemento rechazado nunca se descarta en silencio: queda en las líneas `ANALYSIS` y en el informe.
+
+Una excepción: el elemento **esencial** `mariadb-asterisk` (la configuración de la central: extensiones,
+troncales, rutas, colas y buzones, a la que se refieren los demás datos). Si viene en la exportación y no
+se puede adaptar, la importación se detiene en las condiciones previas, antes de cambiar nada («essential
+item mariadb-asterisk cannot be adapted: …»). Es el caso de una exportación de Issabel 4 (familia `el7`):
+esta versión importa desde Issabel 5.
 
 Asterisk se arranca al final solo si estaba en marcha. La salida estándar tiene líneas separadas
-por tabuladores: `STEP <paso> <done|failed|skipped|would-run>`, `ITEM`, `REMOVED <menú>
-not-installed` y `WARNING <código> <elemento> <texto>`. El registro está en
+por tabuladores: `STEP <paso> <done|failed|skipped|would-run>`, `ITEM`, `ANALYSIS`, `REMOVED <menú>
+not-installed` y `WARNING <código> <elemento> <texto>`; el informe agrega líneas `WARN:`. El registro está en
 `/var/log/tlania/import.log` (0600); nada secreto se imprime.
 
 ## 4. Comprobaciones después de importar
 
-1. `tlania-import --status`: todos los pasos `done`. En esta versión, `verify` puede terminar con
-   error por diferencias que son migraciones normales de los módulos (por ejemplo, `globals`, que
-   pasa a `fax_details`, `modules` o el conteo de `cidlookup_incoming`). Si solo falla `verify`,
-   compare las diferencias del informe con el origen antes de darlas por buenas.
-2. Lea el informe `/var/lib/tlania/import/report/import-<UTC>.txt`: advertencias, menús eliminados
-   (`REMOVED`) y elementos que solo se informan.
+1. `tlania-import --status`: todos los pasos `done`. `verify` compara con el manifiesto; los cambios
+   que son migraciones normales de los módulos no lo hacen fallar, sino que quedan como líneas `WARN:`
+   del informe, cada una con su motivo: `globals` (las variables de fax pasan a `fax_details`), `modules`,
+   `admin`, `notifications`, `pjsipsettings`, los modelos de `endpointconfig`, las reglas de `iptables.db`
+   (solo pueden crecer), las estadísticas de `email.db` y `cidlookup_incoming` (los módulos borran las
+   filas sin fuente de búsqueda o sin ruta entrante). En esas tablas `verify` comprueba **qué filas**
+   siguen, no cuántas hay: perder una fila de una variable que no es de fax, una búsqueda con fuente y
+   ruta o una regla del cortafuegos sigue haciendo fallar `verify`, y el informe nombra las claves
+   perdidas. Cualquier otra diferencia también lo hace fallar.
+2. Lea el informe `/var/lib/tlania/import/report/import-<UTC>.txt`: líneas `ANALYSIS` (qué se importó,
+   adaptó o rechazó), advertencias (`WARN:`; por ejemplo, una vista que no se pudo crear), menús
+   eliminados (`REMOVED`) y elementos que solo se informan.
 3. Entre a la interfaz web como `admin` con la contraseña **del sistema antiguo** (o la de Tlania si
    usó `--keep-admin-password`). Las sesiones abiertas en el origen no pasan: todos los usuarios
    vuelven a iniciar sesión.
@@ -248,7 +261,9 @@ not-installed` y `WARNING <código> <elemento> <texto>`. El registro está en
    `Macro()` o nombres antiguos se informa, nunca se edita. Asterisk 24 no tiene `chan_sip`: las
    extensiones y troncales `chan_sip` deben recrearse como PJSIP
    ([equivalencias](12-troncales.md#equivalencias-chan_sip--pjsip)).
-8. Borre la exportación en los dos equipos (y los archivos de frase de paso). La copia comprobada de
+8. Si usa la API REST (`/pbxapi`), pruebe el acceso con la contraseña web de `admin` (vea
+   [API REST](#api-rest-pbxapi-tras-importar)).
+9. Borre la exportación en los dos equipos (y los archivos de frase de paso). La copia comprobada de
    `/var/lib/tlania/import/export-copy` se borra sola al terminar la importación.
 
 ## Si falla o quiere volver atrás
@@ -289,8 +304,8 @@ crecen con el tamaño de los buzones, las grabaciones y los CDR.
 | Base `roundcube` vacía | El paquete de Debian crea `roundcube`; Tlania usa la importada `roundcubedb` | Ninguna |
 | Juego de caracteres | Las tablas `latin1` o `utf8mb3` del origen siguen así; no se convierten (se listan en el informe) | Ninguna en esta versión |
 | `chan_sip`, `Macro()`, dialplan propio | Se informan, no se convierten | Recrear como PJSIP; revisar el dialplan propio |
-| API REST (`/pbxapi`) | Tras importar, la API rechaza (403) la contraseña web de `admin` importada: valida contra `amiadminpwd` de `/etc/tlania.conf` | Sin efecto en la interfaz web; para la API use como contraseña de `admin` el valor de `amiadminpwd`. Se corrige en una compilación posterior |
-| Issabel 5 | Con las fallas del aviso al inicio de la página. Además, sin confirmar: `chan_sip`, MyISAM, juegos de caracteres antiguos, spool de Cyrus 2.4, iptables y astdb Berkeley sin confirmar | Pruebe primero en un equipo aparte |
+| API REST (`/pbxapi`) | La API acepta la contraseña web de `admin` importada, además de `amiadminpwd` (vea [API REST](#api-rest-pbxapi-tras-importar)) | Nada que hacer; si `admin` tiene doble factor, la API pide el campo `code` |
+| Issabel 5 | Corregido en `main` y pendiente de comprobar en la máquina virtual (aviso al inicio de la página). Sin confirmar: `chan_sip`, MyISAM, juegos de caracteres antiguos, spool de Cyrus 2.4, iptables y astdb Berkeley sin confirmar | Pruebe primero en un equipo aparte |
 | Firewall de serie (firewalld, iptables) | Solo se informa | Recrear las reglas en el firewall de Tlania |
 
 Detalle y registro del ensayo: [límites conocidos de la migración](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/migration/known-limits.md).
@@ -309,6 +324,36 @@ Detalle y registro del ensayo: [límites conocidos de la migración](https://git
 | Rechazo de la comprobación de la exportación | Un archivo no coincide con `SHA256SUMS` o el manifiesto, o un miembro de archivo o un volcado no es válido | Vuelva a copiar o a exportar; nunca edite la exportación |
 | Las llamadas recientes no aparecen arriba en los CDR | Zonas horarias distintas | `--rollback`, ajuste la zona e importe otra vez |
 | `STEP <paso> failed` | Fallo de ese paso (detalle en `/var/log/tlania/import.log`) | Corrija y ejecute de nuevo, o `--rollback` |
+
+## API REST (`/pbxapi`) tras importar
+
+`POST /pbxapi/authenticate` entrega el token de la API (campos `user` o `username`, `password` y, con doble factor, `code`). Acepta dos credenciales:
+
+- El usuario `admin` con **su contraseña web**, comprobada contra `acl.db` igual que el inicio de sesión
+  web. Después de importar, es la contraseña del sistema antiguo (o la de Tlania si usó
+  `--keep-admin-password`). Ningún otro usuario obtiene token.
+- La contraseña de AMI (`amiadminpwd` de `/etc/tlania.conf`), como antes.
+
+**Doble factor.** Si `admin` tiene activado el doble factor (módulo de seguridad de dos factores), la
+contraseña web solo emite token si la solicitud trae además el campo `code` con el código vigente, como
+en la interfaz web. Sin código, con un código errado, o si el módulo o su licencia no están disponibles,
+la API responde 403 y no entrega token (falla cerrado). Si la contraseña de AMI coincide con la contraseña
+web de `admin` (lo habitual en una instalación nueva), el código también se exige. A diferencia de la
+interfaz web, la API no bloquea tras 5 códigos errados: la protege Fail2Ban por dirección.
+
+**Intentos fallidos.** Contraseña errónea, usuario desconocido o código errado dan el mismo 403, sin
+revelar nada, y cada intento escribe en `/var/log/tlania/audit.log` la misma línea que un inicio de
+sesión web fallido (`Failed password for …`, `Invalid user …` o `Failed two factore code`), con la
+dirección de `REMOTE_ADDR` y sin la contraseña. El filtro `tlania-gui` de Fail2Ban cuenta esas líneas,
+de modo que los intentos repetidos por la API también bloquean la dirección
+([Cortafuegos y Fail2Ban](09-firewall-fail2ban-portknock.md)). Si `acl.db` falta o está dañada, la API
+responde 403 sin cuerpo.
+
+Ejemplo (dirección de documentación; omita `code` si `admin` no tiene doble factor):
+
+```sh
+curl -s -X POST http://192.0.2.10/pbxapi/authenticate -d 'user=admin' -d 'password=<contraseña web>' -d 'code=<código>'
+```
 
 ## Respaldar/Restaurar no migra
 
