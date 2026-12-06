@@ -36,7 +36,7 @@ bash tests/docs/manual_shots_test.sh
 - `id` tiene la forma `NN-slug`; la imagen es `docs/manual/img/ui/<area>/<id>.png` y el registro `<id>.json`.
 - `url` es una ruta, nunca un host. Las páginas de la PBX están dentro de un iframe: use `"url": "/index.php?menu=pbxadmin", "frame": "iframe#myframe", "frame_goto": "/admin/config.php?display=extensions"` y escriba los selectores tal como se ven dentro del marco.
 - Los recuadros se numeran en el orden de la lista; la insignia roja se coloca tan arriba de la esquina superior izquierda del recuadro como lo permita la imagen (dentro de él solo cuando el recuadro toca el borde superior de la imagen). Agregue la explicación numerada a la página del manual en ese mismo orden.
-- Acciones: `click`, `fill [selector, texto]`, `select [selector, valor]`, `press`, `wait_ms`, `scroll_to`. Nunca envíe un formulario que haga una llamada o cambie el sistema sin una instantánea previa.
+- Acciones: `click`, `fill [selector, texto]`, `select [selector, valor]`, `press`, `wait_ms`, `scroll_to`, `set [selector, valor]`, `scroll_by`, `upload [selector, archivo]`, `drag [origen, destino]` (arrastra con el ratón). Nunca envíe un formulario que haga una llamada o cambie el sistema sin una instantánea previa.
 - El viewport está fijo en 1366x900; un elemento fuera de él necesita `full_page` o `scroll_to`.
 
 ## Privacidad

@@ -203,6 +203,9 @@ class Session:
                 scope.locator("body").first.evaluate("(el, n) => window.scrollBy(0, n)", int(arg))
             elif kind == "set":
                 scope.locator(arg[0]).first.evaluate(SET_VALUE_JS, str(arg[1]))
+            elif kind == "drag":
+                # arrastra con el ratón (p. ej. un teléfono a «Seleccionados» en un grupo de voceo)
+                scope.locator(arg[0]).first.drag_to(scope.locator(arg[1]).first)
         for fr in self.page.frames:
             try:
                 fr.evaluate(PBX_BADGE_ROOM_JS)
