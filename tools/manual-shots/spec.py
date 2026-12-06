@@ -6,7 +6,8 @@ Campos: id (nombre del archivo sin extensión, "NN-slug"), area (carpeta), title
 host), menu (ruta informativa), wait ({selector} o {state}), actions, frame (selector de un iframe), frame_goto
 (una ruta que se abre dentro de ese iframe antes de la imagen), full_page,
 boxes ([{selector, label}]), masks ([{selector|region, mode}]); el viewport lo fija la herramienta.
-Acciones: {click: sel}, {fill: [sel, texto]}, {select: [sel, valor]}, {press: tecla}, {wait_ms: n}, {scroll_to: sel}.
+Acciones: {click: sel}, {fill: [sel, texto]}, {select: [sel, valor]}, {press: tecla}, {wait_ms: n}, {scroll_to: sel}, {set: [sel, valor]}
+(set elige el valor de un select, también uno oculto por «chosen», y avisa el cambio a la página).
 """
 import json
 import re
@@ -14,7 +15,7 @@ from pathlib import Path
 
 ID_RE = re.compile(r"^[0-9]{2}-[a-z0-9][a-z0-9-]*$")
 AREA_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
-ACTIONS = {"click", "fill", "select", "press", "wait_ms", "scroll_to"}
+ACTIONS = {"click", "fill", "select", "press", "wait_ms", "scroll_to", "set"}
 
 
 class SpecError(Exception):

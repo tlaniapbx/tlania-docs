@@ -8,23 +8,23 @@
  },
  "boxes": [
   {
-   "selector": "a.tl-nav__brand",
+   "selector": "a.tl-brand",
    "label": "Logotipo: vuelve al inicio"
   },
   {
-   "selector": "nav.tl-nav__nav",
+   "selector": "nav.tl-nav",
    "label": "Menú principal"
   },
   {
-   "selector": ".tl-pill--search",
+   "selector": "a.tl-nav__collapse",
+   "label": "Contraer menú"
+  },
+  {
+   "selector": "form.tl-search",
    "label": "Buscar módulo"
   },
   {
-   "selector": "a.tl-theme-toggle",
-   "label": "Tema claro u oscuro"
-  },
-  {
-   "selector": "li.profile-info.dropdown.pull-right:not(#header_notification_bar) > a.dropdown-toggle",
+   "selector": "li.tl-user",
    "label": "Menú del usuario"
   },
   {

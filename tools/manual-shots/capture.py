@@ -85,6 +85,15 @@ PBX_BADGE_ROOM_JS = r"""() => {
 }"""
 
 
+# elige un valor de un select (también uno que «chosen» oculta) y avisa el cambio a la página, como si lo eligiera una persona
+SET_VALUE_JS = r"""(el, value) => {
+  el.value = value;
+  const $ = window.jQuery || (window.parent && window.parent.jQuery);
+  if ($) { $(el).trigger('chosen:updated').trigger('change'); }
+  else { el.dispatchEvent(new Event('change', {bubbles: true})); }
+}"""
+
+
 class LoginError(Exception):
     pass
 
@@ -164,6 +173,8 @@ class Session:
                 self.page.wait_for_timeout(int(arg))
             elif kind == "scroll_to":
                 scope.locator(arg).first.scroll_into_view_if_needed()
+            elif kind == "set":
+                scope.locator(arg[0]).first.evaluate(SET_VALUE_JS, str(arg[1]))
         for fr in self.page.frames:
             try:
                 fr.evaluate(PBX_BADGE_ROOM_JS)

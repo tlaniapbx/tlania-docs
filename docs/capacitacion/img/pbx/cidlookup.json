@@ -1,8 +1,8 @@
 {
  "slug": "cidlookup",
- "chapter": "",
+ "chapter": "03-llamadas-entrantes",
  "query": "cidlookup",
- "title": "Añadir fuente",
+ "title": "Fuentes de identificador de llamante",
  "page_title": "Añadir fuente",
  "strips": [
   {

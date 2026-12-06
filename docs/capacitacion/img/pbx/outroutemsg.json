@@ -24,25 +24,25 @@
      "number": 3,
      "section": "Rutas de Emergencia",
      "label": "Mensaje o Tono",
-     "help": "Message or tone to be played if no trunks are available. Used on all emergency routes. Consider a message instructing callers to find an alternative means of calling emergency services such as a cell phone or alarm system panel."
+     "help": "Mensaje o tono que se reproduce si no hay troncales disponibles. Se usa en todas las rutas de emergencia. Considere un mensaje que indique a quien llama buscar otra forma de comunicarse con los servicios de emergencia, como un celular o el panel de un sistema de alarma."
     },
     {
      "number": 4,
      "section": "Números no asignados",
      "label": "Mensaje o Tono",
-     "help": "Message or tone to be played if destination number is unallocated/does not exists."
+     "help": "Mensaje o tono que se reproduce si el número de destino no está asignado o no existe."
     },
     {
      "number": 5,
      "section": "Sin Respuesta",
      "label": "Mensaje o Tono",
-     "help": "Message or tone to be played if there was no answer. Default message is:\"The number is not answering.\" Hangupcause is 18 or 19"
+     "help": "Mensaje o tono que se reproduce si no hubo respuesta. El mensaje predeterminado es:\"The number is not answering.\" La causa de colgado (Hangupcause) es 18 o 19"
     },
     {
      "number": 6,
      "section": "Número o Dirección Incompletos",
      "label": "Mensaje o Tono",
-     "help": "Message or tone to be played if trunk reports Number or Address Incomplete. Usually this means that the number you have dialed is to short. Default message is:\"The number you have dialed is not in service. Please check the number and try again.\"Hangupcause is 28"
+     "help": "Mensaje o tono que se reproduce si la troncal informa número o dirección incompletos. Por lo general significa que el número marcado es demasiado corto. El mensaje predeterminado es:\"The number you have dialed is not in service. Please check the number and try again.\"La causa de colgado (Hangupcause) es 28"
     }
    ]
   }

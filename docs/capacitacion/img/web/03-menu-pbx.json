@@ -11,35 +11,24 @@
   "boxes": [
     {
       "number": 1,
-      "selector": "button.tl-nav__link:has-text('PBX')",
+      "selector": "li.tl-nav__group:has(> a[title=PBX]) > a",
       "label": "Menú PBX",
       "box": [
-        655,
-        14,
-        57,
-        40
+        12,
+        200,
+        223,
+        32
       ]
     },
     {
       "number": 2,
-      "selector": "#tl-dd-3 .tl-dd__head",
-      "label": "Abrir la configuración de la PBX",
-      "box": [
-        666,
-        74,
-        690,
-        48
-      ]
-    },
-    {
-      "number": 3,
-      "selector": "#tl-dd-3 .tl-dd__cols",
+      "selector": "li.tl-nav__group:has(> a[title=PBX]) > ul",
       "label": "Opciones del menú PBX",
       "box": [
-        666,
-        128,
-        690,
-        240
+        12,
+        232,
+        223,
+        303
       ]
     }
   ],
