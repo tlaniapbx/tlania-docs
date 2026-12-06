@@ -5,63 +5,63 @@
   "image": "web/02-escritorio.png",
   "size": [
     1366,
-    2361
+    1185
   ],
-  "redactions": 3,
+  "redactions": 2,
   "boxes": [
     {
       "number": 1,
-      "selector": "a.tl-nav__brand",
+      "selector": "a.tl-brand",
       "label": "Logotipo: vuelve al inicio",
       "box": [
-        55,
-        16,
-        140,
-        34
+        20,
+        11,
+        207,
+        45
       ]
     },
     {
       "number": 2,
-      "selector": "nav.tl-nav__nav",
+      "selector": "nav.tl-nav",
       "label": "Menú principal",
       "box": [
-        410,
-        14,
-        677,
-        40
+        0,
+        68,
+        247,
+        1052
       ]
     },
     {
       "number": 3,
-      "selector": ".tl-pill--search",
-      "label": "Buscar módulo",
+      "selector": "a.tl-nav__collapse",
+      "label": "Contraer menú",
       "box": [
-        1097,
-        16,
-        36,
-        36
+        12,
+        1133,
+        223,
+        40
       ]
     },
     {
       "number": 4,
-      "selector": "a.tl-theme-toggle",
-      "label": "Tema claro u oscuro",
+      "selector": "form.tl-search",
+      "label": "Buscar módulo",
       "box": [
-        1145,
-        16,
-        34,
-        34
+        856,
+        14,
+        260,
+        40
       ]
     },
     {
       "number": 5,
-      "selector": "li.profile-info.dropdown.pull-right:not(#header_notification_bar) > a.dropdown-toggle",
+      "selector": "li.tl-user",
       "label": "Menú del usuario",
       "box": [
-        1275,
-        16,
-        36,
-        36
+        1224,
+        14,
+        118,
+        40
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "#applet_grid",
       "label": "Paneles del escritorio",
       "box": [
-        190,
-        961,
-        982,
-        976
+        270,
+        179,
+        1074,
+        930
       ]
     }
   ],

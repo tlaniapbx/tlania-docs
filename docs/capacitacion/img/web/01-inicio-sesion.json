@@ -14,10 +14,10 @@
       "selector": "#input_user",
       "label": "Usuario",
       "box": [
-        841,
-        386,
-        394,
-        44
+        856,
+        431,
+        338,
+        40
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "#input_pass",
       "label": "Contraseña",
       "box": [
-        841,
-        470,
-        394,
-        44
+        856,
+        518,
+        338,
+        40
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "button[name=submit_login]",
       "label": "Entrar",
       "box": [
-        841,
-        536,
-        394,
-        44
+        856,
+        578,
+        338,
+        40
       ]
     }
   ],

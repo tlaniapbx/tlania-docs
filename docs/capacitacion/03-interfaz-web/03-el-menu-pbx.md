@@ -8,9 +8,8 @@ Casi todo lo de esta guía está dentro del menú **PBX**.
 
 ![Menú PBX desplegado](../img/web/03-menu-pbx.png)
 
-1. **Menú PBX.** Púlselo para abrir sus opciones.
-2. **PBX.** Lleva a la portada de la PBX.
-3. **Opciones del menú PBX.** Las más usadas:
+1. **PBX.** Es el apartado de la columna de la izquierda. Púlselo para abrir sus opciones.
+2. **Opciones del menú PBX.** Las más usadas:
    - **Configuración PBX**: extensiones, troncales, rutas, IVR, colas… Es el corazón de la central;
      casi todas las partes siguientes de esta guía se hacen aquí.
    - **Panel del Operador**: ver qué extensiones están conectadas ([Uso diario](../18-uso-diario/00-uso-diario.md)).

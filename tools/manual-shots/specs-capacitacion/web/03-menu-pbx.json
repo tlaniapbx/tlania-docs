@@ -4,11 +4,11 @@
  "title": "Menú PBX abierto",
  "url": "/index.php?menu=sysdash",
  "wait": {
-  "selector": "nav.tl-nav__nav"
+  "selector": "nav.tl-nav"
  },
  "actions": [
   {
-   "click": "button.tl-nav__link:has-text('PBX')"
+   "click": "li.tl-nav__group:has(> a[title=PBX]) > a"
   },
   {
    "wait_ms": 900
@@ -16,16 +16,13 @@
  ],
  "boxes": [
   {
-   "selector": "button.tl-nav__link:has-text('PBX')",
+   "selector": "li.tl-nav__group:has(> a[title=PBX]) > a",
    "label": "Menú PBX"
   },
   {
-   "selector": "#tl-dd-3 .tl-dd__head",
-   "label": "Abrir la configuración de la PBX"
-  },
-  {
-   "selector": "#tl-dd-3 .tl-dd__cols",
+   "selector": "li.tl-nav__group:has(> a[title=PBX]) > ul",
    "label": "Opciones del menú PBX"
   }
- ]
+ ],
+ "full_page": false
 }
