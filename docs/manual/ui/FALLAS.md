@@ -511,7 +511,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** [31-ayuda.png](../img/ui/sistema/31-ayuda.png)
 - **Causa:** `tlania-framework` `framework/html/help/` (imágenes de la ayuda, capturadas con el tema oscuro; véase SIS-009) y `tlania-theme` `_common/help.tpl` líneas 32-50 / `css/tlania-help.css`: el modo se copia al marco, pero las imágenes no cambian.
 - **Reparación:** Recapturar las imágenes de la ayuda con el tema `tlania` (claro) o servir dos juegos según `data-tl-mode`. Prueba: ninguna imagen de la ayuda con fondo oscuro en el modo claro.
-- **Estado:** Abierta. Sin reparación todavía: las imágenes de la ayuda de los módulos se capturaron con el tema oscuro; pendiente de decisión del responsable (recapturarlas en claro o servir dos juegos según el modo).
+- **Estado:** Abierta. Sin reparación todavía: las imágenes de la ayuda de los módulos se capturaron con el tema oscuro; decidido (2026-12-06): recapturarlas con el tema claro, un solo juego; pendiente en la VM 110.
 
 #### F-037 · baja · En `main`
 
