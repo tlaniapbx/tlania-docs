@@ -10,11 +10,11 @@ las pruebas en [`pruebas/mi-extension.md`](pruebas/mi-extension.md) y problemas 
 
 ## Ajustes
 
-Si el usuario ya tiene una extensión asociada, esta pantalla muestra sus ajustes personales: desvíos, no molestar y contraseña de voz.
+Si el usuario ya tiene una extensión asociada, esta pantalla muestra sus ajustes personales en cuatro pestañas: *General* (No Molestar y Llamada en Espera), *Desvíos* (siempre, en caso de indisponibilidad y en caso de ocupado), *Grabación* de llamadas y *Código QR* para configurar un softphone. Guarde con *Guardar Configuración*.
 
 ![Ajustes de Mi extensión](../img/ui/mi-extension/01-ajustes.png)
 
-1. **Enlace «aquí».** Cuando el usuario no tiene extensión asociada, la pantalla lo avisa («No hay un número de extensión asociado al usuario actual»); el enlace abre el formulario para asociar una.
+1. **Enlace «aquí».** Si usted es administrador y no tiene extensión asociada, la pantalla lo avisa («No hay un número de extensión asociado al usuario actual») y el enlace abre el formulario para asociar una. Si no es administrador, el aviso le pide que contacte al administrador para que le asigne una extensión y no hay enlace.
 
 ### Asociar una extensión
 

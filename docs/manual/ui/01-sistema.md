@@ -12,14 +12,16 @@ función está en [`pruebas/sistema.md`](pruebas/sistema.md) y los problemas enc
 
 Las pruebas se hicieron el 2026-12-02 sobre la ISO de la alpha.3 con DAHDI, instalada en una máquina virtual, con el
 usuario `admin` y con un usuario de prueba para lo que cambia ajustes personales. Las imágenes se volvieron a tomar el
-2026-12-03 y el 2026-12-04 en una compilación de prueba de la alpha.4. Donde una pantalla se ve mejor que en la ISO de
+2026-12-06 con el tema `tlania`, en una central de laboratorio con los datos de la oficina de ejemplo. Donde una pantalla se ve mejor que en la ISO de
 la alpha.3 es porque la imagen incluye una corrección que entra en la ISO siguiente; la lista de fallas lo indica.
 
-## La cabecera, común a todas las pantallas
+## La cabecera y el menú lateral, comunes a todas las pantallas
 
-La cabecera siempre está arriba. A la izquierda, el logotipo (vuelve al inicio) y las siete categorías del menú; a la
-derecha, el buscador de módulos (`Ctrl+K`), el cambio de tema claro u oscuro, el menú de información, las
-notificaciones y el menú del usuario.
+La pantalla tiene dos zonas fijas. A la izquierda está el **menú lateral**, con el logotipo (vuelve al Panel de
+control) y las siete categorías del menú; el botón **Contraer menú**, al pie, lo reduce a solo iconos. Arriba está la
+cabecera, con el buscador de módulos (`Ctrl+K`), las **Notificaciones**, el botón **Información**, el botón
+**TLANIA IA** (cuando el panel está disponible) y el menú del usuario. Bajo la cabecera se muestran la ruta de
+navegación («Inicio / …») y el título de la pantalla, con los botones **Ayuda** y **Notas**.
 
 ### Menú del usuario
 
@@ -33,7 +35,7 @@ notificaciones y el menú del usuario.
 
 ![Menú de información abierto](../img/ui/sistema/21-menu-informacion.png)
 
-1. **Icono de información.** Abre el menú.
+1. **Botón Información** (signo de interrogación). Abre el menú.
 2. **Opciones.** *Versión* muestra la versión instalada, *Sitio Web de Tlania* y *Documentación* abren esas direcciones en otra ventana y *Acerca de Tlania* muestra el aviso de licencia.
 
 ### Notificaciones
@@ -46,7 +48,10 @@ notificaciones y el menú del usuario.
 ### Otros controles de la cabecera
 
 - **Buscador de módulos** (lupa o `Ctrl+K`): abre un cuadro que filtra las pantallas por nombre y lleva a la elegida.
-- **Cambio de tema** (círculo medio lleno): alterna entre el tema oscuro y el claro. El cambio se recuerda para el usuario.
+- **TLANIA IA** (avatar de Tania, a la derecha del botón Información): abre el panel lateral de Tlania. Solo aparece
+  si el panel está disponible en su central.
+- **Tema claro u oscuro.** No hay un botón en la cabecera: el tema se elige en *Sistema › Preferencias › Temas*
+  (`tlania`, claro, o `tlania3`, oscuro) y vale para todos los usuarios de la central (véase [Temas](#temas)).
 - **Ayuda** y **Notas** (botones a la derecha del título de cada pantalla): *Ayuda* abre la ventana de ayuda de esa pantalla
   y *Notas* abre una nota adhesiva personal de la pantalla.
 
@@ -57,7 +62,7 @@ notificaciones y el menú del usuario.
 1. **Índice de la ayuda.** Árbol con las categorías del menú.
 2. **Texto de ayuda.** Explica la pantalla desde la que se abrió el botón *Ayuda*.
 
-La ayuda se abre en una ventana aparte. La ayuda de todos los módulos está en español y sus imágenes son capturas de Tlania (corrige la falla SIS-009). La captura de esta página puede ser anterior a ese cambio. El índice todavía nombra «Dashboard» a la entrada que el menú llama «Panel de control» (falla SIS-026, abierta).
+La ayuda se abre en una ventana aparte. La ayuda de todos los módulos está en español y sus imágenes son capturas de Tlania (corrige la falla SIS-009). La captura de esta página puede ser anterior a ese cambio. El índice de la ayuda nombra la entrada «Panel de control», igual que el menú (corrige la falla SIS-026).
 
 ## Panel de control
 
@@ -65,7 +70,7 @@ El Panel de control (*Sistema › Panel de control*; en versiones anteriores, «
 
 ![Panel de control del sistema](../img/ui/sistema/01-dashboard.png)
 
-1. **Menú principal.** Las categorías de la interfaz: Sistema, Agenda, Correo Electrónico, PBX, Reportes, Mi extensión y Seguridad.
+1. **Menú lateral.** Las categorías de la interfaz: Sistema, Agenda, Correo Electrónico, PBX, Reportes, Mi extensión y Seguridad.
    La categoría *Extras* dejó de aparecer al retirarse Tlania Meet (véase [Extras](03-extras.md)).
 
 2. **Cuadrícula de applets.** *Recursos del Sistema* (CPU, memoria y swap, tiempo de actividad), *Estado de Procesos* (servidores telefónico, de mensajería, de correo, de base de datos y web, con su estado), *Discos Duros*, *Gráfico de Rendimiento*, *Anuncios* y *Actividad de Comunicación* (llamadas, canales, extensiones y troncales registradas y tráfico de red). Cada applet tiene un icono para actualizarse y se puede arrastrar a otra posición.
@@ -133,13 +138,27 @@ la única opción de la web relacionada es el [Canal Beta](#canal-beta).
 
 Crea, descarga, programa, sube, restaura y elimina respaldos de la configuración. También hay un botón *Respaldo FTP* para enviarlos a un servidor FTP.
 
+Esta pantalla restaura **solo respaldos de Tlania** (`tlaniabackup-*.tar`). No sirve para migrar: una central Issabel 5
+se lleva a Tlania con `tlania-export` y `tlania-import`, como explica
+[Migración desde Issabel](../07-migracion-desde-issabel.md). Los respaldos de Issabel 4, Elastix, FreePBX u otros
+sistemas no tienen soporte en esta versión.
+
 ![Respaldar y restaurar](../img/ui/sistema/06-respaldar-restaurar.png)
 
 1. **Crear un respaldo...** Abre la lista de componentes que se pueden respaldar (siguiente figura).
 2. **Establecer Respaldo Automático.** Elija la frecuencia (Desactivado, Diario, Semanal o Mensual); el botón de al lado, que tiene el mismo nombre, guarda la programación.
 3. **Borrar backups más antiguos que.** Borra automáticamente los respaldos con más de 1, 7, 30, 60, 120 o 365 días.
 4. **Subir.** Sube un respaldo desde el equipo del usuario para poder restaurarlo.
-5. **Lista de respaldos.** Nombre, fecha y acciones de cada archivo: descargar y restaurar; la casilla de la izquierda con **Eliminar** borra los marcados.
+5. **Lista de respaldos.** Nombre (un clic lo descarga), fecha y un botón de acción por archivo: *Restaurar* en los
+   respaldos de Tlania; la casilla de la izquierda con **Eliminar** borra los marcados.
+
+> **Aviso (falla SIS-034; se corrige en una compilación posterior).** Si en la carpeta de respaldos hay un archivo que
+> no es de Tlania, esta versión todavía muestra en su fila un botón de migración en lugar de *Restaurar*: *Migrar desde
+> Issabel 4* (también con un respaldo de Issabel 5), *Migrar desde Elastix*, *Migrar desde FreePBX* o *Desencriptar*
+> (respaldo en la nube de Issabel). Esas vías no tienen soporte: no las use. Con un respaldo de Issabel 5 la página
+> además puede quedarse en «--POR FAVOR ESPERE HASTA QUE FINALICE--» después del mensaje «Versión de Elastix no
+> compatible o archivo de backup incorrecto» (falla SIS-035). En la compilación corregida, un respaldo de Issabel 5
+> muestra un aviso para usar la importación y los de otros sistemas aparecen como «no compatible».
 
 ![Componentes del respaldo](../img/ui/sistema/23-respaldo-componentes.png)
 
@@ -149,6 +168,10 @@ Crea, descarga, programa, sube, restaura y elimina respaldos de la configuració
 4. **Cancelar.** Vuelve a la lista sin crear nada.
 
 Si se procesa sin marcar ningún componente aparece el aviso «Seleccione una opción para respaldar» y no se crea ningún archivo (corrige la falla SIS-006).
+
+> **Aviso (falla SIS-038; se corrige en una compilación posterior).** El respaldo no incluye las funciones
+> ni los procedimientos almacenados de las bases de datos (por ejemplo `FIRST_DAY` de `asteriskcdrdb`). Al restaurar,
+> las vistas que dependen de ellos no se pueden crear.
 
 ## Almacenamiento
 
@@ -310,8 +333,8 @@ Define a qué menús y pantallas puede entrar cada grupo.
 
 ![Idioma](../img/ui/sistema/16-idioma.png)
 
-1. **Seleccionar idioma.** Lista de 29 idiomas; el cambio es personal y se aplica al guardar.
-2. **Guardar.** Guarda el idioma del usuario.
+1. **Seleccionar idioma.** Lista de 29 idiomas; el cambio vale para toda la interfaz y para todos los usuarios, y se aplica al guardar.
+2. **Guardar.** Guarda el idioma.
 
 ### Fecha/Hora
 
@@ -328,7 +351,7 @@ Arriba se ve la fecha y la hora actuales del servidor. No se aplicaron cambios e
 
 ![Temas](../img/ui/sistema/18-temas.png)
 
-1. **Temas.** Tema visual de la interfaz: `tlania` (el predeterminado, con fondo blanco) o `tlania3` (el mismo diseño con fondo negro).
+1. **Temas.** Tema visual de la interfaz para todos los usuarios: `tlania` (el predeterminado, con fondo blanco), `tlania3` (el mismo diseño con fondo negro) o, si instaló el paquete de temas adicionales, `farsi_rtl`.
 2. **Guardar.** Aplica el tema.
 
 ### Moneda

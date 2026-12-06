@@ -20,11 +20,11 @@ Para restaurar: en la misma página, elija un respaldo del servidor (o súbalo) 
 | Dónde quedan | `/var/www/backup` en el servidor |
 | Nombre de los archivos | `tlaniabackup-` + fecha y hora (`AAAAMMDDhhmmss`) + dos caracteres + `.tar`, por ejemplo `tlaniabackup-20261123101530-a7.tar`. Un `.tar` subido desde otro equipo se guarda como `tlaniabackup-<fecha y hora>-up.tar` |
 | Tamaño máximo de una subida | 3 GB |
-| Respaldos de Issabel | El motor sabe restaurar los respaldos de Issabel 5 (`issabelbackup-*.tar`): los archivos se colocan en las rutas de Tlania y los nombres se adaptan. **En esta versión no funciona desde la página** (falla conocida): el listado ofrece **Migrar desde Issabel 4** en lugar de **Restaurar** ([Migración, vía heredada](07-migracion-desde-issabel.md#vía-heredada-migrar-un-respaldo-desde-respaldarrestaurar)), y la carga de `asteriskcdrdb` se detiene en las vistas propias de la base de llamadas. Se corrige en una compilación posterior; mientras, pase los datos con la [migración](07-migracion-desde-issabel.md) y lea antes su aviso |
+| Respaldos de otros sistemas | Esta página solo restaura respaldos de Tlania. Restaurar aquí un respaldo de Issabel 5 (`issabelbackup-*.tar`) no tiene soporte: una central Issabel 5 se lleva a Tlania con la [migración](07-migracion-desde-issabel.md) (`tlania-export` y `tlania-import`). Los respaldos de Issabel 4, Elastix, FreePBX u otros sistemas tampoco tienen soporte. Esta versión todavía muestra en esos respaldos botones *Migrar desde…* en lugar de **Restaurar**: no los use (falla SIS-034; se corrige en una compilación posterior, que mostrará un aviso para usar la importación) |
 | Correo | El respaldo incluye la base de contraseñas de los buzones (`/etc/sasldb2`); al restaurar, los buzones entran con su contraseña y conservan el correo |
 | Respaldos programados | En la misma página: **Establecer Respaldo Automático** crea un respaldo diario, semanal o mensual, y **Borrar backups más antiguos que** borra los respaldos con más de 1, 7, 30, 60, 120 o 365 días |
 
-Para pasar una central Issabel completa a Tlania, use la [migración](07-migracion-desde-issabel.md):
+Para pasar una central Issabel 5 a Tlania, use la [migración](07-migracion-desde-issabel.md):
 copia también buzones, grabaciones, correo y reglas del firewall.
 
 ## El motor de respaldo (`backupengine`)

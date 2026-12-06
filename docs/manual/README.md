@@ -27,7 +27,7 @@ proyecto Debian.
 5. Revise el [firewall](09-firewall-fail2ban-portknock.md), configure [troncales](12-troncales.md)
    y extensiones, y lea los [límites conocidos](15-limites-conocidos.md).
 
-¿Viene de Issabel? Instale primero un Tlania nuevo y siga la [migración](07-migracion-desde-issabel.md);
+¿Viene de Issabel 5? Instale primero un Tlania nuevo y siga la [migración](07-migracion-desde-issabel.md);
 lea antes su aviso de fallas conocidas: esta versión las trae y se corrigen en una compilación
 posterior.
 

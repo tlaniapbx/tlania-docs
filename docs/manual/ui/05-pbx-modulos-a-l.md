@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 Esta parte del manual describe los módulos de **Configuración PBX** cuyo identificador empieza con una letra de la A a la L. Cada módulo se abre dentro del marco de Configuración PBX, desde su menú interno (Administración, Aplicaciones, Conectividad, Informes, Configuración y Otros) o desde el buscador del marco. Las figuras tienen recuadros rojos numerados; el número de cada recuadro corresponde al elemento del mismo número en la lista que sigue a la figura.
 
-**Convenciones de las pantallas.** El panel lateral derecho lista los elementos ya creados, con un botón **Añadir** y un buscador. Los botones **Enviar**, **Restaurar**, **Eliminar** y **Volver** están en la barra de acciones inferior. Tras guardar, aparece **Aplicar Cambios** en la barra superior del marco: hasta pulsarlo, la configuración nueva no llega a Asterisk.
+**Convenciones de las pantallas.** En las páginas con lista de elementos, el panel lateral derecho lista los elementos ya creados, con un botón **Añadir** y un buscador. Los botones **Enviar**, **Restaurar**, **Eliminar** y **Volver** están en la barra de acciones inferior. Tras guardar, aparece **Aplicar Cambios** en la barra superior del marco: hasta pulsarlo, la configuración nueva no llega a Asterisk.
 
 ## Extensiones
 
@@ -160,7 +160,7 @@ Rechaza las llamadas de los números que se agregan a la lista y, de forma opcio
 1. **Título de la página.** Muestra la acción en curso: «Añadir …» cuando el formulario está vacío o «Modificar …» al editar un elemento existente.
 2. **Panel lateral de elementos.** Lista los elementos ya creados. Escribir en el cuadro de búsqueda filtra la lista; pulsar un elemento lo abre para modificarlo.
 3. **Botón Añadir.** Abre un formulario vacío para crear un elemento nuevo.
-4. **Bloquear CallerID desconocidos.** Con «Sí» se rechazan todas las llamadas que llegan sin identificador de llamante.
+4. **Bloquear Caller ID Desconocidos.** Con «Sí» se rechazan todas las llamadas que llegan sin identificador de llamante.
 5. **Número/CallerID.** Número que se desea bloquear. Se compara con el identificador de la llamada entrante.
 6. **Descripción.** Nota para recordar por qué se bloqueó el número.
 7. **Botón Enviar.** Guarda el elemento. La configuración no se aplica a Asterisk hasta pulsar «Aplicar Cambios» en la barra superior.
@@ -197,7 +197,7 @@ La central llama al número indicado y conecta a esa persona con el destino eleg
 3. **Botón Añadir.** Abre un formulario vacío para crear un elemento nuevo.
 4. **Descripción.** Nombre de la devolución de llamada.
 5. **Número al que devolver la llamada.** Número al que la central marca. Si se deja vacío se usa el identificador de quien llamó.
-6. **Retardo.** Segundos que espera la central antes de devolver la llamada.
+6. **Retardo antes de devolver la llamada.** Segundos que espera la central antes de devolver la llamada.
 7. **Botón Enviar.** Guarda el elemento. La configuración no se aplica a Asterisk hasta pulsar «Aplicar Cambios» en la barra superior.
 8. **Botón Restaurar.** Devuelve los campos del formulario a los valores con que se abrió la página.
 9. **Botón Volver.** Regresa a la página anterior sin guardar.
@@ -356,7 +356,7 @@ Interruptor manual día/noche que se activa con un código de función desde un 
 
 ## Inyección de dialplan
 
-Ejecuta código de plan de marcado propio como destino. Úsese con cuidado: lo escrito se ejecuta tal cual.
+Ejecuta código de plan de marcado propio como destino. Úselo con cuidado: lo que escriba se ejecuta tal cual.
 
 ![Inyección de dialplan: elementos marcados](../img/ui/pbx-a-l/19-dialplaninjection.png)
 
@@ -478,8 +478,8 @@ Opciones globales de detección y recepción de fax.
 ![Opciones de fax: elementos marcados](../img/ui/pbx-a-l/25-fax.png)
 
 1. **Título de la página.** Opciones de fax.
-2. **Encabezado de fax.** Texto del encabezado de los faxes enviados.
-3. **Identificador de estación.** Identificador local que se anuncia al otro extremo.
+2. **Encabezado de fax predeterminado.** Texto del encabezado de los faxes enviados.
+3. **Identificador de estación local predeterminado.** Identificador local que se anuncia al otro extremo.
 4. **Modo de corrección de errores.** Activa el modo de corrección de errores (ECM).
 5. **Botón Enviar.** Guarda las opciones.
 
@@ -491,9 +491,11 @@ Lista los códigos de marcación con asterisco (por ejemplo *30 para bloquear un
 
 1. **Título de la página.** Códigos de función de todos los módulos instalados.
 2. **Código de función.** Combinación de teclas que se marca en el teléfono. Se puede cambiar a otro valor libre.
-3. **Usar por defecto.** Con el interruptor activo se usa el código original del módulo y se ignora el campo de texto.
+3. **Usar Por defecto?** Con el interruptor activo se usa el código original del módulo y se ignora el campo de texto.
 4. **Botón Enviar.** Guarda los cambios de todos los códigos.
 5. **Botón Volver.** Regresa a la página anterior sin guardar.
+
+La columna **Función Estado**, a la derecha, tiene en cada código las opciones **Activo** e **Inactivo**: con **Inactivo** el código deja de funcionar aunque conserve su valor.
 
 **Cómo se usa.** Esta página no tiene panel lateral ni botón **Añadir**: cambie el código que necesite, pulse **Enviar** y después **Aplicar Cambios** en la barra superior.
 
