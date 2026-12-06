@@ -31,15 +31,16 @@ Baje hasta **Opciones salientes**.
 
 1. **Líneas DAHDI.** Elija **Grupo 0 Ascendente** (`g0`): todas las líneas de la tarjeta, probadas
    en orden. Las que no tienen línea conectada se saltan solas.
-2. **Enviar.** Guarda la troncal.
+2. **Enviar.** Guarda la troncal. Si dejó vacío el **CallerID Saliente**, el navegador pregunta «Es
+   muy recomendable que defina un CallerID saliente en todo troncal… ¿Desea continuar?». En una
+   línea analógica pulse **Aceptar**: la compañía muestra el número de la línea de todos modos.
 
 ### Paso 3. Aplique los cambios
 
 ![Aplicar la troncal](../img/pasos/troncal-03-aplicar.png)
 
 1. **Aplicar Cambios.** Púlselo.
-2. **Líneas analóg (dahdi).** La troncal ya está en la lista. La lista corta los nombres largos;
-   el nombre completo sí se guardó.
+2. **Líneas analógicas (dahdi).** La troncal ya está en la lista, con su tipo entre paréntesis.
 
 ## Paso a paso: crear la ruta «Celulares_y_nacionales»
 
@@ -83,10 +84,11 @@ Baje hasta **Patrones de marcación a usar en esta Ruta**.
 
 Vuelva a abrir la troncal **Líneas analógicas**.
 
-![La troncal en uso por la ruta](../img/pasos/troncal-04-aplicado.png)
+![La troncal en uso por las rutas](../img/pasos/troncal-04-aplicado.png)
 
-1. **Líneas analóg (dahdi).** Al abrirla, arriba del formulario aparece **En uso por 1 ruta**: la
-   ruta que acaba de crear ya la usa.
+1. **Líneas analógicas (dahdi).** Púlsela en la lista de la derecha para abrirla.
+2. **En uso por 2 rutas.** Arriba del formulario aparece qué rutas usan la troncal: la que acaba de
+   crear y `9_outside`, que Tlania le asigna sola a la primera troncal que se crea.
 
 ## Cómo comprobar que funciona
 
