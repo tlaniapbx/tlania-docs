@@ -133,7 +133,7 @@ La página lleva además su propia tabla «Fuentes».
 | `tlania-import --passphrase-file /root/frase-export /home/<usuario>/tlania-export/tlania-export-<UTC>.tar.gpg` | `rehearse.sh:226-227`; `tlania_import_test.sh:206,260-263` | trazado (prueba) |
 | `tlania-import --status`, `--rollback` (en línea) | `tlania_import_test.sh:215-219`; E1: `no import recorded on this system`, rc 0; `--rollback`: known-limits «Medidas» (62 de 62) | trazado |
 | Copia de `tlania-export` a `/usr/local/sbin/` en el origen | E1: `/usr/bin/tlania-export` existe en Tlania (`tlania-framework` 5.0.0.44); `/usr/local/sbin` está en el `PATH` de `root` en CentOS 7 / Rocky 8 | código; corregido en la revisión del manual (antes `/root/`, que chocaba con `--output /root/tlania-export`) |
-| `timedatectl` (en línea) | `docs/migration/known-limits.md` (límite L12) | código |
+| `timedatectl` (en línea) | `docs/migration/known-limits.md` de tlania-distro (límite de la zona horaria) | código |
 | `tlania_migration.sh -b /var/www/backup/<respaldo>.tar` | tlania-system `setup/usr/sbin/tlania_migration.sh` (`parse_args`, `check_versions`, `keep_files`, `restore_*`); `setup/usr/share/tlania/privileged/migration`; `modules/backup_restore/index.php` y `restore.php` | código; vía heredada sin ensayo |
 | `tlania_migration_fpbx.sh -b /var/www/backup/<respaldo>.tgz` | tlania-system `setup/usr/sbin/tlania_migration_fpbx.sh` (`check_versions`: FreePBX 2.11, 12, 13, 14; aviso de PJSIP a SIP) | código; vía heredada sin ensayo |
 

@@ -283,7 +283,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05). Desviaciones D7, D10 y D11 del registro de la instalación.
 - **Causa:** Las páginas se escribieron con la alpha.3 y alpha.4 anteriores.
 - **Reparación:** Corregir los textos de las ventanas y de la consola y describir las pantallas nuevas; las duraciones ya están.
-- **Estado:** Reparada en parte (validación beta.1): las duraciones de la instalación y del primer arranque ya están en `main` ([tlania-docs #13](https://github.com/tlaniapbx/tlania-docs/pull/13)); los textos de D7, D10 y D11 de la guía, en `main` ([tlania-docs #16](https://github.com/tlaniapbx/tlania-docs/pull/16)); el texto de D11 del manual 06 (nombre y versión de la consola, `tlania login:`) en la rama `docs/t3-block1-manual` de `tlania-docs` (recorrido del manual, T3-01). Faltan las capturas de las pantallas nuevas de D7, D10 y D11.
+- **Estado:** Reparada en parte (validación beta.1): las duraciones de la instalación y del primer arranque ya están en `main` ([tlania-docs #13](https://github.com/tlaniapbx/tlania-docs/pull/13)); los textos de D7, D10 y D11 de la guía, en `main` ([tlania-docs #16](https://github.com/tlaniapbx/tlania-docs/pull/16)); el texto de D11 del manual 06 (nombre y versión de la consola, `tlania login:`) en la rama `docs/t3-block1-manual` de `tlania-docs` (recorrido del manual). Faltan las capturas de las pantallas nuevas de D7, D10 y D11.
 
 #### F-019 · baja · En `main`
 
@@ -292,7 +292,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Seguir las filas de «Problemas conocidos de esta alfa» en la central de beta.1.
 - **Observado:** Ya corregidas en la ISO: el aviso «intente más tarde» (F-005; el plan de marcado ya no pide `pls-try-call-later`), el botón «Actualizar» del cambio de clave (F-002), el idioma de Texto a Voz (PBA-009; `page.announcement.php:31` propone `es-ES`) y `apt update` (el repositorio ya está publicado). La fila del primer arranque decía «esta versión lleva 5.0.0.19» y la central tiene `tlania-firstboot` 5.0.0.20; la fila de F-004 decía «todavía no incluida en la ISO».
 - **Esperado:** La página solo lista problemas vigentes y las versiones de la ISO.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-12).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15).
 - **Causa:** La página se escribió con la alpha.4 y no se actualizó al fusionar las reparaciones.
 - **Reparación:** Quitar las filas de F-002, F-005, PBA-009 y `apt-get update`; corregir la versión de `tlania-firstboot` y el estado de F-004.
 - **Estado:** Reparada en rama `docs/t3-block1-manual` de `tlania-docs`: se quitaron las cuatro filas, la versión dice 5.0.0.20 y la fila de F-004 dice que está en `main` y en la ISO, todavía sin comprobar en la central (la validación no la probó).
@@ -304,7 +304,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Como root: `tlania-change-language en`. 2. `asterisk -rx 'core show settings' | grep 'Default language'`.
 - **Observado:** `/etc/asterisk/asterisk.conf` queda en `defaultlanguage=en`, pero Asterisk sigue diciendo `es` hasta que se reinicia.
 - **Esperado:** La comprobación del manual 06 da el idioma nuevo.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-13).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15).
 - **Causa:** `tlania-change-language` termina con `amportal a r`, que no relee `asterisk.conf`.
 - **Reparación:** Pedir a Asterisk que se reinicie cuando no haya llamadas (`core restart when convenient`) si su idioma difiere, y decirlo en el manual 06.
 - **Estado:** Reparada (validación beta.1): `tlania-change-language` reinicia Asterisk de forma diferida para que el idioma por omisión se aplique; prueba `tests/asterisk_language_test.sh`. El manual 06 ya describe el reinicio. **En `main`**: [tlania-config_helpers #12](https://github.com/tlaniapbx/tlania-config_helpers/pull/12) (fusión `fadae330`).
@@ -316,10 +316,10 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Entrar por consola o SSH como root con el sistema en es_MX.
 - **Observado:** «Swap usage:» sale vacío, aunque el equipo tiene 7,8 GB de swap.
 - **Esperado:** El porcentaje de swap usado, como dice el manual 06.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-14).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15).
 - **Causa:** `additionals/etc/profile.d/login-info.sh:11` de `tlania-framework` busca la línea `/Swap/` en la salida de `free`, que en es_MX dice «Inter:»; además el `printf` recibe una cadena en lugar de un número.
 - **Reparación:** Ejecutar `free` con `LC_ALL=C` (o leer `/proc/meminfo`) y calcular el porcentaje con aritmética real, también sin swap.
-- **Estado:** Reparada (validación beta.1, T3-14): `login-info.sh` ejecuta `free` con `LC_ALL=C` y calcula el porcentaje de swap con aritmética real, también sin swap. **En `main`**: [tlania-framework #44](https://github.com/tlaniapbx/tlania-framework/pull/44) (fusión `9c7444bf`).
+- **Estado:** Reparada (validación beta.1): `login-info.sh` ejecuta `free` con `LC_ALL=C` y calcula el porcentaje de swap con aritmética real, también sin swap. **En `main`**: [tlania-framework #44](https://github.com/tlaniapbx/tlania-framework/pull/44) (fusión `9c7444bf`).
 
 #### F-022 · baja · En `main`
 
@@ -340,10 +340,10 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Entrar como administrador y abrir Sistema › Usuarios. 2. Pulsar el logotipo de Tlania del encabezado.
 - **Observado:** Vuelve a Usuarios, no al escritorio. El logotipo es `<a href="index.php">` y `index.php:312-313` toma `$_SESSION['menu']`.
 - **Esperado:** Como dice la guía (03/02): el logotipo vuelve al escritorio desde cualquier pantalla.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-41).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía).
 - **Causa:** `tlania-framework` `index.php:312-313`: sin parámetro `menu`, la página abre el último menú de la sesión.
 - **Reparación:** Apuntar el logotipo a `index.php?menu=dashboard` (o `sysdash`).
-- **Estado:** Reparada (validación beta.1, T3-41): el logotipo del encabezado lleva al escritorio (`index.php?menu=dashboard`) desde cualquier pantalla; se corrigieron `_menu.tpl` de los temas y, en una segunda corrección, el logotipo que construye el JS del tema (`tania-nav.js`; en `tania-os.js` el dock ya apuntaba al escritorio). Verificada en la VM 110 (lote 11, 2026-12-05) desde Usuarios y desde Cortafuegos; el inicio de sesión normal no cambia. **En `main`**: [tlania-framework #46](https://github.com/tlaniapbx/tlania-framework/pull/46) (fusión `c7db7f4a`).
+- **Estado:** Reparada (validación beta.1): el logotipo del encabezado lleva al escritorio (`index.php?menu=dashboard`) desde cualquier pantalla; se corrigieron `_menu.tpl` de los temas y, en una segunda corrección, el logotipo que construye el JS del tema (`tania-nav.js`; en `tania-os.js` el dock ya apuntaba al escritorio). Verificada en la VM 110 (lote 11, 2026-12-05) desde Usuarios y desde Cortafuegos; el inicio de sesión normal no cambia. **En `main`**: [tlania-framework #46](https://github.com/tlaniapbx/tlania-framework/pull/46) (fusión `c7db7f4a`).
 
 #### F-024 · baja · Reparada en rama
 
@@ -352,7 +352,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Tlania por primera vez en Chrome en español. 2. Comparar el aviso con el paso 2 de la guía.
 - **Observado:** El botón dice «Avanzado»; la guía decía «Configuración avanzada» (después de pulsarlo sí dice «Ocultar configuración avanzada»).
 - **Esperado:** La guía nombra el botón como aparece.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-42).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía).
 - **Causa:** Texto de la guía.
 - **Reparación:** Decir «Avanzado» en el paso 2.
 - **Estado:** Reparada en rama `docs/guia-final-walk` de `tlania-docs`: el paso 2 de 03-interfaz-web/01 dice «Avanzado» y explica el cambio a «Ocultar configuración avanzada».
@@ -364,7 +364,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir el menú del usuario › Cambiar clave de Tlania. 2. Mirar el botón «Actualizar».
 - **Observado:** El botón ya se ve completo (F-002 corregida), pero la guía aún decía que queda escondido bajo el borde inferior.
 - **Esperado:** La guía describe la ventana como se ve.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-43).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía).
 - **Causa:** Nota de la guía anterior a la corrección de F-002.
 - **Reparación:** Quitar la nota del botón escondido.
 - **Estado:** Reparada en rama `docs/guia-final-walk` de `tlania-docs`: se quitó la nota del botón escondido de 03-interfaz-web/04; queda el aviso de clave incorrecta.
@@ -630,10 +630,10 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Sistema › Respaldar/Restaurar. 2. Subir un `.tar` cuyo nombre no tenga la forma `x-<14 dígitos>-y.tar` (por ejemplo `respaldo.tar`).
 - **Observado:** La página lo rechaza con la alerta en inglés «Invalid file name» antes de enviarlo; solo un nombre como `x-20261123101530-y.tar` se acepta y se guarda como `tlaniabackup-<fecha y hora>-up.tar`. Las alertas «Are you sure?» y «Maximum allowed file size is 3 GB» también salen en inglés.
 - **Esperado:** Como dice el manual 08: cualquier `.tar` subido desde otro equipo se guarda como `tlaniabackup-<fecha y hora>-up.tar`; las alertas en español.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-02).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15).
 - **Causa:** `modules/backup_restore/themes/default/js/jquery3.upload.js:39-44` exige el patrón `([^-]*)-(\d{14})-([^\.]*).tar` en el navegador, aunque el servidor ya renombra la subida (`libs/backupFiles.lib.php:104-113`); las alertas son textos fijos sin `_tr`.
 - **Reparación:** Quitar la comprobación del nombre en el navegador (el servidor valida y renombra) y tomar las alertas del catálogo.
-- **Estado:** Reparada (validación beta.1, T3-02): `jquery3.upload.js` acepta cualquier `.tar` y las alertas salen traducidas; el servidor ya guardaba la subida como `tlaniabackup-<fecha>-up.tar`. Prueba `tests/backup_upload_delete_test.php`. **En `main`**: [tlania-system #31](https://github.com/tlaniapbx/tlania-system/pull/31) (fusión `00d1f48b`).
+- **Estado:** Reparada (validación beta.1): `jquery3.upload.js` acepta cualquier `.tar` y las alertas salen traducidas; el servidor ya guardaba la subida como `tlaniabackup-<fecha>-up.tar`. Prueba `tests/backup_upload_delete_test.php`. **En `main`**: [tlania-system #31](https://github.com/tlaniapbx/tlania-system/pull/31) (fusión `00d1f48b`).
 
 #### SIS-022 · baja · En `main`
 
@@ -642,10 +642,10 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Como root: `backupengine --backup --backupfile tlaniabackup-manual-01.tar --tmpdir /var/www/backup --components all` (el ejemplo que daba el manual 08). 2. Abrir Sistema › Respaldar/Restaurar. 3. Marcarlo junto con otros respaldos y pulsar «Eliminar».
 - **Observado:** El respaldo aparece en la lista sin fecha y «Eliminar» rechaza toda la selección con «Los archivos seleccionados para eliminar no son válidos».
 - **Esperado:** La página muestra y elimina cualquier respaldo que el motor acepta, o el motor rechaza los nombres que la página no maneja; un nombre no válido no bloquea el borrado de los demás.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-03).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15).
 - **Causa:** El motor acepta cualquier nombre simple (`--backupfile`), pero la página solo reconoce los nombres con fecha (`BACKUP_RESTORE_ENGINE_NAME_REGEX` en `libs/backupFiles.lib.php`) y rechaza la selección completa si uno no coincide.
 - **Reparación:** Alinear las dos reglas de nombre (o hacer que el motor exija la forma con fecha) y borrar los válidos de una selección mixta. Mientras tanto, el manual 08 usa en su ejemplo un nombre con fecha.
-- **Estado:** Reparada (validación beta.1, T3-03): `backup_restore_delete_files()` elimina cualquier respaldo de nombre seguro dentro del directorio de respaldos, sin seguir enlaces simbólicos. Prueba `tests/backup_upload_delete_test.php`. El ejemplo del manual 08 ya usa un nombre con fecha. **En `main`**: [tlania-system #31](https://github.com/tlaniapbx/tlania-system/pull/31) (fusión `00d1f48b`).
+- **Estado:** Reparada (validación beta.1): `backup_restore_delete_files()` elimina cualquier respaldo de nombre seguro dentro del directorio de respaldos, sin seguir enlaces simbólicos. Prueba `tests/backup_upload_delete_test.php`. El ejemplo del manual 08 ya usa un nombre con fecha. **En `main`**: [tlania-system #31](https://github.com/tlaniapbx/tlania-system/pull/31) (fusión `00d1f48b`).
 
 #### SIS-023 · baja · Reparada en rama
 
@@ -654,7 +654,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Restaurar un respaldo desde Sistema › Respaldar/Restaurar. 2. Listar `/var/lib/tlania/backupengine`.
 - **Observado:** Queda `safety/` con `etc.asterisk.tgz`, `var.lib.asterisk.moh.tgz` (28 MB) y `sounds.custom.tgz`; el manual decía que los archivos de trabajo «se borran al terminar».
 - **Esperado:** El manual dice qué queda y por qué.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-04).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15).
 - **Causa:** Es a propósito: `privileged/backupengine` (función de restauración, líneas 2979-2994 en `main`) guarda el contenido anterior de cada directorio que reemplaza, por si la restauración sale mal; la siguiente restauración del mismo directorio lo sobrescribe. El manual no lo decía.
 - **Reparación:** Describir la copia de seguridad `safety/` en el manual 08.
 - **Estado:** Reparada en rama `docs/t3-block1-manual` de `tlania-docs`: el manual 08 explica que `/var/lib/tlania/backupengine/safety/` se conserva con el contenido anterior de cada directorio reemplazado, que la siguiente restauración lo sobrescribe y que se puede borrar.
@@ -678,10 +678,10 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Sistema › Red › Servidor DHCP. 2. Escribir un rango válido de la red de la central. 3. Pulsar Guardar/Actualizar.
 - **Observado:** El guardado falla con «ERR: kea-dhcp4 rejected the generated configuration: … Unable to open file /etc/kea/.tlania-dhcp4.conf.<id>» y no se crea `/etc/kea/tlania-dhcp4.conf`. (Lote 4 de PR en la VM, 2026-12-05: con `tlania-system #34` el guardado funciona y se crea el archivo, pero `kea-dhcp4-server` no arranca.) Al iniciar el servicio, AppArmor niega su archivo PID `/run/kea/tlania-dhcp4.kea-dhcp4.pid`.
 - **Esperado:** El rango se guarda, `kea-dhcp4-server` arranca y se crea el archivo de configuración.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-16).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual).
 - **Causa:** AppArmor de `kea-dhcp4` no permite abrir el archivo temporal que genera la página en `/etc/kea/`. El archivo PID toma el nombre de la configuración y el perfil de fábrica (`usr.sbin.kea-dhcp4:29`) solo permite `kea-dhcp4.kea-dhcp4.pid`.
 - **Reparación:** Guardar la configuración como `/etc/kea/kea-dhcp4.tlania` para que el PID sea `kea-dhcp4.kea-dhcp4.pid`, que el perfil ya permite; el `postinst` renombra el archivo anterior con `mv -T` (si falla, el renombrado no se deshace). Probarlo con un rango válido e iniciar el servicio. Revisión nativa aprobada.
-- **Estado:** Reparada (validación beta.1, T3-16): la configuración se guarda en `/etc/kea/kea-dhcp4.tlania` y el servicio arranca. Verificada en la VM 110 (lote 5 de PR, 2026-12-05): con un rango aislado el archivo existe, un rango fuera de la red se rechaza sin cambiar el archivo, el servicio queda activo con su PID y arrendamientos, y al desactivar DHCP queda inactivo; sin nuevos rechazos de AppArmor. Imagen: `img/ui/sistema/09-servidor-dhcp-activo.png`. Revisión nativa aprobada. **En `main`**: [tlania-system #34](https://github.com/tlaniapbx/tlania-system/pull/34) (fusión `4ea2ea31`).
+- **Estado:** Reparada (validación beta.1): la configuración se guarda en `/etc/kea/kea-dhcp4.tlania` y el servicio arranca. Verificada en la VM 110 (lote 5 de PR, 2026-12-05): con un rango aislado el archivo existe, un rango fuera de la red se rechaza sin cambiar el archivo, el servicio queda activo con su PID y arrendamientos, y al desactivar DHCP queda inactivo; sin nuevos rechazos de AppArmor. Imagen: `img/ui/sistema/09-servidor-dhcp-activo.png`. Revisión nativa aprobada. **En `main`**: [tlania-system #34](https://github.com/tlaniapbx/tlania-system/pull/34) (fusión `4ea2ea31`).
 
 #### SIS-026 · baja · Abierta
 
@@ -690,7 +690,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Sistema › Panel de control. 2. Pulsar *Ayuda* y mirar el índice de la ayuda.
 - **Observado:** El índice muestra «Dashboard» y el menú dice «Panel de control».
 - **Esperado:** El índice usa los mismos nombres que el menú, en español.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-17).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual).
 - **Causa:** `framework/html/help/frameLeft.php:110` toma el nombre del menú sin pasarlo por el catálogo (la entrada viene de `desc="Dashboard"` en `tlania-system/menu.xml`). No es texto del manual.
 - **Reparación:** Traducir el nombre de cada entrada en el índice de la ayuda con el catálogo del menú.
 - **Estado:** Abierta; repositorio probable: `tlania-framework` (el texto no está en `tlania-docs`). El manual lo avisa en la sección de la ayuda.
@@ -702,7 +702,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Sistema › Canal Beta. 2. Leer el texto del interruptor.
 - **Observado:** El manual dice «Interruptor ON/OFF»; la pantalla muestra «Sí»/«No» (desde SIS-018).
 - **Esperado:** El manual cita «Sí»/«No».
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-18).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual).
 - **Causa:** El manual no se actualizó cuando se reparó SIS-018.
 - **Reparación:** Citar «Sí/No».
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el manual 01 dice «Interruptor Sí/No».
@@ -714,7 +714,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Respaldar/Restaurar y mirar el botón de la programación. 2. Abrir Parámetros de Red › Editar. 3. Abrir Sistema › Red › Ping y Tracepath.
 - **Observado:** El manual dice «Respaldo automático», cuatro campos de red y «Ping & Tracepath»; la pantalla dice «Establecer Respaldo Automático», tiene un quinto campo «Dispositivo de puerta de enlace» y el menú dice «Ping y Tracepath».
 - **Esperado:** El manual usa los nombres de la pantalla y describe todos los campos.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-19).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual).
 - **Causa:** Textos del manual escritos antes de los cambios del producto.
 - **Reparación:** Usar los nombres de la pantalla y añadir el campo.
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el manual 01 usa «Establecer Respaldo Automático», describe «Dispositivo de puerta de enlace» y titula «Ping y Tracepath».
@@ -726,10 +726,10 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Sistema › Red › Parámetros de Red › Editar. 2. Leer la etiqueta del campo Host.
 - **Observado:** La etiqueta dice «Host (Ex. host.example.com)», con «Ex.» en inglés.
 - **Esperado:** «Host (p. ej. equipo.ejemplo.com)», como el manual.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-20).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual).
 - **Causa:** `modules/network_parameters/index.php:71` arma la etiqueta con el ejemplo fijo en inglés.
 - **Reparación:** Pasar la etiqueta completa por el catálogo.
-- **Estado:** Reparada (validación beta.1, T3-20): la etiqueta completa pasa por `_tr()` y sale «Host (p. ej. equipo.ejemplo.com)». Prueba `tests/lang_es_coverage_test.php`. Verificada en la segunda central de laboratorio (VM 110, lote 3 de PR, 2026-12-05). **En `main`**: [tlania-system #32](https://github.com/tlaniapbx/tlania-system/pull/32) (fusión `0c06223d`). El manual ya usa `equipo.ejemplo.com`.
+- **Estado:** Reparada (validación beta.1): la etiqueta completa pasa por `_tr()` y sale «Host (p. ej. equipo.ejemplo.com)». Prueba `tests/lang_es_coverage_test.php`. Verificada en la segunda central de laboratorio (VM 110, lote 3 de PR, 2026-12-05). **En `main`**: [tlania-system #32](https://github.com/tlaniapbx/tlania-system/pull/32) (fusión `0c06223d`). El manual ya usa `equipo.ejemplo.com`.
 
 #### SIS-030 · baja · En `main`
 
@@ -762,10 +762,10 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Sistema › Respaldar/Restaurar. 2. Pulsar la etiqueta «Seleccionar todas las opciones».
 - **Observado:** La etiqueta no marca las casillas (0 marcadas). Al marcarlas por script, Procesar funciona.
 - **Esperado:** La etiqueta marca todas las casillas de su grupo.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía de capacitación, T3-34).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía de capacitación).
 - **Causa:** Las etiquetas de los siete «seleccionar todo» de la plantilla no están asociadas a su casilla (`<label for>`).
 - **Reparación:** Asociar cada etiqueta con su casilla en los siete casos. Prueba: 7 casos que fallaban antes del cambio.
-- **Estado:** Reparada (validación beta.1, T3-34): las etiquetas «Seleccionar todas las opciones» y «Seleccionar todo en esta sección» marcan y desmarcan sus casillas. Verificada en la VM 110 (lote 6 de PR, 2026-12-05): 26/26 marcadas y 0/26 al segundo clic; cada sección marca su grupo y el respaldo se completa. Imagen: `img/ui/sistema/23-respaldo-componentes.png`. Nota: el texto de cada casilla individual sigue siendo un `<span>` (fuera del alcance de este cambio). **En `main`**: [tlania-system #35](https://github.com/tlaniapbx/tlania-system/pull/35) (fusión `85867e99`).
+- **Estado:** Reparada (validación beta.1): las etiquetas «Seleccionar todas las opciones» y «Seleccionar todo en esta sección» marcan y desmarcan sus casillas. Verificada en la VM 110 (lote 6 de PR, 2026-12-05): 26/26 marcadas y 0/26 al segundo clic; cada sección marca su grupo y el respaldo se completa. Imagen: `img/ui/sistema/23-respaldo-componentes.png`. Nota: el texto de cada casilla individual sigue siendo un `<span>` (fuera del alcance de este cambio). **En `main`**: [tlania-system #35](https://github.com/tlaniapbx/tlania-system/pull/35) (fusión `85867e99`).
 
 #### SIS-033 · baja · En `main`
 
@@ -774,10 +774,10 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Crear un usuario (grupo Operator, sin cuenta de webmail). 2. Entrar con ese usuario. 3. Mirar el applet «Correos» del Panel de control.
 - **Observado:** El applet dice «You don't have a webmail account» en inglés.
 - **Esperado:** El aviso en español: «No hay cuenta de email asociada con este usuario.»
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-35).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía).
 - **Causa:** `tlania-system` `modules/dashboard/applets/Emails/lang/es.lang` no tiene la clave; está en `applets/System/lang/es.lang:25` y se usa en `applets/System/index.php:68,83,88,94`, pero `dashboard/index.php:65-66` carga solo el catálogo del applet pedido.
 - **Reparación:** Agregar la clave al catálogo del applet «Correos».
-- **Estado:** Reparada (validación beta.1, T3-35): el applet «Correos» muestra «No hay cuenta de email asociada con este usuario.» Verificada en la VM 110 (2026-12-05) con un usuario del grupo Operator sin webmail; sin errores de PHP ni de JS. **En `main`**: [tlania-system #36](https://github.com/tlaniapbx/tlania-system/pull/36) (fusión `d0d97745`).
+- **Estado:** Reparada (validación beta.1): el applet «Correos» muestra «No hay cuenta de email asociada con este usuario.» Verificada en la VM 110 (2026-12-05) con un usuario del grupo Operator sin webmail; sin errores de PHP ni de JS. **En `main`**: [tlania-system #36](https://github.com/tlaniapbx/tlania-system/pull/36) (fusión `d0d97745`).
 
 ### Mi extensión
 
@@ -936,7 +936,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir PBX › Configuración PBX en español. 2. Buscar las troncales y las rutas.
 - **Observado:** La sección se llama «Conectividad» (y la página «Rutas salientes», con minúscula); el manual 12 decía **Conexiones → Líneas troncales / Rutas Salientes / Rutas entrantes**.
 - **Esperado:** El manual cita los nombres tal como salen.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-09).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15).
 - **Causa:** Los catálogos `es_ES` de `tlaniaPBX` traen dos traducciones de *Connectivity* («Conectividad» y «Conexiones»); la interfaz muestra «Conectividad».
 - **Reparación:** Usar «Conectividad» y «Rutas salientes» en el manual 12.
 - **Estado:** Reparada en rama `docs/t3-block1-manual` de `tlania-docs`: el manual 12 y `TRACE.md` dicen **Conectividad → Líneas troncales / Rutas salientes / Rutas entrantes**.
@@ -948,7 +948,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir PBX › Panel del Operador. 2. Abrir Configuraciones QR. 3. Abrir Grabaciones del sistema.
 - **Observado:** El manual dice que el texto del Panel del Operador sale en inglés; que el QR pide «Dirección del servidor»; y que la grabación usa «Grabar con el teléfono», «Subir archivo» y «Nombre de la grabación». La pantalla está en español, pide «Dirección IP/Host del servidor Tlania» y tiene las pestañas «Grabar» y «Subir Archivo» y el campo «Nombre de Grabación». El menú tiene dos entradas «Grabaciones» (llamadas y sistema).
 - **Esperado:** El manual cita los textos de la pantalla.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-21).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual).
 - **Causa:** Textos del manual anteriores a la traducción del producto.
 - **Reparación:** Usar los textos de la pantalla y explicar las dos entradas «Grabaciones».
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el manual 04 cita las etiquetas de la pantalla y aclara las dos entradas «Grabaciones».
@@ -984,10 +984,10 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Revisar que los módulos están habilitados (`module_admin list`). 2. Buscarlos en Configuración PBX. 3. Abrir `config.php?display=hotelwakeup` (también `bulkdids`, `bulkextensions` y `phonebook`).
 - **Observado:** Los cuatro módulos están habilitados y `module_getinfo` devuelve su `menuitems`, pero no salen en el menú y sus páginas responden «No encontrado».
 - **Esperado:** Los cuatro aparecen en Configuración PBX y abren.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía de capacitación, T3-31).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía de capacitación).
 - **Causa:** El puente de inicio de sesión (`tlania_tlaniapbx_auth.php:223`) solo da secciones a los módulos con `<embedcategory>` y los `module.xml` de estos cuatro no lo declaran.
 - **Reparación:** Agregar `<embedcategory>` a los cuatro `module.xml` y una prueba en `packaged_modules_test` (los módulos con página deben declararla). Prueba: 4 casos que fallaban antes del cambio.
-- **Estado:** Reparada (validación beta.1, T3-31): los cuatro módulos declaran `<embedcategory>` y aparecen en el menú. Verificada en la VM 110 (lote 6 de PR, 2026-12-05): se ven «Despertador de hotel», «DIDs a granel», «Extensiones a granel» y «Agenda telefónica de Asterisk», y cada página abre sin errores de PHP ni de JavaScript. Imágenes: `img/ui/pbx-a-l/{hotelwakeup,bulkdids,bulkextensions,phonebook}-01.png`. **En `main`**: [tlaniaPBX #79](https://github.com/tlaniapbx/tlaniaPBX/pull/79) (fusión `5f979dce`).
+- **Estado:** Reparada (validación beta.1): los cuatro módulos declaran `<embedcategory>` y aparecen en el menú. Verificada en la VM 110 (lote 6 de PR, 2026-12-05): se ven «Despertador de hotel», «DIDs a granel», «Extensiones a granel» y «Agenda telefónica de Asterisk», y cada página abre sin errores de PHP ni de JavaScript. Imágenes: `img/ui/pbx-a-l/{hotelwakeup,bulkdids,bulkextensions,phonebook}-01.png`. **En `main`**: [tlaniaPBX #79](https://github.com/tlaniapbx/tlaniaPBX/pull/79) (fusión `5f979dce`).
 
 ### Módulos PBX a-l
 
@@ -1406,7 +1406,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Guardar un elemento en cualquier módulo y mirar el botón de la barra superior. 2. Comparar etiquetas, títulos y botones con el manual 05.
 - **Observado:** El manual dice «Aplicar configuración» y nombres que la pantalla no usa: «Número de identificador de llamante», «Configuración de hardware DAHDI», «Recargar módulo», «Regresar al IVR», «No contestar la llamada», «Jefes superiores», «Guardar en caché», «Clases de servicio (contextos)», «Base de datos de clientes», «Tiempo de espera entre dígitos», «Estadísticas de la PBX», «Número de líneas», «o ninguno» entre los tipos de dispositivo; omite los campos Modo de Grabación y Destino de Grabación de llamadas; y repite el párrafo «Cómo se usa» (Añadir/panel) en páginas sin panel (DAHDI, Búsqueda DUNDi, Códigos de función, Estado, Asterisk Info, Configuración avanzada). Con la central sin extensiones, Configuración de extensiones dice «Todavía no hay extensiones.».
 - **Esperado:** El manual cita los textos de la pantalla.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-29).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual).
 - **Causa:** Textos del manual anteriores a los cambios de traducción y de pantalla.
 - **Reparación:** Usar «Aplicar Cambios», «Número de Identificador CID», «Config Hardware DAHDi», «Recargar módulo Dahdi en Asterisk», «Volver al IVR», «No contestar canal», «Subjefes», «Cachear resultados», «Clase de servicio», «BBDD de clientes», «Tiempo de espera de marcado», «Estadísticas de TlaniaPBX» y describir las páginas sin panel como tales.
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el manual 05 usa esos nombres, añade los campos omitidos y reemplaza el párrafo «Cómo se usa» en las páginas sin panel. «Inventario» se conserva: el menú se traduce en [tlaniaPBX #72](https://github.com/tlaniapbx/tlaniaPBX/pull/72).
@@ -1433,7 +1433,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; lote 4 de PR en la VM, comprobado a mano en la interfaz).
 - **Causa:** `admin/helpers/tlaniapbx_helpers.php:226` ya agrega el sufijo «FAX» al valor del selector y `fax/functions.inc.php:757` (`fax_hookProcess_core`) lo agrega otra vez, así que busca `$_REQUEST['…FAXFAX']`; el resto de los módulos lee `$_REQUEST[$_REQUEST['goto0']]` sin agregar nada.
 - **Reparación:** Leer `$_REQUEST[$_REQUEST['gotoFAX']]` como los demás módulos. Prueba con 2 casos que fallan antes del cambio.
-- **Estado:** Reparada (validación beta.1, T3-30): el destino de la detección de fax se guarda y se muestra al reabrir la ruta. Verificada en la segunda central de laboratorio (VM 110, lote 5 de PR, 2026-12-05): `fax_incoming.destination` queda en `app-blackhole,hangup,1` y, al cambiarlo a una cola, en `ext-queues,400,1`; guardar sin cambios lo conserva. Imagen: `capacitacion/img/pbx/did-fax-destino.png`. **En `main`**: [tlaniaPBX #75](https://github.com/tlaniapbx/tlaniaPBX/pull/75) (fusión `6c88dee3`).
+- **Estado:** Reparada (validación beta.1): el destino de la detección de fax se guarda y se muestra al reabrir la ruta. Verificada en la segunda central de laboratorio (VM 110, lote 5 de PR, 2026-12-05): `fax_incoming.destination` queda en `app-blackhole,hangup,1` y, al cambiarlo a una cola, en `ext-queues,400,1`; guardar sin cambios lo conserva. Imagen: `capacitacion/img/pbx/did-fax-destino.png`. **En `main`**: [tlaniaPBX #75](https://github.com/tlaniapbx/tlaniaPBX/pull/75) (fusión `6c88dee3`).
 
 #### PBA-038 · media · En `main`
 
@@ -1466,10 +1466,10 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Configuración PBX › Extensiones y crear una extensión DAHDI. 2. Pulsar Enviar sin tocar el campo «Canal».
 - **Observado:** El campo «Canal» (`devinfo_channel`) no se ve (la lista está vacía y oculta el campo de texto) pero es obligatorio: «Por favor, introduzca el canal para este dispositivo». Sin tarjeta la extensión no se puede crear desde la interfaz.
 - **Esperado:** Una lista con los canales FXS libres, o el campo de texto si no hay ninguno.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía de capacitación, T3-32).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía de capacitación).
 - **Causa:** `dahdiconfig` dibujaba la lista de canales vacía y ocultaba el campo de texto.
 - **Reparación:** Mostrar la lista solo con canales FXS libres y dejar visible el campo de texto cuando no hay canales. Prueba: 4 casos que fallaban antes del cambio. Queda por probar el guardado con un canal escrito (extensión 198 del lote 6).
-- **Estado:** Reparada (validación beta.1, T3-32): la lista de canales solo muestra canales FXS libres y, si no hay ninguno, el campo de texto «Canal» queda visible con el aviso «No hay canales DAHDI libres». Verificada en la VM 110 (lote 6 de PR, 2026-12-05): la extensión 198 con canal 7 guarda `DAHDI/7`; los formularios PJSIP e IAX2 no muestran el campo. Imagen: `capacitacion/img/pbx/extensions-dahdi-canal.png`. Revisión nativa aprobada. Queda abierta, aparte, la edición de una extensión DAHDI (el «Canal» llega vacío). **En `main`**: [tlaniaPBX #80](https://github.com/tlaniapbx/tlaniaPBX/pull/80) (fusión `8e962340`).
+- **Estado:** Reparada (validación beta.1): la lista de canales solo muestra canales FXS libres y, si no hay ninguno, el campo de texto «Canal» queda visible con el aviso «No hay canales DAHDI libres». Verificada en la VM 110 (lote 6 de PR, 2026-12-05): la extensión 198 con canal 7 guarda `DAHDI/7`; los formularios PJSIP e IAX2 no muestran el campo. Imagen: `capacitacion/img/pbx/extensions-dahdi-canal.png`. Revisión nativa aprobada. Queda abierta, aparte, la edición de una extensión DAHDI (el «Canal» llega vacío). **En `main`**: [tlaniaPBX #80](https://github.com/tlaniapbx/tlaniaPBX/pull/80) (fusión `8e962340`).
 
 #### PBA-041 · media · En `main`
 
@@ -1478,7 +1478,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Crear o editar una extensión SIP o PJSIP. 2. Escribir un secret débil como `12345` o `ab12`. 3. Pulsar Enviar.
 - **Observado:** La interfaz rechaza el secret con «Por favor, introduzca una contraseña para este dispositivo», como si el campo estuviera vacío.
 - **Esperado:** Un aviso que diga que la contraseña es débil y por qué no se guarda.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía de capacitación, T3-33, observación).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía de capacitación, observación).
 - **Causa:** El rechazo usa el mensaje de campo obligatorio; `weakSecret()` solo se aplica en el navegador, no en el servidor (limitación previa, no cambia).
 - **Reparación:** Aviso propio y fijo, protegido contra `json_encode` inválido, con la misma condición `!isEmpty && weakSecret()`; sigue sin guardar. Prueba: 26 casos, 9 fallaban antes del cambio.
 - **Estado:** Reparada (validación beta.1): un secret débil se rechaza con el aviso propio «La contraseña es débil: use al menos seis caracteres, con al menos dos números y dos letras.» y no se guarda; un secret vacío conserva el aviso anterior. Verificada en la VM 110 (lote 6 de PR, 2026-12-05): «ab1» no guarda, uno fuerte guarda. Revisión nativa aprobada y verificador independiente sin bloqueadores. Limitación previa: la validación solo corre en el navegador. **En `main`**: [tlaniaPBX #81](https://github.com/tlaniapbx/tlaniaPBX/pull/81) (fusión `707c239f`).
@@ -1526,7 +1526,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir PBX › Configuración PBX › Otros. 2. Comparar el nombre del menú con la guía.
 - **Observado:** El menú se llama «Inventario» (tlaniaPBX #72); la guía decía «Inventory».
 - **Esperado:** La guía usa el nombre del menú.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-44).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía).
 - **Causa:** Texto de la guía anterior a tlaniaPBX #72.
 - **Reparación:** Decir «Inventario» en la ruta y en el paso 1.
 - **Estado:** Reparada en rama `docs/guia-final-walk` de `tlania-docs`: 13-inventario dice «Inventario» en la ruta y en el paso 1.
@@ -1538,10 +1538,10 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir PBX › Configuración PBX › Extensiones. 2. Crear una extensión con un número que ya usa un código de función (por ejemplo `*500`). 3. Mirar el aviso.
 - **Observado:** El aviso sale con el botón «OK» en inglés (`Swal.fire` en línea en `core/functions.inc.php:9648`; el mixin de `pbxlib.js:1411` no lo alcanza).
 - **Esperado:** El botón dice «Aceptar».
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; cierre del recorrido, T3-46).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; cierre del recorrido).
 - **Causa:** `tlaniaPBX` `core/functions.inc.php:9648`: el diálogo se crea en línea, sin el texto del botón en español.
 - **Reparación:** Dar al diálogo el texto de botón en español.
-- **Estado:** Reparada (validación beta.1, T3-46): el aviso «La extensión *500 ya está siendo utilizada por: …» muestra el botón «Aceptar». Verificada en la VM 110 (lote 10, 2026-12-05). Nota: el texto del aviso se escapa como HTML antes de pasarlo a Swal, de modo que si la descripción lleva comillas se ven las entidades; es un comportamiento previo que no se cambió. **En `main`**: [tlaniaPBX #86](https://github.com/tlaniapbx/tlaniaPBX/pull/86) (fusión `259c75d5`).
+- **Estado:** Reparada (validación beta.1): el aviso «La extensión *500 ya está siendo utilizada por: …» muestra el botón «Aceptar». Verificada en la VM 110 (lote 10, 2026-12-05). Nota: el texto del aviso se escapa como HTML antes de pasarlo a Swal, de modo que si la descripción lleva comillas se ven las entidades; es un comportamiento previo que no se cambió. **En `main`**: [tlaniaPBX #86](https://github.com/tlaniapbx/tlaniaPBX/pull/86) (fusión `259c75d5`).
 
 ### Módulos PBX m-z
 
@@ -1843,7 +1843,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (texto de las páginas); comparación hecha al configurar la troncal de la prueba.
 - **Causa:** La guía se escribió antes de la prueba con la pasarela real.
 - **Reparación:** Alinear la guía con el manual (o al revés) y marcar el orden de los pasos.
-- **Estado:** Reparada en rama `docs/fix-sis020-pbz025` de `tlania-docs`: la guía pide el respaldo de las páginas de la pasarela (parte A) y «Coincidencia (permitir)» con la IP de la pasarela (parte B, paso 3 nuevo, con «CAPTURA PENDIENTE»). El manual y la guía usan una sola troncal, `trunk2`, también para salir, como en la llamada real de validación (ruta `Por_pasarela` → `PJSIP/trunk2`, 2026-12-05); la segunda troncal `gw-salida` queda en el manual solo como alternativa cuando la pasarela no está registrada. En el recorrido del manual (T3-10, 2026-12-05) se señaló de nuevo la troncal `gw-salida` porque se leyó el texto anterior a esa solicitud; el texto de `main` ya coincide con la llamada real por `trunk2`. **En `main`**: [tlania-docs #15](https://github.com/tlaniapbx/tlania-docs/pull/15).
+- **Estado:** Reparada en rama `docs/fix-sis020-pbz025` de `tlania-docs`: la guía pide el respaldo de las páginas de la pasarela (parte A) y «Coincidencia (permitir)» con la IP de la pasarela (parte B, paso 3 nuevo, con «CAPTURA PENDIENTE»). El manual y la guía usan una sola troncal, `trunk2`, también para salir, como en la llamada real de validación (ruta `Por_pasarela` → `PJSIP/trunk2`, 2026-12-05); la segunda troncal `gw-salida` queda en el manual solo como alternativa cuando la pasarela no está registrada. En el recorrido del manual (2026-12-05) se señaló de nuevo la troncal `gw-salida` porque se leyó el texto anterior a esa solicitud; el texto de `main` ya coincide con la llamada real por `trunk2`. **En `main`**: [tlania-docs #15](https://github.com/tlaniapbx/tlania-docs/pull/15).
 
 #### PBZ-026 · baja · No reproducible
 
@@ -1888,7 +1888,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Comparar el manual 06 con Administración de módulos, Rutas de Emergencia, Redes Locales, Grabaciones del sistema, Superfecta CID y Troncales.
 - **Observado:** El manual cita «Actualización automática», el texto de ayuda en inglés de Rutas de Emergencia y de Superfecta CID («Scheme Name», «Lookup Timeout», «Superfecta Processor», «Multifecta Timeout», «CID Prefix URL»), «x.x.x.x.255.255.0» como formato de Redes Locales y «Origen de la grabación»; da por abiertas PBZ-002, PBZ-003, PBZ-005 y PBZ-007; dice «CID Superfecta»; y no dice que Motif no se instala por omisión.
 - **Esperado:** El manual cita lo que sale en la pantalla y describe las fallas reparadas como reparadas.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-30).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual).
 - **Causa:** Textos del manual anteriores a los cambios del producto.
 - **Reparación:** Usar los textos de la pantalla («Nombre del esquema», «Tiempo máximo de búsqueda», etc.), «Superfecta CID», y actualizar los pasos de las fallas reparadas.
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el manual 06 y la guía (`07-llamadas-entrantes/18-cid-superfecta.md`) dicen «Superfecta CID»; el manual describe PBZ-002, PBZ-003, PBZ-005 y PBZ-007 como reparadas y aclara que Motif no se instala por omisión.
@@ -1900,7 +1900,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir PBX › Configuración › PHPAGI y leer la ayuda de «Nombre del servidor». 2. Abrir PIN Sets y leer la ayuda de «¿Registrar en el CDR?».
 - **Observado:** La ayuda de PHPAGI dice «Nombre de este server.» y la de PIN Sets «registrarel PIN» (sin espacio).
 - **Esperado:** «Nombre de este servidor.» y «registrar el PIN».
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-30).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual).
 - **Causa:** `phpagiconf/i18n/es_ES/LC_MESSAGES/phpagiconf.po:92` y `pinsets/i18n/es_ES/LC_MESSAGES/pinsets.po:124`.
 - **Reparación:** Corregir las dos cadenas.
 - **Estado:** Abierta; repositorio: `tlaniaPBX`. El manual 06 conserva el texto correcto.
@@ -1912,10 +1912,10 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Poner `aaaa11bb` como secret de una extensión. 2. Abrir Configuración PBX › Detección de contraseñas débiles.
 - **Observado:** La fila dice «La contraseña tiene digitos consecutivosa»: sin tilde y con la letra pegada.
 - **Esperado:** «dígitos consecutivos: a».
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía de capacitación, T3-33).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía de capacitación).
 - **Causa:** `weakpasswords/functions.inc.php:82-83` y su catálogo `weakpasswords.po`.
 - **Reparación:** Corregir la cadena del catálogo. Prueba: 5 casos que fallaban antes del cambio.
-- **Estado:** Reparada (validación beta.1, T3-33): la fila dice «La contraseña tiene dígitos consecutivos». Verificada en la VM 110 (lote 6 de PR, 2026-12-05) con una extensión de contraseña `kkkk7391`. **En `main`**: [tlaniaPBX #78](https://github.com/tlaniapbx/tlaniaPBX/pull/78) (fusión `8cab6a5d`).
+- **Estado:** Reparada (validación beta.1): la fila dice «La contraseña tiene dígitos consecutivos». Verificada en la VM 110 (lote 6 de PR, 2026-12-05) con una extensión de contraseña `kkkk7391`. **En `main`**: [tlaniaPBX #78](https://github.com/tlaniapbx/tlaniaPBX/pull/78) (fusión `8cab6a5d`).
 
 #### PBZ-032 · baja · En `main`
 
@@ -1936,7 +1936,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir PBX › Configuración PBX › Música en espera. 2. Escribir un nombre y pulsar «Enviar». 3. Después pulsar «Eliminar» en una categoría.
 - **Observado:** «Enviar» crea la categoría y la agrega a la lista, pero la pantalla sigue en «Añadir categoría…» y no abre su página (la guía decía que sí). «Eliminar» pide antes «¿Está seguro?», que la guía no mencionaba.
 - **Esperado:** La guía describe lo que pasa.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; cierre del recorrido, T3-45).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; cierre del recorrido).
 - **Causa:** Texto de la guía.
 - **Reparación:** Describir la categoría agregada a la lista, la pantalla que no cambia y la pregunta de «Eliminar».
 - **Estado:** Reparada en rama `docs/guia-final-walk` de `tlania-docs`: 07-llamadas-entrantes/06 dice que la categoría se agrega a la lista, que la pantalla sigue en «Añadir categoría…», que se abre pulsando su nombre y que «Eliminar» pregunta «¿Está seguro?».
@@ -2094,7 +2094,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Reportes › Reporte CDR. 2. Mirar los botones de exportación y el botón rojo.
 - **Observado:** El manual dice «CSV y Excel» y «Eliminar»; la pantalla exporta CSV, Excel y PDF y el botón rojo dice «Eliminar CDR(s) mostrado(s)».
 - **Esperado:** El manual cita los tres formatos y el nombre del botón.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-22).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual).
 - **Causa:** Texto del manual anterior al botón PDF y al cambio de nombre.
 - **Reparación:** Citar «CSV, Excel y PDF» y «Eliminar CDR(s) mostrado(s)».
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el manual 07 los cita.
@@ -2106,7 +2106,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Reportes › Facturación › Tarifas en una central nueva.
 - **Observado:** Hay dos filas «*» Predeterminada idénticas (0.5, interconexión 1, misma hora).
 - **Esperado:** Una sola tarifa predeterminada.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-23).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual).
 - **Causa:** `libs/paloSantoBillingRates.class.php:217-229` hace un SELECT y después un INSERT sin índice único: dos peticiones simultáneas la crean dos veces.
 - **Reparación:** Crear la tarifa predeterminada de forma atómica y eliminar los duplicados.
 - **Estado:** Reparada (validación beta.1): la tarifa predeterminada se crea con una sola sentencia `INSERT … SELECT … WHERE NOT EXISTS` y el listado borra las copias exactas que ya existan; prueba `tests/r3_default_rate_test.php`. Verificada en la segunda central de laboratorio (VM 110, lote 3 de PR, 2026-12-05): con dos «*» idénticas queda una y las tarifas del usuario no cambian. **En `main`**: [tlania-reports #23](https://github.com/tlaniapbx/tlania-reports/pull/23) (fusión `a6ee5303`). El manual ya describe una sola fila.
@@ -2118,7 +2118,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Reportes › Logs de Asterisk. 2. Pulsar «Mostrar Filtro».
 - **Observado:** El filtro no se abre (no aparecen la fecha ni la búsqueda); la flecha junto al botón sí lo abre.
 - **Esperado:** «Mostrar Filtro» abre el filtro, como en Resumen, Facturación, Llamadas perdidas, Libreta de Direcciones y Reporte CDR.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-39).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía).
 - **Causa:** La plantilla `loglist.tpl` del módulo no tiene el identificador ni el manejador del botón.
 - **Reparación:** Dar al botón de `loglist.tpl` el identificador y el manejador de los demás reportes. Prueba: 2 casos que fallaban antes del cambio.
 - **Estado:** Reparada (validación beta.1): «Mostrar Filtro» abre y cierra el filtro. Verificada en la VM 110 (lote 8 de PR, 2026-12-05). **En `main`**: [tlania-reports #24](https://github.com/tlaniapbx/tlania-reports/pull/24) (fusión `0ca6de24`).
@@ -2130,7 +2130,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Reportes › Uso de Canales y comparar con la guía de capacitación, 16-reportes/01.
 - **Observado:** La guía dice «Muestra minuto a minuto cuántos canales estuvieron en uso»; el muestreador (`/etc/cron.d/tlania`, `sampler.php`) corre cada 5 minutos y la escala marca cada 10 minutos.
 - **Esperado:** Las páginas dicen lo que mide el reporte.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-40).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía).
 - **Causa:** Texto de la guía y del manual anterior al muestreo cada 5 minutos.
 - **Reparación:** Decir que se muestrea cada 5 minutos, en la guía y en el manual 07.
 - **Estado:** Reparada en rama `docs/guia-walk2-fixes` de `tlania-docs`: la guía y el manual 07 dicen que el reporte muestrea cada 5 minutos.
@@ -2192,7 +2192,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir un evento y pulsar Eliminar. 2. Abrir Libreta de Direcciones › Nuevo Contacto y mirar las dos opciones.
 - **Observado:** El manual dice que el aviso de eliminar sale en inglés (AGE-001) y llama las opciones «Un contacto» y «Desde un archivo CSV»; la pantalla pide «¿Seguro que desea eliminar este evento?» y dice «Nuevo Contacto» y «Libreta de Direcciones desde CSV».
 - **Esperado:** El manual cita lo que sale en la pantalla.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-24).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual).
 - **Causa:** Textos del manual anteriores a la reparación de AGE-001 y a los nombres del producto.
 - **Reparación:** Actualizar los textos.
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el manual 08 los cita y describe AGE-001 como reparada.
@@ -2204,7 +2204,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Agenda › Libreta de Direcciones › Nuevo Contacto. 2. Pulsar Guardar con el formulario vacío.
 - **Observado:** El mensaje de error sale con llaves literales: «{Los siguientes …}».
 - **Esperado:** El mensaje sin llaves.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-25).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual).
 - **Causa:** Cadena de error con marcas de posición sin sustituir en el módulo `address_book`.
 - **Reparación:** Quitar las llaves. Nombre, Apellido y Teléfono de trabajo siguen siendo obligatorios (importación CSV, API SOAP/REST, nombre en AstDB y detección de duplicados dependen de ellos).
 - **Estado:** Abierta; repositorio: `tlania-agenda`, rama `fix/addressbook-required`, [tlania-agenda #18](https://github.com/tlaniapbx/tlania-agenda/pull/18) (en pruebas).
@@ -2216,7 +2216,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Agenda › Libreta de Direcciones › Nuevo Contacto. 2. Guardar sin Apellido o sin Teléfono de trabajo.
 - **Observado:** El manual marca solo Nombre como obligatorio; la pantalla exige también Apellido y Teléfono de trabajo (la ayuda del módulo ya lo dice).
 - **Esperado:** El manual marca los tres campos.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-25).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual).
 - **Causa:** El manual no lo decía.
 - **Reparación:** Marcar los tres campos como obligatorios.
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el manual 08 marca Nombre, Apellido y Teléfono de trabajo como obligatorios.
@@ -2228,10 +2228,10 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Agenda › Libreta de Direcciones. 2. Elegir «Externo» en el filtro y aplicarlo. 3. Mirar la línea «Filtro aplicado».
 - **Observado:** La línea dice «Directorio Telefónico = external» (o «internal»), con el valor sin traducir.
 - **Esperado:** «Directorio Telefónico = Externo» (o «Interno»).
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-38).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía).
 - **Causa:** `tlania-agenda` `modules/address_book/index.php:463-464` y `modules/calendar/index.php:350-358`: pegaban `$directory_type` y `$field` tal cual en la etiqueta («external», `telefono`, `last_name`).
 - **Reparación:** Mostrar el valor traducido en las etiquetas del filtro aplicado.
-- **Estado:** Reparada (validación beta.1, T3-38): la Libreta muestra «Directorio Telefónico = Externo»; la búsqueda por teléfono, «Teléfono de trabajo = …», y por nombre, «Nombre = …». El selector de contactos del Calendario (`action=phone_numbers`) muestra «Directorio Telefónico = Externo» y «Teléfono = …». Verificada en la VM 110 (2026-12-05); sin errores de PHP ni de JS. **En `main`**: [tlania-agenda #19](https://github.com/tlaniapbx/tlania-agenda/pull/19) (fusión `64f86f59`).
+- **Estado:** Reparada (validación beta.1): la Libreta muestra «Directorio Telefónico = Externo»; la búsqueda por teléfono, «Teléfono de trabajo = …», y por nombre, «Nombre = …». El selector de contactos del Calendario (`action=phone_numbers`) muestra «Directorio Telefónico = Externo» y «Teléfono = …». Verificada en la VM 110 (2026-12-05); sin errores de PHP ni de JS. **En `main`**: [tlania-agenda #19](https://github.com/tlaniapbx/tlania-agenda/pull/19) (fusión `64f86f59`).
 
 ### Correo
 
@@ -2338,7 +2338,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir `https://<servidor>/mail/`.
 - **Observado:** El formulario ya muestra «Inicie sesión con su cuenta de correo (por ejemplo, usuario@dominio). No es el usuario de la consola de Tlania.»; el manual decía que en la 0.1.0-alpha.4 no lo tenía.
 - **Esperado:** El manual no anuncia como futuro lo que ya trae la ISO.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-07).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15).
 - **Causa:** El complemento `tlania_webmail` ya viene en la ISO; la frase del manual era de la alpha.4.
 - **Reparación:** Quitar la frase del manual 11.
 - **Estado:** Reparada en rama `docs/t3-block1-manual` de `tlania-docs`: se quitó la frase «Llega con los paquetes de la próxima versión; en la 0.1.0-alpha.4 el formulario no tiene el aviso».
@@ -2350,7 +2350,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Con la interfaz en español, buscar el menú de correo.
 - **Observado:** El menú es «Correo Electrónico»; el manual 11 decía **Email → Dominios**, **Cuentas**, **Webmail**, **Antispam** y **SMTP Remoto**.
 - **Esperado:** El manual usa los nombres en español, como `ui/09-correo.md`.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-08).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15).
 - **Causa:** El manual 11 citaba el nombre en inglés.
 - **Reparación:** Usar «Correo Electrónico» en el manual 11.
 - **Estado:** Reparada en rama `docs/t3-block1-manual` de `tlania-docs`: el manual 11 dice **Correo Electrónico** (*Email*) y **Correo Electrónico → Dominios / Cuentas / Webmail / Antispam / SMTP Remoto**.
@@ -2362,7 +2362,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Correo › Antispam y SMTP Remoto y leer el interruptor de estado.
 - **Observado:** El manual dice ON/OFF; la pantalla muestra «Sí»/«No» (de fábrica «No» en SMTP Remoto).
 - **Esperado:** El manual cita «Sí»/«No».
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-18).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual).
 - **Causa:** Texto del manual anterior al cambio de etiquetas.
 - **Reparación:** Citar «Sí»/«No».
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el manual 09 los cita.
@@ -2374,7 +2374,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Correo › Cuentas › Crear una nueva cuenta. 2. Abrir Correo › Estadísticas.
 - **Observado:** El manual dice «Una cuenta», «Subir archivo» y «Nombre de la cuenta»; la pantalla dice «Cuenta», «Subir Archivo» y «Dirección de correo electrónico» con el dominio al lado («Nombre de la cuenta» solo al abrir una cuenta). Estadísticas tiene también la gráfica por hora, que el manual no menciona.
 - **Esperado:** El manual cita las etiquetas y las tres gráficas.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-24).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual).
 - **Causa:** Textos del manual anteriores a los del producto.
 - **Reparación:** Actualizar los textos.
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el manual 09 los cita y añade la gráfica por hora.
@@ -2386,7 +2386,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Correo › Antispam. 2. Con «Marcar Asunto…» y «Texto del asunto» vacío, pulsar Guardar. 3. Elegir «Capturar Spam» (el campo se oculta) y pulsar Guardar.
 - **Observado:** Con «Marcar Asunto…» y el texto vacío sale «Error / Encabezado de reescritura inválido», sin nombrar el campo. Con «Capturar Spam» el campo se oculta y aun así el servidor exige el texto y da el mismo error.
 - **Esperado:** El error nombra el campo «Texto del asunto»; con «Capturar Spam» no se pide ni se valida el asunto.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-37).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía).
 - **Causa:** Con «Capturar Spam» el formulario enviaba el asunto y `spamconfig` lo validaba; el mensaje no nombraba el campo.
 - **Reparación:** No enviar ni validar el asunto con «Capturar Spam» y nombrar el campo en los mensajes. Prueba: 13 casos que fallaban antes del cambio.
 - **Estado:** Reparada (validación beta.1): con «Capturar Spam» ya no se exige el «Texto del asunto» y con «Marcar Asunto» vacío el mensaje nombra el campo. Verificada en la VM 110 (lote 8 de PR, 2026-12-05). Verificador independiente y revisión nativa aprobados. **En `main`**: [tlania-email_admin #19](https://github.com/tlaniapbx/tlania-email_admin/pull/19) (fusión `200910cd`).
@@ -2398,7 +2398,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Correo Electrónico › Webmail. 2. Mirar el primer campo del inicio de sesión.
 - **Observado:** El webmail (Roundcube) dice «Nombre de usuario»; la guía decía «Usuario».
 - **Esperado:** La guía nombra el campo como aparece.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-48).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía).
 - **Causa:** Texto de la guía.
 - **Reparación:** Decir «Nombre de usuario» en los dos lugares.
 - **Estado:** Reparada en rama `docs/guia-final-walk` de `tlania-docs`: 05-extensiones/07 y 14-correo/02 dicen «Nombre de usuario».
@@ -2652,7 +2652,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Seguridad › Cortafuegos › Reglas. 2. Crear una regla y pulsar «Guardar». 3. Mirar `nft list table inet tlania`.
 - **Observado:** La regla aparece en la tabla de la página, pero no en nftables hasta pulsar «Aplicar Cambios»; entonces queda justo antes del `reject` de su cadena.
 - **Esperado:** El manual dice que hace falta «Aplicar Cambios».
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-05).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15).
 - **Causa:** `modules/sec_rules/index.php` de `tlania-security`: «Guardar» solo escribe la regla en la base (`saveRule`/`updateRule`); `activateRules` corre solo con «Aplicar Cambios». Comportamiento heredado y correcto.
 - **Reparación:** Corregir el manual 09.
 - **Estado:** Reparada en rama `docs/t3-block1-manual` de `tlania-docs`: el manual 09 dice que la regla nueva o modificada (y el cambio de orden o el borrado) tiene efecto al pulsar «Aplicar Cambios».
@@ -2664,7 +2664,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. En la central, ejecutar `aa-status` y `ps -eZ`.
 - **Observado:** 9 perfiles en modo enforce (`man`, `chronyd`, `kea-dhcp4`, `kea-lfc`, `lsb_release`, `nvidia_modprobe` y subperfiles) y `chronyd` confinado (2 procesos); el manual decía 3 perfiles, «0 processes have profiles defined» y ningún proceso confinado.
 - **Esperado:** El manual describe lo que muestra una central instalada desde la ISO.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-06).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15).
 - **Causa:** El manual se escribió con una prueba de viabilidad sobre Debian 13 sin los paquetes de hora y DHCP que trae la ISO. Ningún servicio de Tlania está confinado.
 - **Reparación:** Actualizar el manual 10 con los valores de la ISO.
 - **Estado:** Reparada en rama `docs/t3-block1-manual` de `tlania-docs`: el manual 10 dice que algunos programas de Debian (como `chronyd`) tienen perfil en enforce, da los valores medidos en la ISO de la beta.1 y quita «0 processes have profiles defined»; `TRACE.md` actualizado.
@@ -2676,7 +2676,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Comparar la fila GeoIP de `15-limites-conocidos.md` con la sección GeoIP de `09-firewall-fail2ban-portknock.md`. 2. En la central sin clave de MaxMind, ejecutar `systemctl start tlania-geoip-update.service`.
 - **Observado:** Sin clave, la central descarga la base de DB-IP y carga los países; el manual 15 decía que hacía falta la clave gratuita de MaxMind y que sin ella se omitían las reglas por país.
 - **Esperado:** El manual 15 coincide con el 09 y con el paquete.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15, T3-11).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual 01-15).
 - **Causa:** `tlania-geoip` (`geoip-update`) usa DB-IP cuando no hay `LICENSE_KEY`; la fila del manual 15 era anterior a ese cambio.
 - **Reparación:** Corregir la fila del manual 15 y enlazar la sección GeoIP del 09.
 - **Estado:** Reparada en rama `docs/t3-block1-manual` de `tlania-docs`: la fila GeoIP del manual 15 explica DB-IP sin clave y MaxMind con clave, y enlaza el capítulo 09.
@@ -2688,7 +2688,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Seguridad › Auditoría › Mostrar Filtro. 2. Abrir Claves débiles › Mostrar Filtro.
 - **Observado:** El manual dice que Auditoría filtra por fecha, tipo y usuario y que el filtro de Claves débiles «funciona igual». Auditoría solo tiene Fecha y Cadena de Búsqueda; Claves débiles solo filtra por extensión y no revisa usuarios, solo dispositivos SIP e IAX.
 - **Esperado:** El manual describe los filtros que existen.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-26).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual).
 - **Causa:** Texto del manual escrito antes de revisar los filtros.
 - **Reparación:** Corregir las descripciones.
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el manual 10 describe los filtros reales.
@@ -2700,7 +2700,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Seguridad › Fail2Ban › Administrador › Ver. 2. Pulsar Modificar y después Guardar.
 - **Observado:** El manual usa «cárcel» y dice que «Modificar» guarda; la pantalla usa «jaula» y «Modificar» abre la edición, donde «Guardar» graba («Modificado correctamente») y «Cancelar» descarta. La prueba de la VM solo abrió «Ver», y los campos deshabilitados se ven como editables en el tema (observación del tema de `tlania-framework`, no es una falla a reparar ahora). No hay falla del producto.
 - **Esperado:** El manual usa «jaula» y el flujo Modificar, Guardar o Cancelar.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-27).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual).
 - **Causa:** Texto del manual.
 - **Reparación:** Corregir los términos y el flujo.
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el manual 10 dice «jaula» y describe Modificar, Guardar y Cancelar. Prueba del flujo: [tlania-security #32](https://github.com/tlaniapbx/tlania-security/pull/32).
@@ -2712,7 +2712,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Leer `docs/manual/ui/10-seguridad.md`.
 - **Observado:** Varias frases usan «tú» («reconoces», «usa el filtro», «avanzas», «hazlo», «administras»).
 - **Esperado:** Registro de «usted» en todo el capítulo (es-MX).
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual, T3-28).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual).
 - **Causa:** Redacción del capítulo.
 - **Reparación:** Pasar las frases a «usted».
 - **Estado:** Reparada en rama `docs/t3-block2-manual` de `tlania-docs`: el capítulo 10 usa «usted».
@@ -2736,7 +2736,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Seguridad › Cortafuegos › Reglas del Cortafuegos. 2. Crear una regla y pulsar «Guardar». 3. Comparar con la guía de capacitación, 13-seguridad/03.
 - **Observado:** La guía no menciona «Aplicar Cambios» y aún remitía a SEG-001 y SEG-002 como no instaladas; la regla guardada no entra al cortafuegos hasta pulsar «Aplicar Cambios». El manual 10 tampoco lo decía.
 - **Esperado:** Las páginas dicen que los cambios de reglas se aplican con «Aplicar Cambios».
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía, T3-36).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido de la guía).
 - **Causa:** Texto de la guía y del manual; el comportamiento es el heredado (SEG-020).
 - **Reparación:** Explicar «Aplicar Cambios» en la guía y en el manual 10 y quitar la nota de SEG-001 y SEG-002, ya en `main`.
 - **Estado:** Reparada en rama `docs/guia-walk2-fixes` de `tlania-docs`: la guía 13-seguridad/03 y el manual 10 dicen que la regla nueva o modificada, el orden, el interruptor y el borrado se aplican con «Aplicar Cambios»; se quitó la nota de SEG-001 y SEG-002.
@@ -2748,7 +2748,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Pasos:** 1. Abrir Seguridad › Cortafuegos › Reglas del Cortafuegos. 2. Pulsar Nueva regla. 3. Elegir el protocolo GeoIP y abrir la lista de continentes y países.
 - **Observado:** Los continentes y países salen en inglés (Africa, Algeria…).
 - **Esperado:** Los nombres en español.
-- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; cierre del recorrido, T3-47).
+- **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; cierre del recorrido).
 - **Causa:** `tlania-security`: la lista usa los nombres de la base GeoIP, sin traducir.
 - **Reparación:** Traducir los nombres de continentes y países.
-- **Estado:** Reparada (validación beta.1, T3-47): en Cortafuegos › Nueva regla › GeoIP los continentes y los países salen en español, agrupados por continente y ordenados sin acentos. Verificada en la VM 110 (lote 10, 2026-12-05) guardando y borrando una regla de prueba; no se pulsó «Aplicar Cambios». La interfaz en inglés no se verificó. **En `main`**: [tlania-security #33](https://github.com/tlaniapbx/tlania-security/pull/33) (fusión `0309d27b`).
+- **Estado:** Reparada (validación beta.1): en Cortafuegos › Nueva regla › GeoIP los continentes y los países salen en español, agrupados por continente y ordenados sin acentos. Verificada en la VM 110 (lote 10, 2026-12-05) guardando y borrando una regla de prueba; no se pulsó «Aplicar Cambios». La interfaz en inglés no se verificó. **En `main`**: [tlania-security #33](https://github.com/tlaniapbx/tlania-security/pull/33) (fusión `0309d27b`).
