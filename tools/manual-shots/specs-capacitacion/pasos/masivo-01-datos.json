@@ -4,28 +4,22 @@
  "title": "masivo-01-datos",
  "url": "/index.php?menu=pbxadmin",
  "frame": "iframe[name=myframe]",
- "frame_goto": "/admin/config.php?display=vmblast",
+ "frame_goto": "/admin/config.php?display=vmblast&extdisplay=500&view=form",
  "wait": {
   "selector": "body"
  },
  "actions": [
   {
-   "click": "nav.rnav a:has-text('Todo el personal')"
-  },
-  {
    "wait_ms": 1500
-  },
-  {
-   "wait_ms": 500
   }
  ],
  "boxes": [
   {
-   "selector": "tr:has(> td > input[name=account])",
+   "selector": "h2:visible, .title:visible",
    "label": "Número del grupo"
   },
   {
-   "selector": "tr:has(> td > input[name=description])",
+   "selector": "input[name=description]",
    "label": "Descripción"
   },
   {
