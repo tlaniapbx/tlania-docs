@@ -12,7 +12,7 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **246** fallas (205 en `main`, 29 reparadas en rama, 1 reparada en parte, 8 abiertas, 3 no reproducibles).
+Total: **247** fallas (206 en `main`, 29 reparadas en rama, 1 reparada en parte, 8 abiertas, 3 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
@@ -22,18 +22,18 @@ SEG-000 solo remite a F-001 y no se cuenta dos veces.
 | Mi extensión | 2 | 2 | 0 | 0 | 0 | 0 |
 | Extras | 2 | 1 | 0 | 0 | 0 | 1 |
 | Menú PBX | 13 | 11 | 2 | 0 | 0 | 0 |
-| Módulos PBX a-l | 48 | 45 | 2 | 0 | 1 | 0 |
+| Módulos PBX a-l | 49 | 46 | 2 | 0 | 1 | 0 |
 | Módulos PBX m-z | 33 | 28 | 2 | 0 | 2 | 1 |
 | Reportes | 18 | 16 | 2 | 0 | 0 | 0 |
 | Agenda | 9 | 6 | 2 | 0 | 1 | 0 |
 | Correo | 14 | 9 | 5 | 0 | 0 | 0 |
 | Seguridad | 28 | 19 | 8 | 0 | 0 | 1 |
-| **Total** | **246** | **205** | **29** | **1** | **8** | **3** |
+| **Total** | **247** | **206** | **29** | **1** | **8** | **3** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 21 | 21 | 0 | 0 | 0 | 0 |
-| Media | 62 | 58 | 2 | 0 | 2 | 0 |
+| Media | 63 | 59 | 2 | 0 | 2 | 0 |
 | Baja | 163 | 126 | 27 | 1 | 6 | 3 |
 
 ## Para la próxima ISO
@@ -1818,6 +1818,18 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** No confirmada: `form_action_bar()` en `tlaniaPBX` `framework/amp_conf/htdocs/admin/helpers/tlaniapbx_helpers.php` línea 346 y la altura del contenedor del marco en `tlania-theme` (`css/tlania-pbx.css`, `css/tlania-layout.css` línea 131, `min-height: 100vh`).
 - **Reparación:** Hacer la barra `position: sticky; bottom: 0` dentro del marco, o ajustar la altura del contenedor. Prueba visual en las dos páginas. Relacionada con PBA-005 (otra falla de la misma barra, ya reparada).
 - **Estado:** Abierta. Sin reparación todavía: pendiente de una medición en la VM 110 (2026-12-06), que compare `calcHeight` de `iframe.js` con `positionActionBar` de `pbxlib.js` para decidir dónde se repara; no hay rama ni PR.
+
+#### PBA-049 · media · En `main`
+
+- **Página:** Información sobre Asterisk (`display=asteriskinfo`, Registros, Pares, Canales…) (plan de pruebas alpha.5, 2026-12-06)
+- **Repositorio:** tlania-theme
+- **Pasos:** 1. Crear una troncal PJSIP con registro (netelip) y aplicar. 2. Abrir PBX › Configuración PBX › Informes › Información sobre Asterisk › Registros.
+- **Observado:** La salida de texto queda recortada a 488 px de 971–1114: no se ve la columna «Status» del registro (*Registered*) y no hay forma de desplazarla.
+- **Esperado:** Ver toda la salida, o desplazarla dentro de su recuadro.
+- **Evidencia:** [pba-049-registros-antes.png](../img/ui/pbx-a-l/fallas/pba-049-registros-antes.png). Después: [pba-049-registros-despues.png](../img/ui/pbx-a-l/fallas/pba-049-registros-despues.png)
+- **Causa:** `tlania-theme` `css/tlania-pbx.css`: la regla de las tarjetas (`.box { overflow: hidden }`) se aplica también a la salida monoespaciada (`div.box.is-family-monospace`, `white-space: pre`) de `tlaniaPBX/asteriskinfo/page.asteriskinfo.php`.
+- **Reparación:** `html.tl-pbx .box.is-family-monospace { overflow-x: auto; }` en los temas `tlania` y `tlania3`; prueba `tests/ui_layout_test.sh`.
+- **Estado:** Reparada y comprobada en la VM 208 con el paquete del CI (2026-12-06): la salida se desplaza y se ve *Registered*. **En `main`**: [tlania-theme #5](https://github.com/tlaniapbx/tlania-theme/pull/5). Llega a la ISO siguiente a la alpha.5.
 
 ### Módulos PBX m-z
 
