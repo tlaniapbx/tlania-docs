@@ -18,9 +18,8 @@ configuración.
 
 La ventana dice que **DAHDI está desactivado para escribir configuraciones** y advierte que, si se
 habilita, la página **sobrescribirá** (reemplazará) los archivos de configuración de la tarjeta.
-También avisa que el módulo necesita el paquete `tlania-dahdi` (los controladores de la tarjeta) y
-que ese paquete usa `chan_dahdi.conf` y `system.conf`, los mismos archivos que habilitar la escritura
-reemplazaría. Tiene dos botones:
+También avisa que la tarjeta ya la configura el paquete de Tlania para DAHDI (los controladores de la
+tarjeta) y que habilitar la escritura reemplazaría esa configuración. Tiene dos botones:
 
 - **Habilitar**: permite que esta página escriba su propia configuración de la tarjeta.
 - **Deshabilitar**: deja todo como está y solo le muestra la información.
@@ -54,14 +53,15 @@ Entre a **PBX › Configuración PBX › Conectividad › Config Hardware DAHDi*
 La fila **Puertos FXS** dice `--` porque la tarjeta de prueba no tiene puertos para teléfonos analógicos.
 
 > **Cómo comprobar que funciona.** Si la fila **Puertos FXO** muestra números, la tarjeta fue reconocida.
-> Para saber si la línea tiene tono, siga la página de la troncal DAHDI en el capítulo de llamadas
-> salientes y haga una llamada de prueba.
+> Para saber si la línea tiene tono, siga la página de la
+> [troncal DAHDI](../08-llamadas-salientes/02-troncal-dahdi-linea-analogica.md) y haga una llamada de prueba.
 
 ## Para el técnico
 
 Los teléfonos analógicos de los puertos FXS se dan de alta como extensiones analógicas (DAHDI), y las
-líneas de los puertos FXO se usan desde una troncal DAHDI. Ambas pantallas se explican en los
-capítulos de extensiones y de llamadas salientes de esta guía. Si la tarjeta no aparece, revise la
+líneas de los puertos FXO se usan desde una troncal DAHDI. Ambas pantallas se explican en
+[Nueva extensión analógica](../05-extensiones/03-nueva-extension-analogica-dahdi.md) y en
+[Troncal DAHDI](../08-llamadas-salientes/02-troncal-dahdi-linea-analogica.md). Si la tarjeta no aparece, revise la
 instalación del paquete de Tlania para DAHDI; no use el botón **Habilitar** para «arreglarlo».
 
 ### Tonos de México

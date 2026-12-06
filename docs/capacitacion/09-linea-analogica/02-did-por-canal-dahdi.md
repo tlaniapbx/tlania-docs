@@ -20,7 +20,7 @@ ventas a la recepcionista de ventas y la línea de cobranza a otra persona.
 1. Pida al técnico el número de canal del puerto FXO donde está conectada la línea.
 2. Abra **DIDs de canales DAHDI** y llene **Canal**, **Descripción** y **DID**.
 3. Pulse **Enviar**.
-4. Cree una ruta entrante con ese mismo DID (capítulo de llamadas entrantes).
+4. Cree una ruta entrante con ese mismo DID (vea [Rutas entrantes](../07-llamadas-entrantes/02-rutas-entrantes.md)).
 5. Pulse **Aplicar Cambios** en la barra superior.
 
 ## Las opciones de la pantalla

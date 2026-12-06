@@ -23,8 +23,8 @@ Debajo aparecen las líneas del registro. Cada una empieza con la fecha y hora, 
 mensaje: **VERBOSE** o **NOTICE** son informativos, **WARNING** es un aviso y **ERROR** un error.
 
 > **¿Qué es…?** En la captura se ven avisos como «Detected alarm on channel 1: Red Alarm». Significa
-> que un puerto de la tarjeta analógica no tiene línea conectada (vea el capítulo de líneas y teléfonos
-> analógicos). Si el puerto está vacío a propósito, es normal.
+> que un puerto de la tarjeta analógica no tiene línea conectada (vea
+> [La línea analógica](../09-linea-analogica/00-linea-analogica.md)). Si el puerto está vacío a propósito, es normal.
 
 Un registro con algunos avisos o errores no siempre indica un problema. Interpretarlo es tarea del
 técnico.

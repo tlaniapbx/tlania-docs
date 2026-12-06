@@ -32,6 +32,9 @@ Los campos que se editan son estos:
 3. **Puerta de Enlace.** La dirección del router, la salida hacia internet.
 4. **DNS Secundario.** Servidor de respaldo. Es opcional.
 
+Abajo hay un quinto campo, **Dispositivo de puerta de enlace**: la conexión de red (por ejemplo
+`eth0`) por la que se llega a la puerta de enlace. Normalmente se deja como está.
+
 ### Paso a paso: cambiar un dato de red
 
 En el laboratorio se agregó un DNS secundario, se comprobó y se quitó de nuevo.

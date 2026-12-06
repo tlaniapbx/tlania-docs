@@ -52,6 +52,8 @@ compruébelo en esta misma pantalla).
 
 ## Paso a paso: programar un despertador (`*68`)
 
+> **Nota.** El despertador no se probó en la central de laboratorio.
+
 Sirve para que la central llame a una extensión a una hora fija, como despertador o recordatorio (por
 ejemplo, «llámame a las 4:30 para la junta»).
 

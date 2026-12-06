@@ -16,13 +16,16 @@ cambios de troncales o de rutas.
 ![Respaldar y restaurar](../../manual/img/ui/sistema/06-respaldar-restaurar.png)
 
 1. **Crear un respaldo...** Abre la lista de componentes que se pueden respaldar (siguiente figura).
-2. **Respaldo automático.** Elige la frecuencia (Desactivado, Diario, Semanal o Mensual); el botón de al lado guarda la programación.
+2. **Establecer Respaldo Automático.** Elige la frecuencia (Desactivado, Diario, Semanal o Mensual); el botón del mismo nombre guarda la programación. El respaldo automático no incluye las grabaciones ni los mensajes de voz.
 3. **Borrar backups más antiguos que.** Borra solos los respaldos con más de 1, 7, 30, 60, 120 o 365 días, para no llenar el disco.
 4. **Subir.** Sube a la central un respaldo guardado en su computadora, para poder restaurarlo.
 5. **Lista de respaldos.** Nombre, fecha y acciones de cada archivo: descargar y restaurar. La casilla de la izquierda junto con **Eliminar** borra los respaldos marcados.
 
 > **Nota.** Con la alpha.4 el botón se llama *Upload* y puede verse encimado con el de respaldo
 > automático (falla SIS-003, reparada para la siguiente versión). También hay un botón *Respaldo FTP* para enviar los respaldos a otro servidor.
+
+> **Nota.** Con el tema actual el botón **Subir** puede verse cortado en el borde de la barra de
+> controles. Funciona igual: pulse la parte visible. Se corrige en una compilación posterior.
 
 ## Paso a paso: crear un respaldo
 
@@ -78,10 +81,29 @@ Restaurar reemplaza la configuración actual por la del respaldo: todo lo hecho 
 se pierde. Antes de restaurar haga un respaldo nuevo del estado actual, y hágalo fuera del horario
 de llamadas. Si el respaldo es de otra versión de Tlania, consulte primero a soporte.
 
+Esta pantalla solo restaura respaldos hechos con Tlania. Una central Issabel 5 no se pasa a Tlania con
+un respaldo, sino con una **importación** (las herramientas `tlania-export` y `tlania-import`, que usa
+el técnico; vea la [migración desde Issabel](../../manual/07-migracion-desde-issabel.md) en el
+manual). Issabel 4 y Elastix no tienen soporte en esta versión.
+
+> **Importante.** En esta versión la importación de un Issabel 5 real se detiene por fallas conocidas
+> (F-027 a F-031); pruébela antes en un equipo aparte, nunca en una central en uso. Se corrige en una
+> compilación posterior.
+
+> **Importante.** En esta versión, si sube un respaldo de Issabel, en su fila aparece **Migrar desde
+> Issabel 4** en lugar de **Restaurar**. No lo pulse: termina en error y deja en pantalla el aviso
+> «POR FAVOR ESPERE» (fallas SIS-034 y SIS-035). Además, el respaldo no guarda las funciones ni los
+> procedimientos propios de la base de datos (falla SIS-038); si su central los usa, pida al técnico
+> que los guarde aparte. Se corrige en una compilación posterior.
+
 ### Paso 1. Elegir el respaldo
 
 En la lista, pulse **Restaurar** en la fila del respaldo elegido. Si el archivo está en su
 computadora, súbalo antes con **Subir** (**Upload** en la alpha.4).
+
+Si en la fila aparece **Migrar desde…** en lugar de **Restaurar**, no lo pulse: consulte a soporte.
+Si al elegir el respaldo la central avisa que las versiones a restaurar son distintas, pulse
+**Cancelar** y consulte a soporte.
 
 ### Paso 2. Marcar qué restaurar
 

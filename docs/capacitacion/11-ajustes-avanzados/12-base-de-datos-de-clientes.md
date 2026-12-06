@@ -29,7 +29,10 @@ hacen las llamadas.
 13. **e-mail.** Correo del cliente.
 14. **Nombre de usuario.** Usuario de acceso al equipo.
 15. **Contraseña.** Contraseña de acceso al equipo.
-16. **Añadir cliente (botón).** El botón **Enviar cambios** guarda el cliente.
+16. **Enviar cambios.** Guarda el cliente.
+
+> **Consejo.** En Base de datos de clientes e Inventario se pueden guardar contraseñas de equipos. Dé
+> acceso a estas pantallas solo a personas de confianza.
 
 ---
 

@@ -29,7 +29,7 @@ lo que pasa). El técnico los usa para investigar fallas. Solo para el técnico.
    (posibles problemas no graves) y **Seguridad** (intentos de acceso). El ícono rojo de **Eliminar**
    borra el renglón.
 6. **Archivos de registro (full).** El registro completo; es el que se ve en **Registros de Asterisk**
-   (capítulo de diagnóstico). Mismas columnas que el número 5.
+   (vea [Registros de Asterisk](../20-si-algo-falla/02-registros-de-asterisk.md)). Mismas columnas que el número 5.
 7. **Archivos de registro (messages).** Registro con mensajes importantes, sin el detalle de cada
    llamada. Mismas columnas.
 8. **Archivos de registro (security).** Registro de eventos de seguridad, como intentos de acceso con

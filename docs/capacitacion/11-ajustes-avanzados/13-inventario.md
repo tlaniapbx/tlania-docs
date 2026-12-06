@@ -37,7 +37,7 @@ sus datos. Útil cuando alguien cambia de escritorio o se va de la empresa.
 16. **Dirección IP.** La dirección de red asignada, solo si el teléfono no la recibe automáticamente.
 17. **Nombre del equipo PBX.** Nombre de la central a la que pertenece el teléfono.
 18. **Información adicional.** Cualquier otra nota.
-19. **Añadir inventario (botón).** El botón **Guardar Cambios** guarda el registro.
+19. **Guardar Cambios.** Guarda el registro.
 
 > **Consejo.** En Base de datos de clientes e Inventario se pueden guardar contraseñas de equipos. Dé
 > acceso a estas pantallas solo a personas de confianza.

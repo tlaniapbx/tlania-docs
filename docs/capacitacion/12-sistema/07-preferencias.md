@@ -5,8 +5,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 # Preferencias: idioma, fecha, tema y moneda
 
 **Para qué sirve.** Ajustes de presentación: en qué idioma se ve la web, qué fecha y hora tiene la
-central, qué colores usa y qué símbolo de moneda muestran los reportes de costos. **Idioma** y **Temas**
-son personales; **Fecha/Hora** y **Moneda** valen para todo el sistema.
+central, qué colores usa y qué símbolo de moneda muestran los reportes de costos. Los cuatro ajustes
+valen para toda la central y para todas las personas que entran a la web.
 
 **Dónde está.** Sistema › Preferencias.
 
@@ -14,8 +14,9 @@ son personales; **Fecha/Hora** y **Moneda** valen para todo el sistema.
 
 ![Idioma](../../manual/img/ui/sistema/16-idioma.png)
 
-1. **Seleccionar idioma.** Lista de 29 idiomas. El cambio es solo suyo y se aplica al guardar.
-2. **Guardar.** Guarda el idioma de su usuario.
+1. **Seleccionar idioma.** Lista de 29 idiomas. El cambio se aplica, al guardar, a todas las personas
+   que usan la web.
+2. **Guardar.** Guarda el idioma de la central.
 
 ## Fecha/Hora
 
@@ -37,8 +38,11 @@ La central usa su fecha y hora para los reportes y para los horarios de las llam
 
 ![Temas](../../manual/img/ui/sistema/18-temas.png)
 
-1. **Temas.** Tema visual de la interfaz: `tlania` (el predeterminado, con fondo blanco) o `tlania3` (el mismo diseño con fondo negro).
+1. **Temas.** Tema visual de la interfaz para todas las personas: **tlania** (claro, el predeterminado)
+   o **tlania3** (el mismo diseño con fondo negro).
 2. **Guardar.** Aplica el tema.
+
+El tema solo se cambia desde esta pantalla; la barra superior ya no tiene botón de tema.
 
 ## Moneda
 

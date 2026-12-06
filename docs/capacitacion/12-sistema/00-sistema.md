@@ -9,9 +9,9 @@ los respaldos, la red, las personas que entran a la web y las preferencias de ca
 el menú que se usa menos a diario, pero el que más cuidado pide: varias de sus pantallas, mal usadas,
 dejan la central sin red o apagada.
 
-> **Importante.** Las acciones destructivas (restaurar un respaldo, cambiar la red, reiniciar o apagar)
-> se explican aquí pero **no se ejecutaron en la central de laboratorio**. Haga siempre un respaldo
-> antes de usarlas.
+> **Importante.** Apagar la central, cambiar la fecha o la zona y activar el servidor DHCP **no se
+> ejecutaron** en la central de laboratorio. Haga siempre un respaldo antes de restaurar, cambiar la
+> red, reiniciar o apagar.
 
 ## En esta parte
 
@@ -30,7 +30,7 @@ dejan la central sin red o apagada.
 - **Respaldar/Restaurar**: la copia de seguridad de la configuración.
 - **Red**: nombre del equipo, DHCP, reservas de direcciones y pruebas de conexión.
 - **Usuarios, Grupos y Permisos**: quién entra a la web y a qué pantallas.
-- **Preferencias**: idioma, fecha y hora, tema y moneda.
+- **Preferencias**: idioma, fecha y hora, tema y moneda, para toda la central.
 
 ---
 
