@@ -471,7 +471,7 @@ Para una troncal PJSIP hay que rellenar el nombre de la troncal y también el ca
 
 *Módulo `ttsadmin`, código de `tlaniaPBX/tts`.* Motores de texto a voz y sus claves.
 
-> **Paquete opcional.** Los módulos `tts` (Texto al habla y su administración) y `digium_phones` ya no vienen en el paquete `tlaniapbx`: son los paquetes opcionales `tlaniapbx-module-tts` y `tlaniapbx-module-digium-phones` ([tlaniaPBX #45](https://github.com/tlaniapbx/tlaniaPBX/pull/45)), porque su licencia (GPL-2.0-only) no se puede combinar con el resto. La ISO no los incluye ([tlania-distro #49](https://github.com/tlaniapbx/tlania-distro/pull/49)); el repositorio de paquetes sí los publica. Para usarlos: `sudo apt install tlaniapbx-module-tts`. Una central que ya tenía `tts` conserva el módulo al actualizar.
+> **Paquete opcional.** Los módulos `tts` (Texto al habla y su administración) y `digium_phones` ya no vienen en el paquete `tlaniapbx`: son los paquetes opcionales `tlaniapbx-module-tts` y `tlaniapbx-module-digium-phones` ([tlaniaPBX #45](https://github.com/tlaniapbx/tlaniaPBX/pull/45)), porque su licencia (GPL-2.0-only) no se puede combinar con el resto. La ISO no los incluye ([tlania-distro #49](https://github.com/tlaniapbx/tlania-distro/pull/49)); el repositorio de paquetes sí los publica. Para usarlos: `sudo apt install tlaniapbx-module-tts`. Una central que ya tenía `tts` conserva el módulo al actualizar. **Deuda técnica:** el módulo se va a sustituir en una versión posterior ([F-038](FALLAS.md#f-038--baja--abierta)).
 
 ![Motores de texto al habla](../img/ui/pbx-m-z/29-ttsadmin.png)
 
