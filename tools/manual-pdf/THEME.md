@@ -51,7 +51,7 @@ idénticas: el logotipo de texto claro `tlania-wordmark-light.svg` en la portada
 propia etiqueta SPDX (`GPL-2.0-or-later`) y dice "Part of tlania-branding, GPL-3.0-or-later" en su
 comentario; ambas licencias son compatibles con la de este manual.
 
-**No se usa el mascota** (`tania-logo.webp`, `docs/images/tlania-logo.webp`): `tlania-framework` lo
+**No se usa la mascota** (`tania-logo.webp`): `tlania-framework` la
 declara obra del titular sin licencia por activo (`LicenseRef-Tlania-Unresolved`, auditoría MED-01).
 Cuando se le asigne una licencia puede ponerse en la portada.
 
