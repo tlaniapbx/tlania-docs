@@ -41,7 +41,8 @@ esa llamada: a recepción, a un menú de voz, a una fila de espera o a un buzón
 - El **Control de flujo de llamadas** es un interruptor manual para cerrar por un imprevisto.
 - Con **Lista de bloqueo** se rechazan números molestos; con las fuentes de identificador se ve el
   nombre de quien llama.
-- Siempre: **Enviar** para guardar y, al final, **Aplicar Cambios** en la barra superior.
+- Casi siempre: **Enviar** para guardar y, al final, **Aplicar Cambios** en la barra superior; la
+  Lista de bloqueo se aplica sola al pulsar **Enviar**.
 
 ---
 

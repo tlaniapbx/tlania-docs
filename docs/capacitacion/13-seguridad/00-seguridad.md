@@ -6,11 +6,10 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 Este capítulo explica el menú **Seguridad** de la interfaz web: quién entró a la central, qué
 contraseñas son débiles, cómo se protege la central de accesos no deseados (cortafuegos y Fail2Ban)
-y cómo se guardan los certificados.
+y cómo se obtiene el certificado HTTPS.
 
-> **Importante.** Esta parte es de consulta: en la prueba de laboratorio no se cambiaron reglas del
-> cortafuegos, Fail2Ban ni el golpeo de puertos. Una regla equivocada puede dejarlo sin acceso a la
-> interfaz web. Antes de cambiar algo, tenga a la mano una consola local y un respaldo.
+> **Importante.** Un cambio equivocado puede dejarlo sin acceso a la interfaz web. Antes de cambiar
+> algo, tenga a la mano una consola local (teclado y pantalla en el servidor) y una copia de respaldo.
 
 ## En esta parte
 
@@ -27,6 +26,9 @@ y cómo se guardan los certificados.
 - **Auditoría** y **Claves Débiles**: revisar accesos y contraseñas fáciles de adivinar.
 - **Cortafuegos**: decide qué tráfico entra y sale de la central.
 - **Fail2Ban**: bloquea por un tiempo a quien falla muchas veces al entrar.
+- **Golpeo de puertos**: oculta un servicio hasta que un usuario autorizado «toca».
+- **GeoIP**: reconoce el país de cada conexión.
+- **Certificado HTTPS**: el «candado» del navegador.
 
 ---
 

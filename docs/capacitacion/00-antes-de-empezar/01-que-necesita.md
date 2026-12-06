@@ -28,7 +28,9 @@ Elija una de estas formas, o las dos:
 
 - **Teléfonos IP** (teléfonos de escritorio que se conectan a la red) o **softphones** (programas que
   convierten la computadora o el celular en teléfono).
-- **Teléfono web**: hablar desde el navegador, sin instalar nada.
+- **Teléfono web**: hablar desde el navegador, sin programa que instalar en la computadora. Hace falta
+  que su técnico deje lista una página de cliente WebRTC (vea
+  [Nueva extensión WebRTC](../05-extensiones/02-nueva-extension-webrtc.md)).
 - **Teléfonos analógicos** (de cable tradicional), solo si la tarjeta tiene puertos para teléfonos.
 
 ## Las contraseñas

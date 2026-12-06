@@ -43,8 +43,8 @@ Pulse **Enviar** y después **Aplicar Cambios**.
 
 ![Extensión 300 creada](../img/pasos/ext-300-05-aplicado.png)
 
-1. **300: Informes.** La extensión virtual ya está en la lista. No lleva la etiqueta `pjsip` porque
-   no tiene teléfono.
+1. **300: Informes.** La extensión virtual ya está en la lista. No muestra el tipo de teléfono junto al
+   nombre, porque no tiene teléfono.
 
 ## Las opciones de la pantalla
 
@@ -53,7 +53,7 @@ teléfono que configurar).
 
 ![Nueva extensión virtual, parte 1](../img/pbx/extensions-virtual-01.png)
 
-1. **Extensión del usuario.** El número interno de la extensión, por ejemplo 102. Debe ser único.
+1. **Extensión del usuario.** El número interno de la extensión, por ejemplo 300. Debe ser único.
 2. **Nombre para mostrar.** El nombre que verán los demás en su pantalla. Solo un nombre, no un número.
 3. **Alias de CallerID numérico.** Otro número para mostrar en llamadas internas. Normalmente vacío.
 4. **Alias SIP.** Un nombre fácil para llamar a la extensión por dirección SIP. Normalmente vacío.

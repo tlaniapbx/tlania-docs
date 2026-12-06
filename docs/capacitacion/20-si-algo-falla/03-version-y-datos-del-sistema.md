@@ -11,14 +11,15 @@ tiene y cómo está la central. Estas son las pantallas donde se consulta, sin c
 > Informes). Se retiró por seguridad, porque mostraba datos internos del equipo, y ya no se instala.
 > Si su central todavía la muestra, no la necesita y no comparta su contenido fuera de la empresa.
 
-**Dónde está.** En la cabecera, en el icono de información, y en PBX › Configuración PBX › Informes ›
+**Dónde está.** En la barra superior, en el icono de signo de interrogación (Información de
+Tlania), y en PBX › Configuración PBX › Informes ›
 Información sobre Asterisk.
 
 ## Qué versión tengo
 
 ![Menú de información abierto](../../manual/img/ui/sistema/21-menu-informacion.png)
 
-1. **Icono de información.** Abre el menú.
+1. **Icono de signo de interrogación.** Abre el menú.
 2. **Opciones.** *Versión* muestra la versión de Tlania instalada, que es el dato que pide el soporte;
    las demás abren el sitio web, la documentación y el aviso de licencia.
 

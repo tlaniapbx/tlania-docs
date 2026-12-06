@@ -28,7 +28,7 @@ capítulo le sirve para saber qué ve en ellas y, sobre todo, qué **no** debe t
 
 Si las líneas no llegan a una tarjeta dentro del servidor sino a una **pasarela** en la red (por
 ejemplo una Grandstream GXW4104), vea
-[Troncal SIP hacia una pasarela en la red](../08-llamadas-salientes/13-troncal-sip-pasarela-en-la-red.md).
+[Troncal PJSIP hacia una pasarela en la red](../08-llamadas-salientes/13-troncal-sip-pasarela-en-la-red.md).
 
 ## En esta parte
 

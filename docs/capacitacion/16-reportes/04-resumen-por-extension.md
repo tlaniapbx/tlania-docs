@@ -25,7 +25,9 @@ Cada fila es una extensión, con su nombre de usuario, el número de llamadas en
 tiempo total de cada tipo y un enlace de detalles. Solo salen las extensiones que existen en la central.
 
 > **Nota.** El panel del filtro se ve casi transparente sobre la tabla (falla REP-004) y las fechas
-> salen con el mes en inglés (falla REP-005). Funcionan igual.
+> salen con el mes en inglés (falla REP-005). Funcionan igual. Con el tema actual, además, la tabla
+> puede salir más ancha que la tarjeta: use el desplazamiento horizontal. Se corrige en una
+> compilación posterior.
 
 ## Cómo comprobar que funciona
 

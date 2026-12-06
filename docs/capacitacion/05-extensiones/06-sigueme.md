@@ -28,9 +28,10 @@ derecha (puede usar el **Buscar** de esa lista).
 3. **Tiempo de Timbrado.** Cuántos segundos suenan antes de pasar al destino de «sin respuesta» (en
    el ejemplo, 20).
 4. **Lista Sígueme.** Un número por renglón: la propia extensión (104) y los demás números donde debe
-   sonar (105). Para un número externo, como un celular, la ayuda de la pantalla indica escribirlo con
-   un `#` al final (por ejemplo `5512345678#`); la llamada sale por las rutas salientes. Ese caso no se
-   probó en la central de prueba.
+   sonar (105).
+
+> **Consejo.** Para que suene también un celular, consulte primero con su técnico: esta guía solo
+> probó Sígueme entre extensiones.
 
 ### Paso 2. Enviar y aplicar
 

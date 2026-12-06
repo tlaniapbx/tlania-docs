@@ -17,7 +17,7 @@ Cuando una persona marca un número desde su teléfono, la llamada recorre este 
    telefónica. Una central puede tener varias.
 4. **La compañía telefónica entrega la llamada** al número de destino.
 
-Hay dos tipos de troncal que verá casi siempre:
+Hay tres formas de conectar troncales que verá casi siempre:
 
 - **Troncal DAHDI (línea analógica).** Las líneas telefónicas normales de la compañía se conectan a
   una tarjeta instalada dentro del servidor. La central agrupa esas líneas en un **grupo**; el
@@ -25,9 +25,9 @@ Hay dos tipos de troncal que verá casi siempre:
 - **Troncal PJSIP (proveedor por Internet).** Un **proveedor SIP** es una empresa que vende líneas
   telefónicas que funcionan por Internet. La central se conecta a ese proveedor con un usuario y
   una contraseña que el proveedor le entrega.
-- **Troncal SIP hacia una pasarela.** Las líneas analógicas se conectan a un aparato en la red (una
+- **Troncal PJSIP hacia una pasarela.** Las líneas analógicas se conectan a un aparato en la red (una
   **pasarela**, por ejemplo una Grandstream GXW4104) que se registra en la central. Vea
-  [Troncal SIP hacia una pasarela en la red](13-troncal-sip-pasarela-en-la-red.md), que también
+  [Troncal PJSIP hacia una pasarela en la red](13-troncal-sip-pasarela-en-la-red.md), que también
   explica cómo ajustar los tonos de la pasarela para que la llamada se cuelgue cuando cuelga la
   otra persona.
 
@@ -72,7 +72,7 @@ En cada línea de patrón hay hasta cuatro cuadros:
 10. [Administrar clases de servicio](10-administrar-clases-de-servicio.md)
 11. [DISA](11-disa.md)
 12. [Devolución de llamada](12-devolucion-de-llamada.md)
-13. [Troncal SIP hacia una pasarela en la red (Grandstream GXW4104)](13-troncal-sip-pasarela-en-la-red.md)
+13. [Troncal PJSIP hacia una pasarela en la red (Grandstream GXW4104)](13-troncal-sip-pasarela-en-la-red.md)
 
 ## Resumen
 

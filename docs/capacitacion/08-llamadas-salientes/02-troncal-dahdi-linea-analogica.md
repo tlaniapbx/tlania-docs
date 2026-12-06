@@ -98,6 +98,10 @@ número marcado y canal `DAHDI/…`.
 > lado: el reporte marca la llamada como **contestada** apenas termina de marcar, aunque nadie
 > conteste.
 
+> **Importante.** En esta versión los tonos de la línea analógica son los de Estados Unidos, no los
+> de México (vea los [límites conocidos](../../manual/15-limites-conocidos.md)). Las llamadas
+> funcionan; pida al técnico que los cambie.
+
 ## Las opciones de la pantalla
 
 ![Troncal DAHDI (línea analógica), parte 1](../img/pbx/trunks-dahdi-01.png)

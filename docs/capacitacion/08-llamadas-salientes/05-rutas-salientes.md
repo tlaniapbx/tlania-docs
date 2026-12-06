@@ -10,8 +10,8 @@ proveedor de Internet, que es más barato.
 
 **Dónde está.** PBX › Configuración PBX › Conectividad › Rutas salientes.
 
-El paso a paso para crear la ruta «Celulares_y_nacionales» está en la sección «Troncal DAHDI
-(línea analógica)».
+El paso a paso para crear la ruta «Celulares_y_nacionales» está en
+[Troncal DAHDI (línea analógica)](02-troncal-dahdi-linea-analogica.md#paso-a-paso-crear-la-ruta-celulares_y_nacionales).
 
 > **Importante.** Las rutas se revisan en orden, de arriba hacia abajo. La primera cuyo patrón
 > coincide con el número marcado es la que se usa. Una ruta con un patrón muy amplio (por ejemplo,
@@ -48,7 +48,7 @@ El paso a paso para crear la ruta «Celulares_y_nacionales» está en la secció
    diga cada extensión. **Grabar al atender** graba desde que contestan. **Grabar inmediatamente**
    graba desde el inicio, incluido el timbre. Normalmente **Permitir**.
 9. **Conjunto de PIN.** Una lista de PIN (claves numéricas) que el usuario debe marcar para usar
-   la ruta. Vea «Conjuntos de PIN». Normalmente **Ninguno**.
+   la ruta. Vea [Conjuntos de PIN](06-conjuntos-de-pin.md). Normalmente **Ninguno**.
 10. **Patrones de marcación.** Los números que acepta esta ruta, con los cuadros **anteponer**,
     **prefijo**, **patrón de coincidencia** e **Identificador de llamada** (vea la tabla de
     símbolos al inicio del capítulo). Si el número coincide, ninguna ruta posterior se prueba.

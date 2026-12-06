@@ -8,7 +8,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 Desde **Mi extensión** ve y ajusta lo suyo (llamada en espera, no molestar, desvíos y grabación;
 también muestra un código QR para configurar el teléfono) sin tocar la configuración de los demás.
 
-**Dónde está.** Mi extensión. El administrador asocia primero la extensión al usuario.
+**Dónde está.** Mi extensión. Si su usuario aún no tiene extensión, la pantalla ofrece un enlace
+para asociarla; también puede hacerlo el administrador.
 
 ![Mi extensión sin extensión asociada](../../manual/img/ui/mi-extension/01-ajustes.png)
 

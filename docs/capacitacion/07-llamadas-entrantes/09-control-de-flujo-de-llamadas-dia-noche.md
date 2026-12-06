@@ -34,6 +34,10 @@ En el ejemplo, el flujo normal es la condición horaria «Abierto o cerrado» y 
 4. Después elija «Aviso cerrado».
 5. **Enviar.** Guarda el interruptor.
 
+> **Importante.** En esta versión la barra con **Enviar**, **Restaurar** y **Volver** puede quedar
+> bajo el borde inferior de la pantalla. Baje con la barra de desplazamiento hasta verla completa. Se
+> corrige en una compilación posterior.
+
 **Paso 3.** Pulse **Aplicar Cambios** en la barra superior.
 
 ![Interruptor creado](../img/pasos/diaynoche-03-creado.png)

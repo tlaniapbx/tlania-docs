@@ -33,6 +33,10 @@ Deje con «-» los días del mes y los meses: así el horario vale todo el año.
 
 Pulse **Enviar** y después **Aplicar Cambios**.
 
+> **Importante.** En esta versión la barra con **Enviar**, **Restaurar** y **Volver** puede quedar
+> bajo el borde inferior de la pantalla. Baje con la barra de desplazamiento hasta verla completa. Se
+> corrige en una compilación posterior.
+
 ![Grupo horario creado](../img/pasos/horario-04-aplicado.png)
 
 1. **Horario de oficina.** El grupo ya está en la lista. Al abrirlo verá el resumen

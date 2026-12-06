@@ -94,6 +94,10 @@ Si después de guardar el teléfono no muestra la extensión registrada, revise 
 de varios intentos fallidos, la central bloquea la dirección del teléfono por un tiempo (vea
 [Fail2ban](../13-seguridad/07-fail2ban.md)).
 
+> **Importante.** En esta versión la red de la oficina no está en las excepciones de Fail2Ban al
+> instalar (falla SEG-005); si un teléfono se bloquea, pida al técnico que lo desbloquee y que agregue
+> su red local. Se corrige en una compilación posterior.
+
 ---
 
 [← Anterior](11-reinicio-de-telefonos.md) · [Inicio](../README.md) · [El PBX: extensiones y teléfonos](00-extensiones.md) · [Siguiente →](../07-llamadas-entrantes/00-llamadas-entrantes.md)

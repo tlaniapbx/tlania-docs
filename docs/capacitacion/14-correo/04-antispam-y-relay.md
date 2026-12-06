@@ -11,8 +11,8 @@ otras empresas a través de la central.
 
 ## Antispam
 
-Arriba hay un interruptor para encenderlo y un nivel del 1 al 10: con 1 atrapa más spam, pero
-también marca por error más correo bueno; con 10 al revés. Si no está seguro, deje el nivel que trae.
+Arriba hay un interruptor para encenderlo y un nivel del 1 al 10: con el nivel 1 se atrapa más spam,
+pero también se marca por error más correo bueno; con el 10 se atrapa menos spam y se equivoca menos. Si no está seguro, deje el nivel que trae.
 
 ![Antispam](../../manual/img/ui/correo/08-antispam.png)
 

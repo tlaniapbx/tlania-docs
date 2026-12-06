@@ -21,7 +21,7 @@ pegar junto a cada teléfono un directorio actualizado de la oficina.
 
 ![Imprimir extensiones, parte 1](../img/pbx/printextensions-01.png)
 
-1. **Buscar.** Reduce la lista a las extensiones que busca. **Buscar Extensión Exacta** abre directamente la página de edición de ese número. Las búsquedas por «expresión regular» (limitada o ilimitada) permiten patrones; por ejemplo, una búsqueda limitada de 20\d\d muestra todas las extensiones de 2000 a 2099. La página para imprimir muestra solo la lista filtrada. Las casillas de la derecha (por ejemplo **Lote de Parqueo** o **Códigos de función**) eligen qué grupos de números aparecen.
+1. **Buscar.** Reduce la lista a las extensiones que busca. **Buscar Extensión Exacta** abre directamente la página de edición de ese número. Las búsquedas por «expresión regular» (limitada o ilimitada) permiten patrones, para quien los conoce (normalmente se usa la búsqueda simple); por ejemplo, una búsqueda limitada de 20\d\d muestra todas las extensiones de 2000 a 2099. La página para imprimir muestra solo la lista filtrada. Las casillas de la derecha (por ejemplo **Lote de Parqueo** o **Códigos de función**) eligen qué grupos de números aparecen.
 
 ---
 

@@ -12,7 +12,8 @@ aviso de cerrado, el mensaje de espera. Luego se eligen en el IVR, los anuncios,
 ## Paso a paso: subir el mensaje del menú
 
 Antes de empezar, tenga el mensaje grabado en un archivo de audio (por ejemplo `bienvenida-menu.wav`).
-La central acepta WAV; para que se escuche mejor, grábelo en mono, 16 bits y 8000 Hz.
+Grábelo como WAV de 8000 Hz y 16 bits (formato PCM); con otro formato la central puede no
+reproducirlo. Si no sabe cómo, pida ayuda al técnico.
 
 Entre a **PBX › Configuración PBX › Administración › Grabaciones del sistema**.
 

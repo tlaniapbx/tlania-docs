@@ -46,6 +46,10 @@ demás quedan como **NO CONTESTADO** o con 0 s.
 > al buzón de voz y por la línea analógica; todas aparecieron en el reporte al momento, con su
 > duración y su estado.
 
+> **Importante.** En las llamadas que salen por una línea analógica, el reporte las marca como
+> contestadas y cuenta la duración desde que termina de marcar, aunque nadie conteste. Téngalo en
+> cuenta si mide o cobra llamadas por esa línea.
+
 ---
 
 [← Anterior](03-grabaciones-de-llamadas.md) · [Inicio](../README.md) · [Uso diario](00-uso-diario.md) · [Siguiente →](05-llamadas-perdidas.md)

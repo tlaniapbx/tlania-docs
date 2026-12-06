@@ -16,6 +16,10 @@ SPDX-License-Identifier: GPL-3.0-or-later
 4. En la ruta entrante, elija como destino la condición horaria. Vea [Rutas entrantes](../07-llamadas-entrantes/02-rutas-entrantes.md).
 5. Opcional: un interruptor para cerrar antes por un imprevisto. Vea [Control de flujo día/noche](../07-llamadas-entrantes/09-control-de-flujo-de-llamadas-dia-noche.md).
 
+> **Nota.** En **Grupos horarios** y **Control de flujo de llamadas** la barra con **Enviar**,
+> **Restaurar** y **Volver** puede quedar bajo el borde de la pantalla; baje la página para verla. Se
+> corrige en una compilación posterior.
+
 ## Cómo se ve al terminar
 
 ![Horario de oficina](../img/pasos/horario-01-nombre-y-horas.png)

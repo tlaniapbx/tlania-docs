@@ -11,14 +11,15 @@ Casi todo lo de esta guía está dentro del menú **PBX**.
 1. **Menú PBX.** Púlselo para abrir sus opciones.
 2. **PBX.** Lleva a la portada de la PBX.
 3. **Opciones del menú PBX.** Las más usadas:
-   - **Configuración PBX**: extensiones, troncales, rutas, IVR, colas… Es el corazón de la central y
-     ocupa las partes 4 a 11 de esta guía.
+   - **Configuración PBX**: extensiones, troncales, rutas, IVR, colas… Es el corazón de la central;
+     casi todas las partes siguientes de esta guía se hacen aquí.
    - **Panel del Operador**: ver qué extensiones están conectadas ([Uso diario](../18-uso-diario/00-uso-diario.md)).
    - **Correo de Voz** y **Grabaciones**: escuchar mensajes y llamadas grabadas ([Uso diario](../18-uso-diario/00-uso-diario.md)).
    - **Conferencia**: salas de conferencia.
    - **Configurador de Endpoint** y **Configuración por Lotes**: dar de alta muchos teléfonos o
      extensiones a la vez (para el técnico).
-   - **Herramientas**: consola de Asterisk, editor de archivos y voces (para el técnico).
+   - **Herramientas**: consola de Asterisk, editor de archivos y grabaciones del sistema
+     (para el técnico). El texto a voz no viene en esta versión.
 
 ---
 

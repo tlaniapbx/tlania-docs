@@ -41,7 +41,7 @@ Conecte un teléfono normal directo a la línea: si tampoco tiene tono, el probl
 telefónica, no de la central.
 
 Si las líneas están en una pasarela en la red, revise que la pasarela esté registrada, como se
-explica en [Troncal SIP hacia una pasarela en la red](../08-llamadas-salientes/13-troncal-sip-pasarela-en-la-red.md#cómo-comprobar-que-funciona).
+explica en [Troncal PJSIP hacia una pasarela en la red](../08-llamadas-salientes/13-troncal-sip-pasarela-en-la-red.md#cómo-comprobar-que-funciona).
 Si la llamada sale pero no se cuelga cuando la otra persona cuelga, ajuste los tonos de la pasarela
 (parte C de esa página).
 

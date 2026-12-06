@@ -5,8 +5,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
 # Golpeo de puertos
 
 **Para qué sirve.** El golpeo de puertos (*port knocking*) es como una puerta con llamada secreta:
-un puerto permanece oculto hasta que el usuario autorizado «toca» antes una secuencia de puertos. Así
-un servicio queda invisible para quien no conoce la secuencia.
+la central oculta sus servicios hasta que un usuario autorizado «toca» una vez, con su usuario y su
+clave, el número secreto de la interfaz. Así un servicio queda invisible para quien no conoce ese
+número ni tiene una cuenta autorizada.
 
 **Dónde está.** Seguridad › Cortafuegos › Interfaces Golpeo de Puertos y Usuarios Golpeo de Puertos.
 
@@ -67,13 +68,11 @@ Entre a **Interfaces Golpeo de Puertos** y pulse **[Activar protección]** en la
 ## Cómo tocar desde la computadora del usuario
 
 El toque es un paquete cifrado con el usuario, su clave y los servicios que pide (por ejemplo
-`HTTPS`); dentro va también la dirección desde la que la central ve llegar el paquete. Tlania trae
-el código de un cliente de ejemplo, escrito en Go, en `/usr/src/portknock-client-sample/`. Sus
-opciones son `-serverIP` (la central), `-serverPort` (el puerto de toque), `-user`, `-password` y
-`-servicios` (por ejemplo `HTTPS,SSH`). Dentro de la red de la oficina basta con eso: el cliente pone
-la dirección de la propia computadora. Desde internet, detrás de un módem o router, hay que darle la
-dirección pública con la opción `-ip`; si no, la dirección que viaja en el paquete no coincide y el
-toque se rechaza.
+`HTTPS`); dentro va también la dirección desde la que la central ve llegar el paquete. Para tocar
+desde la computadora del usuario se necesita un programa cliente. Tlania trae uno de ejemplo; pida al
+técnico que lo prepare (vea «Para el técnico»). Dentro de la oficina no hace falta más; desde
+internet, detrás de un módem o router, el cliente necesita la dirección pública; si no, el toque se
+rechaza.
 
 > **Cómo comprobar que funciona.** En la central de prueba se protegió su única tarjeta de red: la
 > interfaz web dejó de responder a todas las computadoras. Después de un toque válido desde una
@@ -100,10 +99,17 @@ toque se rechaza.
 1. **Marca cada puerto que el usuario puede abrir.** Hay una casilla por puerto.
 2. **Aplica los cambios.**
 
-Solo aparecen los usuarios de la central que todavía no tienen autorización.
+En la lista **Usuario** aparecen todos los usuarios de la central; elija el que va a autorizar y marque
+sus puertos.
 
 ## Para el técnico
 
+- El código del cliente de ejemplo, escrito en Go, está en `/usr/src/portknock-client-sample/`. Sus
+  opciones son `-serverIP` (la central), `-serverPort` (el puerto de toque), `-user`, `-password` y
+  `-servicios` (por ejemplo `HTTPS,SSH`). Dentro de la red de la oficina basta con eso: el cliente
+  pone la dirección de la propia computadora. Desde internet, detrás de un módem o router, hay que
+  darle la dirección pública con la opción `-ip`; si no, la dirección que viaja en el paquete no
+  coincide y el toque se rechaza.
 - En la central, el servicio `tlania-portknock.service` arranca un `udp-portknock` (paquete
   `tlania-portknock`, página de manual `udp-portknock(8)`) por cada interfaz protegida. Escucha los
   toques en el puerto UDP de esa interfaz y pasa cada toque bien formado a `tlania-portknock-validate`,
