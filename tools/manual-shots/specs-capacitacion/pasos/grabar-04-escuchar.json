@@ -1,0 +1,25 @@
+{
+ "id": "grabar-04-escuchar",
+ "area": "pasos",
+ "title": "grabar-04-escuchar",
+ "url": "/index.php?menu=monitoring",
+ "actions": [
+  {
+   "wait_ms": 1500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(a:has-text(\"Escuchar\")):not(:has(tr)) >> nth=0",
+   "label": "La llamada grabada"
+  },
+  {
+   "selector": "a:has-text(\"Escuchar\")",
+   "label": "Escuchar"
+  },
+  {
+   "selector": "a:has-text(\"Descargar\")",
+   "label": "Descargar"
+  }
+ ]
+}

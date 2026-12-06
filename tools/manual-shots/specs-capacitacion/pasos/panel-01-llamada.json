@@ -1,0 +1,26 @@
+{
+ "id": "panel-01-llamada",
+ "area": "pasos",
+ "title": "panel-01-llamada",
+ "url": "/index.php?menu=control_panel",
+ "actions": [
+  {
+   "wait_ms": 6000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": ":text('Extensiones en línea')",
+   "label": "Extensiones en línea"
+  },
+  {
+   "selector": ":text('Extensiones fuera de línea')",
+   "label": "Extensiones fuera de línea"
+  },
+  {
+   "selector": ".monitor >> nth=0",
+   "label": "Llamada activa"
+  }
+ ],
+ "badge": "left"
+}

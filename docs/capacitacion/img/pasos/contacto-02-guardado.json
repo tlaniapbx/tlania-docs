@@ -1,24 +1,25 @@
 {
- "id": "contacto-02-guardado",
- "area": "pasos",
- "title": "Contacto guardado",
- "image": "pasos/contacto-02-guardado.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 0,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "tr:not(:has(tr)):has-text('Papelería')",
-   "label": "Contacto guardado",
-   "box": [
-    94,
-    465,
-    1173,
-    72
-   ]
-  }
- ]
+  "id": "contacto-02-guardado",
+  "area": "pasos",
+  "title": "contacto-02-guardado",
+  "image": "pasos/contacto-02-guardado.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:not(:has(tr)):has-text('Papelería') td:nth-child(3)",
+      "label": "El contacto",
+      "box": [
+        473,
+        429,
+        126,
+        68
+      ]
+    }
+  ],
+  "url": "/index.php?menu=address_book&select_directory_type=external"
 }

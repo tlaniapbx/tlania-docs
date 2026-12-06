@@ -1,0 +1,28 @@
+{
+ "id": "grabar-02-aplicar",
+ "area": "pasos",
+ "title": "grabar-02-aplicar",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=extensions&extdisplay=103",
+ "wait": {
+  "selector": "#mainformsubmit"
+ },
+ "actions": [
+  {
+   "click": "label[for=recording_ondemand1]"
+  },
+  {
+   "click": "#mainformsubmit"
+  },
+  {
+   "wait_ms": 4000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#button_reload",
+   "label": "Aplicar Cambios"
+  }
+ ]
+}
