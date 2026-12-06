@@ -14,21 +14,21 @@
       "selector": "li[data-tab='3']",
       "label": "Subir grabación",
       "box": [
-        653,
-        456,
-        273,
-        33
+        764,
+        345,
+        237,
+        29
       ]
     },
     {
       "number": 2,
-      "selector": "form[name=upload] input[type=button]",
+      "selector": "form[name=upload] input[type=submit]",
       "label": "Enviar",
       "box": [
-        831,
-        603,
-        78,
-        40
+        914,
+        547,
+        72,
+        35
       ]
     }
   ],

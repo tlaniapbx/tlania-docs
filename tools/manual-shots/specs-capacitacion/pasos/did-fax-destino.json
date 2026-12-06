@@ -1,0 +1,120 @@
+{
+ "id": "did-fax-destino",
+ "area": "pbx",
+ "title": "did-fax-destino",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=did",
+ "wait": {
+  "selector": "nav.rnav"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Añadir')"
+  },
+  {
+   "wait_ms": 1800
+  },
+  {
+   "fill": [
+    "input[name=description]",
+    "Línea principal"
+   ]
+  },
+  {
+   "click": "label[for=faxenabled_yes]"
+  },
+  {
+   "set": [
+    "select[name=faxdetection]",
+    "sip"
+   ]
+  },
+  {
+   "set": [
+    "select[name=faxdetectionwait]",
+    "4"
+   ]
+  },
+  {
+   "set": [
+    "#gotoFAX",
+    "queues_64119a4d17fb1cb0300749e725d1adc8FAX"
+   ]
+  },
+  {
+   "set": [
+    "#queues_64119a4d17fb1cb0300749e725d1adc8FAX",
+    "ext-queues,400,1"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=language]",
+    "en"
+   ]
+  },
+  {
+   "click": "label[for=enable_superfecta]"
+  },
+  {
+   "set": [
+    "select[name=superfecta_scheme]",
+    "base_Default"
+   ]
+  },
+  {
+   "set": [
+    "#goto0",
+    "ringgroups_280edfb0f7ae99ee4d2f4fb936acc5710"
+   ]
+  },
+  {
+   "set": [
+    "#ringgroups_280edfb0f7ae99ee4d2f4fb936acc5710",
+    "ext-group,600,1"
+   ]
+  },
+  {
+   "scroll_to": "tr:not(:has(tr)):has(#faxenabled_yes)"
+  },
+  {
+   "scroll_by": -85
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "td:not(:has(td)):has(#faxenabled_yes)",
+   "label": "Detectar Fax"
+  },
+  {
+   "selector": "td:not(:has(td)):has(select[name=faxdetection])",
+   "label": "Tipo de Detección de Fax"
+  },
+  {
+   "selector": "td:not(:has(td)):has(select[name=faxdetectionwait])",
+   "label": "Duración de Detección de Fax"
+  },
+  {
+   "selector": "td:not(:has(td)):has(#gotoFAX_chosen)",
+   "label": "Destino de Fax"
+  },
+  {
+   "selector": "td:not(:has(td)):has(input[name=language])",
+   "label": "Idioma"
+  },
+  {
+   "selector": "td:not(:has(td)):has(#enable_superfecta)",
+   "label": "Habilitar Superfecta CID"
+  },
+  {
+   "selector": "td:not(:has(td)):has(select[name=superfecta_scheme])",
+   "label": "Esquema"
+  },
+  {
+   "selector": "td:not(:has(td)):has(#goto0_chosen)",
+   "label": "Establecer destino"
+  }
+ ],
+ "badge": "left"
+}

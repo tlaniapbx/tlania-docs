@@ -1,0 +1,46 @@
+{
+ "id": "extensions-dahdi-canal",
+ "area": "pbx",
+ "title": "extensions-dahdi-canal",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=extensions",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "set": [
+    "#tech_hardware",
+    "dahdi_generic"
+   ]
+  },
+  {
+   "click": "#mainformsubmit"
+  },
+  {
+   "wait_ms": 0
+  },
+  {
+   "wait_ms": 2500
+  },
+  {
+   "fill": [
+    "#devinfo_channel",
+    "7"
+   ]
+  },
+  {
+   "scroll_to": "#devinfo_channel"
+  },
+  {
+   "wait_ms": 300
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#devinfo_channel",
+   "label": "Canal"
+  }
+ ]
+}

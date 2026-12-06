@@ -1,46 +1,48 @@
 {
- "id": "diaynoche-01-nombre",
- "area": "pasos",
- "title": "Día/noche: índice y descripción",
- "image": "pasos/diaynoche-01-nombre.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 0,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "tr:has(select[name=extdisplay])",
-   "label": "Índice",
-   "box": [
-    104,
-    380,
-    1008,
-    50
-   ]
-  },
-  {
-   "number": 2,
-   "selector": "tr:has(input[name=fc_description])",
-   "label": "Descripción",
-   "box": [
-    104,
-    422,
-    1008,
-    56
-   ]
-  },
-  {
-   "number": 3,
-   "selector": "tr:has(select[name=state])",
-   "label": "Modo actual",
-   "box": [
-    104,
-    470,
-    1008,
-    50
-   ]
-  }
- ]
+  "id": "diaynoche-01-nombre",
+  "area": "pasos",
+  "title": "diaynoche-01-nombre",
+  "image": "pasos/diaynoche-01-nombre.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:not(:has(tr)):has-text(\"Indice de Control\")",
+      "label": "Índice",
+      "box": [
+        290,
+        425,
+        741,
+        42
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:not(:has(tr)):has(input[name=fc_description])",
+      "label": "Descripción",
+      "box": [
+        290,
+        467,
+        741,
+        42
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "tr:not(:has(tr)):has(select[name=state])",
+      "label": "Modo actual",
+      "box": [
+        290,
+        509,
+        741,
+        41
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=daynight"
 }

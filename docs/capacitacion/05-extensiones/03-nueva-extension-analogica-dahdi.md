@@ -85,6 +85,8 @@ el número del puerto (por ejemplo `7`).
 
 ![Campo de texto Canal de una extensión DAHDI](../img/pbx/extensions-dahdi-canal.png)
 
+1. **Canal.** Escriba el número del puerto (en el ejemplo, `7`).
+
 ![Nueva extensión analógica (DAHDI), parte 4](../img/pbx/extensions-dahdi-04.png)
 
 1. **Al pulsar 0.** Destino al marcar 0 en el saludo; con **Ir al operador**, la operadora.

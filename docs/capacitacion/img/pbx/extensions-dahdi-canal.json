@@ -1,0 +1,26 @@
+{
+  "id": "extensions-dahdi-canal",
+  "area": "pbx",
+  "title": "extensions-dahdi-canal",
+  "image": "pbx/extensions-dahdi-canal.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#devinfo_channel",
+      "label": "Canal",
+      "box": [
+        690,
+        804,
+        334,
+        35
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=extensions"
+}

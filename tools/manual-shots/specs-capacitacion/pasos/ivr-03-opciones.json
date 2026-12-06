@@ -82,23 +82,26 @@
    ]
   },
   {
-   "scroll_to": "#goto0_chosen"
+   "scroll_to": "#goto3_chosen"
   },
   {
-   "wait_ms": 500
+   "scroll_by": 160
+  },
+  {
+   "wait_ms": 400
   }
  ],
  "boxes": [
   {
-   "selector": "tr:has(#gotoDESTID)",
+   "selector": "tr:not(:has(tr)):has(#gotoDESTID_chosen)",
    "label": "Opción 1"
   },
   {
-   "selector": "tr:has(#goto2)",
+   "selector": "tr:not(:has(tr)):has(#goto2_chosen)",
    "label": "Opción 2"
   },
   {
-   "selector": "tr:has(#goto3)",
+   "selector": "tr:not(:has(tr)):has(#goto3_chosen)",
    "label": "Opción 0"
   },
   {
@@ -106,5 +109,5 @@
    "label": "Enviar"
   }
  ],
- "full_page": true
+ "full_page": false
 }

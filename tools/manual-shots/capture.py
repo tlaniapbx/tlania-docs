@@ -6,6 +6,7 @@ Se usa Playwright para Python con el Chromium que trae el sistema (executable_pa
 descarga ningún navegador. La contraseña se lee de un archivo y se escribe en el formulario de ingreso;
 nunca se imprime, se registra ni se escribe en una especificación o en un registro JSON.
 """
+import os
 import io
 from pathlib import Path
 
@@ -173,6 +174,11 @@ class Session:
                 self.page.wait_for_timeout(int(arg))
             elif kind == "scroll_to":
                 scope.locator(arg).first.scroll_into_view_if_needed()
+            elif kind == "upload":
+                # el archivo se busca en MANUAL_SHOTS_UPLOAD_DIR (fuera del repositorio)
+                scope.locator(arg[0]).first.set_input_files(os.path.join(os.environ.get("MANUAL_SHOTS_UPLOAD_DIR", "."), arg[1]))
+            elif kind == "scroll_by":
+                scope.locator("body").first.evaluate("(el, n) => window.scrollBy(0, n)", int(arg))
             elif kind == "set":
                 scope.locator(arg[0]).first.evaluate(SET_VALUE_JS, str(arg[1]))
         for fr in self.page.frames:
@@ -296,7 +302,7 @@ class Session:
         img = Image.open(io.BytesIO(shot)).convert("RGB")
         for box, mode in masks:
             img = annotate.apply_mask(img, box, mode)
-        img = annotate.draw_boxes(img, [b["box"] for b in boxes])
+        img = annotate.draw_boxes(img, [b["box"] for b in boxes], spec.get("badge", "top"))
         out_dir = Path(out_dir)
         png = out_dir / spec["area"] / f"{spec['id']}.png"
         annotate.save_clean(img, png)
