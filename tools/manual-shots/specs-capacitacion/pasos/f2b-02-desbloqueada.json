@@ -1,0 +1,17 @@
+{
+ "id": "f2b-02-desbloqueada",
+ "area": "pasos",
+ "title": "f2b-02-desbloqueada",
+ "url": "/index.php?menu=sec_fb_banned",
+ "actions": [
+  {
+   "wait_ms": 1000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#JColResizer0",
+   "label": "Lista vacía"
+  }
+ ]
+}
