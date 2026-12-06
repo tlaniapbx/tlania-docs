@@ -1,0 +1,77 @@
+{
+ "id": "condicion-02-destinos",
+ "area": "pasos",
+ "title": "condicion-02-destinos",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=timeconditions",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "fill": [
+    "input[name=displayname]",
+    "Abierto o cerrado"
+   ]
+  },
+  {
+   "set": [
+    "[name=time]",
+    "1"
+   ]
+  },
+  {
+   "set": [
+    "#goto0",
+    "ivr_e08ed4257b31506e645c14ad87c698d80"
+   ]
+  },
+  {
+   "set": [
+    "#ivr_e08ed4257b31506e645c14ad87c698d80",
+    "ivr-1,s,1"
+   ]
+  },
+  {
+   "set": [
+    "#goto1",
+    "announcement_3781419dee1e743238ceaf1192df35df1"
+   ]
+  },
+  {
+   "set": [
+    "#announcement_3781419dee1e743238ceaf1192df35df1",
+    "app-announcement-1,s,1"
+   ]
+  },
+  {
+   "scroll_to": "#mainformsubmit"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#goto0_chosen",
+   "label": "Si la hora coincide"
+  },
+  {
+   "selector": "#ivr_e08ed4257b31506e645c14ad87c698d80_chosen",
+   "label": "Menú principal"
+  },
+  {
+   "selector": "#goto1_chosen",
+   "label": "Si no coincide"
+  },
+  {
+   "selector": "#announcement_3781419dee1e743238ceaf1192df35df1_chosen",
+   "label": "Aviso cerrado"
+  },
+  {
+   "selector": "#mainformsubmit",
+   "label": "Enviar"
+  }
+ ]
+}

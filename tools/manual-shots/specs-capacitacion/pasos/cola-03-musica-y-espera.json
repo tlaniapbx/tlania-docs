@@ -1,0 +1,43 @@
+{
+ "id": "cola-03-musica-y-espera",
+ "area": "pasos",
+ "title": "cola-03-musica-y-espera",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=queues",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "fill": [
+    "input[name=account]",
+    "400"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=name]",
+    "Soporte"
+   ]
+  },
+  {
+   "set": [
+    "[name=maxwait]",
+    "300"
+   ]
+  },
+  {
+   "scroll_to": "select[name=maxwait]"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(select[name=maxwait])",
+   "label": "Tiempo máximo de espera"
+  }
+ ]
+}

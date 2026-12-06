@@ -1,0 +1,53 @@
+{
+ "id": "ext-300-03-buzon",
+ "area": "pasos",
+ "title": "ext-300-03-buzon",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=extensions&tech_hardware=virtual",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "fill": [
+    "#extension",
+    "300"
+   ]
+  },
+  {
+   "fill": [
+    "#name",
+    "Informes"
+   ]
+  },
+  {
+   "set": [
+    "#vm",
+    "enabled"
+   ]
+  },
+  {
+   "fill": [
+    "#vmpwd",
+    "4821"
+   ]
+  },
+  {
+   "scroll_to": "#vmpwd"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(#vm_chosen)",
+   "label": "Estado"
+  },
+  {
+   "selector": "tr:has(#vmpwd)",
+   "label": "Contraseña del buzón de voz"
+  }
+ ]
+}

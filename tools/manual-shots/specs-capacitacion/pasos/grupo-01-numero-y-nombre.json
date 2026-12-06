@@ -1,0 +1,48 @@
+{
+ "id": "grupo-01-numero-y-nombre",
+ "area": "pasos",
+ "title": "grupo-01-numero-y-nombre",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=ringgroups",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "fill": [
+    "input[name=account]",
+    "600"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=description]",
+    "Sonar todos"
+   ]
+  },
+  {
+   "set": [
+    "[name=strategy]",
+    "ringall"
+   ]
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(> td > input[name=account])",
+   "label": "Número"
+  },
+  {
+   "selector": "tr:has(> td > input[name=description])",
+   "label": "Descripción"
+  },
+  {
+   "selector": "tr:has(> td > select[name=strategy])",
+   "label": "Estrategia"
+  }
+ ]
+}

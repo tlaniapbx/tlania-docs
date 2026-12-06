@@ -1,0 +1,43 @@
+{
+ "id": "cola-02-agentes",
+ "area": "pasos",
+ "title": "cola-02-agentes",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=queues",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "fill": [
+    "input[name=account]",
+    "400"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=name]",
+    "Soporte"
+   ]
+  },
+  {
+   "fill": [
+    "#members",
+    "104,0"
+   ]
+  },
+  {
+   "scroll_to": "#members"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(#members)",
+   "label": "Agentes fijos"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "ext-300-01-tipo",
+ "area": "pasos",
+ "title": "ext-300-01-tipo",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=extensions",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "set": [
+    "#tech_hardware",
+    "virtual"
+   ]
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#tech_hardware_chosen",
+   "label": "Dispositivo"
+  },
+  {
+   "selector": "#mainformsubmit",
+   "label": "Enviar"
+  }
+ ]
+}

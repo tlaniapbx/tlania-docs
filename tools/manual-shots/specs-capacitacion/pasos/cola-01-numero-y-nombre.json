@@ -1,0 +1,38 @@
+{
+ "id": "cola-01-numero-y-nombre",
+ "area": "pasos",
+ "title": "cola-01-numero-y-nombre",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=queues",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "fill": [
+    "input[name=account]",
+    "400"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=name]",
+    "Soporte"
+   ]
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(> td > input[name=account])",
+   "label": "Número de cola"
+  },
+  {
+   "selector": "tr:has(> td > input[name=name])",
+   "label": "Nombre de la cola"
+  }
+ ]
+}

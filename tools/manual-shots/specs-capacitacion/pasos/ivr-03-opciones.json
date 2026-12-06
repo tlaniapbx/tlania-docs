@@ -1,0 +1,103 @@
+{
+ "id": "ivr-03-opciones",
+ "area": "pasos",
+ "title": "ivr-03-opciones",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=ivr&action=add",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "fill": [
+    "#name",
+    "Menú principal"
+   ]
+  },
+  {
+   "click": "#add_entrie"
+  },
+  {
+   "click": "#add_entrie"
+  },
+  {
+   "fill": [
+    "input[name=\"entries[ext][]\"] >> nth=0",
+    "1"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=\"entries[ext][]\"] >> nth=1",
+    "2"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=\"entries[ext][]\"] >> nth=2",
+    "0"
+   ]
+  },
+  {
+   "set": [
+    "#gotoDESTID",
+    "coreDESTID"
+   ]
+  },
+  {
+   "set": [
+    "#coreDESTID",
+    "from-did-direct,103,1"
+   ]
+  },
+  {
+   "set": [
+    "#goto2",
+    "queues_64119a4d17fb1cb0300749e725d1adc82"
+   ]
+  },
+  {
+   "set": [
+    "#queues_64119a4d17fb1cb0300749e725d1adc82",
+    "ext-queues,400,1"
+   ]
+  },
+  {
+   "set": [
+    "#goto3",
+    "ringgroups_280edfb0f7ae99ee4d2f4fb936acc5713"
+   ]
+  },
+  {
+   "set": [
+    "#ringgroups_280edfb0f7ae99ee4d2f4fb936acc5713",
+    "ext-group,600,1"
+   ]
+  },
+  {
+   "scroll_to": "#mainformsubmit"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(#gotoDESTID)",
+   "label": "Opción 1"
+  },
+  {
+   "selector": "tr:has(#goto2)",
+   "label": "Opción 2"
+  },
+  {
+   "selector": "tr:has(#goto3)",
+   "label": "Opción 0"
+  },
+  {
+   "selector": "#mainformsubmit",
+   "label": "Enviar"
+  }
+ ]
+}

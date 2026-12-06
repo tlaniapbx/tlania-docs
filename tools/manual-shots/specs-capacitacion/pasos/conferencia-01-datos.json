@@ -1,0 +1,62 @@
+{
+ "id": "conferencia-01-datos",
+ "area": "pasos",
+ "title": "conferencia-01-datos",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=conferences",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "fill": [
+    "input[name=account]",
+    "800"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=name]",
+    "Sala de juntas"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=userpin]",
+    "4829"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=adminpin]",
+    "7351"
+   ]
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(> td > input[name=account])",
+   "label": "Número de la sala"
+  },
+  {
+   "selector": "tr:has(> td > input[name=name])",
+   "label": "Nombre"
+  },
+  {
+   "selector": "tr:has(> td > input[name=userpin])",
+   "label": "PIN de usuario"
+  },
+  {
+   "selector": "tr:has(> td > input[name=adminpin])",
+   "label": "PIN de administrador"
+  },
+  {
+   "selector": "#mainformsubmit",
+   "label": "Enviar"
+  }
+ ]
+}

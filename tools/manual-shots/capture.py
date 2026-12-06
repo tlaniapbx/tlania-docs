@@ -88,9 +88,9 @@ PBX_BADGE_ROOM_JS = r"""() => {
 # elige un valor de un select (también uno que «chosen» oculta) y avisa el cambio a la página, como si lo eligiera una persona
 SET_VALUE_JS = r"""(el, value) => {
   el.value = value;
-  const $ = window.jQuery || (window.parent && window.parent.jQuery);
-  if ($) { $(el).trigger('chosen:updated').trigger('change'); }
-  else { el.dispatchEvent(new Event('change', {bubbles: true})); }
+  const $ = window.jQuery;
+  if ($) { try { $(el).trigger('chosen:updated'); } catch (e) { /* sin «chosen» */ } }
+  el.dispatchEvent(new Event('change', {bubbles: true}));
 }"""
 
 

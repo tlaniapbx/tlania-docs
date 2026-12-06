@@ -13,7 +13,7 @@ import json
 import re
 from pathlib import Path
 
-ID_RE = re.compile(r"^[0-9]{2}-[a-z0-9][a-z0-9-]*$")
+ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 AREA_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 ACTIONS = {"click", "fill", "select", "press", "wait_ms", "scroll_to", "set"}
 
@@ -43,7 +43,7 @@ def validate(data, name="spec"):
         if not data.get(key):
             raise SpecError(f"{name}: falta {key}")
     if not ID_RE.match(data["id"]):
-        raise SpecError(f"{name}: el id {data['id']!r} debe tener la forma 02-dashboard")
+        raise SpecError(f"{name}: el id {data['id']!r} debe tener la forma 02-dashboard (o ext-101-01-tipo en la guía)")
     if not AREA_RE.match(data["area"]):
         raise SpecError(f"{name}: el área {data['area']!r} solo admite minúsculas, dígitos y guiones")
     if "://" in data["url"] or not data["url"].startswith("/"):
