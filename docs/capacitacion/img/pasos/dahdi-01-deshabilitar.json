@@ -1,7 +1,7 @@
 {
   "id": "dahdi-01-deshabilitar",
   "area": "pasos",
-  "title": "Ventana de escrituras de DAHDI",
+  "title": "dahdi-01-deshabilitar",
   "image": "pasos/dahdi-01-deshabilitar.png",
   "size": [
     1366,
@@ -12,12 +12,12 @@
     {
       "number": 1,
       "selector": "text=Deshabilitar",
-      "label": "1",
+      "label": "Deshabilitar",
       "box": [
-        677,
-        770,
-        153,
-        38
+        804,
+        789,
+        134,
+        34
       ]
     }
   ],

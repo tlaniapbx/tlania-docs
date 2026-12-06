@@ -1,0 +1,25 @@
+{
+ "id": "dahdi-01-deshabilitar",
+ "area": "pasos",
+ "title": "dahdi-01-deshabilitar",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=dahdi",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "wait_ms": 800
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "text=Deshabilitar",
+   "label": "Deshabilitar"
+  }
+ ]
+}

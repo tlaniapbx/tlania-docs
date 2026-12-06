@@ -1,24 +1,26 @@
 {
- "id": "grabar-01-bajo-demanda",
- "area": "pasos",
- "title": "Grabación bajo demanda de la extensión",
- "image": "pasos/grabar-01-bajo-demanda.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 0,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "label[for=recording_ondemand1]",
-   "label": "1",
-   "box": [
-    707,
-    445,
-    79,
-    40
-   ]
-  }
- ]
+  "id": "grabar-01-bajo-demanda",
+  "area": "pasos",
+  "title": "grabar-01-bajo-demanda",
+  "image": "pasos/grabar-01-bajo-demanda.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 6,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:not(:has(tr)):has(label[for=recording_ondemand1])",
+      "label": "Grabación a Demanda",
+      "box": [
+        290,
+        548,
+        741,
+        35
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=extensions&extdisplay=103"
 }

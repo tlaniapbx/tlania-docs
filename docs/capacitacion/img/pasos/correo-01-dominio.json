@@ -1,35 +1,36 @@
 {
- "id": "correo-01-dominio",
- "area": "pasos",
- "title": "Nuevo dominio",
- "image": "pasos/correo-01-dominio.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 0,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "#domain_name",
-   "label": "Nombre del dominio",
-   "box": [
-    325,
-    352,
-    225,
-    54
-   ]
-  },
-  {
-   "number": 2,
-   "selector": "input[name=save]",
-   "label": "Guardar",
-   "box": [
-    100,
-    279,
-    95,
-    56
-   ]
-  }
- ]
+  "id": "correo-01-dominio",
+  "area": "pasos",
+  "title": "correo-01-dominio",
+  "image": "pasos/correo-01-dominio.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#domain_name",
+      "label": "Nombre del dominio",
+      "box": [
+        513,
+        232,
+        236,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "input[name=save]",
+      "label": "Guardar",
+      "box": [
+        285,
+        181,
+        85,
+        36
+      ]
+    }
+  ],
+  "url": "/index.php?menu=email_domains"
 }

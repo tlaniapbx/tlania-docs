@@ -1,0 +1,23 @@
+{
+ "id": "contacto-02-guardado",
+ "area": "pasos",
+ "title": "contacto-02-guardado",
+ "url": "/index.php?menu=address_book",
+ "actions": [
+  {
+   "wait_ms": 1200
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:not(:has(tr)):has-text('Papelería')",
+   "label": "El contacto"
+  }
+ ],
+ "masks": [
+  {
+   "selector": "tr:not(:has(tr)):has-text('Papelería') td:nth-child(3)",
+   "mode": "fill"
+  }
+ ]
+}

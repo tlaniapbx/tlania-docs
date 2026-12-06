@@ -1,0 +1,21 @@
+{
+ "id": "correo-04-cuentas",
+ "area": "pasos",
+ "title": "correo-04-cuentas",
+ "url": "/index.php?menu=email_accounts&domain=1",
+ "actions": [
+  {
+   "wait_ms": 1000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "select[name=domain]",
+   "label": "Dominio"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has-text('recepcion')",
+   "label": "La cuenta"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "red-01-editar",
+ "area": "pasos",
+ "title": "red-01-editar",
+ "url": "/index.php?menu=network_parameters",
+ "actions": [
+  {
+   "click": "text=Editar Parámetros de Red"
+  },
+  {
+   "wait_ms": 1200
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "input[name=host]",
+   "label": "Host"
+  },
+  {
+   "selector": "input[name=dns2]",
+   "label": "DNS Secundario"
+  },
+  {
+   "selector": "input[name=save_network_changes]",
+   "label": "Guardar"
+  }
+ ]
+}

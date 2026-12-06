@@ -1,24 +1,26 @@
 {
- "id": "grabar-03-aplicado",
- "area": "pasos",
- "title": "grabar-03-aplicado",
- "image": "pasos/grabar-03-aplicado.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 0,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "nav.rnav a:has-text('103')",
-   "label": "1",
-   "box": [
-    991,
-    496,
-    267,
-    37
-   ]
-  }
- ]
+  "id": "grabar-03-aplicado",
+  "area": "pasos",
+  "title": "grabar-03-aplicado",
+  "image": "pasos/grabar-03-aplicado.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 6,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "nav.rnav a:has-text('103')",
+      "label": "103: Ventas",
+      "box": [
+        1066,
+        382,
+        258,
+        27
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=extensions&extdisplay=103"
 }

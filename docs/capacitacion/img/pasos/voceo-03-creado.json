@@ -1,35 +1,37 @@
 {
- "id": "voceo-03-creado",
- "area": "pasos",
- "title": "Voceo: grupo creado",
- "image": "pasos/voceo-03-creado.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 0,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "h2:has-text('Bodega')",
-   "label": "Grupo Bodega",
-   "box": [
-    104,
-    347,
-    1153,
-    40
-   ]
-  },
-  {
-   "number": 2,
-   "selector": "#selected_dev",
-   "label": "Teléfonos",
-   "box": [
-    112,
-    596,
-    308,
-    308
-   ]
-  }
- ]
+  "id": "voceo-03-creado",
+  "area": "pasos",
+  "title": "voceo-03-creado",
+  "image": "pasos/voceo-03-creado.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "h2:has-text('Bodega')",
+      "label": "Modificar Grupo de Voceo: Bodega",
+      "box": [
+        290,
+        249,
+        741,
+        25
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#selected_dev",
+      "label": "Seleccionados",
+      "box": [
+        320,
+        470,
+        300,
+        300
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=paging"
 }

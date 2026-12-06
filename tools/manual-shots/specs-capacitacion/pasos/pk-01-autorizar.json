@@ -1,0 +1,28 @@
+{
+ "id": "pk-01-autorizar",
+ "area": "pasos",
+ "title": "pk-01-autorizar",
+ "url": "/index.php?menu=sec_portknock_users",
+ "actions": [
+  {
+   "click": "button[name=\"?menu=sec_portknock_users&action=new\"]"
+  },
+  {
+   "wait_ms": 1500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "select[name=id_user]",
+   "label": "Usuario"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(input[name='auth_port[1]'])",
+   "label": "HTTPS"
+  },
+  {
+   "selector": "button[name=apply]",
+   "label": "Aplicar cambios"
+  }
+ ]
+}

@@ -1,46 +1,47 @@
 {
- "id": "pk-01-autorizar",
- "area": "pasos",
- "title": "Golpeo: autorizar un usuario",
- "image": "pasos/pk-01-autorizar.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 0,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "select[name=id_user]",
-   "label": "Usuario",
-   "box": [
-    268,
-    287,
-    100,
-    54
-   ]
-  },
-  {
-   "number": 2,
-   "selector": "tr:not(:has(tr)):has(input[name='auth_port[2]'])",
-   "label": "HTTPS",
-   "box": [
-    94,
-    411,
-    1173,
-    44
-   ]
-  },
-  {
-   "number": 3,
-   "selector": "button[name=apply]",
-   "label": "Aplicar cambios",
-   "box": [
-    97,
-    290,
-    164,
-    46
-   ]
-  }
- ]
+  "id": "pk-01-autorizar",
+  "area": "pasos",
+  "title": "pk-01-autorizar",
+  "image": "pasos/pk-01-autorizar.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "select[name=id_user]",
+      "label": "Usuario",
+      "box": [
+        482,
+        194,
+        97,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:not(:has(tr)):has(input[name='auth_port[1]'])",
+      "label": "HTTPS",
+      "box": [
+        281,
+        289,
+        1052,
+        52
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "button[name=apply]",
+      "label": "Aplicar cambios",
+      "box": [
+        299,
+        194,
+        171,
+        36
+      ]
+    }
+  ],
+  "url": "/index.php?menu=sec_portknock_users"
 }

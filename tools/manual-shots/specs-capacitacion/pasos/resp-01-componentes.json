@@ -1,0 +1,30 @@
+{
+ "id": "resp-01-componentes",
+ "area": "pasos",
+ "title": "resp-01-componentes",
+ "url": "/index.php?menu=backup_restore",
+ "actions": [
+  {
+   "click": "[name=backup]"
+  },
+  {
+   "wait_ms": 900
+  },
+  {
+   "click": "[name=backup_total]"
+  },
+  {
+   "wait_ms": 300
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "[name=backup_total]",
+   "label": "Seleccionar todas las opciones"
+  },
+  {
+   "selector": "input[name=process]",
+   "label": "Procesar"
+  }
+ ]
+}
