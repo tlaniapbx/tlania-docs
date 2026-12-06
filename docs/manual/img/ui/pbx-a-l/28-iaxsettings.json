@@ -14,10 +14,10 @@
       "selector": "h2",
       "label": "Título de la página",
       "box": [
-        108,
-        351,
-        1145,
-        32
+        290,
+        249,
+        1034,
+        25
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "#mainformsubmit",
       "label": "Botón Enviar",
       "box": [
-        1020,
-        794,
-        65,
-        30
+        1111,
+        799,
+        60,
+        26
       ]
     }
   ],

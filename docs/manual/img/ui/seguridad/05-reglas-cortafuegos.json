@@ -14,10 +14,10 @@
       "selector": "button.btn-danger",
       "label": "Borra las reglas marcadas",
       "box": [
-        98,
-        290,
-        86,
-        34
+        280,
+        181,
+        91,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "button.btn-default:has-text(\"Desactivar Cortafuegos\")",
       "label": "Apaga o enciende el cortafuegos completo",
       "box": [
-        188,
-        283,
-        189,
-        48
+        381,
+        181,
+        191,
+        36
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "button.btn-default:has-text(\"Nueva Regla\")",
       "label": "Abre el formulario para crear una regla",
       "box": [
-        382,
-        283,
-        116,
-        48
+        582,
+        181,
+        115,
+        36
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "#rulestable thead",
       "label": "Columnas: tráfico, objetivo, interfaz, origen, destino, protocolo y detalles",
       "box": [
-        98,
-        515,
-        1165,
-        38
+        280,
+        470,
+        1054,
+        64
       ]
     },
     {
@@ -58,8 +58,8 @@
       "selector": "#rulestable tbody tr:first-child img.deactivate",
       "label": "Activa o desactiva esta regla",
       "box": [
-        1189,
-        563,
+        1236,
+        562,
         34,
         16
       ]
@@ -69,8 +69,8 @@
       "selector": "#rulestable tbody tr:first-child img.editrule",
       "label": "Edita esta regla",
       "box": [
-        1239,
-        563,
+        1302,
+        562,
         16,
         16
       ]

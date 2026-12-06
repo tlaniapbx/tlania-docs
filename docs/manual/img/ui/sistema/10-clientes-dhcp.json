@@ -14,10 +14,10 @@
       "selector": "table.tlania-standard-table",
       "label": "Clientes con dirección asignada",
       "box": [
-        98,
-        332,
-        1165,
-        61
+        281,
+        244,
+        1052,
+        324
       ]
     }
   ],

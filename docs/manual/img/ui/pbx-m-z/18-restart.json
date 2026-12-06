@@ -14,9 +14,9 @@
       "selector": "#xtnlist_chosen",
       "label": "Lista de dispositivos",
       "box": [
-        120,
-        608,
-        476,
+        320,
+        449,
+        460,
         48
       ]
     },
@@ -25,10 +25,10 @@
       "selector": "button:has-text(\"Reiniciar Teléfonos\"), input[value=\"Reiniciar Teléfonos\"], a:has-text(\"Reiniciar Teléfonos\")",
       "label": "Reiniciar Teléfonos",
       "box": [
-        120,
-        742,
-        178,
-        40
+        320,
+        572,
+        166,
+        35
       ]
     }
   ],

@@ -14,10 +14,10 @@
       "selector": "tr:has([name=\"description\"]) > td:nth-child(2)",
       "label": "Descripción",
       "box": [
-        532,
-        466,
-        424,
-        48
+        685,
+        353,
+        395,
+        42
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "tr:has([name=\"destdial\"]) > td:nth-child(2)",
       "label": "Marcar",
       "box": [
-        532,
-        514,
-        424,
-        72
+        677,
+        395,
+        387,
+        63
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "#mainformsubmit",
       "label": "Enviar",
       "box": [
-        1020,
-        724,
-        65,
-        30
+        1111,
+        729,
+        60,
+        26
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "#mainformreset",
       "label": "Restaurar",
       "box": [
-        1098,
-        724,
-        84,
-        30
+        1183,
+        729,
+        77,
+        26
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "#rnavadd",
       "label": "Añadir",
       "box": [
-        993,
-        356,
-        266,
-        30
+        1064,
+        243,
+        265,
+        35
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "#rnavsearch",
       "label": "Buscar",
       "box": [
-        993,
-        390,
-        266,
-        30
+        1064,
+        282,
+        265,
+        26
       ]
     }
   ],

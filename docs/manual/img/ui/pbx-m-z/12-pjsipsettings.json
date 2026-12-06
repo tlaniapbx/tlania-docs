@@ -14,10 +14,10 @@
       "selector": "tr:has([name=\"nat\"]) > td:nth-child(2)",
       "label": "NAT",
       "box": [
-        608,
-        466,
+        790,
+        353,
         500,
-        48
+        42
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "tr:has([name=\"nat_mode\"]) > td:nth-child(2)",
       "label": "Configuración IP",
       "box": [
-        608,
-        514,
+        790,
+        395,
         500,
-        48
+        42
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "tr:has([name=\"externip_val\"]) > td:nth-child(2)",
       "label": "IP Externa",
       "box": [
-        608,
-        562,
+        790,
+        438,
         500,
-        48
+        42
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "tr:has([name=\"localnet_0\"]) > td:nth-child(2)",
       "label": "Redes Locales",
       "box": [
-        608,
-        610,
+        790,
+        480,
         500,
-        48
+        42
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "#mainformsubmit",
       "label": "Enviar",
       "box": [
-        1020,
-        794,
-        65,
-        30
+        1111,
+        799,
+        60,
+        26
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "#mainformreset",
       "label": "Restaurar",
       "box": [
-        1098,
-        794,
-        84,
-        30
+        1183,
+        799,
+        77,
+        26
       ]
     }
   ],

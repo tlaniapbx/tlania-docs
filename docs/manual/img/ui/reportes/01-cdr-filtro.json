@@ -7,28 +7,28 @@
     1366,
     900
   ],
-  "redactions": 6,
+  "redactions": 0,
   "boxes": [
     {
       "number": 1,
-      "selector": "input[name=date_start]",
+      "selector": "input[name=date_start] + input",
       "label": "Fecha de inicio",
       "box": [
-        270,
-        422,
-        157,
-        46
+        479,
+        321,
+        140,
+        36
       ]
     },
     {
       "number": 2,
-      "selector": "input[name=date_end]",
+      "selector": "input[name=date_end] + input",
       "label": "Fecha de fin",
       "box": [
-        270,
-        469,
-        157,
-        46
+        479,
+        359,
+        140,
+        36
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "#field_name",
       "label": "Campo por el que se busca",
       "box": [
-        572,
-        422,
-        160,
-        46
+        752,
+        321,
+        167,
+        36
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "#field_pattern",
       "label": "Texto a buscar",
       "box": [
-        735,
-        422,
-        217,
-        46
+        923,
+        321,
+        236,
+        36
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "#status",
       "label": "Estado de la llamada",
       "box": [
-        572,
-        469,
-        160,
-        46
+        752,
+        359,
+        168,
+        36
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "input[name=filter]",
       "label": "Aplicar el filtro",
       "box": [
-        952,
-        421,
-        72,
-        48
+        1159,
+        321,
+        70,
+        36
       ]
     }
   ],

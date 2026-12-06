@@ -5,7 +5,7 @@
   "image": "sistema/04-detector-hardware.png",
   "size": [
     1366,
-    1154
+    900
   ],
   "redactions": 0,
   "boxes": [
@@ -14,10 +14,10 @@
       "selector": "[name=submit_harware_detect]",
       "label": "Detecta tarjetas nuevas",
       "box": [
-        108,
-        293,
-        203,
-        48
+        290,
+        191,
+        205,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "[name=chkAdvance]",
       "label": "Muestra las opciones avanzadas",
       "box": [
-        132,
-        356,
-        13,
-        13
+        310,
+        242,
+        16,
+        16
       ]
     }
   ],

@@ -23,5 +23,6 @@
    "label": "Total del costo"
   }
  ],
- "masks": []
+ "masks": [],
+ "full_page": true
 }

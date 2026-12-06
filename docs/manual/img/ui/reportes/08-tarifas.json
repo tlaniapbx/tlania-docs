@@ -14,10 +14,10 @@
       "selector": "text=Crear Nueva Tarifa",
       "label": "Crea una tarifa por prefijo",
       "box": [
-        101,
-        294,
-        165,
-        31
+        299,
+        194,
+        176,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "text=Importar Archivo",
       "label": "Importa tarifas desde un archivo",
       "box": [
-        284,
-        294,
-        137,
-        31
+        487,
+        194,
+        144,
+        36
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "table",
       "label": "Tarifas definidas",
       "box": [
-        98,
-        336,
-        1165,
-        61
+        281,
+        245,
+        1225,
+        96
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "a[href*=\"action=view\"]",
       "label": "Abre la tarifa",
       "box": [
-        1193,
-        376,
-        17,
-        12
+        1429,
+        306,
+        23,
+        17
       ]
     }
   ],

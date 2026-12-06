@@ -14,32 +14,32 @@
       "selector": "input[name=save]",
       "label": "Guardar",
       "box": [
-        104,
-        283,
-        87,
-        48
+        285,
+        181,
+        85,
+        36
       ]
     },
     {
       "number": 2,
       "selector": "#SMTP_Server",
-      "label": "Proveedor predefinido",
+      "label": "Servidor SMTP",
       "box": [
-        221,
-        402,
-        105,
-        46
+        427,
+        286,
+        110,
+        36
       ]
     },
     {
       "number": 3,
       "selector": "#relayhost",
-      "label": "Servidor de salida",
+      "label": "Dominio",
       "box": [
-        221,
-        468,
-        217,
-        46
+        427,
+        350,
+        236,
+        36
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "#port",
       "label": "Puerto",
       "box": [
-        221,
-        534,
-        217,
-        46
+        427,
+        411,
+        236,
+        36
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "#user",
       "label": "Usuario",
       "box": [
-        221,
-        600,
-        217,
-        46
+        427,
+        472,
+        236,
+        36
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "input[name=password]",
       "label": "Contraseña",
       "box": [
-        221,
-        666,
-        217,
-        46
+        427,
+        554,
+        236,
+        36
       ]
     }
   ],

@@ -14,10 +14,10 @@
       "selector": "li:has(#notibell) > a",
       "label": "Abre las notificaciones",
       "box": [
-        1233,
-        16,
-        34,
-        34
+        1128,
+        14,
+        40,
+        40
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "li:has(#notibell) ul.dropdown-menu",
       "label": "Notificaciones del sistema y del usuario",
       "box": [
-        949,
-        64,
+        848,
+        62,
         320,
-        126
+        146
       ]
     }
   ],

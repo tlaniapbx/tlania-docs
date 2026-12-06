@@ -1,0 +1,14 @@
+{
+ "id": "41-bulkdids",
+ "area": "pbx-a-l",
+ "title": "DIDs a granel",
+ "url": "/index.php?menu=pbxadmin",
+ "menu": "PBX > Configuración PBX > Configuración > DIDs a granel",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=bulkdids",
+ "wait": {
+  "selector": "body"
+ },
+ "boxes": [],
+ "masks": []
+}

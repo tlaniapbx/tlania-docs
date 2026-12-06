@@ -14,10 +14,10 @@
       "selector": "[name=ping_hostname]",
       "label": "Destino del ping",
       "box": [
-        104,
-        284,
-        217,
-        46
+        285,
+        181,
+        236,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "[name=tracert_hostname]",
       "label": "Destino del tracepath",
       "box": [
-        104,
-        349,
-        217,
-        46
+        285,
+        242,
+        236,
+        36
       ]
     }
   ],

@@ -14,10 +14,10 @@
       "selector": "h1",
       "label": "La página no muestra ningún mapa",
       "box": [
-        55,
-        171,
-        272,
-        53
+        280,
+        123,
+        323,
+        36
       ]
     }
   ],

@@ -14,10 +14,10 @@
       "selector": "#by_account",
       "label": "Alta de una cuenta",
       "box": [
-        115,
-        360,
-        13,
-        24
+        306,
+        238,
+        16,
+        16
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "#upload_file",
       "label": "Alta desde un archivo",
       "box": [
-        186,
-        360,
-        13,
-        24
+        393,
+        238,
+        16,
+        16
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "#address",
       "label": "Nombre de la cuenta",
       "box": [
-        327,
-        407,
-        217,
-        46
+        509,
+        279,
+        236,
+        36
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "#quota",
       "label": "Cuota en KB",
       "box": [
-        910,
-        407,
-        217,
-        46
+        1072,
+        290,
+        236,
+        36
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "input[name=password1]",
       "label": "Contraseña",
       "box": [
-        327,
-        473,
-        217,
-        46
+        509,
+        364,
+        236,
+        36
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "input[name=password2]",
       "label": "Repetir la contraseña",
       "box": [
-        910,
-        473,
-        217,
-        46
+        1072,
+        364,
+        236,
+        36
       ]
     },
     {
@@ -80,10 +80,10 @@
       "selector": "input[name=save]",
       "label": "Guardar",
       "box": [
-        104,
-        283,
-        87,
-        48
+        285,
+        181,
+        85,
+        36
       ]
     }
   ],

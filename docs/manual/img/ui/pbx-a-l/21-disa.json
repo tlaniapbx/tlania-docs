@@ -14,10 +14,10 @@
       "selector": "h2",
       "label": "Título de la página",
       "box": [
-        108,
-        351,
-        157,
-        32
+        290,
+        249,
+        132,
+        25
       ]
     },
     {
@@ -25,8 +25,8 @@
       "selector": "nav.rnav",
       "label": "Panel lateral de elementos",
       "box": [
-        988,
-        347,
+        1059,
+        235,
         275,
         200
       ]
@@ -36,10 +36,10 @@
       "selector": "#rnavadd",
       "label": "Botón Añadir",
       "box": [
-        993,
-        356,
-        266,
-        30
+        1064,
+        243,
+        265,
+        35
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "tr:has([name=\"displayname\"])",
       "label": "Nombre de DISA",
       "box": [
-        108,
-        466,
-        848,
-        48
+        290,
+        353,
+        775,
+        42
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "tr:has([name=\"pin\"])",
       "label": "PIN",
       "box": [
-        108,
-        514,
-        848,
-        48
+        290,
+        395,
+        768,
+        42
       ]
     },
     {
@@ -69,21 +69,21 @@
       "selector": "tr:has([name=\"resptimeout\"])",
       "label": "Tiempo de espera para la respuesta",
       "box": [
-        108,
-        562,
-        848,
-        48
+        290,
+        437,
+        763,
+        42
       ]
     },
     {
       "number": 7,
       "selector": "tr:has([name=\"digittimeout\"])",
-      "label": "Tiempo de espera entre dígitos",
+      "label": "Tiempo de espera de marcado",
       "box": [
-        108,
-        610,
-        848,
-        48
+        290,
+        479,
+        758,
+        42
       ]
     },
     {
@@ -91,10 +91,10 @@
       "selector": "#mainformsubmit",
       "label": "Botón Enviar",
       "box": [
-        1020,
-        794,
-        65,
-        30
+        1111,
+        729,
+        60,
+        26
       ]
     },
     {
@@ -102,10 +102,10 @@
       "selector": "#mainformreset",
       "label": "Botón Restaurar",
       "box": [
-        1098,
-        794,
-        84,
-        30
+        1183,
+        729,
+        77,
+        26
       ]
     },
     {
@@ -113,10 +113,10 @@
       "selector": "input[name=hback]",
       "label": "Botón Volver",
       "box": [
-        1192,
-        794,
-        66,
-        30
+        1268,
+        729,
+        61,
+        26
       ]
     }
   ],

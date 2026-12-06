@@ -14,10 +14,10 @@
       "selector": "a:has-text(\"aquí\")",
       "label": "Enlace que abre el formulario para asociar una extensión",
       "box": [
-        962,
-        311,
+        1156,
+        196,
         29,
-        16
+        17
       ]
     }
   ],

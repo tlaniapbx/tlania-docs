@@ -14,32 +14,32 @@
       "selector": "#actionVacation",
       "label": "Habilita el mensaje de vacaciones",
       "box": [
-        104,
-        283,
-        245,
-        48
+        285,
+        181,
+        249,
+        36
       ]
     },
     {
       "number": 2,
-      "selector": "input[name=ini_date]",
-      "label": "Primer día",
+      "selector": "input[name=ini_date] + input",
+      "label": "Período: DESDE",
       "box": [
-        279,
-        356,
-        157,
-        46
+        482,
+        232,
+        140,
+        36
       ]
     },
     {
       "number": 3,
-      "selector": "input[name=end_date]",
-      "label": "Último día",
+      "selector": "input[name=end_date] + input",
+      "label": "HASTA",
       "box": [
-        524,
-        356,
-        157,
-        46
+        724,
+        232,
+        140,
+        36
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "#email",
       "label": "Cuenta elegida (solo lectura)",
       "box": [
-        224,
-        422,
-        222,
-        46
+        420,
+        306,
+        200,
+        36
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "#getEmails",
       "label": "Elige la cuenta (ventana emergente)",
       "box": [
-        453,
-        434,
-        165,
-        26
+        628,
+        312,
+        206,
+        29
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "#subject",
       "label": "Asunto de la respuesta",
       "box": [
-        224,
-        488,
-        392,
-        46
+        420,
+        381,
+        370,
+        36
       ]
     },
     {
@@ -80,10 +80,10 @@
       "selector": "#body",
       "label": "Texto de la respuesta",
       "box": [
-        224,
-        554,
-        390,
-        76
+        420,
+        442,
+        368,
+        98
       ]
     }
   ],

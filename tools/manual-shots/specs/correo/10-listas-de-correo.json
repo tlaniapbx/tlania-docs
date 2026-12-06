@@ -7,7 +7,7 @@
  "actions": [],
  "boxes": [
   {
-   "selector": "text=Las listas de correo no están disponibles",
+   "selector": ".tl-alert:has-text(\"Las listas de correo no están disponibles\")",
    "label": "Aviso: función no disponible"
   }
  ],

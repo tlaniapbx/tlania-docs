@@ -1,0 +1,19 @@
+{
+ "id": "44-phonebook",
+ "area": "pbx-a-l",
+ "title": "Agenda telefónica de Asterisk",
+ "url": "/index.php?menu=pbxadmin",
+ "menu": "PBX > Configuración PBX > Administración > Agenda telefónica de Asterisk",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=phonebook",
+ "wait": {
+  "selector": "body"
+ },
+ "boxes": [],
+ "actions": [
+  {
+   "wait_ms": 1500
+  }
+ ],
+ "masks": []
+}

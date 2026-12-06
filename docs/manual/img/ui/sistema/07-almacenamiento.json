@@ -14,10 +14,10 @@
       "selector": "table.tlania-standard-table",
       "label": "Tabla de dispositivos de almacenamiento",
       "box": [
-        98,
-        283,
-        1165,
-        61
+        281,
+        182,
+        1052,
+        324
       ]
     }
   ],

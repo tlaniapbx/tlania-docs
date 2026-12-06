@@ -14,10 +14,10 @@
       "selector": "#domain",
       "label": "Dominio cuyas cuentas se muestran",
       "box": [
-        98,
-        291,
-        221,
-        46
+        299,
+        194,
+        230,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "input[name=submit_create_account]",
       "label": "Crea una cuenta",
       "box": [
-        323,
-        291,
-        190,
-        48
+        537,
+        194,
+        191,
+        36
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "text=Exportar Cuentas",
       "label": "Exporta las cuentas",
       "box": [
-        527,
-        294,
-        135,
-        30
+        740,
+        194,
+        148,
+        36
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "table",
       "label": "Cuentas, uso y cuota",
       "box": [
-        98,
-        347,
-        1165,
-        61
+        281,
+        245,
+        1052,
+        96
       ]
     }
   ],

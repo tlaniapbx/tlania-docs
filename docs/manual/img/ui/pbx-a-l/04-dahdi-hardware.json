@@ -14,10 +14,10 @@
       "selector": "h2:has-text(\"Hardware\")",
       "label": "Hardware detectado",
       "box": [
-        129,
-        372,
-        803,
-        32
+        308,
+        268,
+        453,
+        25
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "#reloaddahdi",
       "label": "Recargar módulo",
       "box": [
-        108,
-        707,
-        220,
-        30
+        290,
+        570,
+        207,
+        26
       ]
     }
   ],

@@ -9,7 +9,7 @@ Este informe resume la prueba completa de la interfaz web de Tlania hecha el 202
 ## Alcance
 
 - **Recorrido:** 7 menús, 75 páginas de menú y 69 páginas de módulos de la PBX (véase el [mapa](map.md)).
-- **Manual:** 10 capítulos ilustrados, con **167 figuras** (cuadros rojos numerados y lista que explica cada uno). La carpeta de imágenes tiene 250 PNG y 165 archivos con los recuadros de cada figura.
+- **Manual:** 10 capítulos ilustrados, con **167 figuras** (cuadros rojos numerados y lista que explica cada uno). La carpeta de imágenes tiene 250 PNG y 169 archivos con los recuadros de cada figura.
 - **Cómo se probó:** con el usuario administrador, sin llamadas reales (PSTN=0: ninguna troncal se registró contra un proveedor), con una instantánea de la central tomada antes. Todo objeto de prueba lleva el prefijo `uitest` y se borró al terminar.
 
 ## Funciones probadas
@@ -74,7 +74,7 @@ Las imágenes se vuelven a sacar con `tools/manual-shots/shots.py` (véase su `R
 <!-- pdf:start -->
 ## Tamaño del manual y del PDF
 
-- **Texto:** unos 660 KB de Markdown en `docs/manual/` (con las páginas ilustradas y el registro de fallas) y unos 36 MB de imágenes en `docs/manual/img/ui/`.
-- **PDF** (`docs/manual/Tlania-manual.pdf`, construido con `tools/manual-pdf/build.sh --check`): 312 páginas, 29 capítulos, 433 marcadores, fuentes incrustadas y ninguna dirección privada en el texto. Pesa **unos 36 MB** (35,8), casi todo por las 161 figuras: recomprimir los PNG sin pérdida no ahorra nada, porque ya están al máximo.
-- **Para publicarlo:** al ser reproducible, conviene adjuntarlo a la release en lugar de guardar en git un archivo de 36 MB cada vez que cambie el manual.
+- **Texto:** unos 1 000 KB de Markdown en `docs/manual/` (con las páginas ilustradas y el registro de fallas) y unos 46 MB de imágenes en `docs/manual/img/ui/`.
+- **PDF** (`docs/manual/Tlania-manual.pdf`, construido con `tools/manual-pdf/build.sh --check`): 394 páginas, 30 capítulos, 570 marcadores, fuentes incrustadas y ninguna dirección privada en el texto. Pesa **unos 15 MB** (14,7) con sus 167 figuras, tomadas con el tema tlania.
+- **Para publicarlo:** al ser reproducible, conviene adjuntarlo a la release en lugar de guardar en git un archivo de 15 MB cada vez que cambie el manual.
 <!-- pdf:end -->

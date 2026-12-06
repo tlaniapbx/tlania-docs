@@ -14,10 +14,10 @@
       "selector": "tr:has([name=\"parkext\"]) > td:nth-child(2)",
       "label": "Extensión del Lote de Parqueo",
       "box": [
-        532,
-        466,
-        424,
-        48
+        685,
+        353,
+        395,
+        42
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "tr:has([name=\"name\"]) > td:nth-child(2)",
       "label": "Nombre del Lote de Parqueo",
       "box": [
-        532,
-        514,
-        424,
-        48
+        677,
+        395,
+        387,
+        42
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "tr:has([name=\"parkpos\"]) > td:nth-child(2)",
       "label": "Posición Inicial del Lote",
       "box": [
-        532,
-        562,
-        424,
-        48
+        672,
+        437,
+        382,
+        42
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "tr:has([name=\"numslots\"]) > td:nth-child(2)",
       "label": "Número de Posiciones",
       "box": [
-        532,
-        610,
-        424,
-        48
+        672,
+        479,
+        382,
+        42
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "tr:has([name=\"parkingtime\"]) > td:nth-child(2)",
       "label": "Tiempo Máximo de Parqueo (segundos)",
       "box": [
-        532,
-        658,
-        424,
-        48
+        669,
+        521,
+        379,
+        42
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "#mainformsubmit",
       "label": "Enviar",
       "box": [
-        1020,
-        794,
-        65,
-        30
+        1111,
+        799,
+        60,
+        26
       ]
     },
     {
@@ -80,10 +80,10 @@
       "selector": "#mainformreset",
       "label": "Restaurar",
       "box": [
-        1098,
-        794,
-        84,
-        30
+        1183,
+        799,
+        77,
+        26
       ]
     },
     {
@@ -91,10 +91,10 @@
       "selector": "#rnavadd",
       "label": "Añadir",
       "box": [
-        993,
-        356,
-        266,
-        30
+        1064,
+        243,
+        265,
+        35
       ]
     },
     {
@@ -102,10 +102,10 @@
       "selector": "#rnavsearch",
       "label": "Buscar",
       "box": [
-        993,
-        390,
-        266,
-        30
+        1064,
+        282,
+        265,
+        26
       ]
     }
   ],

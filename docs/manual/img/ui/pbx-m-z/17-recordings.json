@@ -14,10 +14,10 @@
       "selector": "div#tabs",
       "label": "Origen de la grabación",
       "box": [
-        108,
-        443,
-        877,
-        47
+        290,
+        333,
+        769,
+        41
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "#recordButton",
       "label": "Grabar",
       "box": [
-        125,
-        539,
+        305,
+        418,
         162,
-        40
+        35
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "#pauseButton",
       "label": "Pausar",
       "box": [
-        289,
-        539,
+        469,
+        418,
         162,
-        40
+        35
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "#stopButton",
       "label": "Detener",
       "box": [
-        452,
-        539,
-        173,
-        40
+        633,
+        418,
+        172,
+        35
       ]
     }
   ],

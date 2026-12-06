@@ -22,5 +22,6 @@
    "label": "Columnas: fecha, tipo, usuario y mensaje"
   }
  ],
- "masks": []
+ "masks": [],
+ "full_page": true
 }

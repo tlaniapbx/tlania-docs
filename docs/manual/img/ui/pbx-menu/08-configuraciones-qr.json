@@ -14,32 +14,32 @@
       "selector": "h1:visible, h2:visible",
       "label": "Título de la página",
       "box": [
-        55,
-        171,
-        457,
-        53
+        280,
+        123,
+        407,
+        36
       ]
     },
     {
       "number": 2,
-      "selector": "select[name=template]",
+      "selector": "select[name=template] + button",
       "label": "Modelo de teléfono",
       "box": [
-        653,
-        359,
-        2,
-        50
+        637,
+        258,
+        300,
+        36
       ]
     },
     {
       "number": 3,
-      "selector": "select[name=asteriskip]",
+      "selector": "select[name=asteriskip] + button",
       "label": "Dirección del servidor",
       "box": [
-        653,
-        427,
-        2,
-        50
+        637,
+        318,
+        300,
+        36
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "[name=generate]",
       "label": "Botón Generar",
       "box": [
-        117,
-        497,
-        87,
-        48
+        299,
+        378,
+        85,
+        36
       ]
     }
   ],

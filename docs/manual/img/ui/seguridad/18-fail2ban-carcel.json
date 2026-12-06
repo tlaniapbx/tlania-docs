@@ -7,17 +7,17 @@
     1366,
     900
   ],
-  "redactions": 2,
+  "redactions": 1,
   "boxes": [
     {
       "number": 1,
       "selector": "input[type=text] >> nth=2",
       "label": "Número de intentos fallidos antes de bloquear",
       "box": [
-        288,
-        422,
-        184,
-        46
+        856,
+        293,
+        162,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "input[type=text] >> nth=3",
       "label": "Horas que dura el bloqueo",
       "box": [
-        288,
-        488,
-        184,
-        46
+        856,
+        354,
+        162,
+        36
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "textarea",
       "label": "Direcciones que esta cárcel nunca bloquea (lista blanca)",
       "box": [
-        288,
-        554,
-        184,
-        60
+        856,
+        415,
+        162,
+        80
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "input[type=checkbox]",
       "label": "Indica si la cárcel está activada",
       "box": [
-        288,
-        641,
-        13,
-        13
+        856,
+        531,
+        16,
+        16
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "button:has-text(\"Modificar\"), input[value=\"Modificar\"]",
       "label": "Guarda los cambios de la cárcel",
       "box": [
-        104,
-        283,
-        97,
-        48
+        285,
+        181,
+        95,
+        36
       ]
     }
   ],

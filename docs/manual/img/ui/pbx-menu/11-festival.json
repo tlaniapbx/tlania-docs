@@ -14,21 +14,21 @@
       "selector": "h1:visible, h2:visible",
       "label": "Título de la página",
       "box": [
-        55,
-        171,
-        178,
-        53
+        280,
+        123,
+        264,
+        36
       ]
     },
     {
       "number": 2,
-      "selector": ":text(\"Festival no está instalado\")",
+      "selector": ".tl-alert:has-text(\"Festival no está instalado\")",
       "label": "Aviso",
       "box": [
-        196,
-        305,
-        1031,
-        29
+        280,
+        179,
+        1054,
+        74
       ]
     }
   ],

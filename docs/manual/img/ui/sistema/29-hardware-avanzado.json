@@ -5,7 +5,7 @@
   "image": "sistema/29-hardware-avanzado.png",
   "size": [
     1366,
-    1154
+    900
   ],
   "redactions": 0,
   "boxes": [
@@ -14,10 +14,10 @@
       "selector": "[name=chkAdvance]",
       "label": "Muestra u oculta las opciones avanzadas",
       "box": [
-        132,
-        356,
-        13,
-        13
+        310,
+        242,
+        16,
+        16
       ]
     }
   ],

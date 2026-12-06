@@ -66,11 +66,11 @@ Solicita y renueva el certificado HTTPS de la central con Let's Encrypt.
 
 ![Certificado HTTPS (Let's Encrypt)](../img/ui/seguridad/04-certificado-https.png)
 
-1. **Aviso: se debe entrar por un nombre de dominio válido, no por la dirección IP.**
+1. **Aviso: se debe entrar por un nombre de dominio válido, no por la dirección IP.** Let's Encrypt valida el nombre de dominio, así que para instalar el certificado entre a la interfaz por ese nombre.
 
-Entre a la interfaz por un nombre de dominio que apunte a la central (no por la dirección IP) y vuelva a esta página para pedir el certificado.
+Debajo del aviso está **Instalar certificado nuevo de Let's Encrypt**: escriba el **Dominio** y el **Email** y pulse **Instalar**. Si marca **Certificado de Pruebas**, Let's Encrypt emite uno de prueba que los navegadores no reconocen.
 
-> **Nota.** Si entra por la dirección IP la página solo muestra el aviso (1), porque Let's Encrypt valida el nombre de dominio. Esa es la situación de la figura.
+Más abajo está el asistente **Configurar la validación del certificado por DNS (DNS-01 con acme-dns)**, en tres pasos: dominio e IP de la central (con **Comprobar registro A**), cuenta de acme-dns y registro CNAME `_acme-challenge` (con **Comprobar CNAME**), y correo, prueba y avisos por Telegram. El asistente solo guarda la configuración, no pide certificados, y funciona aunque haya entrado por la dirección IP.
 
 **Renovación automática.** Los certificados de Let's Encrypt vencen a los 90 días. Una vez emitido el primero, la tarea
 diaria `renewssl` (en `/etc/cron.daily/`) ejecuta `certbot renew`, que solo renueva el certificado cuando está por

@@ -14,10 +14,10 @@
       "selector": "tr:has([name=\"pagenbr\"]) > td:nth-child(2)",
       "label": "Extensión de Voceo",
       "box": [
-        557,
-        466,
-        449,
-        48
+        689,
+        353,
+        399,
+        42
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "tr:has([name=\"description\"]) > td:nth-child(2)",
       "label": "Descripción del Grupo",
       "box": [
-        549,
-        514,
-        441,
-        48
+        681,
+        395,
+        391,
+        42
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "#mainformsubmit",
       "label": "Enviar",
       "box": [
-        1020,
-        794,
-        65,
-        30
+        1111,
+        799,
+        60,
+        26
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "#mainformreset",
       "label": "Restaurar",
       "box": [
-        1098,
-        794,
-        84,
-        30
+        1183,
+        799,
+        77,
+        26
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "#rnavadd",
       "label": "Añadir",
       "box": [
-        993,
-        356,
-        266,
-        40
+        1064,
+        243,
+        265,
+        35
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "#rnavsearch",
       "label": "Buscar",
       "box": [
-        993,
-        400,
-        266,
-        30
+        1064,
+        282,
+        265,
+        26
       ]
     }
   ],

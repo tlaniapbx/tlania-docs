@@ -18,7 +18,7 @@
    "label": "Antigüedad a partir de la cual se borran respaldos"
   },
   {
-   "selector": "[name=upload_backup_file]",
+   "selector": "[name=upload_backup_file] + .jfilestyle",
    "label": "Sube un respaldo para restaurarlo"
   },
   {

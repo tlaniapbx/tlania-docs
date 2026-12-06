@@ -14,10 +14,10 @@
       "selector": "tr:has([name=\"account\"]) > td:nth-child(2)",
       "label": "Número de cola",
       "box": [
-        419,
-        466,
-        559,
-        48
+        532,
+        353,
+        509,
+        42
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "tr:has([name=\"name\"]) > td:nth-child(2)",
       "label": "Nombre de la cola",
       "box": [
-        413,
-        514,
-        553,
-        48
+        531,
+        395,
+        507,
+        42
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "tr:has([name=\"password\"]) > td:nth-child(2)",
       "label": "Contraseña de la cola",
       "box": [
-        411,
-        562,
-        550,
-        48
+        530,
+        437,
+        506,
+        42
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "tr:has([name=\"togglehint\"]) > td:nth-child(2)",
       "label": "Generar Hints de Dispositivo",
       "box": [
-        409,
-        610,
-        549,
-        40
+        529,
+        479,
+        505,
+        51
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "tr:has([name=\"callconfirm\"]) > td:nth-child(2)",
       "label": "Confirmar Llamada",
       "box": [
-        409,
-        650,
-        548,
-        40
+        528,
+        530,
+        504,
+        35
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "#mainformsubmit",
       "label": "Enviar",
       "box": [
-        1020,
-        794,
-        65,
-        30
+        1111,
+        799,
+        60,
+        26
       ]
     },
     {
@@ -80,10 +80,10 @@
       "selector": "#mainformreset",
       "label": "Restaurar",
       "box": [
-        1098,
-        794,
-        84,
-        30
+        1183,
+        799,
+        77,
+        26
       ]
     },
     {
@@ -91,10 +91,10 @@
       "selector": "#rnavadd",
       "label": "Añadir",
       "box": [
-        993,
-        356,
-        266,
-        40
+        1064,
+        243,
+        265,
+        35
       ]
     },
     {
@@ -102,10 +102,10 @@
       "selector": "#rnavsearch",
       "label": "Buscar",
       "box": [
-        993,
-        400,
-        266,
-        30
+        1064,
+        282,
+        265,
+        26
       ]
     }
   ],

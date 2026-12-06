@@ -1,0 +1,15 @@
+{
+  "id": "41-bulkdids",
+  "area": "pbx-a-l",
+  "title": "DIDs a granel",
+  "image": "pbx-a-l/41-bulkdids.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [],
+  "url": "/index.php?menu=pbxadmin",
+  "menu": "PBX > Configuración PBX > Configuración > DIDs a granel",
+  "frame_goto": "/admin/config.php?display=bulkdids"
+}

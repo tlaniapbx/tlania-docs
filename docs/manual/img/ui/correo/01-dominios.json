@@ -14,10 +14,10 @@
       "selector": "text=Crear Dominio",
       "label": "Crea un dominio",
       "box": [
-        101,
-        294,
-        136,
-        31
+        299,
+        194,
+        146,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "table",
       "label": "Dominios y número de cuentas",
       "box": [
-        98,
-        336,
-        1165,
-        61
+        281,
+        245,
+        1052,
+        96
       ]
     }
   ],

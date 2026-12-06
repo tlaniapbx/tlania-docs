@@ -14,10 +14,10 @@
       "selector": "h2",
       "label": "Título de la página",
       "box": [
-        108,
-        351,
-        231,
-        32
+        290,
+        249,
+        187,
+        25
       ]
     },
     {
@@ -25,8 +25,8 @@
       "selector": "nav.rnav",
       "label": "Panel lateral de elementos",
       "box": [
-        988,
-        347,
+        1059,
+        235,
         275,
         200
       ]
@@ -36,10 +36,10 @@
       "selector": "#rnavadd",
       "label": "Botón Añadir",
       "box": [
-        993,
-        356,
-        266,
-        30
+        1064,
+        243,
+        265,
+        35
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "tr:has([name=\"description\"])",
       "label": "Descripción",
       "box": [
-        108,
-        466,
-        848,
-        48
+        290,
+        353,
+        768,
+        42
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "#mainformsubmit",
       "label": "Botón Enviar",
       "box": [
-        1020,
-        724,
-        65,
-        30
+        1111,
+        729,
+        60,
+        26
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "#mainformreset",
       "label": "Botón Restaurar",
       "box": [
-        1098,
-        724,
-        84,
-        30
+        1183,
+        729,
+        77,
+        26
       ]
     },
     {
@@ -80,10 +80,10 @@
       "selector": "input[name=hback]",
       "label": "Botón Volver",
       "box": [
-        1192,
-        724,
-        66,
-        30
+        1268,
+        729,
+        61,
+        26
       ]
     }
   ],

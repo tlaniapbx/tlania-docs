@@ -7,17 +7,17 @@
     1366,
     900
   ],
-  "redactions": 0,
+  "redactions": 1,
   "boxes": [
     {
       "number": 1,
       "selector": "text=Nuevo Contacto",
       "label": "Crea un contacto",
       "box": [
-        216,
-        367,
-        148,
-        31
+        418,
+        288,
+        158,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "text=Mostrar Filtro",
       "label": "Abre el filtro (con la flecha)",
       "box": [
-        379,
-        366,
-        103,
-        31
+        588,
+        288,
+        134,
+        36
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "tr:has-text(\"Papelería\") >> nth=-1",
       "label": "Contactos",
       "box": [
-        98,
-        469,
-        1165,
-        64
+        281,
+        429,
+        1243,
+        68
       ]
     }
   ],

@@ -14,10 +14,10 @@
       "selector": "button[name=\"new\"]",
       "label": "Define un puerto o un rango con nombre",
       "box": [
-        101,
-        294,
-        132,
-        31
+        299,
+        194,
+        143,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "button[name=\"delete\"]",
       "label": "Elimina los puertos marcados",
       "box": [
-        251,
-        294,
-        97,
-        31
+        454,
+        194,
+        107,
+        36
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "button.neo-table-button-filter-left",
       "label": "Filtra la lista de puertos",
       "box": [
-        364,
-        293,
-        103,
-        31
+        573,
+        194,
+        134,
+        36
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "#pageup",
       "label": "Página de la lista (hay más de una)",
       "box": [
-        1119,
-        293,
-        69,
-        46
+        1150,
+        196,
+        52,
+        32
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "#JColResizer0 tbody tr:first-child a",
       "label": "Muestra el detalle de este puerto",
       "box": [
-        1066,
-        380,
-        17,
-        12
+        1190,
+        306,
+        23,
+        17
       ]
     }
   ],

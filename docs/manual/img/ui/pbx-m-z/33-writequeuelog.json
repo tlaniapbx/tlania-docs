@@ -14,10 +14,10 @@
       "selector": "tr:has([name=\"description\"]) > td:nth-child(2)",
       "label": "Descripción",
       "box": [
-        553,
-        466,
-        445,
-        48
+        677,
+        353,
+        387,
+        42
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "tr:has([name=\"qlog_uniqueid\"]) > td:nth-child(2)",
       "label": "Identificador único",
       "box": [
-        546,
-        514,
-        438,
-        48
+        672,
+        395,
+        382,
+        42
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "tr:has([name=\"qlog_queue\"]) > td:nth-child(2)",
       "label": "Cola",
       "box": [
-        543,
-        562,
-        435,
-        48
+        667,
+        437,
+        377,
+        42
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "tr:has([name=\"qlog_agent\"]) > td:nth-child(2)",
       "label": "Agente",
       "box": [
-        541,
-        610,
-        433,
-        48
+        665,
+        479,
+        375,
+        42
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "tr:has([name=\"qlog_event\"]) > td:nth-child(2)",
       "label": "Evento",
       "box": [
-        539,
-        658,
-        431,
-        48
+        664,
+        521,
+        374,
+        42
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "#mainformsubmit",
       "label": "Enviar",
       "box": [
-        1020,
-        794,
-        65,
-        30
+        1111,
+        747,
+        60,
+        26
       ]
     },
     {
@@ -80,10 +80,10 @@
       "selector": "#mainformreset",
       "label": "Restaurar",
       "box": [
-        1098,
-        794,
-        84,
-        30
+        1183,
+        747,
+        77,
+        26
       ]
     },
     {
@@ -91,10 +91,10 @@
       "selector": "#rnavadd",
       "label": "Añadir",
       "box": [
-        993,
-        356,
-        266,
-        40
+        1064,
+        243,
+        265,
+        35
       ]
     },
     {
@@ -102,10 +102,10 @@
       "selector": "#rnavsearch",
       "label": "Buscar",
       "box": [
-        993,
-        400,
-        266,
-        30
+        1064,
+        282,
+        265,
+        26
       ]
     }
   ],

@@ -14,10 +14,10 @@
       "selector": "tr:has([name=\"account\"]) > td:nth-child(2)",
       "label": "Número del grupo de extensiones",
       "box": [
-        532,
-        466,
-        424,
-        48
+        674,
+        353,
+        384,
+        42
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "tr:has([name=\"description\"]) > td:nth-child(2)",
       "label": "Descripción del grupo de extensiones",
       "box": [
-        532,
-        514,
-        424,
-        48
+        669,
+        395,
+        379,
+        42
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "tr:has([name=\"strategy\"]) > td:nth-child(2)",
       "label": "Estrategia de Timbrado",
       "box": [
-        532,
-        562,
-        424,
-        42
+        667,
+        437,
+        377,
+        41
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "tr:has([name=\"grptime\"]) > td:nth-child(2)",
       "label": "Tiempo Timbre (máximo 300 segundos)",
       "box": [
-        532,
-        604,
-        424,
-        48
+        665,
+        478,
+        375,
+        42
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "tr:has([name=\"grplist\"]) > td:nth-child(2)",
       "label": "Lista de extensiones",
       "box": [
-        532,
-        652,
-        424,
-        45
+        664,
+        520,
+        374,
+        40
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "#mainformsubmit",
       "label": "Enviar",
       "box": [
-        1020,
-        794,
-        65,
-        30
+        1111,
+        799,
+        60,
+        26
       ]
     },
     {
@@ -80,10 +80,10 @@
       "selector": "#mainformreset",
       "label": "Restaurar",
       "box": [
-        1098,
-        794,
-        84,
-        30
+        1183,
+        799,
+        77,
+        26
       ]
     },
     {
@@ -91,10 +91,10 @@
       "selector": "#rnavadd",
       "label": "Añadir",
       "box": [
-        993,
-        356,
-        266,
-        30
+        1064,
+        243,
+        265,
+        35
       ]
     },
     {
@@ -102,10 +102,10 @@
       "selector": "#rnavsearch",
       "label": "Buscar",
       "box": [
-        993,
-        390,
-        266,
-        30
+        1064,
+        282,
+        265,
+        26
       ]
     }
   ],

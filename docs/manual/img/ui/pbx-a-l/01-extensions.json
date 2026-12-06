@@ -14,10 +14,10 @@
       "selector": "h2",
       "label": "Título de la página",
       "box": [
-        116,
-        355,
-        891,
-        32
+        320,
+        252,
+        753,
+        25
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "nav.rnav",
       "label": "Panel lateral de elementos",
       "box": [
-        988,
-        347,
+        1059,
+        235,
         275,
-        200
+        308
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "#rnavadd",
       "label": "Botón Añadir",
       "box": [
-        993,
-        356,
-        266,
-        40
+        1064,
+        243,
+        265,
+        35
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "tr:has([name=\"tech_hardware\"])",
       "label": "Tipo de dispositivo",
       "box": [
-        108,
-        548,
-        876,
-        42
+        290,
+        425,
+        768,
+        41
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "#mainformsubmit",
       "label": "Botón Enviar",
       "box": [
-        1020,
-        724,
-        65,
-        30
+        1111,
+        729,
+        60,
+        26
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "#mainformreset",
       "label": "Botón Restaurar",
       "box": [
-        1098,
-        724,
-        84,
-        30
+        1183,
+        729,
+        77,
+        26
       ]
     },
     {
@@ -80,10 +80,10 @@
       "selector": "input[name=hback]",
       "label": "Botón Volver",
       "box": [
-        1192,
-        724,
-        66,
-        30
+        1268,
+        729,
+        61,
+        26
       ]
     }
   ],

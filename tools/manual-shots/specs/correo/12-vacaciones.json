@@ -11,11 +11,11 @@
    "label": "Habilita el mensaje de vacaciones"
   },
   {
-   "selector": "input[name=ini_date]",
+   "selector": "input[name=ini_date] + input",
    "label": "Período: DESDE"
   },
   {
-   "selector": "input[name=end_date]",
+   "selector": "input[name=end_date] + input",
    "label": "HASTA"
   },
   {

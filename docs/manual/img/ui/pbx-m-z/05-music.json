@@ -14,10 +14,10 @@
       "selector": "tr:has([name=\"extdisplay\"]) > td:nth-child(2)",
       "label": "Nombre de la categoría",
       "box": [
-        532,
-        466,
-        424,
-        48
+        685,
+        353,
+        395,
+        42
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "#mainformsubmit",
       "label": "Enviar",
       "box": [
-        1028,
-        724,
-        65,
-        30
+        1120,
+        729,
+        60,
+        26
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "#mainformdelete",
       "label": "Eliminar",
       "box": [
-        1107,
-        724,
-        76,
-        30
+        1191,
+        729,
+        69,
+        26
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "#rnavadd",
       "label": "Añadir",
       "box": [
-        993,
-        356,
-        266,
-        30
+        1064,
+        243,
+        265,
+        35
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "#rnavsearch",
       "label": "Buscar",
       "box": [
-        993,
-        390,
-        266,
-        30
+        1064,
+        282,
+        265,
+        26
       ]
     }
   ],

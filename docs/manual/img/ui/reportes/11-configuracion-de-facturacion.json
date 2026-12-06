@@ -14,10 +14,10 @@
       "selector": "input[name=edit_default]",
       "label": "Edita los valores por omisión",
       "box": [
-        117,
-        283,
-        72,
-        48
+        298,
+        181,
+        69,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "input[name=default_rate]",
       "label": "Tarifa por omisión",
       "box": [
-        461,
-        356,
-        217,
-        46
+        619,
+        232,
+        236,
+        36
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "input[name=default_rate_offset]",
       "label": "Tarifa de conexión por omisión",
       "box": [
-        461,
-        422,
-        217,
-        46
+        619,
+        293,
+        236,
+        36
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "text=Habilitar para facturar",
       "label": "Habilita la facturación en una troncal",
       "box": [
-        101,
-        507,
-        170,
-        31
+        299,
+        377,
+        178,
+        36
       ]
     }
   ],

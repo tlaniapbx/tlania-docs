@@ -1,0 +1,15 @@
+{
+  "id": "42-bulkextensions",
+  "area": "pbx-a-l",
+  "title": "Extensiones a granel",
+  "image": "pbx-a-l/42-bulkextensions.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 11,
+  "boxes": [],
+  "url": "/index.php?menu=pbxadmin",
+  "menu": "PBX > Configuración PBX > Configuración > Extensiones a granel",
+  "frame_goto": "/admin/config.php?display=bulkextensions"
+}

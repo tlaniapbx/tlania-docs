@@ -14,10 +14,10 @@
       "selector": "tr:has([name=\"debug\"]) > td:nth-child(2)",
       "label": "Depurar",
       "box": [
-        608,
-        474,
+        790,
+        360,
         500,
-        42
+        41
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "tr:has([name=\"error_handler\"]) > td:nth-child(2)",
       "label": "Manejador de errores",
       "box": [
-        608,
-        516,
+        790,
+        401,
         500,
-        42
+        41
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "tr:has([name=\"err_email\"]) > td:nth-child(2)",
       "label": "Correo de errores a",
       "box": [
-        608,
-        558,
+        790,
+        442,
         500,
-        48
+        42
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "tr:has([name=\"hostname\"]) > td:nth-child(2)",
       "label": "Nombre del servidor",
       "box": [
-        608,
-        606,
+        790,
+        484,
         500,
-        48
+        42
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "tr:has([name=\"tempdir\"]) > td:nth-child(2)",
       "label": "Directorio temporal",
       "box": [
-        608,
-        654,
+        790,
+        526,
         500,
-        48
+        42
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "#mainformsubmit",
       "label": "Enviar",
       "box": [
-        1020,
-        794,
-        65,
-        30
+        1111,
+        799,
+        60,
+        26
       ]
     },
     {
@@ -80,10 +80,10 @@
       "selector": "#mainformreset",
       "label": "Restaurar",
       "box": [
-        1098,
-        794,
-        84,
-        30
+        1183,
+        799,
+        77,
+        26
       ]
     }
   ],

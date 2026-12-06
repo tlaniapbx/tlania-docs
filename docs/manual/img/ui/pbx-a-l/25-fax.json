@@ -7,17 +7,17 @@
     1366,
     900
   ],
-  "redactions": 2,
+  "redactions": 3,
   "boxes": [
     {
       "number": 1,
       "selector": "h2",
       "label": "Título de la página",
       "box": [
-        108,
-        351,
-        1145,
-        32
+        290,
+        249,
+        1034,
+        25
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "tr:has([name=\"headerinfo\"])",
       "label": "Encabezado de fax predeterminado",
       "box": [
-        108,
-        466,
+        290,
+        353,
         1000,
-        48
+        42
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "tr:has([name=\"localstationid\"])",
       "label": "Identificador de estación local predeterminado",
       "box": [
-        108,
-        514,
+        290,
+        395,
         1000,
-        57
+        51
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "tr:has([name=\"ecm\"])",
       "label": "Modo de corrección de errores",
       "box": [
-        108,
-        812,
+        290,
+        663,
         1000,
-        40
+        35
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "#mainformsubmit",
       "label": "Botón Enviar",
       "box": [
-        1020,
-        794,
-        65,
-        30
+        1111,
+        799,
+        60,
+        26
       ]
     }
   ],

@@ -11,13 +11,13 @@
   "boxes": [
     {
       "number": 1,
-      "selector": "text=Las listas de correo no están disponibles",
+      "selector": ".tl-alert:has-text(\"Las listas de correo no están disponibles\")",
       "label": "Aviso: función no disponible",
       "box": [
-        196,
-        304,
-        1031,
-        29
+        280,
+        179,
+        1054,
+        74
       ]
     }
   ],

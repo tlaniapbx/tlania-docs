@@ -7,17 +7,17 @@
     1366,
     900
   ],
-  "redactions": 133,
+  "redactions": 130,
   "boxes": [
     {
       "number": 1,
       "selector": "a#show_auto_update",
       "label": "Actualización automática",
       "box": [
-        136,
-        422,
-        1035,
-        44
+        311,
+        306,
+        906,
+        38
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "li#module_backup",
       "label": "Un módulo de la lista",
       "box": [
-        108,
-        786,
-        1145,
-        54
+        290,
+        621,
+        1034,
+        47
       ]
     }
   ],

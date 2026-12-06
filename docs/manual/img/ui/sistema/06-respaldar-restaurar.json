@@ -7,17 +7,17 @@
     1366,
     900
   ],
-  "redactions": 1,
+  "redactions": 0,
   "boxes": [
     {
       "number": 1,
       "selector": "[name=backup]",
       "label": "Crea un respaldo ahora",
       "box": [
-        109,
-        300,
-        172,
-        31
+        291,
+        190,
+        183,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "select[name=time]",
       "label": "Frecuencia del respaldo automático",
       "box": [
-        640,
-        292,
-        123,
-        46
+        853,
+        190,
+        129,
+        36
       ]
     },
     {
@@ -36,21 +36,21 @@
       "selector": "select[name=deltime]",
       "label": "Antigüedad a partir de la cual se borran respaldos",
       "box": [
-        106,
-        348,
-        123,
-        46
+        291,
+        238,
+        129,
+        36
       ]
     },
     {
       "number": 4,
-      "selector": "[name=upload_backup_file]",
+      "selector": "[name=upload_backup_file] + .jfilestyle",
       "label": "Sube un respaldo para restaurarlo",
       "box": [
-        565,
-        302,
-        342,
-        26
+        775,
+        190,
+        66,
+        36
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "table.tlania-standard-table",
       "label": "Lista de respaldos disponibles",
       "box": [
-        98,
-        403,
-        1165,
-        97
+        281,
+        285,
+        1052,
+        324
       ]
     }
   ],

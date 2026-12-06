@@ -14,10 +14,10 @@
       "selector": "h1:visible, h2:visible",
       "label": "Título de la página",
       "box": [
-        55,
-        171,
-        320,
-        53
+        280,
+        123,
+        201,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "table:visible",
       "label": "Lista de mensajes",
       "box": [
-        98,
-        437,
-        1165,
-        208
+        281,
+        370,
+        1052,
+        324
       ]
     }
   ],

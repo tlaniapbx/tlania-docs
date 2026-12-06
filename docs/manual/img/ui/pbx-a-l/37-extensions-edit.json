@@ -7,17 +7,17 @@
     1366,
     900
   ],
-  "redactions": 6,
+  "redactions": 2,
   "boxes": [
     {
       "number": 1,
       "selector": "h2",
       "label": "Título de la página",
       "box": [
-        116,
-        355,
-        984,
-        32
+        320,
+        252,
+        704,
+        25
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "tr:has([name=\"name\"])",
       "label": "Nombre para mostrar",
       "box": [
-        108,
-        512,
-        1000,
-        48
+        290,
+        393,
+        741,
+        42
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "tr:has([name=\"cid_masquerade\"])",
       "label": "Alias de CallerID numérico",
       "box": [
-        108,
-        560,
-        1000,
-        48
+        290,
+        435,
+        741,
+        42
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "tr:has([name=\"sipname\"])",
       "label": "Alias SIP",
       "box": [
-        108,
-        608,
-        1000,
-        48
+        290,
+        477,
+        741,
+        42
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "tr:has([name=\"outboundcid\"])",
       "label": "CID saliente",
       "box": [
-        108,
-        808,
-        1000,
-        48
+        290,
+        668,
+        741,
+        42
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "#mainformsubmit",
       "label": "Botón Enviar",
       "box": [
-        1028,
-        794,
-        65,
-        30
+        1120,
+        799,
+        60,
+        26
       ]
     },
     {
@@ -80,10 +80,10 @@
       "selector": "#mainformdelete",
       "label": "Botón Eliminar",
       "box": [
-        1107,
-        794,
-        76,
-        30
+        1191,
+        799,
+        69,
+        26
       ]
     }
   ],

@@ -13,8 +13,8 @@
   },
   {
    "fill": [
-    "input[name=date_start]",
-    "01 Dec 2026"
+    "input[name=date_start] + input",
+    "01 dic 2026"
    ]
   },
   {

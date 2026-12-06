@@ -14,10 +14,10 @@
       "selector": "button[name=\"delete\"]",
       "label": "Revoca las autorizaciones marcadas",
       "box": [
-        101,
-        294,
-        200,
-        31
+        299,
+        194,
+        212,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "button[name=\"?menu=sec_portknock_users&action=new\"]",
       "label": "Autoriza a un usuario nuevo",
       "box": [
-        319,
-        294,
-        188,
-        30
+        523,
+        194,
+        211,
+        36
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "#JColResizer0",
       "label": "Usuarios y puertos que tienen autorizados",
       "box": [
-        98,
-        336,
-        1165,
-        61
+        281,
+        245,
+        1052,
+        324
       ]
     }
   ],

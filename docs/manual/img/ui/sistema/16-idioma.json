@@ -14,10 +14,10 @@
       "selector": "select[name=language]",
       "label": "Idioma de la interfaz",
       "box": [
-        345,
-        356,
-        158,
-        46
+        535,
+        232,
+        165,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "[name=save_language]",
       "label": "Guarda el idioma",
       "box": [
-        104,
-        283,
-        87,
-        48
+        285,
+        181,
+        85,
+        36
       ]
     }
   ],

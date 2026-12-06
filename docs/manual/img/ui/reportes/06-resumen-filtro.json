@@ -14,32 +14,32 @@
       "selector": "#neo-table-filter-button-arrow",
       "label": "Flecha que abre el filtro (el botón no lo abre)",
       "box": [
-        201,
-        293,
-        22,
-        31
+        432,
+        194,
+        33,
+        36
       ]
     },
     {
       "number": 2,
-      "selector": "input[name=date_from]",
+      "selector": "input[name=date_from] + input",
       "label": "Fecha de inicio",
       "box": [
-        200,
-        363,
-        157,
-        46
+        379,
+        263,
+        140,
+        36
       ]
     },
     {
       "number": 3,
-      "selector": "input[name=date_to]",
+      "selector": "input[name=date_to] + input",
       "label": "Fecha de fin",
       "box": [
-        200,
-        441,
-        157,
-        46
+        379,
+        328,
+        140,
+        36
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "select[name=option_fil]",
       "label": "Filtrar por",
       "box": [
-        437,
-        349,
-        106,
-        46
+        590,
+        256,
+        111,
+        36
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "input[name=value_fil]",
       "label": "Valor",
       "box": [
-        437,
-        395,
-        217,
-        46
+        590,
+        292,
+        236,
+        36
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "input[name=show]",
       "label": "Mostrar",
       "box": [
-        689,
-        371,
-        85,
-        48
+        830,
+        274,
+        83,
+        36
       ]
     }
   ],

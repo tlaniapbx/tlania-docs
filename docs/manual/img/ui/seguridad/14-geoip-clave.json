@@ -14,10 +14,10 @@
       "selector": ".neo-module-content input[type=\"text\"]",
       "label": "License Key de MaxMind",
       "box": [
-        376,
-        356,
-        217,
-        46
+        614,
+        232,
+        236,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "[value=\"Guardar\"]",
       "label": "Guarda la clave",
       "box": [
-        104,
-        283,
-        87,
-        48
+        285,
+        181,
+        85,
+        36
       ]
     }
   ],

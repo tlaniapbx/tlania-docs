@@ -14,10 +14,10 @@
       "selector": "[name=beta_channel_status]",
       "label": "Activa o desactiva el canal de actualizaciones beta",
       "box": [
-        246,
-        388,
-        70,
-        26
+        426,
+        233,
+        16,
+        16
       ]
     }
   ],

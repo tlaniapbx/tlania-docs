@@ -14,10 +14,10 @@
       "selector": "button[name=\"unprotect\"]",
       "label": "Quita la protección de la interfaz marcada",
       "box": [
-        101,
-        294,
-        181,
-        31
+        299,
+        194,
+        193,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "#JColResizer0",
       "label": "Interfaz, protección y puerto que se debe tocar",
       "box": [
-        98,
-        336,
-        1165,
-        61
+        281,
+        245,
+        1052,
+        96
       ]
     }
   ],

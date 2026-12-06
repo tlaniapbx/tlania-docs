@@ -7,8 +7,8 @@
  "actions": [
   {
    "fill": [
-    "input[name=date_from]",
-    "01 Dec 2026"
+    "input[name=date_from] + input",
+    "01 dic 2026"
    ]
   },
   {
@@ -26,11 +26,11 @@
  ],
  "boxes": [
   {
-   "selector": "input[name=date_from]",
+   "selector": "input[name=date_from] + input",
    "label": "Fecha de inicio"
   },
   {
-   "selector": "input[name=date_to]",
+   "selector": "input[name=date_to] + input",
    "label": "Fecha de fin"
   },
   {

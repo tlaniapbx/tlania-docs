@@ -14,8 +14,8 @@
       "selector": "[name=shutdown_mode] >> nth=0",
       "label": "Apagar el servidor",
       "box": [
-        115,
-        305,
+        297,
+        202,
         18,
         18
       ]
@@ -25,8 +25,8 @@
       "selector": "[name=shutdown_mode] >> nth=1",
       "label": "Reiniciar el servidor",
       "box": [
-        115,
-        360,
+        297,
+        258,
         18,
         18
       ]
@@ -36,10 +36,10 @@
       "selector": "[name=submit_accept]",
       "label": "Ejecuta la acción elegida",
       "box": [
-        98,
-        407,
-        106,
-        48
+        280,
+        309,
+        104,
+        36
       ]
     }
   ],

@@ -14,10 +14,10 @@
       "selector": "[name=edit]",
       "label": "Abre el formulario para editar los parámetros",
       "box": [
-        104,
-        283,
-        199,
-        48
+        285,
+        181,
+        201,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "table.tlania-standard-table",
       "label": "Interfaces de red del servidor",
       "box": [
-        98,
-        593,
-        1165,
-        61
+        281,
+        500,
+        1052,
+        96
       ]
     }
   ],

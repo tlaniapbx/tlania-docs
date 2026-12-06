@@ -5,19 +5,19 @@
   "image": "seguridad/04-certificado-https.png",
   "size": [
     1366,
-    900
+    2378
   ],
-  "redactions": 0,
+  "redactions": 1,
   "boxes": [
     {
       "number": 1,
-      "selector": ".neo-module-content",
+      "selector": ".alert-warning",
       "label": "Aviso: se debe entrar por un nombre de dominio válido, no por la dirección IP",
       "box": [
-        98,
-        283,
-        1165,
-        103
+        280,
+        200,
+        1054,
+        74
       ]
     }
   ],

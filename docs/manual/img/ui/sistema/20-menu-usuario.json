@@ -14,10 +14,10 @@
       "selector": ".profile-info a.dropdown-toggle",
       "label": "Abre el menú del usuario",
       "box": [
-        1275,
-        16,
-        36,
-        36
+        1224,
+        14,
+        118,
+        40
       ]
     },
     {
@@ -25,8 +25,8 @@
       "selector": ".profile-info a.setadminpassword",
       "label": "Cambia la contraseña de la interfaz web",
       "box": [
-        1092,
-        72,
+        1123,
+        68,
         218,
         34
       ]
@@ -36,8 +36,8 @@
       "selector": "a[href='index.php?logout=yes']",
       "label": "Cierra la sesión",
       "box": [
-        1092,
-        106,
+        1123,
+        102,
         218,
         34
       ]

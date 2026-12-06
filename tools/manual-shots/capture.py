@@ -70,6 +70,20 @@ PIN_FIELDS = (
     "input[name=devinfo_secret]",
 )
 
+# Con el tema tlania las filas de los formularios de la PBX (páginas bajo /admin/) miden unos 42 px y la etiqueta empieza
+# en el borde izquierdo de la fila; la insignia numerada (24 px, encima de la esquina superior izquierda del
+# recuadro) tapaba las primeras letras de la etiqueta o del valor de la fila anterior. Este estilo deja un margen
+# izquierdo en la celda de la etiqueta y en la del campo para que la insignia caiga en espacio vacío. Solo se aplica
+# dentro de la PBX.
+PBX_BADGE_ROOM_JS = r"""() => {
+  if (!/^\/admin\//.test(location.pathname) || document.getElementById('manual-shots-badge-room')) return 0;
+  const st = document.createElement('style');
+  st.id = 'manual-shots-badge-room';
+  st.textContent = 'form table tr > td:first-child, form table tr > td:nth-child(2) { padding-left: 30px !important; }';
+  document.head.appendChild(st);
+  return 1;
+}"""
+
 
 class LoginError(Exception):
     pass
@@ -150,6 +164,11 @@ class Session:
                 self.page.wait_for_timeout(int(arg))
             elif kind == "scroll_to":
                 scope.locator(arg).first.scroll_into_view_if_needed()
+        for fr in self.page.frames:
+            try:
+                fr.evaluate(PBX_BADGE_ROOM_JS)
+            except Exception:  # noqa: BLE001  un marco desconectado o de otro origen no cambia
+                pass
         self.page.wait_for_timeout(200)
         count = 0
         for fr in self.page.frames:
@@ -239,10 +258,30 @@ class Session:
         self.prepare(spec)
         self.resolve(spec)
 
+    def _fit_viewport(self):
+        """Agranda el viewport al alto de la página. Con el tema tlania la imagen de página completa se tomaba con
+        otro diseño (la barra lateral crecía unos 28 px) y los recuadros, medidos con el viewport de 900 px, quedaban
+        corridos a la izquierda; con el viewport del alto de la página se mide y se fotografía el mismo diseño."""
+        for _ in range(3):
+            height = int(self.page.evaluate(
+                "Math.ceil(Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0))"))
+            size = {"width": VIEWPORT["width"], "height": max(VIEWPORT["height"], height)}
+            if self.page.viewport_size == size:
+                return
+            self.page.set_viewport_size(size)
+            self.page.wait_for_timeout(300)
+
     def capture(self, spec, out_dir):
         redactions = self.prepare(spec)
-        boxes, masks = self.resolve(spec)
-        shot = self.page.screenshot(full_page=bool(spec.get("full_page")), type="png")
+        full = bool(spec.get("full_page"))
+        try:
+            if full:
+                self._fit_viewport()
+            boxes, masks = self.resolve(spec)
+            shot = self.page.screenshot(full_page=full, type="png")
+        finally:
+            if self.page.viewport_size != VIEWPORT:
+                self.page.set_viewport_size(VIEWPORT)
         img = Image.open(io.BytesIO(shot)).convert("RGB")
         for box, mode in masks:
             img = annotate.apply_mask(img, box, mode)
