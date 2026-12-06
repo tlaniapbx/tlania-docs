@@ -148,6 +148,52 @@ Las rutas de los repositorios son locales de quien hizo la prueba; aquí solo se
 
 Las pruebas se ejecutaron una vez sobre cada rama. Las ramas apiladas sobre otra (véase *Orden y dependencias*) ya se fusionaron en su orden.
 
+## Pendientes para la próxima ISO (recorrido con el tema tlania, 2026-12-06)
+
+Al recorrer la migración y los reportes con el tema tlania en la VM 110 se hallaron 15 fallas provisionales (R-01 a R-15), registradas como SEG-005 (reabierta), SIS-034 a SIS-038, F-027 a F-034 y REP-017 en el [registro](FALLAS.md) (R-11a y R-11b son una sola falla; R-06 está por confirmar). Las que tienen parche se probaron en la VM 110 y todas siguen **Abiertas**: faltan la rama de cada repositorio, la prueba que se indica y la comprobación en una ISO reconstruida. Los parches (`R-*.patch`, hechos contra `origin/main` de cada repositorio y probados en una central de laboratorio) están en la carpeta de laboratorio de quien hizo la prueba; el nombre de cada uno se cita en la reparación propuesta de su falla. Dentro de un mismo archivo se aplican en el orden indicado en «sobre».
+
+**tlania-framework**
+
+| Falla | Archivo | Reparación | Prueba que debe agregarse |
+|---|---|---|---|
+| F-027 (R-04) | `additionals/usr/share/tlania/import/export-validator.php` | Nombre repetido con otra versión es válido (paquetes «installonly»). | Manifiesto con dos `kernel` de versión distinta: válido; mismo nombre y versión: error. |
+| F-028 (R-07) | `additionals/usr/share/tlania/import/TlaniaImport.class.php` (orden de los pasos) | `sqlite` antes de `schema`. | `STEPS` con `sqlite` antes de `schema` (`tests/tlania_import_test.sh`, línea 445, y `tlania-distro/tests/migration`); importar una `acl.db` sin `password_hash` deja la columna. |
+| F-029 (R-08) | mismo archivo, `sasldb()` (sobre R-07) | Renombrar la copia de trabajo a `.db` antes de leerla. | `sasldb2` Berkeley DB sin extensión: se lee. |
+| F-030 (R-09) | mismo archivo, `alignCollations()` (sobre R-08) | Las tablas creadas durante la importación pasan a la intercalación de su base (comparación por prefijo). | Tabla `utf8mb4_uca1400_ai_ci` junto a una `utf8mb4_general_ci` importada: queda en la de la base; las importadas no cambian; `retrieve_conf` termina. |
+| SIS-037 (R-11b) | mismo archivo, `stepMariadb` (sobre R-09) | Solo el esquema `mysql` pierde sus vistas; las demás pasan por la reparación de tlania-system. | Volcado con vistas propias en `asteriskcdrdb`: se conservan; las de `mysql` se siguen quitando. |
+| F-033 (R-14) | `additionals/usr/bin/tlania-menumerge` (`dedupe_menu_resources()`) | Una fila por menú y un recurso por nombre, con la unión de permisos. | `menu.db` y `acl.db` con un menú y un recurso repetidos y permisos en los dos: queda uno de cada uno; idempotente. |
+| F-031 (R-10) | `TlaniaImport.class.php` (`stepVerify`) | Sin parche: comparar contra lo esperado después de `schema`; investigar el borrado en `cidlookup_incoming`. | Decidir qué diferencias son migraciones normales (`globals` a `fax_details`, `modules`, `admin`, endpointconfig, `iptables.db`) y no fallar por ellas. |
+| F-032 (R-13) | paso `sqlite` de `tlania-import` y `pbxapi` `models/jwtauth.php` | Sin parche: avisar en el informe de importación o comparar contra el hash de `acl_user`. | Decidir primero; después, prueba de que `/pbxapi/authenticate` responde según lo decidido. |
+
+**tlania-system**
+
+| Falla | Archivo | Reparación | Prueba que debe agregarse |
+|---|---|---|---|
+| SIS-034 (R-02) | `modules/backup_restore/index.php` | Aceptar `issabelpbx` como `tlaniapbx` al leer `versions.xml`. | `versions.xml` con `issabelpbx` 5.x: ofrece «Restaurar», no «Migrar desde Issabel 4». |
+| SIS-035 (R-03) | `modules/backup_restore` (vista de progreso y textos) | Sin parche: mostrar el estado final y quitar «POR FAVOR ESPERE»; etiqueta según la versión real. | Tras «Versión no compatible… Error!» el aviso de espera no queda en pantalla. |
+| SIS-036 (R-05) y SIS-037 (R-11a) | `setup/usr/share/tlania/privileged/backupengine` | Un solo parche (reemplaza al de R-05): `DEFINER` de rutinas y vistas a `CURRENT_USER` con `SQL SECURITY INVOKER`, `CREATE/ALTER ROUTINE` y `EXECUTE` para la cuenta temporal, vistas en un segundo archivo con aviso por cada una que falla. | Volcado con rutinas y vistas con `DEFINER=root`: se cargan con la cuenta temporal; vista con función ausente: aviso con su nombre y la restauración sigue; la cuenta temporal se borra. |
+| SIS-038 (R-12) | mismo archivo (respaldo de MariaDB) | Sin parche: agregar `--routines` al `mysqldump`. | Respaldar y restaurar una base con una función propia. |
+
+**tlania-firstboot**
+
+| Falla | Archivo | Reparación | Prueba que debe agregarse |
+|---|---|---|---|
+| SEG-005 (R-01, regresión) | `tlania-firstboot` (`start_fail2ban`) | Llamar a `fb_client localnets` antes de arrancar fail2ban. | Con `fb_client` simulado, `start_fail2ban` lo llama con `localnets`; comprobar en una instalación desde la ISO. |
+
+**tlania-reports**
+
+| Falla | Archivo | Reparación | Prueba que debe agregarse |
+|---|---|---|---|
+| REP-017 (R-15) | `modules/missed_calls/libs/paloSantoMissedCalls.class.php` (`_notMemberLegCondition`) | `IN` sin correlación en lugar de `EXISTS` correlacionado. | CDR con pares Local ;1/;2: el mismo conteo que la consulta anterior. |
+
+**Decisiones abiertas antes de compilar**
+
+- **Índice en `asteriskcdrdb.cdr.dstchannel`** (REP-017): cambia el esquema de datos existentes; bajaría Llamadas perdidas de un mes de 72 segundos a pocos.
+- **Intercalación de MariaDB 11.8** (F-030): fijar `character_set_collations` del servidor de Tlania o poner `COLLATE` explícito en los `CREATE TABLE` de cada módulo; la reparación de la importación solo corrige lo que se importa.
+- **F-034 (R-06), por confirmar**: el respaldo de Issabel desapareció de la carpeta de respaldos entre el intento de migración y la importación; reproducirlo antes de compilar y decidir junto con F-031.
+
+Al compilar con estas reparaciones deben quitarse los avisos «se corrige en una compilación posterior» del manual y de la guía que las mencionan.
+
 ## Orden y dependencias
 
 1. **Las 51 primeras ramas ya se fusionaron**, incluidas las apiladas (#11, #14 y #15 de tlania-security; #29 y #30 de tlaniaPBX; #10 y #12 de tlania-reports; #11 y #12 de tlania-pbx), en su orden.
