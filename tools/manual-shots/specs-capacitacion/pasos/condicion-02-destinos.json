@@ -46,7 +46,7 @@
    ]
   },
   {
-   "scroll_to": "#mainformsubmit"
+   "scroll_to": "#goto0_chosen"
   },
   {
    "wait_ms": 500

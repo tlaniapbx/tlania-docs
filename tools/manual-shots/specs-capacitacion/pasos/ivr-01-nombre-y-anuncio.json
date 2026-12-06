@@ -4,14 +4,20 @@
  "title": "ivr-01-nombre-y-anuncio",
  "url": "/index.php?menu=pbxadmin",
  "frame": "iframe[name=myframe]",
- "frame_goto": "/admin/config.php?display=ivr&action=add",
+ "frame_goto": "/admin/config.php?display=ivr",
  "wait": {
-  "selector": "body"
+  "selector": "nav.rnav"
  },
  "actions": [
   {
+   "click": "nav.rnav a:has-text('Añadir')"
+  },
+  {
+   "wait_ms": 1500
+  },
+  {
    "fill": [
-    "#name",
+    "input[name=name]",
     "Menú principal"
    ]
   },
@@ -34,5 +40,6 @@
    "selector": "tr:has(> td > #announcement_chosen)",
    "label": "Anuncio"
   }
- ]
+ ],
+ "full_page": true
 }

@@ -1,24 +1,26 @@
 {
- "id": "diaynoche-03-creado",
- "area": "pasos",
- "title": "Día/noche: aplicar",
- "image": "pasos/diaynoche-03-creado.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 0,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "nav.rnav a:has-text('Cierre manual')",
-   "label": "Cierre manual",
-   "box": [
-    991,
-    434,
-    267,
-    36
-   ]
-  }
- ]
+  "id": "diaynoche-03-creado",
+  "area": "pasos",
+  "title": "diaynoche-03-creado",
+  "image": "pasos/diaynoche-03-creado.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "nav.rnav a:has-text('Cierre manual')",
+      "label": "Cierre manual",
+      "box": [
+        1066,
+        324,
+        258,
+        25
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=daynight"
 }

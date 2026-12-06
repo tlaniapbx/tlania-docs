@@ -28,7 +28,7 @@
    ]
   },
   {
-   "scroll_to": "select[name=maxwait]"
+   "scroll_to": "tr:has(select[name=maxwait])"
   },
   {
    "wait_ms": 500

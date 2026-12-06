@@ -14,10 +14,10 @@
       "selector": "tr:has(> td > #grplist)",
       "label": "Lista de extensiones",
       "box": [
-        108,
-        378,
-        848,
-        143
+        290,
+        520,
+        741,
+        40
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "tr:has(> td > #insexten_chosen)",
       "label": "Selector rápido",
       "box": [
-        108,
-        521,
-        848,
-        42
+        290,
+        560,
+        741,
+        41
       ]
     }
   ],
