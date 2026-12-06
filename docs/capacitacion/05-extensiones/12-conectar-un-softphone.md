@@ -100,4 +100,4 @@ de varios intentos fallidos, la central bloquea la dirección del teléfono por 
 
 ---
 
-[← Anterior](11-reinicio-de-telefonos.md) · [Inicio](../README.md) · [El PBX: extensiones y teléfonos](00-extensiones.md) · [Siguiente →](../07-llamadas-entrantes/00-llamadas-entrantes.md)
+[← Anterior](11-reinicio-de-telefonos.md) · [Inicio](../README.md) · [El PBX: extensiones y teléfonos](00-extensiones.md) · [Siguiente →](13-configurador-de-endpoint.md)

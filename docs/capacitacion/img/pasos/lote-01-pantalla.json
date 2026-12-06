@@ -1,0 +1,58 @@
+{
+  "id": "lote-01-pantalla",
+  "area": "pasos",
+  "title": "lote-01-pantalla",
+  "image": "pasos/lote-01-pantalla.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "text=Cargar archivo CSV",
+      "label": "Cargar archivo CSV",
+      "box": [
+        285,
+        186,
+        163,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "text=Eliminar todas las Extensiones",
+      "label": "Eliminar todas",
+      "box": [
+        462,
+        186,
+        235,
+        36
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "input[type=file]",
+      "label": "Seleccionar archivo",
+      "box": [
+        459,
+        252,
+        334,
+        22
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "text=Descargar las extensiones actuales en formato CSV",
+      "label": "Descargar",
+      "box": [
+        301,
+        311,
+        346,
+        17
+      ]
+    }
+  ],
+  "url": "/index.php?menu=extensions_batch"
+}

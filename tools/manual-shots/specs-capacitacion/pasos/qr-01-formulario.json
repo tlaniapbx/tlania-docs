@@ -1,0 +1,12 @@
+{
+ "id": "qr-01-formulario",
+ "area": "pasos",
+ "title": "qr-01-formulario",
+ "url": "/index.php?menu=qr_batch",
+ "actions": [{"wait_ms": 1500}],
+ "boxes": [
+  {"selector": ".bootstrap-select:has(select[name=template]), select[name=template]", "label": "Modelo de Teléfono"},
+  {"selector": ".bootstrap-select:has(select[name=asteriskip]), select[name=asteriskip]", "label": "Dirección IP/Host"},
+  {"selector": "input[name=generate]", "label": "Generar"}
+ ]
+}

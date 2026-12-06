@@ -1,0 +1,25 @@
+{
+  "id": "endpoint-02-descargar",
+  "area": "pasos",
+  "title": "endpoint-02-descargar",
+  "image": "pasos/endpoint-02-descargar.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 1,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "div.neo-endpointconfig-submenu:has(img[title=XML])",
+      "label": "Formatos",
+      "box": [
+        579,
+        221,
+        131,
+        73
+      ]
+    }
+  ],
+  "url": "/index.php?menu=endpoint_configurator"
+}

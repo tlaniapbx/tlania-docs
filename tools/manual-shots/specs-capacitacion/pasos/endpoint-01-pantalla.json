@@ -1,0 +1,41 @@
+{
+ "id": "endpoint-01-pantalla",
+ "area": "pasos",
+ "title": "endpoint-01-pantalla",
+ "url": "/index.php?menu=endpoint_configurator",
+ "actions": [
+  {
+   "wait_ms": 2500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "input.ember-text-field[pattern]",
+   "label": "Red"
+  },
+  {
+   "selector": "button:has(img[src*='searchw.png'])",
+   "label": "Buscar"
+  },
+  {
+   "selector": "button:has(img[src*='endpoint.png'])",
+   "label": "Configurar"
+  },
+  {
+   "selector": "button:has(img[src*='list.png'])",
+   "label": "Registro"
+  },
+  {
+   "selector": "button:has(img[src*='delete5.png'])",
+   "label": "Olvidar"
+  },
+  {
+   "selector": "button:has(img[src*='download2.png'])",
+   "label": "Descargar"
+  },
+  {
+   "selector": "button:has(img[src*='upload.png'])",
+   "label": "Cargar"
+  }
+ ]
+}
