@@ -49,13 +49,12 @@ derecha (puede usar el **Buscar** de esa lista).
 
 ## Las opciones de la pantalla
 
-![Sígueme, parte 1](../img/pbx/findmefollow-01.png)
+![Sígueme, parte 1](../../manual/img/ui/pbx-a-l/27-findmefollow.png)
 
-
-
+1. **Sígueme.** El título de la pantalla. Al elegir una extensión, aquí aparecen sus opciones.
 
 La pantalla inicial solo pide «Elija una extensión del menú de navegación»: las opciones aparecen
-después de elegir una extensión en la lista de la derecha. Los botones **Enviar**, **Restaurar** y **Volver** están abajo a la derecha.
+después de elegir una extensión en la lista de la derecha (en la imagen, las extensiones de la central de ejemplo). Los botones **Enviar**, **Restaurar** y **Volver** están abajo a la derecha.
 
 ---
 

@@ -12,7 +12,14 @@ Solo para el técnico.
 
 ## Las opciones de la pantalla
 
-![Configuración avanzada, parte 1](../img/pbx/advancedsettings-01.png)
+![Configuración avanzada, parte 1](../../manual/img/ui/pbx-a-l/36-advancedsettings.png)
+
+1. **Configuración Avanzada de TlaniaPBX.** El título de la pantalla.
+2. **Buscar.** Un cuadro para encontrar un ajuste por su nombre.
+3. **Mostrar nombre amistoso.** Un ajuste con interruptor **Verdadero**/**Falso**; es el primero de
+   la sección **Detalle de configuraciones avanzadas**.
+4. **Mostrar configuraciones de sólo lectura.** Otro interruptor de la misma sección; hace visibles
+   los ajustes de solo lectura (vea más abajo).
 
 La página muestra:
 

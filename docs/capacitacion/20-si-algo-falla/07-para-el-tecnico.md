@@ -42,10 +42,14 @@ El registro completo de Asterisk está en `/var/log/asterisk/full`. Para seguir 
 deje corriendo `tail -f /var/log/asterisk/full` y haga la llamada: cada línea `Executing` es un paso
 del plan de marcado. También se puede ver desde la web:
 
-![Registros de Asterisk](../img/pbx/logfiles-01.png)
+![Registros de Asterisk](../../manual/img/ui/pbx-a-l/32-logfiles.png)
 
-- Elija el archivo **full** y cuántas líneas ver, y pulse **Mostrar**.
-- Vea [Registros de Asterisk](02-registros-de-asterisk.md).
+1. **Archivos de registro de Asterisk.** El título de la pantalla.
+2. **Archivo de registro.** Elija el archivo **full**.
+3. **Número de líneas.** Cuántas líneas ver.
+4. **Mostrar.** Carga las líneas.
+
+Vea [Registros de Asterisk](02-registros-de-asterisk.md).
 
 ## Probar sin un teléfono a la mano
 

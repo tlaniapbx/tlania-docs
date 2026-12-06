@@ -10,7 +10,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 **Dónde está.** Arriba a la derecha, en el botón con su inicial y su nombre de usuario (el menú
 del usuario).
 
-![Menú del usuario abierto](../img/web/05-menu-usuario.png)
+![Menú del usuario abierto](../../manual/img/ui/sistema/20-menu-usuario.png)
 
 1. **Menú del usuario.** Púlselo para abrir sus opciones.
 2. **Cambiar clave de Tlania.** Cambia la contraseña del usuario con el que entró. Abre una ventana

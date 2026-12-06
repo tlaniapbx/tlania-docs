@@ -11,18 +11,18 @@ lo que pasa. Solo para el técnico: lo usa para encontrar la causa de una falla.
 
 ## Las opciones de la pantalla
 
-![Registros de Asterisk, parte 1](../img/pbx/logfiles-01.png)
+![Registros de Asterisk, parte 1](../../manual/img/ui/pbx-a-l/32-logfiles.png)
 
-Arriba hay tres controles:
-
-- Una lista para elegir el archivo de registro (por ejemplo **full**, el registro completo).
-- Un cuadro con el número de líneas a mostrar (por ejemplo 500, las más recientes).
-- El botón **Mostrar**, que carga esas líneas.
+1. **Archivos de registro de Asterisk.** El título de la pantalla.
+2. **Archivo de registro.** Una lista para elegir el archivo (por ejemplo **full**, el registro
+   completo).
+3. **Número de líneas.** Cuántas líneas mostrar (por ejemplo 500, las más recientes).
+4. **Mostrar.** Carga esas líneas.
 
 Debajo aparecen las líneas del registro. Cada una empieza con la fecha y hora, seguida del tipo de
 mensaje: **VERBOSE** o **NOTICE** son informativos, **WARNING** es un aviso y **ERROR** un error.
 
-> **¿Qué es…?** En la captura se ven avisos como «Detected alarm on channel 1: Red Alarm». Significa
+> **¿Qué es…?** En una central con tarjeta analógica se ven avisos como «Detected alarm on channel 1: Red Alarm». Significa
 > que un puerto de la tarjeta analógica no tiene línea conectada (vea
 > [La línea analógica](../09-linea-analogica/00-linea-analogica.md)). Si el puerto está vacío a propósito, es normal.
 

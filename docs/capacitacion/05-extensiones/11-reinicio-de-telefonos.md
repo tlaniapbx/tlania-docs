@@ -18,13 +18,12 @@ tomen de una vez.
 
 ## Las opciones de la pantalla
 
-![Reinicio de teléfonos, parte 1](../img/pbx/restart-01.png)
+![Reinicio de teléfonos, parte 1](../../manual/img/ui/pbx-m-z/18-restart.png)
 
+1. **Lista de dispositivos.** Aquí se eligen los teléfonos que se van a reiniciar.
+2. **Reiniciar Teléfonos.** Envía la orden de reinicio a los teléfonos elegidos.
 
-
-
-La pantalla tiene una sola lista, **Lista de dispositivos**, donde se eligen los teléfonos; el botón
-**Seleccionar todos** los marca todos y **Reiniciar Teléfonos** envía la orden. Como advierte la
+El botón **Seleccionar todos**, junto a la lista, los marca todos. Como advierte la
 propia pantalla, el resultado depende de la marca del teléfono: algunos solo se reinician si su
 configuración cambió o si hay una versión nueva de su programa interno.
 

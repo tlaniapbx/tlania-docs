@@ -19,13 +19,13 @@ vacaciones.
 
 ## Las opciones de la pantalla
 
-![Configuración de extensiones, parte 1](../img/pbx/extensionsettings-01.png)
+![Configuración de extensiones, parte 1](../../manual/img/ui/pbx-a-l/34-extensionsettings.png)
 
+1. **Configuración de Extensiones de TlaniaPBX.** El título de la pantalla; debajo está la tabla.
 
-
-
-Esta pantalla no tiene campos para llenar: solo muestra la tabla. En la imagen dice «Todavía no hay
-extensiones.» porque la central de ejemplo todavía no tenía extensiones; en su central verá una fila por extensión.
+Esta pantalla no tiene campos para llenar: solo muestra la tabla, con una fila por extensión (en la
+imagen, las extensiones de la central de ejemplo) y una casilla por cada servicio. Si la central
+todavía no tiene extensiones, en lugar de la tabla aparece «Todavía no hay extensiones.».
 
 ---
 

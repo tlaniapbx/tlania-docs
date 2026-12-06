@@ -43,12 +43,15 @@ Entre a **PBX › Configuración PBX › Administración › Grabaciones del sis
 
 ## Las opciones de la pantalla
 
-![Grabaciones del sistema, parte 1](../img/pbx/recordings-01.png)
+![Grabaciones del sistema, parte 1](../../manual/img/ui/pbx-m-z/17-recordings.png)
 
-Esta pantalla no tiene campos numerados. Tiene tres pestañas, que son tres formas de crear la
-grabación: **Grabar desde el navegador** (con el micrófono de la computadora, usando **Grabar**,
-**Pausar** y **Detener**), **Grabar desde el teléfono** (la central llama a una extensión y usted
-dice el mensaje) y **Subir grabación** (un archivo de audio ya grabado, por ejemplo por un locutor).
+1. **Las tres pestañas.** Son tres formas de crear la grabación: **Grabar desde el navegador** (con el
+   micrófono de la computadora), **Grabar desde el teléfono** (la central llama a una extensión y
+   usted dice el mensaje) y **Subir grabación** (un archivo de audio ya grabado, por ejemplo por un
+   locutor).
+2. **Grabar.** Empieza a grabar con el micrófono de la computadora.
+3. **Pausar.** Detiene la grabación un momento, sin terminarla.
+4. **Detener.** Termina la grabación.
 
 > **Consejo.** Grabe en un lugar silencioso y hable despacio. Diga las opciones en el mismo orden en
 > que las configuró en el IVR.
