@@ -14,10 +14,10 @@
       "selector": "tr:has([name=\"del_msgs\"]) > td:nth-child(2)",
       "label": "Cantidad de Mensajes",
       "box": [
-        405,
-        531,
-        109,
-        42
+        560,
+        402,
+        107,
+        38
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "tr:has([name=\"del_names\"]) > td:nth-child(2)",
       "label": "Nombres Grabados",
       "box": [
-        405,
-        573,
-        109,
-        42
+        555,
+        440,
+        106,
+        38
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "tr:has([name=\"del_unavail\"]) > td:nth-child(2)",
       "label": "Saludos de No Disponible",
       "box": [
-        405,
-        615,
-        109,
-        42
+        555,
+        478,
+        106,
+        38
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "tr:has([name=\"del_busy\"]) > td:nth-child(2)",
       "label": "Saludos de Ocupado",
       "box": [
-        405,
-        658,
-        109,
-        42
+        555,
+        515,
+        106,
+        38
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "tr:has([name=\"del_temp\"]) > td:nth-child(2)",
       "label": "Saludos Temporales",
       "box": [
-        405,
-        700,
-        109,
-        42
+        555,
+        553,
+        106,
+        38
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "#mainformsubmit",
       "label": "Enviar",
       "box": [
-        1020,
-        805,
-        65,
-        30
+        1111,
+        729,
+        60,
+        26
       ]
     },
     {
@@ -80,10 +80,10 @@
       "selector": "#mainformreset",
       "label": "Restaurar",
       "box": [
-        1098,
-        805,
-        84,
-        30
+        1183,
+        729,
+        77,
+        26
       ]
     },
     {
@@ -91,10 +91,10 @@
       "selector": "#rnavadd",
       "label": "Añadir",
       "box": [
-        993,
-        356,
-        266,
-        30
+        1064,
+        243,
+        265,
+        35
       ]
     },
     {
@@ -102,10 +102,10 @@
       "selector": "#rnavsearch",
       "label": "Buscar",
       "box": [
-        993,
-        390,
-        266,
-        30
+        1064,
+        282,
+        265,
+        26
       ]
     }
   ],

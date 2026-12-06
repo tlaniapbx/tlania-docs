@@ -14,10 +14,10 @@
       "selector": "tr:has([name=\"account\"]) > td:nth-child(2)",
       "label": "Número",
       "box": [
-        532,
-        466,
-        424,
-        48
+        685,
+        353,
+        395,
+        42
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "tr:has([name=\"description\"]) > td:nth-child(2)",
       "label": "Descripción",
       "box": [
-        532,
-        514,
-        424,
-        48
+        677,
+        395,
+        387,
+        42
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "tr:has([name=\"audio_label\"]) > td:nth-child(2)",
       "label": "Etiqueta de Audio",
       "box": [
-        532,
-        562,
-        424,
-        42
+        674,
+        437,
+        384,
+        41
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "tr:has([name=\"password\"]) > td:nth-child(2)",
       "label": "Clave opcional",
       "box": [
-        532,
-        604,
-        424,
-        48
+        672,
+        478,
+        382,
+        42
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "tr:has([name=\"vmblast_list[]\"]) > td:nth-child(2)",
       "label": "Lista de buzones de voz",
       "box": [
-        532,
-        652,
-        424,
-        56
+        669,
+        520,
+        379,
+        55
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "#mainformsubmit",
       "label": "Enviar",
       "box": [
-        1020,
-        724,
-        65,
-        30
+        1111,
+        729,
+        60,
+        26
       ]
     },
     {
@@ -80,10 +80,10 @@
       "selector": "#mainformreset",
       "label": "Restaurar",
       "box": [
-        1098,
-        724,
-        84,
-        30
+        1183,
+        729,
+        77,
+        26
       ]
     },
     {
@@ -91,10 +91,10 @@
       "selector": "#rnavadd",
       "label": "Añadir",
       "box": [
-        993,
-        356,
-        266,
-        30
+        1064,
+        243,
+        265,
+        35
       ]
     },
     {
@@ -102,10 +102,10 @@
       "selector": "#rnavsearch",
       "label": "Buscar",
       "box": [
-        993,
-        390,
-        266,
-        30
+        1064,
+        282,
+        265,
+        26
       ]
     }
   ],

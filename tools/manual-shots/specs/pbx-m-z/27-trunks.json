@@ -15,15 +15,15 @@
    "label": "Añadir"
   },
   {
-   "selector": "a:has-text(\"Añadir línea troncal PJSIP\")",
+   "selector": "a:has-text(\"Añadir línea troncal PJSIP\") > button",
    "label": "Añadir línea troncal PJSIP"
   },
   {
-   "selector": "a:has-text(\"Añadir línea troncal DAHDI\")",
+   "selector": "a:has-text(\"Añadir línea troncal DAHDI\") > button",
    "label": "Añadir línea troncal DAHDI"
   },
   {
-   "selector": "a:has-text(\"Añadir línea troncal IAX2\")",
+   "selector": "a:has-text(\"Añadir línea troncal IAX2\") > button",
    "label": "Añadir línea troncal IAX2"
   }
  ],

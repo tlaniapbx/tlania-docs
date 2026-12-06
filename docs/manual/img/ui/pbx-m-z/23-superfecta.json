@@ -14,10 +14,10 @@
       "selector": "tr:has([name=\"scheme_name\"]) > td:nth-child(2)",
       "label": "Nombre del esquema",
       "box": [
-        406,
-        466,
-        278,
-        48
+        540,
+        353,
+        240,
+        42
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "tr:has([name=\"Curl_Timeout\"]) > td:nth-child(2)",
       "label": "Tiempo máximo de búsqueda",
       "box": [
-        400,
-        514,
-        273,
-        48
+        540,
+        395,
+        240,
+        51
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "tr:has([name=\"processor\"]) > td:nth-child(2)",
       "label": "Procesador Superfecta",
       "box": [
-        398,
-        562,
-        271,
-        42
+        540,
+        446,
+        240,
+        41
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "tr:has([name=\"multifecta_timeout\"]) > td:nth-child(2)",
       "label": "Tiempo máximo para Multifecta",
       "box": [
-        395,
-        604,
-        268,
-        48
+        540,
+        487,
+        240,
+        51
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "tr:has([name=\"Prefix_URL\"]) > td:nth-child(2)",
       "label": "URL para prefijo CID",
       "box": [
-        394,
-        652,
-        267,
-        48
+        540,
+        537,
+        240,
+        42
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "#mainformsubmit",
       "label": "Enviar",
       "box": [
-        1020,
-        794,
-        65,
-        30
+        1111,
+        799,
+        60,
+        26
       ]
     },
     {
@@ -80,10 +80,10 @@
       "selector": "#mainformreset",
       "label": "Restaurar",
       "box": [
-        1098,
-        794,
-        84,
-        30
+        1183,
+        799,
+        77,
+        26
       ]
     },
     {
@@ -91,10 +91,10 @@
       "selector": "#rnavadd",
       "label": "Añadir",
       "box": [
-        993,
-        356,
-        266,
-        40
+        1064,
+        243,
+        265,
+        35
       ]
     },
     {
@@ -102,10 +102,10 @@
       "selector": "#rnavsearch",
       "label": "Buscar",
       "box": [
-        993,
-        400,
-        266,
-        30
+        1064,
+        282,
+        265,
+        26
       ]
     }
   ],

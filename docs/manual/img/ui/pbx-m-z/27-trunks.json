@@ -14,43 +14,43 @@
       "selector": "#rnavadd",
       "label": "Añadir",
       "box": [
-        993,
-        356,
-        266,
-        40
+        1064,
+        243,
+        265,
+        35
       ]
     },
     {
       "number": 2,
-      "selector": "a:has-text(\"Añadir línea troncal PJSIP\")",
+      "selector": "a:has-text(\"Añadir línea troncal PJSIP\") > button",
       "label": "Añadir línea troncal PJSIP",
       "box": [
-        108,
-        401,
-        234,
-        20
+        290,
+        286,
+        219,
+        35
       ]
     },
     {
       "number": 3,
-      "selector": "a:has-text(\"Añadir línea troncal DAHDI\")",
+      "selector": "a:has-text(\"Añadir línea troncal DAHDI\") > button",
       "label": "Añadir línea troncal DAHDI",
       "box": [
-        108,
-        465,
-        244,
-        20
+        290,
+        342,
+        226,
+        35
       ]
     },
     {
       "number": 4,
-      "selector": "a:has-text(\"Añadir línea troncal IAX2\")",
+      "selector": "a:has-text(\"Añadir línea troncal IAX2\") > button",
       "label": "Añadir línea troncal IAX2",
       "box": [
-        108,
-        529,
-        230,
-        20
+        290,
+        398,
+        214,
+        35
       ]
     }
   ],

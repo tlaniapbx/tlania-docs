@@ -14,10 +14,10 @@
       "selector": "tr:has([name=\"ivr_logging\"]) > td:nth-child(2)",
       "label": "Registrar selecciones de IVR",
       "box": [
-        608,
-        466,
+        790,
+        353,
         500,
-        43
+        38
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "#mainformsubmit",
       "label": "Enviar",
       "box": [
-        1020,
-        724,
-        65,
-        30
+        1111,
+        729,
+        60,
+        26
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "#mainformreset",
       "label": "Restaurar",
       "box": [
-        1098,
-        724,
-        84,
-        30
+        1183,
+        729,
+        77,
+        26
       ]
     }
   ],
