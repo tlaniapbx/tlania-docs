@@ -1,0 +1,34 @@
+{
+ "id": "netelip-05-ruta-nombre",
+ "area": "pasos",
+ "title": "netelip-05-ruta-nombre",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=routing",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Añadir')"
+  },
+  {
+   "wait_ms": 1200
+  },
+  {
+   "fill": [
+    "input[name=routename]",
+    "Por_netelip"
+   ]
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(input[name=routename])",
+   "label": "Nombre de Ruta"
+  }
+ ]
+}

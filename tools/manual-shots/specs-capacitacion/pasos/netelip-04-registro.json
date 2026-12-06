@@ -1,0 +1,38 @@
+{
+ "id": "netelip-04-registro",
+ "area": "pasos",
+ "title": "netelip-04-registro",
+ "url": "/index.php?menu=asterisk_cli",
+ "wait": {
+  "selector": "input[name=txtCommand]"
+ },
+ "actions": [
+  {
+   "fill": [
+    "input[name=txtCommand]",
+    "pjsip show registrations"
+   ]
+  },
+  {
+   "click": "input[type=submit][value=Ejecutar]"
+  },
+  {
+   "wait_ms": 2500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "input[name=txtCommand]",
+   "label": "Comando"
+  },
+  {
+   "selector": "input[type=submit][value=Ejecutar]",
+   "label": "Ejecutar"
+  },
+  {
+   "selector": "pre:has-text('Registered')",
+   "label": "Registered"
+  }
+ ],
+ "badge": "left"
+}

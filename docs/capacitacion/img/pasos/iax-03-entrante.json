@@ -1,0 +1,48 @@
+{
+  "id": "iax-03-entrante",
+  "area": "pasos",
+  "title": "iax-03-entrante",
+  "image": "pasos/iax-03-entrante.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 6,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:not(:has(tr)):has(input[name=usercontext])",
+      "label": "Contexto del usuario",
+      "box": [
+        290,
+        639,
+        741,
+        42
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:not(:has(tr)):has(textarea[name=userconfig])",
+      "label": "Detalles del usuario",
+      "box": [
+        290,
+        710,
+        741,
+        119
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#mainformsubmit",
+      "label": "Enviar",
+      "box": [
+        1111,
+        799,
+        60,
+        26
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=trunks"
+}

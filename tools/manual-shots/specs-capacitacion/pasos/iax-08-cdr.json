@@ -1,0 +1,24 @@
+{
+ "id": "iax-08-cdr",
+ "area": "pasos",
+ "title": "iax-08-cdr",
+ "url": "/index.php?menu=cdrreport",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "wait_ms": 2000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(td:text-is('201')) >> nth=0",
+   "label": "Llamada a la 201"
+  },
+  {
+   "selector": "tr:has(td:has-text('IAX2/desde208')) >> nth=0",
+   "label": "Llamada desde la 208"
+  }
+ ]
+}
