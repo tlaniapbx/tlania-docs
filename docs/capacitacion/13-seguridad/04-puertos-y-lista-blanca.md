@@ -11,7 +11,8 @@ cortafuegos nunca bloquea.
 
 **Dónde está.** Seguridad › Cortafuegos › Definir Puertos y Seguridad › Cortafuegos › Lista Blanca.
 
-> **Importante.** En la prueba de laboratorio solo se consultaron estas pantallas: no se cambiaron reglas del cortafuegos, ni Fail2Ban, ni el golpeo de puertos. Antes de cambiar algo, tenga a la mano una consola local (teclado y pantalla en el servidor) y una copia de respaldo, porque un error puede dejarlo sin acceso a la interfaz web.
+> **Importante.** Un cambio equivocado puede dejarlo sin acceso a la interfaz web. Antes de cambiar
+> algo, tenga a la mano una consola local (teclado y pantalla en el servidor) y una copia de respaldo.
 
 ## Definir puertos
 
