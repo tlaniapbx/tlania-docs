@@ -14,10 +14,10 @@
       "selector": "input[name=\"auth_port[1]\"]",
       "label": "Marca cada puerto que el usuario puede abrir",
       "box": [
-        103,
-        391,
-        13,
-        13
+        297,
+        310,
+        16,
+        16
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "button[name=\"apply\"]",
       "label": "Aplica los cambios",
       "box": [
-        101,
-        294,
-        156,
-        38
+        299,
+        194,
+        171,
+        36
       ]
     }
   ],

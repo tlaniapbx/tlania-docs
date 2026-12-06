@@ -6,9 +6,10 @@
  "menu": "Seguridad > Certificado HTTPS",
  "boxes": [
   {
-   "selector": ".neo-module-content",
+   "selector": ".alert-warning",
    "label": "Aviso: se debe entrar por un nombre de dominio válido, no por la dirección IP"
   }
  ],
- "masks": []
+ "masks": [],
+ "full_page": true
 }
