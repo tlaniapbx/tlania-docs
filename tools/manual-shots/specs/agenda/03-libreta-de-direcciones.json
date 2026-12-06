@@ -35,5 +35,6 @@
    "label": "Contactos"
   }
  ],
- "masks": []
+ "masks": [],
+ "full_page": true
 }

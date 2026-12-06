@@ -5,7 +5,7 @@
   "image": "agenda/01-calendario.png",
   "size": [
     1366,
-    1482
+    909
   ],
   "redactions": 0,
   "boxes": [
@@ -14,10 +14,10 @@
       "selector": "#calendar_newevent",
       "label": "Crea un evento",
       "box": [
-        136,
-        325,
-        178,
-        48
+        324,
+        320,
+        187,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": ".ui-datepicker-calendar",
       "label": "Calendario pequeño para saltar a un día",
       "box": [
-        113,
-        486,
-        224,
-        146
+        310,
+        420,
+        220,
+        194
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "text=Descargar calendario ical",
       "label": "Exporta el calendario",
       "box": [
-        120,
-        675,
-        182,
-        19
+        312,
+        663,
+        204,
+        21
       ]
     },
     {
@@ -47,9 +47,9 @@
       "selector": ".fc-header",
       "label": "Vista: mes, semana o día",
       "box": [
-        361,
-        325,
-        893,
+        579,
+        213,
+        734,
         43
       ]
     },
@@ -58,10 +58,10 @@
       "selector": ".fc-border-separate",
       "label": "Cuadrícula del mes",
       "box": [
-        361,
-        368,
-        893,
-        662
+        579,
+        256,
+        734,
+        544
       ]
     }
   ],
