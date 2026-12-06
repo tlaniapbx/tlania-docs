@@ -1,7 +1,7 @@
 {
   "id": "ext-101-03-buzon",
   "area": "pasos",
-  "title": "Buzón de voz",
+  "title": "ext-101-03-buzon",
   "image": "pasos/ext-101-03-buzon.png",
   "size": [
     1366,
@@ -14,10 +14,10 @@
       "selector": "tr:has(#vm_chosen)",
       "label": "Estado",
       "box": [
-        108,
-        537,
-        848,
-        42
+        290,
+        761,
+        741,
+        41
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "tr:has(#vmpwd)",
       "label": "Contraseña del buzón de voz",
       "box": [
-        108,
-        579,
-        848,
-        48
+        290,
+        802,
+        741,
+        42
       ]
     }
   ],

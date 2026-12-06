@@ -14,9 +14,9 @@
       "selector": "#tech_hardware_chosen",
       "label": "Dispositivo",
       "box": [
-        540,
-        552,
-        408,
+        690,
+        429,
+        334,
         34
       ]
     },
@@ -25,10 +25,10 @@
       "selector": "#mainformsubmit",
       "label": "Enviar",
       "box": [
-        1020,
-        724,
-        65,
-        30
+        1111,
+        729,
+        60,
+        26
       ]
     }
   ],

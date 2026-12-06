@@ -14,10 +14,10 @@
       "selector": "tr:has(#vm_chosen)",
       "label": "Estado",
       "box": [
-        108,
-        537,
-        848,
-        42
+        290,
+        761,
+        741,
+        41
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "tr:has(#vmpwd)",
       "label": "Contraseña del buzón de voz",
       "box": [
-        108,
-        579,
-        848,
-        48
+        290,
+        802,
+        741,
+        42
       ]
     }
   ],

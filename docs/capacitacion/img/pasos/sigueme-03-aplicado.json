@@ -1,24 +1,26 @@
 {
- "id": "sigueme-03-aplicado",
- "area": "pasos",
- "title": "sigueme-03-aplicado",
- "image": "pasos/sigueme-03-aplicado.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 0,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "nav.rnav a:has-text('104')",
-   "label": "1",
-   "box": [
-    991,
-    486,
-    267,
-    36
-   ]
-  }
- ]
+  "id": "sigueme-03-aplicado",
+  "area": "pasos",
+  "title": "sigueme-03-aplicado",
+  "image": "pasos/sigueme-03-aplicado.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 6,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "nav.rnav a:has-text('104')",
+      "label": "1",
+      "box": [
+        1066,
+        412,
+        258,
+        27
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=extensions&extdisplay=104"
 }

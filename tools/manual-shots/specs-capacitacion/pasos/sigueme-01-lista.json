@@ -1,0 +1,49 @@
+{
+ "id": "sigueme-01-lista",
+ "area": "pasos",
+ "title": "sigueme-01-lista",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=findmefollow&extdisplay=104",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "set": [
+    "[name=strategy]",
+    "ringallv2"
+   ]
+  },
+  {
+   "fill": [
+    "#grplist",
+    "104\n105"
+   ]
+  },
+  {
+   "scroll_to": "#grplist"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(#ddial0)",
+   "label": "1"
+  },
+  {
+   "selector": "tr:has(select[name=strategy])",
+   "label": "2"
+  },
+  {
+   "selector": "tr:has(input[name=grptime])",
+   "label": "3"
+  },
+  {
+   "selector": "tr:has(#grplist)",
+   "label": "4"
+  }
+ ]
+}
