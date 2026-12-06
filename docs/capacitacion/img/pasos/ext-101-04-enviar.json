@@ -1,24 +1,26 @@
 {
- "id": "ext-101-04-enviar",
- "area": "pasos",
- "title": "Enviar",
- "image": "pasos/ext-101-04-enviar.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 1,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "#mainformsubmit",
-   "label": "Enviar",
-   "box": [
-    1016,
-    790,
-    73,
-    38
-   ]
-  }
- ]
+  "id": "ext-101-04-enviar",
+  "area": "pasos",
+  "title": "ext-101-04-enviar",
+  "image": "pasos/ext-101-04-enviar.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 6,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#mainformsubmit",
+      "label": "Enviar",
+      "box": [
+        1111,
+        799,
+        60,
+        26
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=extensions&tech_hardware=pjsip_generic"
 }
