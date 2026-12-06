@@ -14,10 +14,10 @@
       "selector": "h2",
       "label": "Título de la página",
       "box": [
-        108,
-        351,
-        1145,
-        32
+        290,
+        249,
+        1034,
+        25
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "text=Notificaciones de TlaniaPBX",
       "label": "Notificaciones",
       "box": [
-        114,
-        403,
-        847,
-        48
+        296,
+        289,
+        812,
+        42
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "text=Estadísticas de TlaniaPBX",
       "label": "Estadísticas de la PBX",
       "box": [
-        114,
-        589,
-        847,
-        48
+        296,
+        457,
+        812,
+        42
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "text=Estadísticas del sistema",
       "label": "Estadísticas del sistema",
       "box": [
-        1003,
-        403,
-        244,
-        75
+        1150,
+        289,
+        168,
+        59
       ]
     }
   ],

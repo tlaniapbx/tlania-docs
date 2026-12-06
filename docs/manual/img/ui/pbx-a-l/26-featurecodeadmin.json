@@ -14,10 +14,10 @@
       "selector": "h3:text-is(\"Códigos de función\")",
       "label": "Título de la página",
       "box": [
-        116,
-        355,
-        984,
-        27
+        320,
+        252,
+        963,
+        24
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "tr:has-text(\"Bloquear un número\") input[type=text]",
       "label": "Código de función",
       "box": [
-        630,
-        554,
-        213,
-        40
+        810,
+        421,
+        219,
+        35
       ]
     },
     {
@@ -36,8 +36,8 @@
       "selector": "tr:has-text(\"Bloquear un número\") .switch, tr:has-text(\"Bloquear un número\") label.switch",
       "label": "Usar por defecto",
       "box": [
-        881,
-        554,
+        1075,
+        413,
         13,
         13
       ]
@@ -47,10 +47,10 @@
       "selector": "#mainformsubmit",
       "label": "Botón Enviar",
       "box": [
-        1109,
-        794,
-        65,
-        30
+        1192,
+        799,
+        60,
+        26
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "input[name=hback]",
       "label": "Botón Volver",
       "box": [
-        1192,
-        794,
-        66,
-        30
+        1268,
+        799,
+        61,
+        26
       ]
     }
   ],

@@ -14,10 +14,10 @@
       "selector": "h2",
       "label": "Título de la página",
       "box": [
-        98,
-        421,
-        1165,
-        32
+        280,
+        319,
+        1054,
+        25
       ]
     },
     {
@@ -25,21 +25,21 @@
       "selector": "tr:has([name=\"name\"])",
       "label": "Nombre",
       "box": [
-        98,
-        536,
+        280,
+        423,
         1000,
-        36
+        32
       ]
     },
     {
       "number": 3,
       "selector": "tr:has([name=\"addr1\"])",
-      "label": "Dirección",
+      "label": "Dirección 1",
       "box": [
-        98,
-        572,
+        280,
+        455,
         1000,
-        36
+        32
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "tr:has([name=\"city\"])",
       "label": "Ciudad",
       "box": [
-        98,
-        644,
+        280,
+        519,
         1000,
-        36
+        32
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "tr:has([name=\"did\"])",
       "label": "Número DID",
       "box": [
-        98,
-        784,
+        280,
+        647,
         1000,
-        34
+        32
       ]
     }
   ],

@@ -14,10 +14,10 @@
       "selector": "div.columns:has(#TONEZONE_chosen)",
       "label": "Tonos de indicación de país",
       "box": [
-        108,
-        533,
-        1145,
-        59
+        290,
+        482,
+        1034,
+        56
       ]
     }
   ],

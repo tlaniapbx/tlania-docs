@@ -7,17 +7,17 @@
     1366,
     900
   ],
-  "redactions": 6,
+  "redactions": 2,
   "boxes": [
     {
       "number": 1,
       "selector": "h2",
       "label": "Título de la página",
       "box": [
-        108,
-        351,
-        1145,
-        32
+        290,
+        249,
+        1034,
+        25
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "select[name=logfile]",
       "label": "Archivo de registro",
       "box": [
-        108,
-        399,
-        220,
-        40
+        290,
+        286,
+        202,
+        35
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "input[name=lines]",
       "label": "Número de líneas",
       "box": [
-        327,
-        399,
-        220,
-        40
+        492,
+        286,
+        216,
+        35
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": ":text-is(\"Mostrar\")",
       "label": "Botón Mostrar",
       "box": [
-        546,
-        399,
-        93,
-        40
+        706,
+        286,
+        83,
+        35
       ]
     }
   ],

@@ -14,10 +14,10 @@
       "selector": "h2",
       "label": "Título de la página",
       "box": [
-        116,
-        355,
-        832,
-        32
+        320,
+        252,
+        753,
+        25
       ]
     },
     {
@@ -25,8 +25,8 @@
       "selector": "nav.rnav",
       "label": "Panel lateral de elementos",
       "box": [
-        988,
-        347,
+        1059,
+        235,
         275,
         200
       ]
@@ -36,10 +36,10 @@
       "selector": "#rnavadd",
       "label": "Botón Añadir",
       "box": [
-        993,
-        356,
-        266,
-        30
+        1064,
+        243,
+        265,
+        35
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "tr:has([name=\"dirname\"])",
       "label": "Nombre",
       "box": [
-        108,
-        474,
-        848,
-        48
+        290,
+        360,
+        758,
+        42
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "tr:has([name=\"description\"])",
       "label": "Descripción",
       "box": [
-        108,
-        522,
-        848,
-        48
+        290,
+        402,
+        754,
+        42
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "tr:has([name=\"callid_prefix\"])",
       "label": "Prefijo de CallerID",
       "box": [
-        108,
-        570,
-        848,
-        48
+        290,
+        444,
+        751,
+        42
       ]
     },
     {
@@ -80,10 +80,10 @@
       "selector": "#mainformsubmit",
       "label": "Botón Enviar",
       "box": [
-        1020,
-        794,
-        65,
-        30
+        1111,
+        799,
+        60,
+        26
       ]
     },
     {
@@ -91,10 +91,10 @@
       "selector": "#mainformreset",
       "label": "Botón Restaurar",
       "box": [
-        1098,
-        794,
-        84,
-        30
+        1183,
+        799,
+        77,
+        26
       ]
     },
     {
@@ -102,10 +102,10 @@
       "selector": "input[name=hback]",
       "label": "Botón Volver",
       "box": [
-        1192,
-        794,
-        66,
-        30
+        1268,
+        799,
+        61,
+        26
       ]
     }
   ],

@@ -14,10 +14,10 @@
       "selector": "h2",
       "label": "Título de la página",
       "box": [
-        98,
-        421,
-        1165,
-        32
+        280,
+        319,
+        1054,
+        25
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "tr:has([name=\"empnum\"])",
       "label": "N.º de empleado",
       "box": [
-        98,
-        536,
+        280,
+        423,
         1000,
-        33
+        30
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "tr:has([name=\"empname\"])",
       "label": "Nombre del empleado",
       "box": [
-        98,
-        570,
+        280,
+        453,
         1000,
-        36
+        32
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "tr:has([name=\"exten\"])",
       "label": "N.º de extensión",
       "box": [
-        98,
-        806,
+        280,
+        663,
         1000,
-        33
+        30
       ]
     }
   ],

@@ -14,10 +14,10 @@
       "selector": "h2",
       "label": "Título de la página",
       "box": [
-        108,
-        351,
-        1145,
-        32
+        290,
+        249,
+        1034,
+        25
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "input[name=extdisplay]",
       "label": "Número a buscar",
       "box": [
-        137,
-        448,
-        775,
-        40
+        338,
+        329,
+        725,
+        35
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "button:has-text(\"Buscar\"), input[value=\"Buscar\"]",
       "label": "Botón Buscar",
       "box": [
-        928,
-        448,
-        82,
-        40
+        1101,
+        329,
+        77,
+        35
       ]
     }
   ],

@@ -398,7 +398,7 @@ quiere, un código de marcación rápida por contacto; también sirve como fuent
 Agenda telefónica de Asterisk**: permite añadir un contacto (nombre, número y código de marcación rápida) o importar
 varios desde un archivo CSV.
 
-![Agenda telefónica de Asterisk: formulario para añadir una entrada](../img/ui/pbx-a-l/phonebook-01.png)
+![Agenda telefónica de Asterisk: formulario para añadir una entrada](../img/ui/pbx-a-l/44-phonebook.png)
 
 Los contactos que se administran desde la web están en **Agenda › Libreta de
 Direcciones** ([Agenda](08-agenda.md)).
@@ -545,7 +545,7 @@ La página del módulo, donde se cambian esos valores y las extensiones de opera
 Aplicaciones › Despertador de hotel**; también permite programar una llamada de despertador desde la web, con el
 destino y la fecha y hora. Para que nadie use la función, ponga el código **Despertador de hotel** en **Inactivo** en [Códigos de función](#códigos-de-función).
 
-![Despertador de hotel: formulario para añadir una llamada de despertador](../img/ui/pbx-a-l/hotelwakeup-01.png)
+![Despertador de hotel: formulario para añadir una llamada de despertador](../img/ui/pbx-a-l/43-hotelwakeup.png)
 
 <!-- CAPTURA PENDIENTE: prueba de *68 desde un teléfono (S4) -->
 
@@ -558,7 +558,7 @@ idioma). Su página está en **PBX › Configuración PBX › Configuración ›
 **Exportar DIDs** y **Subir** el archivo; al procesarlo muestra la acción realizada en cada fila. Las rutas entrantes se
 crean una por una en [Rutas entrantes](#rutas-entrantes).
 
-![DIDs a granel: plantilla CSV, exportar y subir archivo](../img/ui/pbx-a-l/bulkdids-01.png)
+![DIDs a granel: plantilla CSV, exportar y subir archivo](../img/ui/pbx-a-l/41-bulkdids.png)
 
 ## Extensiones a granel
 
@@ -571,7 +571,7 @@ página lo advierte). No confunda esta página con **Lote de Extensiones**
 extensiones existentes a un CSV para editarlas y aplica altas, cambios y bajas fila por fila; **Lote de Extensiones** es
 una página aparte del menú PBX que solo carga un CSV de altas y puede eliminar todas las extensiones creadas por lote.
 
-![Extensiones a granel: plantilla CSV, exportar y subir archivo](../img/ui/pbx-a-l/bulkextensions-01.png)
+![Extensiones a granel: plantilla CSV, exportar y subir archivo](../img/ui/pbx-a-l/42-bulkextensions.png)
 
 ## Sígueme
 

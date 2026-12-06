@@ -27,5 +27,10 @@
    "label": "Estadísticas del sistema"
   }
  ],
+ "actions": [
+  {
+   "wait_ms": 1500
+  }
+ ],
  "masks": []
 }

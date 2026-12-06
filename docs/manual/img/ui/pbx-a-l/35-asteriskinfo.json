@@ -14,10 +14,10 @@
       "selector": "h2",
       "label": "Título de la página",
       "box": [
-        108,
-        351,
-        845,
-        32
+        290,
+        249,
+        490,
+        25
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "input[value=\"Actualizar\"], button:has-text(\"Actualizar\"), a:has-text(\"Actualizar\")",
       "label": "Botón Actualizar",
       "box": [
-        1173,
-        731,
-        85,
-        30
+        1249,
+        729,
+        80,
+        26
       ]
     }
   ],

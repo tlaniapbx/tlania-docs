@@ -14,10 +14,10 @@
       "selector": "h2",
       "label": "Título de la página",
       "box": [
-        108,
-        351,
-        1145,
-        32
+        290,
+        249,
+        1034,
+        25
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "#pagesearch",
       "label": "Buscador",
       "box": [
-        120,
-        589,
-        1121,
-        40
+        300,
+        451,
+        1013,
+        35
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "div.columns:has-text(\"Mostrar nombre amistoso\")",
       "label": "Una opción",
       "box": [
-        108,
-        727,
-        1145,
-        57
+        290,
+        567,
+        1034,
+        50
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "div.columns:has-text(\"Mostrar configuraciones de sólo lectura\")",
       "label": "Opciones de sólo lectura",
       "box": [
-        108,
-        784,
-        1145,
-        57
+        290,
+        618,
+        1034,
+        50
       ]
     }
   ],

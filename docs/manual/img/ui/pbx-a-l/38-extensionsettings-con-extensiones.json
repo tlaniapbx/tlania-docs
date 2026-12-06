@@ -14,10 +14,10 @@
       "selector": "h2",
       "label": "Título de la página",
       "box": [
-        108,
-        351,
-        1145,
-        32
+        290,
+        249,
+        1034,
+        25
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "#set_table",
       "label": "Tabla por extensión",
       "box": [
-        108,
-        399,
+        290,
+        286,
         1000,
-        280
+        262
       ]
     }
   ],
