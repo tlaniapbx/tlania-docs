@@ -951,6 +951,46 @@
   "REP-017": [
    "alta",
    "tlania-reports"
+  ],
+  "AGE-009": [
+   "media",
+   "tlania-agenda + tlania-theme"
+  ],
+  "REP-018": [
+   "baja",
+   "tlania-reports + tlania-theme"
+  ],
+  "SIS-039": [
+   "media",
+   "tlania-theme + tlania-system"
+  ],
+  "SIS-040": [
+   "media",
+   "tlania-theme + tlania-system"
+  ],
+  "PBA-047": [
+   "baja",
+   "tlaniaPBX + tlania-theme"
+  ],
+  "PBA-048": [
+   "baja",
+   "tlaniaPBX + tlania-theme"
+  ],
+  "F-035": [
+   "media",
+   "tlania-theme"
+  ],
+  "F-036": [
+   "baja",
+   "tlania-framework + tlania-theme"
+  ],
+  "F-037": [
+   "baja",
+   "tlania-docs"
+  ],
+  "F-038": [
+   "baja",
+   "tlania-distro + tlaniaPBX"
   ]
  },
  "pendiente": {

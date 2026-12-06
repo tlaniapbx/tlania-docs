@@ -12,29 +12,29 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **235** fallas (184 en `main`, 28 reparadas en rama, 1 reparada en parte, 19 abiertas, 3 no reproducibles).
+Total: **245** fallas (184 en `main`, 28 reparadas en rama, 1 reparada en parte, 29 abiertas, 3 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
-| Transversal | 34 | 22 | 2 | 1 | 9 | 0 |
-| Sistema | 38 | 30 | 3 | 0 | 5 | 0 |
+| Transversal | 38 | 22 | 2 | 1 | 13 | 0 |
+| Sistema | 40 | 30 | 3 | 0 | 7 | 0 |
 | Mi extensión | 2 | 2 | 0 | 0 | 0 | 0 |
 | Extras | 2 | 1 | 0 | 0 | 0 | 1 |
 | Menú PBX | 13 | 11 | 2 | 0 | 0 | 0 |
-| Módulos PBX a-l | 46 | 44 | 2 | 0 | 0 | 0 |
+| Módulos PBX a-l | 48 | 44 | 2 | 0 | 2 | 0 |
 | Módulos PBX m-z | 33 | 28 | 2 | 0 | 2 | 1 |
-| Reportes | 17 | 14 | 2 | 0 | 1 | 0 |
-| Agenda | 8 | 5 | 2 | 0 | 1 | 0 |
+| Reportes | 18 | 14 | 2 | 0 | 2 | 0 |
+| Agenda | 9 | 5 | 2 | 0 | 2 | 0 |
 | Correo | 14 | 9 | 5 | 0 | 0 | 0 |
 | Seguridad | 28 | 18 | 8 | 0 | 1 | 1 |
-| **Total** | **235** | **184** | **28** | **1** | **19** | **3** |
+| **Total** | **245** | **184** | **28** | **1** | **29** | **3** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 21 | 14 | 0 | 0 | 7 | 0 |
-| Media | 57 | 49 | 1 | 0 | 7 | 0 |
-| Baja | 157 | 121 | 27 | 1 | 5 | 3 |
+| Media | 61 | 49 | 1 | 0 | 11 | 0 |
+| Baja | 163 | 121 | 27 | 1 | 11 | 3 |
 
 ## Para la próxima ISO
 
@@ -53,14 +53,17 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 ### tlania-agenda
 
 - **AGE-006** (media): Libreta de Direcciones (`menu=address_book`): mensaje de campos obligatorios — Quitar las llaves.
+- **AGE-009** (media): Libreta de Direcciones (`menu=address_book`), directorio externo (Recorrido con el tema tlania (2026-12-06), R-17) — Armar el nombre como `name` + espacio + `last_name`.
 
 ### tlania-distro
 
 - **F-026** (baja): Primer arranque tras instalar desde la ISO: errores de `saslpasswd2` en el diario (reinstalación de la VM 110 con la ISO de `main`, 2026-12-05) — Localizar qué script llama a `saslpasswd2 -d` en el primer arranque y omitir el borrado cuando la entrada no exista.
+- **F-038** (baja): Módulo TTS (`tlaniaPBX`, paquete `tlaniapbx-module-tts`) (Recorrido con el tema tlania (2026-12-06), R-26) — **Decisión pendiente del responsable: incluir o marcar opcional.** Si se incluye: agregar el paquete a la ISO.
 
 ### tlania-docs
 
 - **F-018** (baja): Instalación y primer arranque: textos, duraciones y pantallas de la guía y del manual (D7, D10 y D11) (Validación de beta.1 (2026-12-05)) — Faltan las capturas de las pantallas nuevas de D7, D10 y D11 (marcadas «CAPTURA PENDIENTE» en la guía).
+- **F-037** (baja): Herramienta de capturas (`tools/manual-shots/capture.py`): versiones tapadas como IP (Recorrido con el tema tlania (2026-12-06), R-25) — Exigir que cada grupo sea de 0 a 255 y que no haya otro punto y número pegado (`(?<![\d.])`…`(?![\d.])`) o excluir los textos que siguen a «versión»; agregar una prueba…
 
 ### tlania-firstboot
 
@@ -76,10 +79,12 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **F-031** (media): `tlania-import`, paso `verify` (Recorrido con el tema tlania (2026-12-06), R-10) — Sin parche.
 - **F-033** (media): Menú PBX › Panel de operador, `menu.db` y `acl.db` (Recorrido con el tema tlania (2026-12-06), R-14) — Parche `R-14-tlania-framework-menumerge-dedupe.patch` (`dedupe_menu_resources()`): deja una fila por menú y un recurso por nombre (el de id menor) y le pasa permisos, ac…
 - **F-032** (baja): `/pbxapi/authenticate` tras importar (Recorrido con el tema tlania (2026-12-06), R-13) — Sin parche.
+- **F-036** (baja): Ayuda (botón *Ayuda*): ilustraciones con el tema oscuro (Recorrido con el tema tlania (2026-12-06), R-24) — Recapturar las imágenes de la ayuda con el tema `tlania` (claro) o servir dos juegos según `data-tl-mode`.
 
 ### tlania-reports
 
 - **REP-017** (alta): Llamadas perdidas (`menu=missed_calls`) con un mes de datos (Recorrido con el tema tlania (2026-12-06), R-15) — Parche `R-15-tlania-reports-missed-calls-in-subquery.patch`: `IN` sin correlación, que se materializa una vez.
+- **REP-018** (baja): Llamadas perdidas (`menu=missed_calls`) (Recorrido con el tema tlania (2026-12-06), R-18) — Quitar el ancho fijo de la columna de fecha o permitir que la celda crezca (`white-space: nowrap` con `min-width`).
 
 ### tlania-security
 
@@ -92,10 +97,26 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **F-034** (media): Respaldo de Issabel que desaparece de la carpeta de respaldos (Recorrido con el tema tlania (2026-12-06), R-06; por confirmar) — Reproducir: copiar el respaldo, intentar migrar, revisar la carpeta; luego ejecutar `tlania-import` y revisar de nuevo.
 - **SIS-036** (media): Importación con `tlania-import`, paso `mariadb`, base `asteriskcdrdb` (Recorrido con el tema tlania (2026-12-06), R-05) — La cuenta temporal recibe `CREATE/ALTER ROUTINE` y `EXECUTE`, el `DEFINER` de funciones y procedimientos pasa a `CURRENT_USER` y al final quedan con `SQL SECURITY INVOKE…
 - **SIS-038** (media): Respaldar/Restaurar: contenido del respaldo de MariaDB (Recorrido con el tema tlania (2026-12-06), R-12) — Agregar `--routines` al volcado de esquema.
+- **SIS-039** (media): Respaldar/Restaurar (`menu=backup_restore`): botón «Subir» (Recorrido con el tema tlania (2026-12-06), R-20) — Dar al contenedor `div.jfilestyle` el mismo alto que los botones y quitar el posicionamiento absoluto del complemento dentro del tema.
+- **SIS-040** (media): Panel de control (`menu=dashboard`) (Recorrido con el tema tlania (2026-12-06), R-22) — (a) Reservar un margen para la leyenda (`legend.container` de flot o una columna aparte).
 - **SIS-035** (baja): `index.php?menu=backup_restore`, botón «Migrar desde Issabel 4» (Recorrido con el tema tlania (2026-12-06), R-03) — Mostrar el estado final y quitar el aviso de espera.
+
+### tlania-theme
+
+- **AGE-009** (media): Libreta de Direcciones (`menu=address_book`), directorio externo (Recorrido con el tema tlania (2026-12-06), R-17) — Armar el nombre como `name` + espacio + `last_name`.
+- **F-035** (media): Tablas más anchas que su tarjeta: Resumen, Tarifas, Auditoría, Permisos de grupo y Fail2Ban (Recorrido con el tema tlania (2026-12-06), R-19) — Envolver la tabla en un contenedor con `overflow-x: auto` (o aplicarlo a la tarjeta en lugar de `hidden`).
+- **SIS-039** (media): Respaldar/Restaurar (`menu=backup_restore`): botón «Subir» (Recorrido con el tema tlania (2026-12-06), R-20) — Dar al contenedor `div.jfilestyle` el mismo alto que los botones y quitar el posicionamiento absoluto del complemento dentro del tema.
+- **SIS-040** (media): Panel de control (`menu=dashboard`) (Recorrido con el tema tlania (2026-12-06), R-22) — (a) Reservar un margen para la leyenda (`legend.container` de flot o una columna aparte).
+- **F-036** (baja): Ayuda (botón *Ayuda*): ilustraciones con el tema oscuro (Recorrido con el tema tlania (2026-12-06), R-24) — Recapturar las imágenes de la ayuda con el tema `tlania` (claro) o servir dos juegos según `data-tl-mode`.
+- **PBA-047** (baja): Config Hardware DAHDi (`display=dahdi`), tema `tlania` (Recorrido con el tema tlania (2026-12-06), R-21) — Quitar los anchos fijos de los encabezados o permitir salto de línea; confirmar en la VM.
+- **PBA-048** (baja): Control de flujo (`display=daynight`) y Grupos horarios (`display=timegroups`) (Recorrido con el tema tlania (2026-12-06), R-23) — Hacer la barra `position: sticky; bottom: 0` dentro del marco, o ajustar la altura del contenedor.
+- **REP-018** (baja): Llamadas perdidas (`menu=missed_calls`) (Recorrido con el tema tlania (2026-12-06), R-18) — Quitar el ancho fijo de la columna de fecha o permitir que la celda crezca (`white-space: nowrap` con `min-width`).
 
 ### tlaniaPBX
 
+- **F-038** (baja): Módulo TTS (`tlaniaPBX`, paquete `tlaniapbx-module-tts`) (Recorrido con el tema tlania (2026-12-06), R-26) — **Decisión pendiente del responsable: incluir o marcar opcional.** Si se incluye: agregar el paquete a la ISO.
+- **PBA-047** (baja): Config Hardware DAHDi (`display=dahdi`), tema `tlania` (Recorrido con el tema tlania (2026-12-06), R-21) — Quitar los anchos fijos de los encabezados o permitir salto de línea; confirmar en la VM.
+- **PBA-048** (baja): Control de flujo (`display=daynight`) y Grupos horarios (`display=timegroups`) (Recorrido con el tema tlania (2026-12-06), R-23) — Hacer la barra `position: sticky; bottom: 0` dentro del marco, o ajustar la altura del contenedor.
 - **PBZ-004** (baja): `display=restart`, `sipsettings`, `weakpasswords` — Medir la espera en `restart` y `sipsettings` y confirmar la causa; `weakpasswords` espera la respuesta del servidor.
 - **PBZ-030** (baja): Servidor PHPAGI y PIN Sets (`phpagiconf`, `pinsets`): erratas en la ayuda — Corregir las dos cadenas.
 
@@ -510,6 +531,54 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** Por investigar: puede ser una limpieza de la importación o del propio flujo de migración. El repositorio indicado es provisional.
 - **Reparación:** Reproducir: copiar el respaldo, intentar migrar, revisar la carpeta; luego ejecutar `tlania-import` y revisar de nuevo. Resolver antes de compilar y junto con F-031.
 - **Estado:** Abierta, por confirmar. No reproducida todavía.
+
+#### F-035 · media · Abierta
+
+- **Página:** Tablas más anchas que su tarjeta: Resumen, Tarifas, Auditoría, Permisos de grupo y Fail2Ban (Recorrido con el tema tlania (2026-12-06), R-19)
+- **Repositorio:** tlania-theme
+- **Pasos:** 1. Con el tema `tlania`, abrir Reportes › Resumen, Reportes › Tarifas, Seguridad › Auditoría, Sistema › Usuarios › Permisos de grupo y Seguridad › Fail2Ban. 2. Mirar el borde derecho de la tarjeta.
+- **Observado:** La tabla es más ancha que la tarjeta y se sale por la derecha, o la corta.
+- **Esperado:** La tabla con desplazamiento horizontal dentro de la tarjeta.
+- **Evidencia:** [06-resumen-filtro.png](../img/ui/reportes/06-resumen-filtro.png), [08-tarifas.png](../img/ui/reportes/08-tarifas.png), [01-auditoria.png](../img/ui/seguridad/01-auditoria.png), [15-permisos-de-grupo.png](../img/ui/sistema/15-permisos-de-grupo.png), [16-fail2ban-administrador.png](../img/ui/seguridad/16-fail2ban-administrador.png)
+- **Causa:** `tlania-theme` `setup/var/www/html/themes/tlania/css/tlania-legacy.css` (tarjeta `.neo-table-*`, línea 98, `overflow: hidden` sin desplazamiento) y `css/tlania-modules.css`: la tarjeta recorta en lugar de desplazar. No confirmada la regla exacta.
+- **Reparación:** Envolver la tabla en un contenedor con `overflow-x: auto` (o aplicarlo a la tarjeta en lugar de `hidden`). Prueba visual con las cinco capturas.
+- **Estado:** Abierta. Vista al recapturar el manual con el tema `tlania`; sin parche ni rama.
+
+#### F-036 · baja · Abierta
+
+- **Página:** Ayuda (botón *Ayuda*): ilustraciones con el tema oscuro (Recorrido con el tema tlania (2026-12-06), R-24)
+- **Repositorio:** tlania-framework + tlania-theme
+- **Pasos:** 1. Con el tema `tlania` (claro), pulsar *Ayuda* en cualquier pantalla. 2. Mirar las ilustraciones del texto.
+- **Observado:** Las ilustraciones de la ayuda salen con el tema oscuro mientras la interfaz está en claro.
+- **Esperado:** Ilustraciones del tema actual (claro u oscuro, según el modo).
+- **Evidencia:** [31-ayuda.png](../img/ui/sistema/31-ayuda.png)
+- **Causa:** `tlania-framework` `framework/html/help/` (imágenes de la ayuda, capturadas con el tema oscuro; véase SIS-009) y `tlania-theme` `_common/help.tpl` líneas 32-50 / `css/tlania-help.css`: el modo se copia al marco, pero las imágenes no cambian.
+- **Reparación:** Recapturar las imágenes de la ayuda con el tema `tlania` (claro) o servir dos juegos según `data-tl-mode`. Prueba: ninguna imagen de la ayuda con fondo oscuro en el modo claro.
+- **Estado:** Abierta. Vista al recapturar el manual con el tema `tlania`; sin parche ni rama.
+
+#### F-037 · baja · Abierta
+
+- **Página:** Herramienta de capturas (`tools/manual-shots/capture.py`): versiones tapadas como IP (Recorrido con el tema tlania (2026-12-06), R-25)
+- **Repositorio:** tlania-docs
+- **Pasos:** 1. Capturar una página que muestre una versión de cuatro números, por ejemplo Sistema › Panel de control o la versión de IssabelPBX `2.12.0.51`. 2. Mirar el texto en la imagen.
+- **Observado:** La versión se tapa como si fuera una dirección IP y sale como `x.x.x.x`.
+- **Esperado:** Las versiones (`2.12.0.51`) se conservan; solo se tapan las direcciones IP.
+- **Evidencia:** [01-dashboard.png](../img/ui/sistema/01-dashboard.png) (el «desde x.x.x.x» es correcto; la regla afecta también a las versiones)
+- **Causa:** `tlania-docs` `tools/manual-shots/capture.py` línea 23: `/\b(?:\d{1,3}\.){3}\d{1,3}\b/g` casa con cualquier grupo de cuatro números.
+- **Reparación:** Exigir que cada grupo sea de 0 a 255 y que no haya otro punto y número pegado (`(?<![\d.])`…`(?![\d.])`) o excluir los textos que siguen a «versión»; agregar una prueba en `tools/manual-shots` con `2.12.0.51` (se conserva) y `172.16.20.1` (se tapa).
+- **Estado:** Abierta. Vista al recapturar el manual con el tema `tlania`; sin parche ni rama. Es una falla de la herramienta, no del producto.
+
+#### F-038 · baja · Abierta
+
+- **Página:** Módulo TTS (`tlaniaPBX`, paquete `tlaniapbx-module-tts`) (Recorrido con el tema tlania (2026-12-06), R-26)
+- **Repositorio:** tlania-distro + tlaniaPBX
+- **Pasos:** 1. Instalar la ISO. 2. Buscar PBX › Configuración PBX › TTS y Administración TTS. 3. Comparar con el manual (06, módulos m-z) y la guía.
+- **Observado:** El módulo no viene en la ISO: es el paquete opcional `tlaniapbx-module-tts` (tlaniaPBX #45, tlania-distro #49), pero el manual 06 y las imágenes `28-tts` y `29-ttsadmin` lo describen como parte de la central.
+- **Esperado:** Una decisión: incluir el módulo en la ISO, o marcar sus páginas del manual y de la guía como «opcional» con la orden `sudo apt install tlaniapbx-module-tts`.
+- **Evidencia:** [28-tts.png](../img/ui/pbx-m-z/28-tts.png), [29-ttsadmin.png](../img/ui/pbx-m-z/29-ttsadmin.png); ya lo avisa `../15-limites-conocidos.md`
+- **Causa:** `tlaniaPBX` `debian/control` y `tlania-distro` (lista de paquetes de la ISO): `tlaniapbx-module-tts` no está entre los paquetes instalados.
+- **Reparación:** **Decisión pendiente del responsable: incluir o marcar opcional.** Si se incluye: agregar el paquete a la ISO. Si es opcional: poner el aviso «módulo opcional» en las páginas del manual y de la guía que lo describen y en los pies de las dos imágenes.
+- **Estado:** Abierta. Decisión pendiente; sin cambios de código.
 
 ### Sistema
 
@@ -968,6 +1037,30 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** `tlania-system` `setup/usr/share/tlania/privileged/backupengine` (respaldo de MariaDB, cerca de la línea 2448): llama a `mysqldump` sin `--routines`.
 - **Reparación:** Agregar `--routines` al volcado de esquema. Sin parche. Prueba por agregar: respaldar y restaurar una base con una función propia; comprobar en el recorrido de Respaldar.
 - **Estado:** Abierta. Sin reparar.
+
+#### SIS-039 · media · Abierta
+
+- **Página:** Respaldar/Restaurar (`menu=backup_restore`): botón «Subir» (Recorrido con el tema tlania (2026-12-06), R-20)
+- **Repositorio:** tlania-theme + tlania-system
+- **Pasos:** 1. Abrir Sistema › Respaldar/Restaurar con el tema `tlania`. 2. Mirar el botón «Subir» junto a «Respaldo FTP».
+- **Observado:** El botón «Subir» queda cortado y tapado: se ve solo la mitad de su caja (recuadro 4 de la imagen).
+- **Esperado:** El botón «Subir» completo y visible, con el mismo alto que sus vecinos.
+- **Evidencia:** [06-respaldar-restaurar.png](../img/ui/sistema/06-respaldar-restaurar.png)
+- **Causa:** `tlania-theme` `setup/var/www/html/themes/tlania/css/tlania-modules.css` líneas 163-167 (`div.jfilestyle label`, alto de 36 px) frente al complemento `jquery-filestyle` de `tlania-system` `modules/backup_restore/themes/default/css/jquery-filestyle.css`, que fija alto y posición del contenedor. No confirmada la regla exacta.
+- **Reparación:** Dar al contenedor `div.jfilestyle` el mismo alto que los botones y quitar el posicionamiento absoluto del complemento dentro del tema. Prueba visual con la captura de la página.
+- **Estado:** Abierta. Vista al recapturar el manual con el tema `tlania`; sin parche ni rama.
+
+#### SIS-040 · media · Abierta
+
+- **Página:** Panel de control (`menu=dashboard`) (Recorrido con el tema tlania (2026-12-06), R-22)
+- **Repositorio:** tlania-theme + tlania-system
+- **Pasos:** 1. Abrir Sistema › Panel de control. 2. Mirar el applet «Discos Duros» y «Gráfico de Rendimiento».
+- **Observado:** (a) En «Gráfico de Rendimiento» la leyenda (Llam. Sim., Uso CPU, Uso mem.) se dibuja encima de la gráfica y tapa las curvas. (b) En «Discos Duros» el enlace «Obtener reporte de directorios» no se ve: el texto de aviso llega al borde de la tarjeta y debajo queda un hueco vacío (recuadro 3 de la imagen).
+- **Esperado:** (a) La leyenda fuera del área del gráfico. (b) El enlace «Obtener reporte de directorios» visible bajo el aviso, dentro de la tarjeta.
+- **Evidencia:** [01-dashboard.png](../img/ui/sistema/01-dashboard.png)
+- **Causa:** (a) `tlania-theme` `css/tlania-modules.css` líneas 75-80 (`#dashboard-applet-performancegraph`, `.legend`): la leyenda de flot queda posicionada sobre el lienzo. (b) `tlania-system` `modules/dashboard/applets/HardDrives/` (`harddrives.tpl`, cadena «Fetch directory report» en `index.php` línea 117): el enlace queda fuera de la altura fija de la tarjeta del tema, recortado. No confirmadas.
+- **Reparación:** (a) Reservar un margen para la leyenda (`legend.container` de flot o una columna aparte). (b) Dejar que la tarjeta crezca con su contenido o mover el enlace arriba del aviso. Prueba visual con la captura del panel.
+- **Estado:** Abierta. Vista al recapturar el manual con el tema `tlania`; sin parche ni rama.
 
 ### Mi extensión
 
@@ -1733,6 +1826,30 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Dar al diálogo el texto de botón en español.
 - **Estado:** Reparada (validación beta.1): el aviso «La extensión *500 ya está siendo utilizada por: …» muestra el botón «Aceptar». Verificada en la VM 110 (lote 10, 2026-12-05). Nota: el texto del aviso se escapa como HTML antes de pasarlo a Swal, de modo que si la descripción lleva comillas se ven las entidades; es un comportamiento previo que no se cambió. **En `main`**: [tlaniaPBX #86](https://github.com/tlaniapbx/tlaniaPBX/pull/86) (fusión `259c75d5`).
 
+#### PBA-047 · baja · Abierta
+
+- **Página:** Config Hardware DAHDi (`display=dahdi`), tema `tlania` (Recorrido con el tema tlania (2026-12-06), R-21)
+- **Repositorio:** tlaniaPBX + tlania-theme
+- **Pasos:** 1. Abrir PBX › Configuración PBX › Config Hardware DAHDi con el tema `tlania`.
+- **Observado:** Los encabezados de la tabla quedan encimados unos sobre otros y no se leen.
+- **Esperado:** Encabezados legibles, cada uno en su columna.
+- **Evidencia:** [04-dahdi-hardware.png](../img/ui/pbx-a-l/04-dahdi-hardware.png)
+- **Causa:** No confirmada: la tabla del módulo en `tlaniaPBX` (`dahdi`) con anchos fijos y la regla `html.tl-pbx .table thead th` de `tlania-theme` (`css/tlania-pbx.css` líneas 111-116).
+- **Reparación:** Quitar los anchos fijos de los encabezados o permitir salto de línea; confirmar en la VM. Prueba visual con la captura.
+- **Estado:** Abierta. Vista al recapturar el manual con el tema `tlania`; sin parche ni rama.
+
+#### PBA-048 · baja · Abierta
+
+- **Página:** Control de flujo (`display=daynight`) y Grupos horarios (`display=timegroups`) (Recorrido con el tema tlania (2026-12-06), R-23)
+- **Repositorio:** tlaniaPBX + tlania-theme
+- **Pasos:** 1. Abrir PBX › Configuración PBX › Control de flujo de llamadas y abrir un elemento. 2. Repetir con Grupos horarios. 3. Mirar la barra Enviar / Restaurar / Volver.
+- **Observado:** La barra de acciones queda debajo del borde inferior del marco y hay que desplazar la página para verla.
+- **Esperado:** La barra visible sin desplazar, o pegada al borde inferior de la ventana.
+- **Evidencia:** [18-daynight.png](../img/ui/pbx-a-l/18-daynight.png), [25-timegroups.png](../img/ui/pbx-m-z/25-timegroups.png)
+- **Causa:** No confirmada: `form_action_bar()` en `tlaniaPBX` `framework/amp_conf/htdocs/admin/helpers/tlaniapbx_helpers.php` línea 346 y la altura del contenedor del marco en `tlania-theme` (`css/tlania-pbx.css`, `css/tlania-layout.css` línea 131, `min-height: 100vh`).
+- **Reparación:** Hacer la barra `position: sticky; bottom: 0` dentro del marco, o ajustar la altura del contenedor. Prueba visual en las dos páginas. Relacionada con PBA-005 (otra falla de la misma barra, ya reparada).
+- **Estado:** Abierta. Vista al recapturar el manual con el tema `tlania`; sin parche ni rama.
+
 ### Módulos PBX m-z
 
 #### PBZ-001 · media · En `main`
@@ -2337,6 +2454,18 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Parche `R-15-tlania-reports-missed-calls-in-subquery.patch`: `IN` sin correlación, que se materializa una vez. Probado con los mismos datos: cinco días de 138 s a 0,15 s con el mismo resultado; un mes en la página, 72 s. Prueba por agregar: un CDR con pares Local ;1/;2 da el mismo conteo que la consulta anterior. Decisión abierta: índice en `asteriskcdrdb.cdr.dstchannel` (cambia el esquema de datos existentes) para bajar los 72 s a pocos segundos.
 - **Estado:** Abierta. Parche probado en una central de laboratorio; falta la rama del repositorio con su prueba. Queda abierta la decisión sobre el índice de `cdr.dstchannel`.
 
+#### REP-018 · baja · Abierta
+
+- **Página:** Llamadas perdidas (`menu=missed_calls`) (Recorrido con el tema tlania (2026-12-06), R-18)
+- **Repositorio:** tlania-reports + tlania-theme
+- **Pasos:** 1. Abrir Reportes › Llamadas perdidas con llamadas en el CDR. 2. Mirar la columna de fecha.
+- **Observado:** La columna de fecha corta el texto y la hora no se ve completa.
+- **Esperado:** Fecha y hora completas en la columna.
+- **Evidencia:** [07-llamadas-perdidas.png](../img/ui/reportes/07-llamadas-perdidas.png)
+- **Causa:** No confirmada: ancho fijo o `overflow` de la columna en la tabla del módulo (`tlania-reports` `modules/missed_calls/`) o regla de celdas de `tlania-theme` (`tlania-legacy.css`, `tlania-standard-table`).
+- **Reparación:** Quitar el ancho fijo de la columna de fecha o permitir que la celda crezca (`white-space: nowrap` con `min-width`). Prueba visual: capturar la página con una llamada y ver la hora completa.
+- **Estado:** Abierta. Vista al recapturar el manual con el tema `tlania`; sin parche ni rama.
+
 ### Agenda
 
 #### AGE-001 · media · En `main`
@@ -2434,6 +2563,18 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** `tlania-agenda` `modules/address_book/index.php:463-464` y `modules/calendar/index.php:350-358`: pegaban `$directory_type` y `$field` tal cual en la etiqueta («external», `telefono`, `last_name`).
 - **Reparación:** Mostrar el valor traducido en las etiquetas del filtro aplicado.
 - **Estado:** Reparada (validación beta.1): la Libreta muestra «Directorio Telefónico = Externo»; la búsqueda por teléfono, «Teléfono de trabajo = …», y por nombre, «Nombre = …». El selector de contactos del Calendario (`action=phone_numbers`) muestra «Directorio Telefónico = Externo» y «Teléfono = …». Verificada en la VM 110 (2026-12-05); sin errores de PHP ni de JS. **En `main`**: [tlania-agenda #19](https://github.com/tlaniapbx/tlania-agenda/pull/19) (fusión `64f86f59`).
+
+#### AGE-009 · media · Abierta
+
+- **Página:** Libreta de Direcciones (`menu=address_book`), directorio externo (Recorrido con el tema tlania (2026-12-06), R-17)
+- **Repositorio:** tlania-agenda + tlania-theme
+- **Pasos:** 1. Abrir Agenda › Libreta de Direcciones. 2. Elegir el directorio «Externo». 3. Mirar la fila del contacto.
+- **Observado:** La fila se sale de la tarjeta por el borde derecho (el recuadro 3 de la imagen cruza el marco) y el nombre sale al revés: «del Centro Papelería» en lugar de «Papelería del Centro».
+- **Esperado:** La fila queda dentro de la tarjeta y el nombre se lee con el nombre primero y el apellido después.
+- **Evidencia:** [03-libreta-de-direcciones.png](../img/ui/agenda/03-libreta-de-direcciones.png)
+- **Causa:** Nombre: `tlania-agenda` `modules/address_book/index.php` línea 545 (`$adress_book['last_name']." ".$adress_book['name']` en el directorio externo). Desborde: la tabla del módulo es más ancha que la tarjeta del tema (misma causa que F-035; `tlania-theme`, `tlania-modules.css`).
+- **Reparación:** Armar el nombre como `name` + espacio + `last_name`. Para el desborde, ver F-035. Prueba: un contacto con nombre «Papelería» y apellido «del Centro» se muestra «Papelería del Centro».
+- **Estado:** Abierta. Vista al recapturar el manual con el tema `tlania`; sin parche ni rama. Falta confirmar el desborde en el CSS.
 
 ### Correo
 
