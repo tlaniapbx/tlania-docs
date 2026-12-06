@@ -14,10 +14,10 @@
       "selector": "input[name=edit]",
       "label": "Editar la cuenta",
       "box": [
-        104,
-        283,
-        72,
-        48
+        285,
+        181,
+        69,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "input[name=delete]",
       "label": "Elimina la cuenta",
       "box": [
-        180,
-        283,
-        86,
-        48
+        363,
+        181,
+        84,
+        36
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "input[name=cancel]",
       "label": "Cancelar",
       "box": [
-        270,
-        283,
-        92,
-        48
+        455,
+        181,
+        91,
+        36
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "#quota",
       "label": "Cuota en KB",
       "box": [
-        826,
-        356,
-        217,
-        46
+        1072,
+        232,
+        236,
+        36
       ]
     }
   ],

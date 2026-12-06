@@ -14,10 +14,10 @@
       "selector": "text=Correo entrante por Dia",
       "label": "Correo entrante por día",
       "box": [
-        109,
-        538,
+        517,
+        285,
         580,
-        14
+        21
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "text=Correo entrante por Mes",
       "label": "Correo entrante por mes",
       "box": [
-        109,
-        600,
+        517,
+        368,
         580,
-        14
+        21
       ]
     }
   ],

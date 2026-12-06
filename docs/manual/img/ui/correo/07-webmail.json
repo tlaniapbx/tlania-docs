@@ -14,10 +14,10 @@
       "selector": "iframe",
       "label": "Webmail (Roundcube) integrado",
       "box": [
-        98,
-        283,
-        1165,
-        554
+        280,
+        179,
+        1054,
+        661
       ]
     }
   ],

@@ -14,10 +14,10 @@
       "selector": "textarea[name=redes_relay]",
       "label": "Redes con permiso de enviar a dominios externos",
       "box": [
-        591,
-        308,
-        367,
-        140
+        912,
+        192,
+        401,
+        182
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "input[name=update_relay]",
       "label": "Aplica los cambios",
       "box": [
-        591,
-        471,
+        912,
+        406,
         139,
-        48
+        36
       ]
     }
   ],
