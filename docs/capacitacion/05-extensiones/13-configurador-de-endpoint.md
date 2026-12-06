@@ -23,7 +23,7 @@ y los teléfonos deben estar conectados a la misma red que la central. La pantal
 
 ![Configurador de Endpoint](../img/pasos/endpoint-01-pantalla.png)
 
-1. **Red.** La red donde se buscan los teléfonos, con su máscara (por ejemplo `192.168.1.0/24`).
+1. **Red.** La red donde se buscan los teléfonos, con su máscara (por ejemplo `192.0.2.0/24`).
    Viene llena con la red de la central; cámbiela solo para buscar en una parte de la red.
 2. **Buscar endpoints en la red.** La lupa inicia la búsqueda. Los teléfonos encontrados se suman a la
    lista con su **Dirección MAC** (la identificación única del aparato), **IP actual**, **Fabricante**
