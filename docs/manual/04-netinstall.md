@@ -2,8 +2,10 @@
 
 El netinstall convierte un Debian 13 (trixie) amd64 recién instalado en una central Tlania
 0.1.0-alpha.4. Descarga los paquetes de Tlania de su repositorio APT firmado y los de Debian de los
-espejos de Debian. Instala lo mismo que la ISO (el metapaquete `tlania`). Úselo cuando el proveedor
-de la máquina (nube, servidor privado virtual) solo ofrece imágenes de Debian.
+espejos de Debian. Instala el metapaquete `tlania`, igual que la ISO, salvo `tlania-dahdi` (los
+controladores DAHDI, que la ISO sí instala; para agregarlos después: `apt install tlania-dahdi`).
+Úselo cuando el proveedor de la máquina (nube, servidor privado virtual) solo ofrece imágenes de
+Debian.
 
 > **Use un sistema limpio.** El script avisa y pide confirmación si encuentra `apache2`, `nginx`,
 > `mariadb-server`, `asterisk` o algún `php*-cli` instalados, un `/var/lib/mysql` no vacío,

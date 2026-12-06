@@ -6,9 +6,29 @@ en el Tlania nuevo. **No hay actualización en sitio**: el sistema antiguo solo 
 lee, nunca se modifica, y volver atrás consiste en seguir usándolo.
 
 > **Ensayado en laboratorio, no en producción.** El procedimiento se ensayó con un sistema Tlania de
-> desarrollo y con los respaldos de un Issabel 5 de laboratorio con PHP 8. Issabel 4
-> e Issabel 5 son de mejor esfuerzo: la exportación se probó en contenedores, la importación no se ha
-> ensayado. Haga primero una prueba completa en un equipo aparte.
+> desarrollo y con los respaldos de un Issabel 5 de laboratorio con PHP 8. Después se ensayó la
+> importación de un Issabel 5 real sobre Rocky Linux 8, que con esta versión falla (vea el aviso
+> siguiente). Issabel 4 es de mejor esfuerzo: la exportación se probó en contenedores, la
+> importación no se ha ensayado. Haga primero una prueba completa en un equipo aparte.
+
+> **Importante.** Fallas conocidas de `tlania-import` en esta versión (0.1.0-alpha.4), corregidas
+> para una compilación posterior. Con la exportación de un Issabel 5 sobre Rocky Linux 8 la
+> importación se detiene:
+>
+> - rechaza la exportación si el origen tiene varios kernels instalados («packages has a duplicate
+>   name: "kernel"»);
+> - no carga `asteriskcdrdb` si la base trae funciones o procedimientos propios («alter routine
+>   command denied»);
+> - falla en el paso `schema` («duplicate column name: password_hash»), en el paso `mail` («cannot
+>   open the sasldb as bdb: error») y en el paso `dialplan` («Illegal mix of collations»);
+> - las vistas propias de `asteriskcdrdb` (por ejemplo, las de los reportes) se pierden sin aviso:
+>   quedan como tablas vacías;
+> - el paso `verify` termina con error por diferencias que son migraciones normales de los módulos
+>   (vea [Comprobaciones](#4-comprobaciones-después-de-importar)).
+>
+> Hasta que instale una compilación posterior, no importe un origen real en una central en uso:
+> pruebe en un equipo aparte y, si un paso falla, vuelva al estado anterior con
+> `tlania-import --rollback`.
 
 ## Ruta rápida
 
@@ -31,8 +51,8 @@ lee, nunca se modifica, y volver atrás consiste en seguir usándolo.
 |---|---|
 | Tlania de desarrollo (anterior a Debian 13) | Ensayado de extremo a extremo (exportación, importación, comprobaciones) |
 | Issabel 5 de laboratorio con PHP 8 | Ensayado a partir de sus respaldos (bases de datos, SQLite y `/etc/asterisk`); `tlania-export` no se ejecutó en ese sistema |
-| Issabel 5 sobre Rocky Linux 8 | Mejor esfuerzo: `tlania-export` probado en contenedores; importación no ensayada |
-| Issabel 4 sobre CentOS 7 | Mejor esfuerzo: igual que Issabel 5 |
+| Issabel 5 sobre Rocky Linux 8 | `tlania-export` probado en contenedores y en un Issabel 5 real; la importación de ese sistema real falla con esta versión (vea el aviso al inicio de la página) |
+| Issabel 4 sobre CentOS 7 | Mejor esfuerzo: `tlania-export` probado en contenedores; importación no ensayada |
 | Elastix u otros sistemas | No admitido: `tlania-export` se niega si no encuentra `/etc/issabel.conf` ni `/etc/tlania.conf` |
 
 ## Qué se migra y qué no
@@ -204,7 +224,10 @@ not-installed` y `WARNING <código> <elemento> <texto>`. El registro está en
 
 ## 4. Comprobaciones después de importar
 
-1. `tlania-import --status`: todos los pasos `done`.
+1. `tlania-import --status`: todos los pasos `done`. En esta versión, `verify` puede terminar con
+   error por diferencias que son migraciones normales de los módulos (por ejemplo, `globals`, que
+   pasa a `fax_details`, `modules` o el conteo de `cidlookup_incoming`). Si solo falla `verify`,
+   compare las diferencias del informe con el origen antes de darlas por buenas.
 2. Lea el informe `/var/lib/tlania/import/report/import-<UTC>.txt`: advertencias, menús eliminados
    (`REMOVED`) y elementos que solo se informan.
 3. Entre a la interfaz web como `admin` con la contraseña **del sistema antiguo** (o la de Tlania si
@@ -261,7 +284,8 @@ crecen con el tamaño de los buzones, las grabaciones y los CDR.
 | Base `roundcube` vacía | El paquete de Debian crea `roundcube`; Tlania usa la importada `roundcubedb` | Ninguna |
 | Juego de caracteres | Las tablas `latin1` o `utf8mb3` del origen siguen así; no se convierten (se listan en el informe) | Ninguna en esta versión |
 | `chan_sip`, `Macro()`, dialplan propio | Se informan, no se convierten | Recrear como PJSIP; revisar el dialplan propio |
-| Issabel 4 e Issabel 5 | Sin ensayo de importación: `chan_sip`, MyISAM, juegos de caracteres antiguos, spool de Cyrus 2.4, iptables y astdb Berkeley sin confirmar | Pruebe primero en un equipo aparte |
+| API REST (`/pbxapi`) | Tras importar, la API rechaza (403) la contraseña web de `admin` importada: valida contra `amiadminpwd` de `/etc/tlania.conf` | Sin efecto en la interfaz web; para la API use como contraseña de `admin` el valor de `amiadminpwd`. Se corrige en una compilación posterior |
+| Issabel 4 e Issabel 5 | Issabel 4 sin ensayo de importación; Issabel 5, con las fallas del aviso al inicio de la página. Además, sin confirmar: `chan_sip`, MyISAM, juegos de caracteres antiguos, spool de Cyrus 2.4, iptables y astdb Berkeley sin confirmar | Pruebe primero en un equipo aparte |
 | Firewall de serie (firewalld, iptables) | Solo se informa | Recrear las reglas en el firewall de Tlania |
 
 Detalle y registro del ensayo: [límites conocidos de la migración](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/migration/known-limits.md).
@@ -294,8 +318,17 @@ botón según el tipo de archivo:
 | Botón | Respaldo que lo muestra | Script que se ejecuta |
 |---|---|---|
 | **Migrar desde Elastix** (*Migrate from Elastix*) | `.tar` cuyo `backup/versions.xml` nombra FreePBX | `/usr/sbin/tlania_migration.sh` |
-| **Migrar desde Issabel 4** (*Migrate from Issabel 4*) | `.tar` cuyo `backup/versions.xml` trae una versión de la PBX distinta de la instalada | `/usr/sbin/tlania_migration.sh` |
+| **Migrar desde Issabel 4** (*Migrate from Issabel 4*) | `.tar` cuyo `backup/versions.xml` no trae la versión instalada del programa `tlaniapbx`. En esta versión también lo muestra un respaldo de Issabel 5 (programa `issabelpbx`) | `/usr/sbin/tlania_migration.sh` |
 | **Migrar desde FreePBX** (*Migrate from FreePBX*) | `.tgz` de FreePBX cuyo `manifest` trae `pbx_framework_version` | `/usr/sbin/tlania_migration_fpbx.sh` |
+| **Desencriptar** (*Decrypt*) | `AAAAMMDDhhmmss….tar.aes256` del respaldo en la nube de Issabel | Pide la frase de paso y deja una entrada `cloudbackup-*` en el listado |
+
+> **Importante.** Falla conocida de esta versión: un respaldo de Issabel 5 muestra **Migrar desde
+> Issabel 4** en lugar de **Restaurar**, porque la página solo reconoce la versión del programa
+> `tlaniapbx`. `tlania_migration.sh` solo acepta Elastix 2.5 o 4 y la PBX 2.11, así que con ese
+> respaldo termina con «Versión de Elastix no compatible o archivo de backup incorrecto», y la
+> página puede seguir mostrando «--POR FAVOR ESPERE HASTA QUE FINALICE--» aunque el proceso ya
+> terminó: vuelva a abrir **Respaldar/Restaurar**. No use esta vía con un respaldo de Issabel 5
+> hasta una compilación posterior.
 
 <!-- CAPTURA PENDIENTE: Sistema → Respaldar/Restaurar con un respaldo antiguo y el botón «Migrar desde Elastix» o «Migrar desde Issabel 4» (S4) -->
 
@@ -376,5 +409,5 @@ vienen de `--help` y de las pruebas de las herramientas.
 
 | Marcador | Lo completa |
 |---|---|
-| Ensayo con un Issabel 5 real (fuente (c)) | un ensayo posterior con un Issabel 5 real, aún pendiente |
+| Ensayo con un Issabel 5 real (fuente (c)) | hecho con esta versión: la importación falló (vea el aviso al inicio de la página); falta repetirlo con la compilación que trae las correcciones |
 | Cada orden de esta página ejecutada tal como está escrita | una verificación posterior de la página completa, aún pendiente |

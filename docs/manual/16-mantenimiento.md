@@ -35,16 +35,18 @@ Otras tareas las crea la interfaz web cuando usted activa la opción:
 
 | Archivo | Lo crea | Qué hace |
 |---|---|---|
-| `/etc/cron.d/tlania-automatic-backup` | **Sistema → Respaldar/Restaurar → Establecer Respaldo Automático** | Respaldo diario, semanal o mensual a las 23:59 ([Respaldo](08-respaldo-restauracion.md#tareas-programadas)) |
+| `/etc/cron.d/tlania-automatic-backup` | **Sistema → Respaldar/Restaurar → Establecer Respaldo Automático** | Respaldo diario, semanal o mensual a las 23:59 ([Respaldo](08-respaldo-restauracion.md#tareas-programadas)). En esta versión no respalda las funciones ni los procedimientos almacenados de MariaDB (falla conocida, se corrige en una compilación posterior) |
 | `/etc/cron.daily/rm_backups` | **Borrar backups más antiguos que** (misma página) | Borra los respaldos de más de N días |
 | `/etc/cron.daily/rm_recordings`, `/etc/cron.daily/rm_faxes` | `/usr/share/tlania/privileged/create_rm_crons` | Borran grabaciones o faxes de más de N días ([Respaldo](08-respaldo-restauracion.md#tareas-programadas)) |
 | `/etc/cron.d/vacations` | **Correo Electrónico → Vacaciones** | Cada día a las 00:59 activa y termina las respuestas de vacaciones según sus fechas |
-| `/etc/cron.d/checkSpamFolder.cron` | **Correo Electrónico → Antispam**, con el borrado de spam activado | A las 23:55 revisa las carpetas de spam y a las 23:59 borra el spam de más de N días |
+| `/etc/cron.d/tlania-checkspamfolder` | **Correo Electrónico → Antispam**, con el borrado de spam activado | A las 23:55 revisa las carpetas de spam y a las 23:59 borra el spam de más de N días |
 
-> **Pendiente de comprobar en la central.** El `cron` de Debian no ejecuta los archivos de
-> `/etc/cron.d` con un punto en el nombre; por eso los paquetes de Tlania instalan `tlania` y
-> `tlania-portknock` sin la extensión `.cron`. El archivo del antispam se escribe como
-> `checkSpamFolder.cron`, con punto: confirme en la central si el borrado de spam se ejecuta.
+> **Nota.** El `cron` de Debian no ejecuta los archivos de `/etc/cron.d` con un punto en el
+> nombre; por eso los paquetes de Tlania instalan `tlania`, `tlania-portknock` y
+> `tlania-checkspamfolder` sin punto. Con `tlania-email-admin` anterior a 5.0.0.41 el antispam
+> escribía `checkSpamFolder.cron` y el borrado de spam nunca corría (falla COR-008 del
+> [registro de fallas](ui/FALLAS.md)); al actualizar el paquete, el archivo anterior se renombra
+> solo.
 
 Dos temporizadores de systemd completan la lista:
 
@@ -112,6 +114,9 @@ tail /var/log/tlania-php/error.log         # errores de PHP de la interfaz
 Si la interfaz responde `503 Service Unavailable`, normalmente PHP-FPM está detenido o su socket
 no existe: `systemctl restart php8.4-fpm`. Una página que tarda más de 300 segundos se corta con
 `504`; por eso la restauración de respaldos corre aparte ([Respaldo](08-respaldo-restauracion.md#el-motor-de-respaldo-backupengine)).
+Un caso conocido de esta versión es **Reportes → Llamadas perdidas** con un mes de llamadas
+(cientos de miles): la consulta puede pasar de 300 segundos y la página termina en «Gateway
+Timeout» (`504`). Se corrige en una compilación posterior; mientras, consulte rangos de pocos días.
 
 Después de cambiar algo de esta configuración:
 

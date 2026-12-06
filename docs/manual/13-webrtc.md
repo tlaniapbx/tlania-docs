@@ -9,7 +9,8 @@ en el puerto 8089. El audio va cifrado con DTLS-SRTP y atraviesa NAT con ICE.
    una extensión con el dispositivo **Dispositivo WebRTC PJSIP** (*PJSIP WebRTC Device*). Los
    valores propuestos del formulario sirven; escriba el número, el nombre y una contraseña, y
    aplique los cambios.
-2. El firewall abre TCP 8089 por defecto; si quiere, limite la regla a las redes de los usuarios (abajo).
+2. El firewall abre TCP 8088-8089 por defecto (puerto `WEBRTC`; solo hace falta 8089, el WebSocket
+   seguro); si quiere, limite la regla a las redes de los usuarios (abajo).
 3. Instale un certificado que el navegador acepte (abajo).
 4. En el cliente WebRTC use:
    - servidor WebSocket: `wss://<servidor>:8089/ws`;
@@ -27,9 +28,19 @@ en el puerto 8089. El audio va cifrado con DTLS-SRTP y atraviesa NAT con ICE.
 ## Certificado
 
 **Seguridad → Certificado HTTPS (Let's Encrypt)** (*Security → HTTPS Certificate (Let's Encrypt)*)
-pide un certificado de Let's Encrypt para un dominio (uno por formulario). Let's Encrypt debe poder
-comprobar que el dominio apunta al servidor, normalmente por el puerto 80 accesible desde Internet.
-Esta página no se ha probado en esta alfa ([Límites conocidos](15-limites-conocidos.md#sin-probar)).
+pide un certificado de Let's Encrypt para un dominio. Hay dos formas de validarlo:
+
+- **Por HTTP:** el dominio apunta a la central, los puertos 80 y 443 están abiertos hacia ella desde
+  Internet y usted entra a la interfaz por ese nombre de dominio. Si entra por la dirección IP, la
+  página solo muestra un aviso y la sección de validación por DNS.
+- **Por DNS (DNS-01 con acme-dns):** útil cuando la central tiene IP privada o no tiene esos puertos
+  abiertos. La sección **Configurar la validación del certificado por DNS** le indica el registro A,
+  le pide el servidor acme-dns y le muestra el registro CNAME `_acme-challenge.<dominio>` que debe
+  crear. Esa sección solo guarda la configuración en `/etc/tlania/acme`; no solicita el
+  certificado.
+
+Detalles en [Seguridad](ui/10-seguridad.md#certificado-https-lets-encrypt). Esta página no se ha
+probado de punta a punta en esta alfa ([Límites conocidos](15-limites-conocidos.md#sin-probar)).
 
 ## Comprobar
 

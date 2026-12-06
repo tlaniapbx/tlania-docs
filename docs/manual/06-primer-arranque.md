@@ -112,6 +112,12 @@ falló (nunca vuelve a pedir contraseñas ya fijadas).
   (`inet tlania_firstboot_guard`) solo deja pasar el tráfico ya establecido y el local; esa tabla
   se quita siempre, también si la carga falla. Detalles en
   [Firewall](09-firewall-fail2ban-portknock.md).
+- **Fail2Ban:** se inicia el servicio, pero en esta versión no se agregan las redes locales a las
+  listas blancas (`ignoreip`) de los jails; tras instalar desde la ISO quedan `127.0.0.1 ::1`
+  (falla conocida, regresión de SEG-005 del [registro de fallas](ui/FALLAS.md)). Con la red ya
+  configurada, ejecute como `root` `/usr/share/tlania/privileged/fb_client localnets`, que agrega
+  las redes privadas de las interfaces a los jails con la lista de fábrica (también `sshd`) y
+  recarga Fail2Ban.
 
 ## El certificado
 
@@ -259,6 +265,7 @@ systemctl is-active asterisk apache2 php8.4-fpm mariadb cyrus-imapd postfix \
 nft list table inet tlania                 # la tabla del firewall de Tlania
 cat /sys/module/apparmor/parameters/enabled   # Y (AppArmor de Debian, ver la página 10)
 ls /var/lib/tlania-firstboot/              # sin pending ni firewall-pending
+fail2ban-client get sshd ignoreip          # debe incluir su red local (vea Fail2Ban, arriba)
 ```
 
 ## Si algo falla

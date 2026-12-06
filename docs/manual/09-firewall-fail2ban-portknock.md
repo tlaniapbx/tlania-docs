@@ -71,6 +71,16 @@ en los conjuntos `f2b_v4` y `f2b_v6` de la tabla `inet tlania`.
   las listas que siguen en el valor de fábrica (`127.0.0.1 ::1`); las que el administrador cambió
   se conservan, y no agrega direcciones públicas ni IPv6. Si deja una lista exactamente en
   `127.0.0.1 ::1`, la siguiente actualización vuelve a agregar la red local.
+
+  > **Importante.** Falla conocida de esta versión (regresión de SEG-005 del
+  > [registro de fallas](ui/FALLAS.md)): en una instalación desde la ISO el `postinst` corre sin
+  > red, `fb_client localnets` no encuentra ninguna red privada y el primer arranque no lo repite;
+  > las listas quedan en `127.0.0.1 ::1` y un equipo de su propia red, incluso por `sshd`, puede
+  > quedar baneado. Con la red ya configurada, ejecute una vez como `root`
+  > `/usr/share/tlania/privileged/fb_client localnets` (recarga fail2ban si cambió el archivo) y
+  > compruebe con `grep ignoreip /etc/fail2ban/jail.d/tlania.conf`. Se corrige en una compilación
+  > posterior, que lo hace en el primer arranque.
+
 - La interfaz web cambia las jaulas solo a través de un ayudante que valida los valores; el
   archivo lo gestiona `ucf`, así que una actualización conserva sus cambios.
 - **Lista blanca:** los teléfonos y equipos de confianza van en **Seguridad → Cortafuegos → Lista
@@ -144,7 +154,7 @@ portknock-client -serverIP <servidor> -serverPort <puerto> -user <usuario> -pass
 
 ## GeoIP
 
-**Seguridad → Cortafuegos → GeoIP KEY** y **Mapa GeoIP** (*GeoIP Map*): el filtrado por país carga los países como
+**Seguridad → Cortafuegos → Clave de GeoIP** (*GeoIP KEY*) y **Mapa GeoIP** (*GeoIP Map*): el filtrado por país carga los países como
 conjuntos nftables desde el CSV con formato GeoLite2-Country (`/usr/share/GeoIP/GeoLite2-Country-CSV`).
 Sin esos datos las reglas por país se omiten con un aviso y el resto del firewall carga.
 
@@ -157,7 +167,7 @@ al azar de hasta 4 horas), y ejecuta `tlania-geoip-update.service`
 
 | Con clave de MaxMind | Sin clave |
 |---|---|
-| Si `/etc/geoip_key.conf` tiene una `LICENSE_KEY` válida (se guarda en **GeoIP KEY**), descarga GeoLite2-Country-CSV de MaxMind | Descarga el CSV gratuito «IP to Country Lite» de DB-IP (licencia CC BY 4.0) y la lista de países de GeoNames, y los convierte al formato de GeoLite2. También se usa si falla la descarga de MaxMind |
+| Si `/etc/geoip_key.conf` tiene una `LICENSE_KEY` válida (se guarda en **Clave de GeoIP**), descarga GeoLite2-Country-CSV de MaxMind | Descarga el CSV gratuito «IP to Country Lite» de DB-IP (licencia CC BY 4.0) y la lista de países de GeoNames, y los convierte al formato de GeoLite2. También se usa si falla la descarga de MaxMind |
 
 - Escribe los tres CSV de `/usr/share/GeoIP/GeoLite2-Country-CSV/` (`Locations-en`, `Blocks-IPv4`,
   `Blocks-IPv6`) y la base heredada `/usr/share/GeoIP/GeoIP.dat` (para `geoiplookup`), cada uno

@@ -107,6 +107,7 @@ respuestas, dialplan), no órdenes; tienen su fila igualmente.
 | `nft list table inet tlania` | `iso/lib/guest-checks.sh:87` (rondas 4-5); E1 | trazado |
 | `cat /sys/module/apparmor/parameters/enabled` | `iso/lib/guest-checks.sh:97` («AppArmor enabled» = `Y`, rondas 4-5) | trazado (en el contenedor da `N`, ver página 10) |
 | `ls /var/lib/tlania-firstboot/` | `iso/lib/guest-checks.sh:63`; E1: vacío | trazado |
+| `fail2ban-client get sshd ignoreip` | `tlania-security/setup/usr/share/tlania/privileged/fb_client` (`localnets`, `DEFAULT_IGNOREIP`); `tlania-firstboot/tlania-firstboot:113-117` (`start_fail2ban` no llama a `localnets`) | código; pendiente: validación en una instalación desde la ISO |
 | Menú **Sistema → Preferencias → Idioma** | `tlania-framework/framework/menu.xml` (`preferences`, `language`); `es.lang` | código |
 | 598 + 1344 locuciones | `tlania-sounds-es-mx` | código |
 | `change-passwords` | tlania-firstboot `change-passwords`, `debian/change-passwords.8`, `debian/tlania-admin-passwords.8` (opciones `--init`, `--change`, `--cli`, `--apply-spool`, `--ensure-jwt-secret`, `--drop-implicit-remote-root`, salida 0/1) | código; pendiente: validación en la VM (beta.1) |
