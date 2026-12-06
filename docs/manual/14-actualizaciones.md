@@ -27,8 +27,8 @@ Asterisk (ver abajo).
 | Reinicio de Asterisk | Nunca automático: `needrestart -b` lo informa como servicio pendiente de reinicio |
 
 La interfaz web no instala actualizaciones: no tiene menú **Actualizaciones**, **Paquetes** ni
-**Repositorios** (en el `menu.xml` de `tlania-system` esas entradas están comentadas y no hay
-módulo detrás). Lo único que la interfaz cambia de las actualizaciones es el canal, en
+**Repositorios** (el `menu.xml` de `tlania-system` no define esas entradas ni hay módulo de
+actualizaciones). Lo único que la interfaz cambia de las actualizaciones es el canal, en
 **Sistema → Canal Beta** (abajo). Todo lo demás se hace con `apt` en la terminal.
 
 <!-- CAPTURA PENDIENTE: menú Sistema desplegado, sin entrada de Actualizaciones, con Canal Beta (S4) -->

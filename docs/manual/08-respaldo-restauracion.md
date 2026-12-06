@@ -7,7 +7,8 @@ se guarda en el servidor y que conviene copiar fuera de él.
 ## Ruta rápida
 
 1. Entre como `admin` y abra **Sistema → Respaldar/Restaurar**.
-2. Elija qué incluir (o todo) y cree el respaldo.
+2. Pulse **Crear un respaldo...**, elija qué incluir (o todo) y créelo; el archivo aparece en el
+   **Listado de Respaldos**.
 3. Descargue el archivo `tlaniabackup-<AAAAMMDDhhmmss>-<xx>.tar` y guárdelo fuera del servidor.
 
 Para restaurar: en la misma página, elija un respaldo del servidor (o súbalo) y restáurelo.
@@ -19,7 +20,7 @@ Para restaurar: en la misma página, elija un respaldo del servidor (o súbalo) 
 | Dónde quedan | `/var/www/backup` en el servidor |
 | Nombre de los archivos | `tlaniabackup-` + fecha y hora (`AAAAMMDDhhmmss`) + dos caracteres + `.tar`, por ejemplo `tlaniabackup-20261123101530-a7.tar`. Un `.tar` subido desde otro equipo se guarda como `tlaniabackup-<fecha y hora>-up.tar` |
 | Tamaño máximo de una subida | 3 GB |
-| Respaldos de Issabel | Tlania restaura también los respaldos de Issabel 5 (`issabelbackup-*.tar`): los archivos se colocan en las rutas de Tlania y los nombres se adaptan |
+| Respaldos de Issabel | El motor sabe restaurar los respaldos de Issabel 5 (`issabelbackup-*.tar`): los archivos se colocan en las rutas de Tlania y los nombres se adaptan. **En esta versión no funciona desde la página** (falla conocida): el listado ofrece **Migrar desde Issabel 4** en lugar de **Restaurar** ([Migración, vía heredada](07-migracion-desde-issabel.md#vía-heredada-migrar-un-respaldo-desde-respaldarrestaurar)), y la carga de `asteriskcdrdb` se detiene en las vistas propias de la base de llamadas. Se corrige en una compilación posterior; mientras, pase los datos con la [migración](07-migracion-desde-issabel.md) y lea antes su aviso |
 | Correo | El respaldo incluye la base de contraseñas de los buzones (`/etc/sasldb2`); al restaurar, los buzones entran con su contraseña y conservan el correo |
 | Respaldos programados | En la misma página: **Establecer Respaldo Automático** crea un respaldo diario, semanal o mensual, y **Borrar backups más antiguos que** borra los respaldos con más de 1, 7, 30, 60, 120 o 365 días |
 
@@ -66,7 +67,14 @@ El mismo motor sirve desde la terminal, como `root`:
   del mismo directorio sobrescribe esa copia; si ya no la necesita, puede borrar la carpeta.
 - La restauración del correo necesita el paquete `tlania-email-admin`; sin él, `em_db` y
   `em_mailbox` se omiten con un aviso.
-- Al restaurar se conserva la contraseña actual del usuario web `admin`.
+- Al restaurar desde **Respaldar/Restaurar** se conserva la contraseña actual del usuario web
+  `admin`; `tlania-import` (la [migración](07-migracion-desde-issabel.md)), en cambio, usa la del
+  origen, salvo con `--keep-admin-password`.
+- Los respaldos de las bases de datos **no incluyen funciones ni procedimientos almacenados**
+  (`mysqldump` sin `--routines`; falla conocida de esta versión): si tiene rutinas propias, o
+  vistas que dependen de ellas, guárdelas aparte, por ejemplo con
+  `mysqldump --routines --no-data --no-create-info <base>`. Se corrige en una compilación
+  posterior.
 
 <!-- CAPTURA PENDIENTE: Sistema → Respaldar/Restaurar durante una restauración, con la salida de backupengine en la página (S4) -->
 

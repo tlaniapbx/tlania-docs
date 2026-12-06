@@ -61,7 +61,7 @@ defecto se listan en [Firewall](09-firewall-fail2ban-portknock.md#puertos-defini
 | RTP (audio) | UDP 10000-20000 |
 | WebRTC | TCP 8088-8089 |
 | IAX2 | UDP 4569 |
-| XMPP (chat) | TCP 5222 |
+| XMPP (chat) | TCP 5222; TCP 5281 (BOSH y WebSocket) |
 | Correo | TCP 25, 110, 143, 993, 995 y 587 (envío autenticado) |
 
 ## Hardware de telefonía

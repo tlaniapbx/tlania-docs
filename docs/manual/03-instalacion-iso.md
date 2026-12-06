@@ -63,7 +63,8 @@ en este orden (instalación atendida en consola, UEFI, sin red y con un solo dis
 | **Terminar la instalación** | Instalación completada: retire la ISO y continúe; el equipo se reinicia |
 
 Los paquetes no se eligen: el instalador instala el sistema estándar de Debian, el servidor SSH y
-el metapaquete `tlania` desde el propio disco. No se pregunta por un espejo de red. Antes de
+los metapaquetes `tlania` y `tlania-dahdi` (controladores DAHDI, vea
+[Límites conocidos](15-limites-conocidos.md#dahdi-en-010-alpha)) desde el propio disco. No se pregunta por un espejo de red. Antes de
 instalarlos aplica las actualizaciones de seguridad de Debian que trae el disco (`safe-upgrade`),
 así que el sistema queda al nivel de los paquetes de la ISO aunque no tenga red.
 
@@ -96,6 +97,15 @@ Medido en QEMU (2 vCPU, 4 GB, disco de 20 GB, sin red): la instalación desatend
 
 Al reiniciar, el [primer arranque](06-primer-arranque.md) pide en la consola las contraseñas de
 administración.
+
+> **Importante.** Falla conocida de esta versión (regresión de SEG-005 del
+> [registro de fallas](ui/FALLAS.md)): una instalación desde la ISO deja las listas blancas
+> (`ignoreip`) de los jails de Fail2Ban solo con `127.0.0.1 ::1`, porque el instalador no tiene red
+> cuando las calcula y el primer arranque no lo repite. Unas contraseñas equivocadas desde su propia
+> red pueden bloquearle. Después del primer arranque, con la red ya configurada, ejecute como `root`
+> `/usr/share/tlania/privileged/fb_client localnets`: agrega las redes privadas de las interfaces a
+> los jails que conservan la lista de fábrica (también `sshd`) y recarga Fail2Ban. Compruébelo con
+> `fail2ban-client get sshd ignoreip`.
 
 ## Instalación desatendida
 
