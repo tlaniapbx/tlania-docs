@@ -92,7 +92,7 @@ En el laboratorio de esta guía se probó así, con dos softphones:
 Si al llamar desde un celular no pasa esto, vea [Si algo falla](../20-si-algo-falla/00-si-algo-falla.md).
 
 > **Importante.** Cada vez que guarde algo en el PBX con **Enviar**, aparece el botón
-> **Aplicar Cambios** al inicio del menú interno. Si no lo pulsa, la central sigue funcionando con la
+> **Aplicar Cambios** en la barra superior. Si no lo pulsa, la central sigue funcionando con la
 > configuración anterior.
 
 ---

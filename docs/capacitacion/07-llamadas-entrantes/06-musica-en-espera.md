@@ -52,8 +52,6 @@ Llame a la cola o a la ruta que usa la categoría y espere: debe escuchar su aud
 se hizo una llamada a la extensión 103 que reproducía la categoría `promociones`, y el teléfono recibió
 el audio subido, completo y en orden.
 
-**Para el técnico.** `asterisk -rx "moh show files"` debe listar la categoría con su archivo.
-
 ## Las opciones de la pantalla
 
 ![Música en espera, parte 1](../img/pbx/music-01.png)
@@ -63,6 +61,10 @@ el audio subido, completo y en orden.
 
 Para quitar una categoría, ábrala en la lista de la derecha y pulse **Eliminar**: antes de borrarla,
 Tlania pregunta «¿Está seguro?».
+
+## Para el técnico
+
+`asterisk -rx "moh show files"` debe listar la categoría con su archivo.
 
 ---
 

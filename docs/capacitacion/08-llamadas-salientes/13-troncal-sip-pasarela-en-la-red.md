@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
-# Troncal SIP hacia una pasarela en la red (Grandstream GXW4104)
+# Troncal PJSIP hacia una pasarela en la red (Grandstream GXW4104)
 
 **Para qué sirve.** Usa las líneas telefónicas normales de la oficina cuando no están conectadas a
 una tarjeta dentro del servidor, sino a una **pasarela** (un aparato que convierte las líneas
@@ -14,8 +14,8 @@ La central y la pasarela se hablan con **SIP** (el idioma que usan los teléfono
 red). La pasarela tiene cuatro **puertos FXO** (las entradas donde se conectan las líneas de la
 compañía); cada puerto usa una **cuenta** (Account) de la pasarela.
 
-> **Importante.** Una cuenta de la pasarela solo puede trabajar con una central a la vez. En el
-> laboratorio, la **Account 1** (puerto 1) la usa otro sistema; por eso esta página usa solo la
+> **Importante.** Una cuenta de la pasarela solo puede trabajar con una central a la vez. En este
+> ejemplo, la **Account 1** (puerto 1) la usa otro sistema; por eso esta página usa solo la
 > **Account 2** y el **canal 2**. No cambie una cuenta que ya usa otra central: le cortaría las
 > llamadas.
 
@@ -24,10 +24,10 @@ PBX › Conectividad › Líneas troncales › **Añadir línea troncal PJSIP**.
 
 **Antes de empezar.** Tenga a mano estos datos:
 
-| Dato | En el laboratorio |
+| Dato | En este ejemplo |
 |---|---|
 | Dirección IP de la pasarela | la dirección IP de su pasarela, por ejemplo `192.0.2.20` |
-| Usuario y contraseña de la página de la pasarela | usuario `admin`; la contraseña se la da el técnico |
+| Contraseña de la página de la pasarela | se la da el técnico (no pide usuario) |
 | Cuenta y canal de la pasarela que va a usar | Account 2, canal 2 |
 | Usuario y contraseña SIP de la troncal | usuario `trunk2`; una contraseña larga que usted elige |
 | Dirección IP de su central | la dirección IP de su central, por ejemplo `192.0.2.10` |
@@ -82,6 +82,11 @@ canal (un canal es un puerto de la pasarela). Llene la fila del **canal 2**.
 5. **Save.** Guarda la fila.
 
 > **Cuidado.** No toque las filas de los otros canales: el canal 1 es de la otra central.
+
+> **Importante.** La pasarela muestra vacías las contraseñas de todos los canales. Al pulsar **Save**,
+> envíe solo los campos que cambia en la fila del canal 2: si guarda la página con las otras
+> contraseñas vacías, puede borrar las de las otras cuentas. Si tiene dudas, pida ayuda a quien
+> administra la otra central.
 
 ### Paso 4. Reinicie la pasarela
 
@@ -176,6 +181,14 @@ Pulse **Aplicar Cambios**. La ruta aparece en la lista de rutas salientes.
 
 1. **Por_pasarela.** La ruta nueva.
 
+### Paso 7. Las llamadas que entran
+
+Hasta aquí la pasarela solo saca llamadas. Para recibirlas por la línea 2, en la pasarela entre a
+**Settings › Channels Settings › Unconditional Call Forward to VoIP** y envíe la línea 2 a la cuenta 2
+(las demás líneas conservan su valor). Después, en Tlania, cree una ruta para su número en
+[Rutas entrantes](../07-llamadas-entrantes/02-rutas-entrantes.md). Pida al técnico los valores
+exactos; están en el [manual de troncales](../../manual/12-troncales.md).
+
 ## Parte C: que la pasarela note cuando la otra persona cuelga
 
 En una línea analógica, la compañía telefónica no «avisa» que la otra persona colgó: solo manda un
@@ -203,11 +216,11 @@ mismas que trae la pasarela. Lo que hay que corregir es la cadencia:
 Valores que funcionaron en el laboratorio (conserve las frecuencias y los volúmenes que ya tiene;
 solo cambie la parte `c=`):
 
-| Campo (código) | Cadencia | Qué significa |
+| Campo | Cadencia | Qué significa |
 |---|---|---|
-| P3001, tono de llamada (*Ringback*) | `c=200/400` | 2 s sonando, 4 s en silencio |
-| P3002, tono de ocupado (*Busy*) | `c=50/50` | medio segundo sonando, medio en silencio |
-| P3003, tono de reorden (*Reorder*) | `c=25/25` | un cuarto de segundo sonando, otro en silencio |
+| Tono de llamada (*Ringback*) | `c=200/400` | 2 s sonando, 4 s en silencio |
+| Tono de ocupado (*Busy*) | `c=50/50` | medio segundo sonando, medio en silencio |
+| Tono de reorden (*Reorder*) | `c=25/25` | un cuarto de segundo sonando, otro en silencio |
 
 Si escribe un tono con una sola frecuencia, la pasarela conserva la segunda que tenía. Para
 quitarla escriba `f2=0@` seguido del volumen.
@@ -247,7 +260,7 @@ PJSip** la troncal cuenta como **Disponible**.
 
 **Que cuelgue sola.** Llame a un teléfono de fuera, conteste, hable unos segundos y cuelgue **del
 lado de fuera**. En unos segundos la llamada debe terminar también en Tlania, sin que nadie cuelgue
-en la oficina. En el laboratorio (2026-12-04) la otra persona colgó y el canal se cerró solo, unos 11
+en la oficina. En la prueba de esta guía la otra persona colgó y el canal se cerró solo, unos 11
 segundos después de haber contestado. Con la [prueba de eco](../10-funciones/01-codigos-de-funcion.md) (`*43`) el audio se oyó claro en
 los dos sentidos, sin cortes.
 
@@ -266,7 +279,8 @@ los dos sentidos, sin cortes.
 
 ## Para el técnico
 
-- Los tonos están en la página `config_o8.htm` de la pasarela. Códigos de la desconexión:
+- Los tonos están en la página `config_o8.htm` de la pasarela: tono de llamada `P3001`, de ocupado
+  `P3002` y de reorden `P3003`. Códigos de la desconexión:
   **Enable Tone Disconnect** `P3605`, **Current Disconnect** `P3603` y su tiempo `P3604`,
   **Polarity Reversal** `P3606`, **Call Supervision** `P3629`, **Silence Suppression** `P3402`,
   **Silence Timeout** `P3202`.
