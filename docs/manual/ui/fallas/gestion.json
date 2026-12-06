@@ -34,7 +34,7 @@
   ],
   "SEG-005": [
    "media",
-   "tlania-security"
+   "tlania-security + tlania-firstboot"
   ],
   "SEG-006": [
    "baja",
@@ -895,6 +895,62 @@
   "COR-014": [
    "baja",
    "tlania-docs"
+  ],
+  "SIS-034": [
+   "alta",
+   "tlania-system"
+  ],
+  "SIS-035": [
+   "baja",
+   "tlania-system"
+  ],
+  "SIS-036": [
+   "media",
+   "tlania-system"
+  ],
+  "SIS-037": [
+   "alta",
+   "tlania-system + tlania-framework"
+  ],
+  "SIS-038": [
+   "media",
+   "tlania-system"
+  ],
+  "F-027": [
+   "alta",
+   "tlania-framework"
+  ],
+  "F-028": [
+   "alta",
+   "tlania-framework"
+  ],
+  "F-029": [
+   "alta",
+   "tlania-framework"
+  ],
+  "F-030": [
+   "alta",
+   "tlania-framework"
+  ],
+  "F-031": [
+   "media",
+   "tlania-framework"
+  ],
+  "F-032": [
+   "baja",
+   "tlania-framework"
+  ],
+  "F-033": [
+   "media",
+   "tlania-framework"
+  ],
+  "F-034": [
+   "media",
+   "tlania-system"
+  ],
+  "REP-017": [
+   "alta",
+   "tlania-reports"
   ]
  },
  "pendiente": {
@@ -907,6 +963,7 @@
   "PBA-003": "A 390 px el panel lateral tapa el formulario y 19 páginas PBX desbordan el marco.",
   "PBZ-001": "A 390 px el panel lateral tapa el formulario (vea PBA-003).",
   "PBZ-014": "Superfecta conserva en inglés 18 nombres de origen y destino («Send to …», «Abandon lookup», «Can411»…).",
-  "F-018": "Faltan las capturas de las pantallas nuevas de D7, D10 y D11 (marcadas «CAPTURA PENDIENTE» en la guía)."
+  "F-018": "Faltan las capturas de las pantallas nuevas de D7, D10 y D11 (marcadas «CAPTURA PENDIENTE» en la guía).",
+  "SEG-005": "Regresión: tras instalar desde la ISO los jails de Fail2Ban vuelven a tener solo `127.0.0.1 ::1`; que `start_fail2ban` de `tlania-firstboot` llame a `fb_client localnets` (parche R-01)."
  }
 }
