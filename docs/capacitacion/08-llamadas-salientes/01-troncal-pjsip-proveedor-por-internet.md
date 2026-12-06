@@ -74,8 +74,9 @@ Entre a **PBX › Herramientas › Asterisk-Cli**.
 3. **Registered.** La línea de `netelip` dice **Registered** (registrada). Si dice **Rejected** o
    **Unregistered**, revise el usuario, la contraseña y el servidor del paso 2.
 
-> **Importante.** En esta versión, la página **Información sobre Asterisk › Registros** corta la
-> tabla y no deja ver la columna del estado. Use **Asterisk-Cli** como se muestra arriba.
+> **Importante.** En la versión 0.1.0 alpha.5, la página **Información sobre Asterisk › Registros**
+> corta la tabla y no deja ver la columna del estado: use **Asterisk-Cli** como se muestra arriba. Desde
+> la versión siguiente la tabla se desplaza hacia la derecha dentro de su recuadro (falla PBA-049).
 
 ## Paso a paso: la ruta «Por_netelip»
 
