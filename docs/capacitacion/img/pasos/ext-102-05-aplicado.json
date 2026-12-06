@@ -1,24 +1,26 @@
 {
- "id": "ext-102-05-aplicado",
- "area": "pasos",
- "title": "ext-102-05-aplicado",
- "image": "pasos/ext-102-05-aplicado.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 0,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "nav.rnav a:has-text('102')",
-   "label": "Extensión 102",
-   "box": [
-    991,
-    182,
-    267,
-    37
-   ]
-  }
- ]
+  "id": "ext-102-05-aplicado",
+  "area": "pasos",
+  "title": "ext-102-05-aplicado",
+  "image": "pasos/ext-102-05-aplicado.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 6,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "nav.rnav a:has-text('102')",
+      "label": "Extensión 102",
+      "box": [
+        1066,
+        353,
+        258,
+        27
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=extensions&extdisplay=102"
 }

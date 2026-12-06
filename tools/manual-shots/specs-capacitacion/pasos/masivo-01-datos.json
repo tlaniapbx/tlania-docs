@@ -1,0 +1,34 @@
+{
+ "id": "masivo-01-datos",
+ "area": "pasos",
+ "title": "masivo-01-datos",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=vmblast&extdisplay=500&view=form",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "wait_ms": 1500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "h2:visible, .title:visible",
+   "label": "Número del grupo"
+  },
+  {
+   "selector": "input[name=description]",
+   "label": "Descripción"
+  },
+  {
+   "selector": "#xtnlist_chosen",
+   "label": "Buzones que reciben el aviso"
+  },
+  {
+   "selector": "#mainformsubmit",
+   "label": "Enviar"
+  }
+ ]
+}

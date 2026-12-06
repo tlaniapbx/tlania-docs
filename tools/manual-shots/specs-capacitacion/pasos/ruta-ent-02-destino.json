@@ -1,0 +1,51 @@
+{
+ "id": "ruta-ent-02-destino",
+ "area": "pasos",
+ "title": "ruta-ent-02-destino",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=did",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "fill": [
+    "input[name=description]",
+    "Línea principal"
+   ]
+  },
+  {
+   "set": [
+    "#goto0",
+    "timeconditions_8ff1288e04bd9df7dc26b0361253ae0c0"
+   ]
+  },
+  {
+   "set": [
+    "#timeconditions_8ff1288e04bd9df7dc26b0361253ae0c0",
+    "timeconditions,1,1"
+   ]
+  },
+  {
+   "scroll_to": "#goto0_chosen"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#goto0_chosen",
+   "label": "Tipo de destino"
+  },
+  {
+   "selector": "#timeconditions_8ff1288e04bd9df7dc26b0361253ae0c0_chosen",
+   "label": "Abierto o cerrado"
+  },
+  {
+   "selector": "#mainformsubmit",
+   "label": "Enviar"
+  }
+ ]
+}

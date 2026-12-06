@@ -14,10 +14,10 @@
       "selector": "tr:has(#extension)",
       "label": "Extensión del usuario",
       "box": [
-        108,
-        474,
-        848,
-        48
+        290,
+        360,
+        741,
+        42
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "tr:has(#name)",
       "label": "Nombre para mostrar",
       "box": [
-        108,
-        522,
-        848,
-        48
+        290,
+        402,
+        741,
+        42
       ]
     }
   ],

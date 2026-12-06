@@ -1,0 +1,38 @@
+{
+ "id": "diaynoche-04-anulado",
+ "area": "pasos",
+ "title": "diaynoche-04-anulado",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=daynight",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Cierre manual')"
+  },
+  {
+   "wait_ms": 1500
+  },
+  {
+   "set": [
+    "[name=state]",
+    "NIGHT"
+   ]
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "text=Use el código de funcionalidad",
+   "label": "Código"
+  },
+  {
+   "selector": "tr:has(select[name=state])",
+   "label": "Modo actual"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "ruta-ent-04-aplicado",
+ "area": "pasos",
+ "title": "ruta-ent-04-aplicado",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=did",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('principal')"
+  },
+  {
+   "wait_ms": 1500
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "nav.rnav a:has-text('principal')",
+   "label": "Línea principal"
+  }
+ ]
+}

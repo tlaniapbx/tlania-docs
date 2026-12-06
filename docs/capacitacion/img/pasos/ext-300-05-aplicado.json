@@ -1,24 +1,26 @@
 {
- "id": "ext-300-05-aplicado",
- "area": "pasos",
- "title": "ext-300-05-aplicado",
- "image": "pasos/ext-300-05-aplicado.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 0,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "nav.rnav a:has-text('300')",
-   "label": "Extensión 300",
-   "box": [
-    991,
-    306,
-    267,
-    40
-   ]
-  }
- ]
+  "id": "ext-300-05-aplicado",
+  "area": "pasos",
+  "title": "ext-300-05-aplicado",
+  "image": "pasos/ext-300-05-aplicado.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "nav.rnav a:has-text('300')",
+      "label": "Extensión 300",
+      "box": [
+        1066,
+        500,
+        258,
+        30
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=extensions&extdisplay=300"
 }

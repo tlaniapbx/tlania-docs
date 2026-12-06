@@ -1,0 +1,22 @@
+{
+ "id": "vm-correo-02-aplicar",
+ "area": "pasos",
+ "title": "vm-correo-02-aplicar",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=extensions&extdisplay=300",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#button_reload",
+   "label": "1"
+  }
+ ]
+}

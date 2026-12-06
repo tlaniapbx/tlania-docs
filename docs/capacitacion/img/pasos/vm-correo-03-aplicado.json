@@ -1,24 +1,26 @@
 {
- "id": "vm-correo-03-aplicado",
- "area": "pasos",
- "title": "vm-correo-03-aplicado",
- "image": "pasos/vm-correo-03-aplicado.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 0,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "nav.rnav a:has-text('300')",
-   "label": "1",
-   "box": [
-    991,
-    589,
-    267,
-    40
-   ]
-  }
- ]
+  "id": "vm-correo-03-aplicado",
+  "area": "pasos",
+  "title": "vm-correo-03-aplicado",
+  "image": "pasos/vm-correo-03-aplicado.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "nav.rnav a:has-text('300')",
+      "label": "1",
+      "box": [
+        1066,
+        500,
+        258,
+        30
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=extensions&extdisplay=300"
 }

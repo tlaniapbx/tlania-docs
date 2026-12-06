@@ -1,0 +1,38 @@
+{
+ "id": "vm-correo-01-direccion",
+ "area": "pasos",
+ "title": "vm-correo-01-direccion",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=extensions&extdisplay=300",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "fill": [
+    "#email",
+    "recepcion@oficina.example"
+   ]
+  },
+  {
+   "click": "label[for=attach0]"
+  },
+  {
+   "scroll_to": "#email"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(#email)",
+   "label": "1"
+  },
+  {
+   "selector": "tr:has(#attach0)",
+   "label": "2"
+  }
+ ]
+}

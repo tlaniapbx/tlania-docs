@@ -1,0 +1,32 @@
+{
+ "id": "ruta-ent-01-descripcion",
+ "area": "pasos",
+ "title": "ruta-ent-01-descripcion",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=did",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "fill": [
+    "input[name=description]",
+    "Línea principal"
+   ]
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(> td > input[name=description])",
+   "label": "Descripción"
+  },
+  {
+   "selector": "tr:has(> td > input[name=extension])",
+   "label": "Número DID (vacío = cualquiera)"
+  }
+ ]
+}
