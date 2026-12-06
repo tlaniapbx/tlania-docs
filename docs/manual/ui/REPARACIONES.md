@@ -198,7 +198,7 @@ Al recorrer la migración y los reportes con el tema tlania en la VM 110 se hall
 | SIS-040 (R-22) | `tlania-theme` `css/tlania-modules.css` líneas 75-80 y `tlania-system` `modules/dashboard/applets/HardDrives` | Leyenda fuera de la gráfica; enlace «Obtener reporte de directorios» visible. | Captura del Panel de control. |
 | PBA-048 (R-23) | `tlaniaPBX` `form_action_bar()` y `tlania-theme` `css/tlania-pbx.css` | Barra de acciones visible sin desplazar. | Capturas de Control de flujo y Grupos horarios. |
 | F-036 (R-24) | `tlania-framework` `framework/html/help/` y `tlania-theme` `_common/help.tpl` | Ilustraciones de la ayuda del tema actual. | Ayuda en modo claro sin imágenes oscuras. |
-| F-037 (R-25) | `tlania-docs` `tools/manual-shots/capture.py` línea 23 | No enmascarar versiones como `2.12.0.51`. | `2.12.0.51` se conserva y `172.16.20.1` se tapa. |
+| F-037 (R-25) | `tlania-docs` `tools/manual-shots/capture.py` línea 23 | No enmascarar versiones como `2.12.0.51`. | `2.12.0.51` se conserva y `192.0.2.10` se tapa. |
 | F-038 (R-26) | `tlaniaPBX` y `tlania-distro` (paquete `tlaniapbx-module-tts`) | **Decidido (2026-12-06):** deuda técnica; no entra en la ISO y el manual y la guía lo marcan como opcional. | Sin prueba: no cambia código. |
 
 **Decisiones tomadas antes de compilar** (el responsable, 2026-12-06)

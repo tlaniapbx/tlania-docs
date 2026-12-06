@@ -565,7 +565,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Esperado:** Las versiones (`2.12.0.51`) se conservan; solo se tapan las direcciones IP.
 - **Evidencia:** [01-dashboard.png](../img/ui/sistema/01-dashboard.png) (el «desde x.x.x.x» es correcto; la regla afecta también a las versiones)
 - **Causa:** `tlania-docs` `tools/manual-shots/capture.py` línea 23: `/\b(?:\d{1,3}\.){3}\d{1,3}\b/g` casa con cualquier grupo de cuatro números.
-- **Reparación:** Exigir que cada grupo sea de 0 a 255 y que no haya otro punto y número pegado (`(?<![\d.])`…`(?![\d.])`) o excluir los textos que siguen a «versión»; agregar una prueba en `tools/manual-shots` con `2.12.0.51` (se conserva) y `172.16.20.1` (se tapa).
+- **Reparación:** Exigir que cada grupo sea de 0 a 255 y que no haya otro punto y número pegado (`(?<![\d.])`…`(?![\d.])`) o excluir los textos que siguen a «versión»; agregar una prueba en `tools/manual-shots` con `2.12.0.51` (se conserva) y `192.0.2.10` (se tapa).
 - **Estado:** Abierta. Vista al recapturar el manual con el tema `tlania`; sin parche ni rama. Es una falla de la herramienta, no del producto.
 
 #### F-038 · baja · Abierta
