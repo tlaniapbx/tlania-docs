@@ -1,0 +1,29 @@
+{
+ "id": "lote-01-pantalla",
+ "area": "pasos",
+ "title": "lote-01-pantalla",
+ "url": "/index.php?menu=extensions_batch",
+ "actions": [
+  {
+   "wait_ms": 1500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "text=Cargar archivo CSV",
+   "label": "Cargar archivo CSV"
+  },
+  {
+   "selector": "text=Eliminar todas las Extensiones",
+   "label": "Eliminar todas"
+  },
+  {
+   "selector": "input[type=file]",
+   "label": "Seleccionar archivo"
+  },
+  {
+   "selector": "text=Descargar las extensiones actuales en formato CSV",
+   "label": "Descargar"
+  }
+ ]
+}

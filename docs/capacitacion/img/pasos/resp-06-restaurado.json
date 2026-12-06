@@ -1,24 +1,25 @@
 {
- "id": "resp-06-restaurado",
- "area": "pasos",
- "title": "Restauración completada",
- "image": "pasos/resp-06-restaurado.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 0,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "#restore_status",
-   "label": "Restauración completada",
-   "box": [
-    94,
-    279,
-    1161,
-    25
-   ]
-  }
- ]
+  "id": "resp-06-restaurado",
+  "area": "pasos",
+  "title": "resp-06-restaurado",
+  "image": "pasos/resp-06-restaurado.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 1,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#restore_status",
+      "label": "Restauración completada",
+      "box": [
+        285,
+        179,
+        1043,
+        21
+      ]
+    }
+  ],
+  "url": "/index.php?menu=backup_restore"
 }

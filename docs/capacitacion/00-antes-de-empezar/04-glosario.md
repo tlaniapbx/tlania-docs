@@ -12,15 +12,19 @@ simples. Cada página explica también la palabra la primera vez que la usa.
 | **Adjunto** | Un archivo que viaja dentro de un correo electrónico, por ejemplo el audio de un mensaje de voz. |
 | **Anuncio** | Un mensaje grabado que la central reproduce, por ejemplo «Estamos cerrados». |
 | **Aplicar Cambios** | El botón rojo de la configuración de la PBX que pone en marcha lo que usted guardó con **Enviar**. |
+| **Archivo CSV** | Una tabla guardada como texto, con las columnas separadas por comas. Se abre y se edita con una hoja de cálculo; sirve para cargar muchas extensiones a la vez. |
 | **Buzón de voz** | Una contestadora por extensión: guarda los mensajes cuando nadie contesta. |
 | **CDR** | El registro de llamadas: quién llamó a quién, cuándo y cuánto duró. Se consulta en **Reportes**. |
 | **Central, PBX** | El sistema que reparte las llamadas de la empresa entre los teléfonos internos. |
 | **Código de función** | Un número que empieza con asterisco (por ejemplo `*97`) para usar una función desde el teléfono. |
+| **Código QR** | El cuadro de puntos que se lee con la cámara del celular. La central genera uno por extensión para configurar un softphone sin escribir datos. |
 | **Cola** | Una fila de espera: las llamadas esperan con música hasta que un agente queda libre. |
 | **Condición horaria** | La regla que manda la llamada a un lugar u otro según la hora («abierto» o «cerrado»). |
+| **Consola de Asterisk (CLI)** | La línea de comandos de Asterisk, el programa que maneja las llamadas. El técnico la usa para consultar el estado de la central. |
 | **DAHDI** | La parte de la central que maneja las tarjetas telefónicas para líneas y teléfonos analógicos. |
 | **DID** | El número de teléfono por el que entra una llamada. Sirve para decidir a dónde va según el número marcado. |
 | **Dominio** | La parte del correo que va después de la arroba, por ejemplo `oficina.example` en `recepcion@oficina.example`. |
+| **Endpoint** | El aparato o programa que hace y recibe llamadas, normalmente un teléfono IP. |
 | **Extensión** | El número interno de un teléfono o de una persona (por ejemplo, 101). |
 | **FXO** | El puerto de la tarjeta donde se conecta una **línea** de la compañía telefónica. |
 | **FXS** | El puerto de la tarjeta donde se conecta un **teléfono** analógico. |
@@ -39,6 +43,7 @@ simples. Cada página explica también la palabra la primera vez que la usa.
 | **Ruta saliente** | La regla que decide por qué troncal sale una llamada hacia fuera. |
 | **Softphone** | Un programa que convierte la computadora o el celular en teléfono. |
 | **Teléfono IP** | Un teléfono de escritorio que se conecta a la red, como una computadora. |
+| **Texto a voz** | Convertir un texto escrito en un mensaje hablado, sin grabarlo con la propia voz. |
 | **Troncal** | La conexión de la central con la compañía telefónica: una línea analógica o un proveedor por Internet. |
 | **Voceo (paging)** | Hablar por el altavoz de varios teléfonos a la vez, como un altoparlante. |
 | **Webmail** | El correo electrónico que se lee en el navegador, sin instalar programas. En Tlania está en **Correo Electrónico › Webmail**. |

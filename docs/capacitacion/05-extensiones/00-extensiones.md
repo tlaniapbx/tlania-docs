@@ -43,6 +43,9 @@ Al crear una extensión se elige con qué tipo de aparato se va a usar:
 10. [Contraseñas débiles](10-contrasenas-debiles.md)
 11. [Reinicio de teléfonos](11-reinicio-de-telefonos.md)
 12. [Conectar un softphone (Linphone)](12-conectar-un-softphone.md)
+13. [Configurador de Endpoint](13-configurador-de-endpoint.md)
+14. [Lote de extensiones](14-lote-de-extensiones.md)
+15. [Configuraciones QR](15-configuraciones-qr.md)
 
 ## Resumen
 

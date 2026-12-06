@@ -1,0 +1,26 @@
+{
+ "id": "red-02-guardado",
+ "area": "pasos",
+ "title": "red-02-guardado",
+ "url": "/index.php?menu=network_parameters",
+ "actions": [
+  {
+   "click": "text=Editar Parámetros de Red"
+  },
+  {
+   "wait_ms": 1500
+  },
+  {
+   "click": "input[name=save_network_changes]"
+  },
+  {
+   "wait_ms": 10000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "text=Editar Parámetros de Red",
+   "label": "Editar Parámetros de Red"
+  }
+ ]
+}

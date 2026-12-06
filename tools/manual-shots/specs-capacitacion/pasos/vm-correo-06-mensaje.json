@@ -1,0 +1,46 @@
+{
+ "area": "pasos",
+ "url": "/index.php?menu=webmail",
+ "frame": "iframe[name=myframe]",
+ "wait": {
+  "selector": "#rcmloginuser"
+ },
+ "id": "vm-correo-06-mensaje",
+ "title": "vm-correo-06-mensaje",
+ "actions": [
+  {
+   "fill": [
+    "#rcmloginuser",
+    "recepcion@oficina.example"
+   ]
+  },
+  {
+   "fill": [
+    "#rcmloginpwd",
+    "Ejemplo-2026"
+   ]
+  },
+  {
+   "click": "#rcmloginsubmit"
+  },
+  {
+   "wait_ms": 4000
+  },
+  {
+   "click": "#messagelist tbody tr >> nth=0"
+  },
+  {
+   "wait_ms": 3000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#messagelist tbody tr >> nth=0",
+   "label": "El mensaje"
+  },
+  {
+   "selector": "#messagecontframe",
+   "label": "El contenido"
+  }
+ ]
+}

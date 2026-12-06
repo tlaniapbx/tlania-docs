@@ -59,10 +59,8 @@ dejar uno usted). Luego abra el correo; en el ejemplo, en **Correo Electrónico 
 1. **El aviso.** Llega de «Tlania PBX» con el asunto «Nuevo mensaje de voz en el buzón 300».
 2. **El mensaje.** Dice quién llamó, cuánto duró y cuándo, y trae el audio adjunto (un archivo de sonido).
 
-> **Cómo comprobar que funciona.** En la central de prueba, la 104 dejó un mensaje en el buzón 300 y
-> el correo llegó al momento a `recepcion@oficina.example` con el audio adjunto. Con la alpha.4 el
-> texto del aviso sale en inglés y con un enlace que no abre (falla PBA-012); la imagen ya muestra
-> el aviso corregido, que llega con la siguiente versión.
+> **Cómo comprobar que funciona.** En la central de prueba, la 103 dejó un mensaje en el buzón 300 y
+> el correo llegó al momento a `recepcion@oficina.example`, en español y con el audio adjunto.
 
 ## Las opciones de la pantalla
 

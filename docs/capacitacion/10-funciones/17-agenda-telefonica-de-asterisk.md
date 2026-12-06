@@ -53,4 +53,4 @@ Los códigos de marcación rápida de la agenda se marcan con `*0` seguido del c
 
 ---
 
-[← Anterior](15-despertador-de-hotel.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](17-dids-a-granel.md)
+[← Anterior](16-despertador-de-hotel.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](18-dids-a-granel.md)

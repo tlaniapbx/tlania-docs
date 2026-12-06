@@ -27,7 +27,7 @@ colas, las conferencias, los lugares de estacionamiento y las troncales.
 3. **Llamada activa.** En **Línea 1** se ve cuánto lleva la llamada y con quién habla. El ícono de
    audífonos verdes indica que la extensión está ocupada.
 
-> **Cómo comprobar que funciona.** En la central de prueba, la 103 llamó a la 105 y la 105 contestó:
+> **Cómo comprobar que funciona.** En la central de prueba, la 105 llamó a la 103 y la 103 contestó:
 > el panel mostró a las dos ocupadas, con el tiempo de la llamada y el número del otro lado.
 
 > **Nota.** Con la alpha.4 varios textos del panel salen en inglés («Connected», «Extensions

@@ -1,0 +1,26 @@
+{
+ "id": "editor-01-lista",
+ "area": "pasos",
+ "title": "editor-01-lista",
+ "url": "/index.php?menu=file_editor",
+ "actions": [
+  {
+   "wait_ms": 1500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "text=Nuevo Archivo",
+   "label": "Nuevo Archivo"
+  },
+  {
+   "selector": "text=Mostrar Filtro",
+   "label": "Mostrar Filtro"
+  },
+  {
+   "selector": "a:text-is('extensions_custom.conf')",
+   "label": "Archivo"
+  }
+ ],
+ "full_page": true
+}

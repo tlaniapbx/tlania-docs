@@ -172,6 +172,14 @@ FIXTURE_HOME = """<!doctype html><html lang="es"><head><meta charset="utf-8"><ti
 <input id="pin-user" name="userpin" type="text" value="4321" style="position:absolute;left:900px;top:600px;width:200px;height:30px">
 <textarea id="pin-empty" name="passwords" style="position:absolute;left:900px;top:700px;width:200px;height:60px;background:#fff"></textarea>
 <input id="dev-secret" name="devinfo_secret" type="text" value="f3a9c2e7b1d4" style="position:absolute;left:900px;top:800px;width:200px;height:30px">
+<div id="drag-src" style="position:absolute;left:1000px;top:100px;width:80px;height:30px;background:#eee">101</div>
+<div id="drop" style="position:absolute;left:1000px;top:200px;width:200px;height:100px;border:1px solid #000"></div>
+<script>let dragging=false;document.getElementById('drag-src').onmousedown=()=>{dragging=true};
+document.onmouseup=(e)=>{const t=document.elementFromPoint(e.clientX,e.clientY);
+ if(dragging&&t&&t.closest('#drop')){const s=document.getElementById('drag-src');s.style.left='1010px';s.style.top='210px'}dragging=false};</script>
+<button id="btn-confirm" style="position:absolute;left:1000px;top:400px;width:80px;height:30px"
+ onclick="if(confirm('¿Seguro?')){document.getElementById('confirmed').style.display='block'}">Confirmar</button>
+<div id="confirmed" style="position:absolute;left:1000px;top:450px;width:80px;height:30px;display:none">Hecho</div>
 <button id="low">Abajo</button></body></html>"""
 
 FIXTURE_OUTER = """<!doctype html><html><head><meta charset="utf-8"><title>Marco</title></head><body style="margin:0">
@@ -389,6 +397,44 @@ class CaptureTests(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             side = json.loads((out / "demo" / "01-demo.json").read_text())
             self.assertEqual(side["boxes"][0]["box"][:2], [600, 300])
+
+    def test_drag_moves_an_element_onto_a_target_before_the_capture(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "out"
+            sp = self.spec(d, "a.json", self.base_spec(
+                actions=[{"drag": ["#drag-src", "#drop"]}],
+                boxes=[{"selector": "#drag-src", "label": "Arrastrado"}]))
+            r = self.run_tool(["capture", sp, "--out", str(out)])
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            side = json.loads((out / "demo" / "01-demo.json").read_text())
+            self.assertEqual(side["boxes"][0]["box"][:2], [1010, 210])
+
+    def test_drag_needs_a_source_and_a_target(self):
+        import spec as specmod
+        with self.assertRaises(specmod.SpecError):
+            specmod.validate(self.base_spec(actions=[{"drag": "#drag-src"}]))
+
+    def test_dialog_accept_answers_the_next_confirm_box(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "out"
+            sp = self.spec(d, "a.json", self.base_spec(
+                actions=[{"dialog": "accept"}, {"click": "#btn-confirm"}, {"wait_ms": 100}],
+                boxes=[{"selector": "#confirmed", "label": "Hecho"}]))
+            r = self.run_tool(["capture", sp, "--out", str(out)])
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_without_dialog_accept_the_confirm_box_is_dismissed(self):
+        with tempfile.TemporaryDirectory() as d:
+            sp = self.spec(d, "a.json", self.base_spec(
+                actions=[{"click": "#btn-confirm"}, {"wait_ms": 100}],
+                boxes=[{"selector": "#confirmed", "label": "Hecho"}]))
+            r = self.run_tool(["capture", sp, "--out", str(Path(d) / "out")])
+            self.assertNotEqual(r.returncode, 0)
+
+    def test_dialog_only_accepts_accept_or_dismiss(self):
+        import spec as specmod
+        with self.assertRaises(specmod.SpecError):
+            specmod.validate(self.base_spec(actions=[{"dialog": "yes"}]))
 
     def test_below_the_fold_needs_full_page(self):
         with tempfile.TemporaryDirectory() as d:

@@ -1,0 +1,36 @@
+{
+  "id": "festival-01-pantalla",
+  "area": "pasos",
+  "title": "festival-01-pantalla",
+  "image": "pasos/festival-01-pantalla.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "a.tl-nav__link:has-text('Festival'), nav a:has-text('Festival')",
+      "label": "Festival",
+      "box": [
+        12,
+        566,
+        223,
+        34
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "span.onoff-switch",
+      "label": "Estado",
+      "box": [
+        406,
+        192,
+        70,
+        26
+      ]
+    }
+  ],
+  "url": "/index.php?menu=festival"
+}

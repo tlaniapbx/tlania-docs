@@ -1,0 +1,47 @@
+{
+ "id": "editor-02-archivo",
+ "area": "pasos",
+ "title": "editor-02-archivo",
+ "url": "/index.php?menu=file_editor",
+ "actions": [
+  {
+   "wait_ms": 1500
+  },
+  {
+   "click": "a:text-is('extensions_custom.conf')"
+  },
+  {
+   "wait_ms": 2000
+  },
+  {
+   "fill": [
+    "textarea#content",
+    "; Prueba del editor de archivos: este renglón es solo un comentario.\n"
+   ]
+  },
+  {
+   "click": "input[name=Guardar]"
+  },
+  {
+   "wait_ms": 2500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "textarea#content",
+   "label": "Contenido"
+  },
+  {
+   "selector": "input[name=Guardar]",
+   "label": "Guardar"
+  },
+  {
+   "selector": "text=/cambios han sido guardados/",
+   "label": "Mensaje"
+  },
+  {
+   "selector": "input[name=Reload]",
+   "label": "Recargar Asterisk"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "id": "festival-01-pantalla",
+ "area": "pasos",
+ "title": "festival-01-pantalla",
+ "url": "/index.php?menu=festival",
+ "actions": [{"wait_ms": 1500}],
+ "boxes": [
+  {"selector": "a.tl-nav__link:has-text('Festival'), nav a:has-text('Festival')", "label": "Festival"},
+  {"selector": "span.onoff-switch", "label": "Estado"}
+ ]
+}

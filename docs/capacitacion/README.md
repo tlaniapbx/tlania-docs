@@ -44,6 +44,9 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 
 ## Contenido
 
+> **Nota.** Los números de las partes saltan del 05 al 07: no falta ninguna. Al dividir la guía, la
+> antigua parte 06 pasó a ser la 07 y se dejó la numeración de carpetas como estaba.
+
 ### [Antes de empezar](00-antes-de-empezar/00-antes-de-empezar.md)
 
 - [Qué necesita](00-antes-de-empezar/01-que-necesita.md)
@@ -96,6 +99,9 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Contraseñas débiles](05-extensiones/10-contrasenas-debiles.md)
 - [Reinicio de teléfonos](05-extensiones/11-reinicio-de-telefonos.md)
 - [Conectar un softphone (Linphone)](05-extensiones/12-conectar-un-softphone.md)
+- [Configurador de Endpoint](05-extensiones/13-configurador-de-endpoint.md)
+- [Lote de extensiones](05-extensiones/14-lote-de-extensiones.md)
+- [Configuraciones QR](05-extensiones/15-configuraciones-qr.md)
 
 ### [El PBX: llamadas que entran](07-llamadas-entrantes/00-llamadas-entrantes.md)
 
@@ -152,15 +158,16 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Fax](10-funciones/07-fax.md)
 - [Texto a voz](10-funciones/08-texto-a-voz.md)
 - [Motores de texto a voz](10-funciones/09-motores-de-texto-a-voz.md)
-- [Aplicaciones varias](10-funciones/10-aplicaciones-varias.md)
-- [Destinos varios](10-funciones/11-destinos-varios.md)
-- [Destinos personalizados](10-funciones/12-destinos-personalizados.md)
-- [Extensiones personalizadas](10-funciones/13-extensiones-personalizadas.md)
-- [Funciones dinámicas](10-funciones/14-funciones-dinamicas.md)
-- [Despertador de hotel](10-funciones/15-despertador-de-hotel.md)
-- [Agenda telefónica de Asterisk](10-funciones/16-agenda-telefonica-de-asterisk.md)
-- [DIDs a granel](10-funciones/17-dids-a-granel.md)
-- [Extensiones a granel](10-funciones/18-extensiones-a-granel.md)
+- [Festival](10-funciones/10-festival.md)
+- [Aplicaciones varias](10-funciones/11-aplicaciones-varias.md)
+- [Destinos varios](10-funciones/12-destinos-varios.md)
+- [Destinos personalizados](10-funciones/13-destinos-personalizados.md)
+- [Extensiones personalizadas](10-funciones/14-extensiones-personalizadas.md)
+- [Funciones dinámicas](10-funciones/15-funciones-dinamicas.md)
+- [Despertador de hotel](10-funciones/16-despertador-de-hotel.md)
+- [Agenda telefónica de Asterisk](10-funciones/17-agenda-telefonica-de-asterisk.md)
+- [DIDs a granel](10-funciones/18-dids-a-granel.md)
+- [Extensiones a granel](10-funciones/19-extensiones-a-granel.md)
 
 ### [El PBX: ajustes avanzados](11-ajustes-avanzados/00-ajustes-avanzados.md)
 
@@ -259,3 +266,5 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [No salen las llamadas a la calle](20-si-algo-falla/05-no-salen-llamadas.md)
 - [Llaman de fuera y nadie contesta](20-si-algo-falla/06-llaman-y-nadie-contesta.md)
 - [Para el técnico: comandos de diagnóstico](20-si-algo-falla/07-para-el-tecnico.md)
+- [Asterisk-Cli: la consola desde el navegador](20-si-algo-falla/08-asterisk-cli.md)
+- [Editor de archivos de Asterisk](20-si-algo-falla/09-editor-de-archivos.md)

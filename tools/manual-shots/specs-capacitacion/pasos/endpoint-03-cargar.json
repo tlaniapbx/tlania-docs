@@ -1,0 +1,11 @@
+{
+ "id": "endpoint-03-cargar",
+ "area": "pasos",
+ "title": "endpoint-03-cargar",
+ "url": "/index.php?menu=endpoint_configurator",
+ "actions": [{"wait_ms": 2500}, {"click": "button:has(img[src*='upload.png'])"}, {"wait_ms": 1000}],
+ "boxes": [
+  {"selector": "button:has(img[src*='upload.png'])", "label": "Cargar"},
+  {"selector": "input[type=file]", "label": "Seleccionar archivo"}
+ ]
+}

@@ -29,4 +29,4 @@ que el personal marque `*500` para escuchar el menú de bienvenida tal como lo o
 
 ---
 
-[← Anterior](09-motores-de-texto-a-voz.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](11-destinos-varios.md)
+[← Anterior](10-festival.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](12-destinos-varios.md)

@@ -1,0 +1,31 @@
+{
+ "id": "resp-04-restaurar",
+ "area": "pasos",
+ "title": "resp-04-restaurar",
+ "url": "/index.php?menu=backup_restore",
+ "actions": [
+  {
+   "click": "input[name^='submit_restore']"
+  },
+  {
+   "wait_ms": 2500
+  },
+  {
+   "click": "[name=backup_total]"
+  },
+  {
+   "wait_ms": 300
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "[name=backup_total]",
+   "label": "Seleccionar todas las opciones"
+  },
+  {
+   "selector": "input[name=process]",
+   "label": "Procesar"
+  }
+ ],
+ "badge": "left"
+}

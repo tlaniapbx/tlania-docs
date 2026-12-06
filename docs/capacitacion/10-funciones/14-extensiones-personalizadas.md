@@ -25,4 +25,4 @@ para que la central sepa que están en uso y no se repitan. Ejemplo: el técnico
 
 ---
 
-[← Anterior](12-destinos-personalizados.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](14-funciones-dinamicas.md)
+[← Anterior](13-destinos-personalizados.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](15-funciones-dinamicas.md)

@@ -112,7 +112,7 @@ la ruta.
 8. **Establecer destino.** A dónde va el resto de las llamadas (aquí, el grupo de extensiones «Sonar todos»).
 
 Si necesita crear o cambiar muchas rutas entrantes a la vez, use
-[DIDs a granel](../10-funciones/17-dids-a-granel.md) con un archivo CSV.
+[DIDs a granel](../10-funciones/18-dids-a-granel.md) con un archivo CSV.
 
 ---
 

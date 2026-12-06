@@ -1,0 +1,91 @@
+{
+  "id": "endpoint-01-pantalla",
+  "area": "pasos",
+  "title": "endpoint-01-pantalla",
+  "image": "pasos/endpoint-01-pantalla.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 1,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "input.ember-text-field[pattern]",
+      "label": "Red",
+      "box": [
+        292,
+        198,
+        120,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "button:has(img[src*='searchw.png'])",
+      "label": "Buscar",
+      "box": [
+        416,
+        207,
+        19,
+        21
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "button:has(img[src*='endpoint.png'])",
+      "label": "Configurar",
+      "box": [
+        456,
+        199,
+        22,
+        22
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "button:has(img[src*='list.png'])",
+      "label": "Registro",
+      "box": [
+        499,
+        199,
+        22,
+        22
+      ]
+    },
+    {
+      "number": 5,
+      "selector": "button:has(img[src*='delete5.png'])",
+      "label": "Olvidar",
+      "box": [
+        542,
+        198,
+        24,
+        24
+      ]
+    },
+    {
+      "number": 6,
+      "selector": "button:has(img[src*='download2.png'])",
+      "label": "Descargar",
+      "box": [
+        587,
+        198,
+        24,
+        24
+      ]
+    },
+    {
+      "number": 7,
+      "selector": "button:has(img[src*='upload.png'])",
+      "label": "Cargar",
+      "box": [
+        632,
+        198,
+        24,
+        24
+      ]
+    }
+  ],
+  "url": "/index.php?menu=endpoint_configurator"
+}

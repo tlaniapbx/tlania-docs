@@ -1,0 +1,11 @@
+{
+ "id": "festival-02-activado",
+ "area": "pasos",
+ "title": "festival-02-activado",
+ "url": "/index.php?menu=festival",
+ "actions": [{"wait_ms": 1000}, {"click": "input[name=chkoldstatus]"}, {"wait_ms": 4000}],
+ "boxes": [
+  {"selector": "#message_error", "label": "Mensaje"},
+  {"selector": "span.onoff-switch", "label": "Estado"}
+ ]
+}

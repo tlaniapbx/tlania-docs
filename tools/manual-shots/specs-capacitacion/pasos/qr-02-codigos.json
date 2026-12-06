@@ -1,0 +1,38 @@
+{
+ "id": "qr-02-codigos",
+ "area": "pasos",
+ "title": "qr-02-codigos",
+ "url": "/index.php?menu=qr_batch",
+ "actions": [
+  {
+   "wait_ms": 1500
+  },
+  {
+   "click": "input[name=generate]"
+  },
+  {
+   "wait_ms": 3000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "img[alt=qrcode] >> nth=0",
+   "label": "Código QR"
+  }
+ ],
+ "masks": [
+  {
+   "selector": "img[alt=qrcode] >> nth=0",
+   "mode": "blur"
+  },
+  {
+   "selector": "img[alt=qrcode] >> nth=1",
+   "mode": "blur"
+  },
+  {
+   "selector": "img[alt=qrcode] >> nth=2",
+   "mode": "blur"
+  }
+ ],
+ "badge": "left"
+}
