@@ -8,7 +8,7 @@ franjas de no más de STRIP_MAX píxeles de alto, cortadas entre dos filas, y ca
 número, la sección, la etiqueta y el texto de ayuda que el propio TlaniaPBX muestra en la ayuda emergente
 "?" de ese campo, para que el manual explique cada número con la ayuda del propio producto.
 
-    form_tour.py --out DIR [--pages ARCHIVO] [display ...]
+    form_tour.py --out DIR [--pages ARCHIVO] [--layout-from DIR] [display ...]
 
 MANUAL_SHOTS_URL, MANUAL_SHOTS_PW_FILE y MANUAL_SHOTS_CHROMIUM, como en shots.py. Una página es "display" o
 "display&extra=1" (una consulta adicional, p. ej. un formulario que solo aparece tras elegir un tipo de
@@ -126,7 +126,19 @@ THEME_JS = r"""(base) => new Promise((done) => {
 })"""
 
 
-def tour(sess, slug, query, title, out, chapter=""):
+def strips_like(rows, counts):
+    """Agrupa las filas con el mismo reparto por franja (counts) de una captura anterior: así la lista numerada de la
+    página sigue valiendo cuando solo cambió la altura de las filas. Si el total no coincide devuelve None."""
+    if sum(counts) != len(rows):
+        return None
+    groups, i = [], 0
+    for n in counts:
+        groups.append(rows[i:i + n])
+        i += n
+    return groups
+
+
+def tour(sess, slug, query, title, out, chapter="", layout_from=None):
     """Abre la página del módulo sola (todo el formulario en una página), le aplica el tema de Tlania que el
     shell da al iframe de la PBX y la captura a toda su altura."""
     base = sess.base
@@ -153,7 +165,11 @@ def tour(sess, slug, query, title, out, chapter=""):
         name = f"{slug}-01.png"
         annotate.save_clean(img, out / name)
         record["strips"].append({"image": name, "items": []})
-    for i, grp in enumerate(strips(rows), start=1):
+    groups = None
+    if rows and layout_from and (Path(layout_from) / f"{slug}.json").is_file():
+        old = json.loads((Path(layout_from) / f"{slug}.json").read_text(encoding="utf-8"))
+        groups = strips_like(rows, [len(s["items"]) for s in old["strips"]])
+    for i, grp in enumerate(groups or strips(rows), start=1):
         top = max(0, int(min(r["box"][1] for r in grp)) - MARGIN)
         bottom = min(shot.height, int(max(r["box"][1] + r["box"][3] for r in grp)) + MARGIN)
         crop = shot.crop((0, top, shot.width, bottom))
@@ -172,6 +188,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--out", required=True)
     p.add_argument("--pages")
+    p.add_argument("--layout-from", help="carpeta con los <slug>.json de una captura anterior: se conserva su reparto de campos por franja")
     p.add_argument("display", nargs="*")
     a = p.parse_args(argv)
     pages = []
@@ -191,7 +208,7 @@ def main(argv=None):
     with Session(base, os.environ.get("MANUAL_SHOTS_USER", "admin"), pw, chromium) as sess:
         for slug, query, title, chapter in pages:
             try:
-                rec = tour(sess, slug, query, title, out, chapter)
+                rec = tour(sess, slug, query, title, out, chapter, a.layout_from)
                 n = sum(len(s["items"]) for s in rec["strips"])
                 print(f"ok {slug}: {len(rec['strips'])} franja(s), {n} campo(s) — {rec['page_title']}")
             except Exception as exc:  # noqa: BLE001  se informa y se sigue con las demás páginas
