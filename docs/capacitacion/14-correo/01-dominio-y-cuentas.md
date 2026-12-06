@@ -22,9 +22,10 @@ Entre a **Correo Electrónico › Dominios** y pulse **Crear dominio**.
 
 ### Paso 2. Revisar la lista
 
-![Lista de dominios](../img/pasos/correo-02-dominios.png)
+![Lista de dominios](../../manual/img/ui/correo/01-dominios.png)
 
-1. **Dominio.** El dominio ya aparece en la lista.
+1. **Crear Dominio.** Con este botón se agregan más dominios.
+2. **Lista de dominios.** El dominio ya aparece en la lista, con su **Número de cuentas**.
 
 ## Paso a paso: crear una cuenta
 

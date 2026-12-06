@@ -12,7 +12,10 @@ cuando «nada funciona».
 
 ## Las opciones de la pantalla
 
-![Información de Asterisk, parte 1](../img/pbx/asteriskinfo-01.png)
+![Información de Asterisk, parte 1](../../manual/img/ui/pbx-a-l/35-asteriskinfo.png)
+
+1. **Asterisk (Versión…): Resumen.** El título de la pantalla, con la versión de Asterisk.
+2. **Actualizar.** Vuelve a leer los datos de la central.
 
 La página abre en **Resumen**, con la versión de Asterisk en el título y estos datos:
 

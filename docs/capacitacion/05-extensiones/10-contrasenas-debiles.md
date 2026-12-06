@@ -20,10 +20,9 @@ llamadas caras a cuenta de la empresa, por eso conviene revisar esta pantalla de
 
 ## Las opciones de la pantalla
 
-![Contraseñas débiles, parte 1](../img/pbx/weakpasswords-01.png)
+![Contraseñas débiles, parte 1](../../manual/img/ui/pbx-m-z/32-weakpasswords.png)
 
-
-
+1. **Detección de contraseñas débiles.** El título y la tabla de resultados.
 
 Esta pantalla no tiene campos para llenar. La tabla muestra, por cada problema encontrado, el
 **Tipo** de cuenta, su **Nombre**, la **Contraseña** débil y un **Mensaje** que explica el

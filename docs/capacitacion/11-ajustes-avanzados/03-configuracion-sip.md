@@ -11,7 +11,7 @@ existe, así que la página no se usa.
 
 ## Las opciones de la pantalla
 
-![Configuración SIP, parte 1](../img/pbx/sipsettings-01.png)
+![Configuración SIP, parte 1](../../manual/img/ui/pbx-m-z/22-sipsettings.png)
 
 La página solo muestra un aviso: chan_sip no está disponible y esta configuración no se usa. Trae un
 enlace a **Configuración PJSIP**, que es donde se configura SIP en Tlania.
