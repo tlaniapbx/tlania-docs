@@ -21,16 +21,13 @@ tiene su «jaula» (*jail*): asterisk, sshd, postfix, apache y cyrus.
 2. **Jaula, intentos fallidos, tiempo de bloqueo, lista blanca y estado.** Una fila por jaula.
 3. **Ver.** Muestra el detalle de la jaula.
 
-> **Importante.** Falla conocida de esta versión (SEG-005): en una central recién instalada desde la
-> ISO, la lista blanca de cada jaula contiene solo las direcciones del propio servidor, **sin las
-> redes locales**. Si un equipo de su oficina se equivoca de contraseña varias veces, puede quedar
-> bloqueado, también para entrar por SSH. Qué hacer: pida al técnico que agregue la red de la oficina
-> (vea «Para el técnico»), o agréguela usted en **Lista Blanca** de cada jaula (**Ver**,
-> **Modificar**, **Guardar**). Se corrige en una compilación posterior.
->
-> Cuando la red local ya está en la lista blanca, un equipo de la oficina que se equivoca de
-> contraseña no queda bloqueado. Si administra la central desde fuera de la red local, agregue esa
-> dirección a la lista blanca de la jaula.
+> **Importante.** En una central instalada desde la ISO, el primer arranque agrega las redes locales
+> (las redes privadas de las interfaces del equipo) a la lista blanca de cada jaula, junto con las
+> direcciones del propio servidor. Por eso un equipo de su oficina que se equivoca de contraseña no
+> queda bloqueado. Las listas que usted cambió se conservan. Si administra la central desde fuera de la
+> red local, agregue esa dirección a la lista blanca de la jaula (**Ver**, **Modificar**, **Guardar**).
+> Una ISO anterior a esta corrección (por ejemplo la alpha.4) deja solo las direcciones del servidor:
+> en ese caso pida al técnico que agregue la red de la oficina.
 
 > **Nota.** En esta versión la tabla puede salir más ancha que la tarjeta; use el desplazamiento
 > horizontal. Se corrige en una compilación posterior.

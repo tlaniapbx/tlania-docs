@@ -13,13 +13,13 @@ SPDX-License-Identifier: GPL-3.0-or-later
 1. Haga el respaldo y descárguelo. Vea [Respaldar y restaurar](../12-sistema/03-respaldar-y-restaurar.md).
 2. Para regresar, elija el respaldo y restáurelo. Vea [Respaldar y restaurar](../12-sistema/03-respaldar-y-restaurar.md).
 
-> **Importante.** Esta receta sirve solo para respaldos hechos con Tlania. Una central Issabel 5 no se
-> restaura aquí: se migra con una importación (`tlania-export` y `tlania-import`, vea la
-> [migración desde Issabel](../../manual/07-migracion-desde-issabel.md)); Issabel 4 y Elastix no
-> tienen soporte. En esta versión el respaldo no guarda las funciones y procedimientos propios de la
-> base de datos (falla SIS-038); si su central los tiene, pida al técnico que los guarde aparte. El
-> botón **Subir** puede verse cortado en el borde de la pantalla; sigue funcionando. Se corrige en una
-> compilación posterior.
+> **Importante.** Esta receta sirve solo para respaldos hechos con Tlania. En la lista, un respaldo de
+> Tlania muestra **Restaurar**; uno de Issabel 5 muestra un aviso sin botón, porque esa central se
+> migra con una importación (`tlania-export` y `tlania-import`, vea la
+> [migración desde Issabel](../../manual/07-migracion-desde-issabel.md)); uno de otro sistema (Issabel 4,
+> Elastix, FreePBX) aparece como «Respaldo no compatible». El respaldo incluye las funciones y los
+> procedimientos propios de la base de datos. El botón **Subir** puede verse cortado en el borde de la
+> pantalla; sigue funcionando. Se corrige en una compilación posterior.
 
 ## Cómo se ve al terminar
 

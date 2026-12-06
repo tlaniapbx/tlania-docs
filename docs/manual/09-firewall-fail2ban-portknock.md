@@ -72,14 +72,12 @@ en los conjuntos `f2b_v4` y `f2b_v6` de la tabla `inet tlania`.
   se conservan, y no agrega direcciones públicas ni IPv6. Si deja una lista exactamente en
   `127.0.0.1 ::1`, la siguiente actualización vuelve a agregar la red local.
 
-  > **Importante.** Falla conocida de esta versión (regresión de SEG-005 del
-  > [registro de fallas](ui/FALLAS.md)): en una instalación desde la ISO el `postinst` corre sin
-  > red, `fb_client localnets` no encuentra ninguna red privada y el primer arranque no lo repite;
-  > las listas quedan en `127.0.0.1 ::1` y un equipo de su propia red, incluso por `sshd`, puede
-  > quedar baneado. Con la red ya configurada, ejecute una vez como `root`
-  > `/usr/share/tlania/privileged/fb_client localnets` (recarga fail2ban si cambió el archivo) y
-  > compruebe con `grep ignoreip /etc/fail2ban/jail.d/tlania.conf`. Se corrige en una compilación
-  > posterior, que lo hace en el primer arranque.
+  > **Nota (regresión de SEG-005, reparada).** En una instalación desde la ISO el `postinst` corre sin
+  > red y no encuentra redes privadas; desde [tlania-firstboot #18](https://github.com/tlaniapbx/tlania-firstboot/pull/18) el primer arranque (`start_fail2ban`) ejecuta
+  > `fb_client localnets` antes de arrancar Fail2Ban (con un límite de 60 s y un mensaje en el registro
+  > del sistema si falla). En la VM 110 quedaron 15 de 15 líneas `ignoreip` con la red local. Compruébelo
+  > con `grep ignoreip /etc/fail2ban/jail.d/tlania.conf`. Una ISO anterior (como la alpha.4) no lo hace:
+  > ejecute `fb_client localnets` a mano como `root`.
 
 - La interfaz web cambia las jaulas solo a través de un ayudante que valida los valores; el
   archivo lo gestiona `ucf`, así que una actualización conserva sus cambios.

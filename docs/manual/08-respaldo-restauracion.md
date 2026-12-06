@@ -20,7 +20,7 @@ Para restaurar: en la misma página, elija un respaldo del servidor (o súbalo) 
 | Dónde quedan | `/var/www/backup` en el servidor |
 | Nombre de los archivos | `tlaniabackup-` + fecha y hora (`AAAAMMDDhhmmss`) + dos caracteres + `.tar`, por ejemplo `tlaniabackup-20261123101530-a7.tar`. Un `.tar` subido desde otro equipo se guarda como `tlaniabackup-<fecha y hora>-up.tar` |
 | Tamaño máximo de una subida | 3 GB |
-| Respaldos de otros sistemas | Esta página solo restaura respaldos de Tlania. Restaurar aquí un respaldo de Issabel 5 (`issabelbackup-*.tar`) no tiene soporte: una central Issabel 5 se lleva a Tlania con la [migración](07-migracion-desde-issabel.md) (`tlania-export` y `tlania-import`). Los respaldos de Issabel 4, Elastix, FreePBX u otros sistemas tampoco tienen soporte. Esta versión todavía muestra en esos respaldos botones *Migrar desde…* en lugar de **Restaurar**: no los use (falla SIS-034; se corrige en una compilación posterior, que mostrará un aviso para usar la importación) |
+| Respaldos de otros sistemas | Esta página solo restaura respaldos de Tlania. En la lista, un respaldo de Tlania muestra **Restaurar**; uno de Issabel 5 (`issabelbackup-*.tar`) muestra un aviso para usar la [migración](07-migracion-desde-issabel.md) (`tlania-export` y `tlania-import`), sin botón, y el servidor rechaza restaurarlo; los de Issabel 4, Elastix, FreePBX u otros sistemas aparecen como «Respaldo no compatible» (fallas SIS-034 y SIS-035, reparadas en [tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41)) |
 | Correo | El respaldo incluye la base de contraseñas de los buzones (`/etc/sasldb2`); al restaurar, los buzones entran con su contraseña y conservan el correo |
 | Respaldos programados | En la misma página: **Establecer Respaldo Automático** crea un respaldo diario, semanal o mensual, y **Borrar backups más antiguos que** borra los respaldos con más de 1, 7, 30, 60, 120 o 365 días |
 
@@ -70,11 +70,10 @@ El mismo motor sirve desde la terminal, como `root`:
 - Al restaurar desde **Respaldar/Restaurar** se conserva la contraseña actual del usuario web
   `admin`; `tlania-import` (la [migración](07-migracion-desde-issabel.md)), en cambio, usa la del
   origen, salvo con `--keep-admin-password`.
-- Los respaldos de las bases de datos **no incluyen funciones ni procedimientos almacenados**
-  (`mysqldump` sin `--routines`; falla conocida de esta versión): si tiene rutinas propias, o
-  vistas que dependen de ellas, guárdelas aparte, por ejemplo con
-  `mysqldump --routines --no-data --no-create-info <base>`. Se corrige en una compilación
-  posterior.
+- Los respaldos de las bases de datos **incluyen funciones y procedimientos almacenados**
+  (`mysqldump --routines`; falla SIS-038, reparada en [tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41)) y la restauración los recrea con las
+  vistas que dependen de ellos; si una vista no se puede crear, la restauración sigue y avisa con su
+  nombre. En la VM 110 una restauración recreó 21 rutinas y 54 vistas.
 
 <!-- CAPTURA PENDIENTE: Sistema → Respaldar/Restaurar durante una restauración, con la salida de backupengine en la página (S4) -->
 

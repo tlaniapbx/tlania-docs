@@ -35,7 +35,7 @@ Otras tareas las crea la interfaz web cuando usted activa la opción:
 
 | Archivo | Lo crea | Qué hace |
 |---|---|---|
-| `/etc/cron.d/tlania-automatic-backup` | **Sistema → Respaldar/Restaurar → Establecer Respaldo Automático** | Respaldo diario, semanal o mensual a las 23:59 ([Respaldo](08-respaldo-restauracion.md#tareas-programadas)). En esta versión no respalda las funciones ni los procedimientos almacenados de MariaDB (falla conocida, se corrige en una compilación posterior) |
+| `/etc/cron.d/tlania-automatic-backup` | **Sistema → Respaldar/Restaurar → Establecer Respaldo Automático** | Respaldo diario, semanal o mensual a las 23:59 ([Respaldo](08-respaldo-restauracion.md#tareas-programadas)). Incluye las funciones y los procedimientos almacenados de MariaDB (falla SIS-038, reparada) |
 | `/etc/cron.daily/rm_backups` | **Borrar backups más antiguos que** (misma página) | Borra los respaldos de más de N días |
 | `/etc/cron.daily/rm_recordings`, `/etc/cron.daily/rm_faxes` | `/usr/share/tlania/privileged/create_rm_crons` | Borran grabaciones o faxes de más de N días ([Respaldo](08-respaldo-restauracion.md#tareas-programadas)) |
 | `/etc/cron.d/vacations` | **Correo Electrónico → Vacaciones** | Cada día a las 00:59 activa y termina las respuestas de vacaciones según sus fechas |
@@ -114,9 +114,9 @@ tail /var/log/tlania-php/error.log         # errores de PHP de la interfaz
 Si la interfaz responde `503 Service Unavailable`, normalmente PHP-FPM está detenido o su socket
 no existe: `systemctl restart php8.4-fpm`. Una página que tarda más de 300 segundos se corta con
 `504`; por eso la restauración de respaldos corre aparte ([Respaldo](08-respaldo-restauracion.md#el-motor-de-respaldo-backupengine)).
-Un caso conocido de esta versión es **Reportes → Llamadas perdidas** con un mes de llamadas
-(cientos de miles): la consulta puede pasar de 300 segundos y la página termina en «Gateway
-Timeout» (`504`). Se corrige en una compilación posterior; mientras, consulte rangos de pocos días.
+**Reportes → Llamadas perdidas** con un mes de llamadas (cientos de miles) llegaba a pasar de 300
+segundos y terminaba en «Gateway Timeout» (`504`); la consulta se reescribió y `cdr.dstchannel` tiene
+ahora un índice (falla REP-017, reparada; véase [Reportes](ui/07-reportes.md)).
 
 Después de cambiar algo de esta configuración:
 

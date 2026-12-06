@@ -294,11 +294,10 @@ Fail2Ban bloquea durante un tiempo las direcciones que fallan demasiadas veces a
 
 El botón (1) apaga o enciende Fail2Ban. La tabla (2) agrupa las jaulas en asterisk, sshd, postfix, apache y cyrus; cada fila muestra sus jaulas (por ejemplo `apache-auth` o `postfix-sasl`). Con (3) abre el detalle de una jaula.
 
-> **Aviso (falla SEG-005; se corrige en una compilación posterior).** La lista blanca de fábrica contiene `127.0.0.1` y
-> `::1`. Las redes privadas a las que está conectado el servidor se agregan al actualizar el paquete `tlania-security`,
-> pero en una central recién instalada desde la ISO todavía no se agregan. Hasta entonces, agregue usted la red de
-> administración (por ejemplo `192.168.x.0/24`) a la lista blanca de cada jaula desde *Modificar*, para no bloquearse al
-> equivocar la contraseña.
+> **Nota (falla SEG-005, reparada).** La lista blanca de fábrica contiene `127.0.0.1` y `::1`. Las redes privadas a las
+> que está conectado el servidor se agregan al instalar o actualizar el paquete `tlania-security` y, en una central
+> instalada desde la ISO, en el primer arranque ([tlania-firstboot #18](https://github.com/tlaniapbx/tlania-firstboot/pull/18)). Si administra la central desde fuera de esas redes, agregue
+> su dirección a la lista blanca de cada jaula desde *Modificar*, para no bloquearse al equivocar la contraseña.
 
 ## Detalle de una jaula de Fail2Ban
 

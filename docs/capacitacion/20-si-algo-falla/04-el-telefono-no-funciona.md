@@ -46,9 +46,9 @@ Abra **Seguridad › Fail2Ban › IPs Bloqueadas**:
 1. **Marcar la IP.** Si aparece la dirección del teléfono, corrija primero la contraseña en el teléfono y después márquela.
 2. **Desbloquear.** Quita el bloqueo. Vea [Fail2ban](../13-seguridad/07-fail2ban.md).
 
-> **Nota.** En esta versión, una central recién instalada puede no tener la red de la oficina en la
-> lista blanca de Fail2Ban (falla SEG-005), así que es más fácil que un teléfono quede bloqueado. Vea
-> el aviso en [Fail2Ban](../13-seguridad/07-fail2ban.md). Se corrige en una compilación posterior.
+> **Nota.** Una central instalada desde la ISO ya trae la red de la oficina en la lista blanca de
+> Fail2Ban, así que un teléfono de su red no queda bloqueado solo por equivocar la contraseña. Vea
+> [Fail2Ban](../13-seguridad/07-fail2ban.md).
 
 > **Importante.** Si desbloquea sin corregir la contraseña, el teléfono vuelve a fallar y a quedar
 > bloqueado en minutos.

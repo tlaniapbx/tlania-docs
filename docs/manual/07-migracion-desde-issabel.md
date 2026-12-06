@@ -316,16 +316,13 @@ Detalle y registro del ensayo: [límites conocidos de la migración](https://git
 Issabel 5 use `tlania-export` y `tlania-import`, como explica esta página; no copie su respaldo
 (`issabelbackup-*.tar`) a la carpeta de respaldos para restaurarlo.
 
-> **Aviso (fallas SIS-034 y SIS-035; se corrige en una compilación posterior).** Esta versión todavía
-> conserva, heredados de Issabel, unos botones de migración en el **Listado de Respaldos**: con un
-> respaldo que no es de Tlania la fila muestra **Migrar desde Issabel 4** (también con un respaldo
-> de Issabel 5), **Migrar desde Elastix**, **Migrar desde FreePBX** o **Desencriptar** (respaldo en
-> la nube de Issabel) en lugar de **Restaurar**. Esas vías no tienen soporte y escriben sobre la
-> configuración actual de la PBX: no las use. Con un respaldo de Issabel 5, además, terminan con
-> «Versión de Elastix no compatible o archivo de backup incorrecto» y la página puede seguir
-> mostrando «--POR FAVOR ESPERE HASTA QUE FINALICE--». En la compilación corregida, un respaldo de
-> Issabel 5 muestra un aviso para usar la importación y los de otros sistemas aparecen como «no
-> compatible».
+Respaldar/Restaurar distingue tres casos en el **Listado de Respaldos** (fallas SIS-034 y SIS-035, reparadas en [tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41)):
+
+- **Respaldo de Tlania:** la fila muestra **Restaurar**.
+- **Respaldo de Issabel 5:** la fila muestra el aviso «Los respaldos de Issabel 5 no se restauran aquí: migre la central con tlania-export y tlania-import», sin botón; el servidor también rechaza restaurarlo.
+- **Respaldo de otro sistema** (Issabel 4, Elastix, FreePBX): la fila muestra «Respaldo no compatible: esta versión solo restaura respaldos de Tlania».
+
+Los botones *Migrar desde Issabel 4*, *Migrar desde Elastix* y *Migrar desde FreePBX* y sus auxiliares ya no existen. En la VM 110 se comprobó el aviso sin botón y que un envío falsificado de la restauración no hace nada.
 
 ## Fuentes
 

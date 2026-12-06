@@ -21,10 +21,10 @@ intentos y el estado. Un usuario sin permiso de administrador solo ve las llamad
 extensión; si su usuario no tiene extensión, la página dice «No hay extensión para llamadas perdidas.
 Contacte a su administrador.».
 
-> **Importante.** Falla conocida de esta versión (REP-017): si consulta un rango largo (un mes o más
-> con muchas llamadas), el reporte puede tardar más de un minuto o terminar en «Gateway Timeout».
-> Consulte rangos de pocos días. Además, la columna de fecha puede cortar la hora. Se corrige en una
-> compilación posterior.
+> **Nota.** Con muchas llamadas en el rango (un mes en una central con cientos de miles de registros)
+> el reporte ya no termina en «Gateway Timeout»: en una prueba de laboratorio con 752 mil llamadas la
+> consulta tardó 1,4 segundos. Si aun así tarda, consulte rangos más cortos. La columna de fecha puede
+> cortar la hora. Se corrige en una compilación posterior.
 
 ---
 
