@@ -14,10 +14,10 @@
       "selector": "h1:visible, h2:visible",
       "label": "Título de la página",
       "box": [
-        55,
-        171,
-        473,
-        53
+        280,
+        123,
+        408,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "input[name=csvfile]",
       "label": "Archivo a cargar",
       "box": [
-        282,
-        366,
-        342,
-        26
+        459,
+        252,
+        334,
+        22
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "[name=csvupload]",
       "label": "Botón Cargar",
       "box": [
-        103,
-        288,
-        162,
-        48
+        285,
+        186,
+        163,
+        36
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "[name=delete_all]",
       "label": "Eliminar todas",
       "box": [
-        275,
-        288,
-        231,
-        48
+        462,
+        186,
+        235,
+        36
       ]
     }
   ],

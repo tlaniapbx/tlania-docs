@@ -14,10 +14,10 @@
       "selector": "h1:visible, h2:visible",
       "label": "Título de la página",
       "box": [
-        55,
-        171,
-        290,
-        53
+        280,
+        123,
+        295,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "#record_by_phone",
       "label": "Grabar con el teléfono",
       "box": [
-        109,
-        433,
-        13,
-        24
+        301,
+        317,
+        16,
+        16
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "#record_by_file",
       "label": "Subir archivo",
       "box": [
-        179,
-        433,
-        13,
-        24
+        385,
+        317,
+        16,
+        16
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "[name=recording_name]",
       "label": "Nombre de la grabación",
       "box": [
-        254,
-        481,
-        299,
-        46
+        438,
+        361,
+        326,
+        36
       ]
     }
   ],

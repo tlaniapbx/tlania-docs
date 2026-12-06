@@ -14,10 +14,10 @@
       "selector": "h1:visible, h2:visible",
       "label": "Título de la página",
       "box": [
-        55,
-        171,
-        262,
-        53
+        280,
+        123,
+        289,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "[name=txtCommand]",
       "label": "Comando",
       "box": [
-        216,
-        283,
-        629,
-        46
+        379,
+        179,
+        686,
+        36
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "input[type=submit]:visible",
       "label": "Botón Ejecutar",
       "box": [
-        216,
-        329,
-        88,
-        48
+        379,
+        217,
+        86,
+        36
       ]
     }
   ],

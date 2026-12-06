@@ -13,11 +13,11 @@
    "label": "Título de la página"
   },
   {
-   "selector": "select[name=template]",
+   "selector": "select[name=template] + button",
    "label": "Modelo de teléfono"
   },
   {
-   "selector": "select[name=asteriskip]",
+   "selector": "select[name=asteriskip] + button",
    "label": "Dirección del servidor"
   },
   {

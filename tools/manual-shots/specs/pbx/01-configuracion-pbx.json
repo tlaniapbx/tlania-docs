@@ -5,6 +5,11 @@
  "url": "/index.php?menu=pbxadmin",
  "menu": "PBX > Configuración PBX",
  "boxes": [],
+ "actions": [
+  {
+   "wait_ms": 1500
+  }
+ ],
  "masks": [],
  "frame": "iframe[name=myframe]",
  "wait": {

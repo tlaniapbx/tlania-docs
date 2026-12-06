@@ -14,10 +14,10 @@
       "selector": "h1:visible, h2:visible",
       "label": "Título de la página",
       "box": [
-        55,
-        171,
-        282,
-        53
+        280,
+        123,
+        185,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "table:visible",
       "label": "Salas de conferencia",
       "box": [
-        98,
-        364,
-        1165,
-        61
+        281,
+        291,
+        1052,
+        324
       ]
     }
   ],

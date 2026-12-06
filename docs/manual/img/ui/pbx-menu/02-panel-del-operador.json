@@ -7,17 +7,17 @@
     1366,
     900
   ],
-  "redactions": 1,
+  "redactions": 0,
   "boxes": [
     {
       "number": 1,
       "selector": "h1:visible, h2:visible",
       "label": "Título de la página",
       "box": [
-        55,
-        171,
-        438,
-        53
+        280,
+        123,
+        271,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": ":text(\"Extensiones en línea\")",
       "label": "Extensiones en línea",
       "box": [
-        538,
-        333,
+        671,
+        234,
         112,
-        38
+        40
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": ":text(\"Extensiones fuera de línea\")",
       "label": "Extensiones fuera de línea",
       "box": [
-        701,
-        333,
+        821,
+        234,
         132,
-        38
+        40
       ]
     }
   ],

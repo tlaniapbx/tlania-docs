@@ -17,5 +17,10 @@
    "label": "Marco de la PBX"
   }
  ],
+ "actions": [
+  {
+   "wait_ms": 1500
+  }
+ ],
  "masks": []
 }

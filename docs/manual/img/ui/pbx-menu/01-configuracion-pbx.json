@@ -14,10 +14,10 @@
       "selector": "h1:visible, h2:visible",
       "label": "Título de la página",
       "box": [
-        55,
-        171,
-        431,
-        53
+        280,
+        123,
+        270,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "iframe[name=myframe]",
       "label": "Marco de la PBX",
       "box": [
-        98,
-        283,
-        1165,
-        557
+        280,
+        179,
+        1054,
+        661
       ]
     }
   ],

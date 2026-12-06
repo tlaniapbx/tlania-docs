@@ -13,7 +13,7 @@
    "label": "Título de la página"
   },
   {
-   "selector": ":text(\"Festival no está instalado\")",
+   "selector": ".tl-alert:has-text(\"Festival no está instalado\")",
    "label": "Aviso"
   }
  ],

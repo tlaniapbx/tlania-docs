@@ -7,17 +7,17 @@
     1366,
     900
   ],
-  "redactions": 2,
+  "redactions": 0,
   "boxes": [
     {
       "number": 1,
       "selector": "h1:visible, h2:visible",
       "label": "Título de la página",
       "box": [
-        55,
-        171,
-        290,
-        53
+        280,
+        123,
+        188,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "#CDRreport_length",
       "label": "Renglones por página",
       "box": [
-        93,
-        487,
-        588,
-        51
+        290,
+        380,
+        517,
+        65
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "#CDRreport",
       "label": "Tabla de grabaciones",
       "box": [
-        108,
-        544,
-        1146,
-        115
+        290,
+        451,
+        1034,
+        138
       ]
     }
   ],
