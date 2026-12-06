@@ -32,5 +32,6 @@
    "selector": "tr:has(select[name=state])",
    "label": "Modo actual"
   }
- ]
+ ],
+ "full_page": true
 }

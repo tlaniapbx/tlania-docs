@@ -67,5 +67,6 @@
    "selector": "#mainformsubmit",
    "label": "Enviar"
   }
- ]
+ ],
+ "full_page": true
 }

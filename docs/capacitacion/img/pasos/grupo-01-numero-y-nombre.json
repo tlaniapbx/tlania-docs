@@ -14,10 +14,10 @@
       "selector": "tr:has(> td > input[name=account])",
       "label": "Número",
       "box": [
-        108,
-        466,
-        848,
-        48
+        290,
+        353,
+        741,
+        42
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "tr:has(> td > input[name=description])",
       "label": "Descripción",
       "box": [
-        108,
-        514,
-        848,
-        48
+        290,
+        395,
+        741,
+        42
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "tr:has(> td > select[name=strategy])",
       "label": "Estrategia",
       "box": [
-        108,
-        562,
-        848,
-        42
+        290,
+        437,
+        741,
+        41
       ]
     }
   ],
