@@ -1,0 +1,52 @@
+{
+ "id": "contacto-01-datos",
+ "area": "pasos",
+ "title": "contacto-01-datos",
+ "url": "/index.php?menu=address_book",
+ "actions": [
+  {
+   "click": "text=Nuevo Contacto"
+  },
+  {
+   "wait_ms": 1200
+  },
+  {
+   "fill": [
+    "#name",
+    "Papelería"
+   ]
+  },
+  {
+   "fill": [
+    "#last_name",
+    "del Centro"
+   ]
+  },
+  {
+   "fill": [
+    "#work_phone",
+    "5550100"
+   ]
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#name",
+   "label": "Nombre"
+  },
+  {
+   "selector": "#last_name",
+   "label": "Apellido"
+  },
+  {
+   "selector": "#work_phone",
+   "label": "Teléfono de trabajo"
+  }
+ ],
+ "masks": [
+  {
+   "selector": "#work_phone",
+   "mode": "fill"
+  }
+ ]
+}

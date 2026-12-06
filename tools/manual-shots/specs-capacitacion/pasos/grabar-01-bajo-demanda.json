@@ -1,0 +1,31 @@
+{
+ "id": "grabar-01-bajo-demanda",
+ "area": "pasos",
+ "title": "grabar-01-bajo-demanda",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=extensions&extdisplay=103",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "label[for=recording_ondemand1]"
+  },
+  {
+   "scroll_to": "label[for=recording_ondemand1]"
+  },
+  {
+   "scroll_by": 260
+  },
+  {
+   "wait_ms": 400
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:not(:has(tr)):has(label[for=recording_ondemand1])",
+   "label": "Grabación a Demanda"
+  }
+ ]
+}

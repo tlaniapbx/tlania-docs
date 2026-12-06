@@ -1,0 +1,51 @@
+{
+ "id": "evento-01-datos",
+ "area": "pasos",
+ "title": "evento-01-datos",
+ "url": "/index.php?menu=calendar",
+ "actions": [
+  {
+   "wait_ms": 1500
+  },
+  {
+   "click": "text=Crear Nuevo Evento"
+  },
+  {
+   "wait_ms": 1200
+  },
+  {
+   "fill": [
+    "#event",
+    "Reunión de ventas"
+   ]
+  },
+  {
+   "fill": [
+    "#description",
+    "Revisar los pedidos de la semana"
+   ]
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#event",
+   "label": "Nombre"
+  },
+  {
+   "selector": "#description",
+   "label": "Descripción"
+  },
+  {
+   "selector": "input[name=date]",
+   "label": "Empieza"
+  },
+  {
+   "selector": "input[name=to]",
+   "label": "Termina"
+  },
+  {
+   "selector": "button:has-text('Guardar')",
+   "label": "Guardar"
+  }
+ ]
+}

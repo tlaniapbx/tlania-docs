@@ -1,0 +1,39 @@
+{
+ "id": "voceo-02-opciones",
+ "area": "pasos",
+ "title": "voceo-02-opciones",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=paging",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Bodega')"
+  },
+  {
+   "wait_ms": 1500
+  },
+  {
+   "scroll_to": "#mainformsubmit"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:not(:has(tr)):has(input[name=force_page])",
+   "label": "Extensiones Ocupadas"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(input[name=duplex])",
+   "label": "Dúplex"
+  },
+  {
+   "selector": "#mainformsubmit",
+   "label": "Enviar"
+  }
+ ]
+}

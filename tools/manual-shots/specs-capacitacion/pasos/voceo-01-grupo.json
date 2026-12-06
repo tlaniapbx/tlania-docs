@@ -1,0 +1,48 @@
+{
+ "id": "voceo-01-grupo",
+ "area": "pasos",
+ "title": "voceo-01-grupo",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=paging",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Añadir')"
+  },
+  {
+   "wait_ms": 1200
+  },
+  {
+   "fill": [
+    "input[name=pagenbr]",
+    "450"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=description]",
+    "Bodega"
+   ]
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "input[name=pagenbr]",
+   "label": "Extensión de Voceo"
+  },
+  {
+   "selector": "input[name=description]",
+   "label": "Descripción del Grupo"
+  },
+  {
+   "selector": "#selected_dev",
+   "label": "Seleccionados"
+  }
+ ]
+}

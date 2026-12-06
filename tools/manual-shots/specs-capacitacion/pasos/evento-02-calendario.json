@@ -1,0 +1,17 @@
+{
+ "id": "evento-02-calendario",
+ "area": "pasos",
+ "title": "evento-02-calendario",
+ "url": "/index.php?menu=calendar",
+ "actions": [
+  {
+   "wait_ms": 2000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "text=Reunión de ventas",
+   "label": "El evento"
+  }
+ ]
+}

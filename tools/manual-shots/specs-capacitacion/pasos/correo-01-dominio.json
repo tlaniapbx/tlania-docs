@@ -1,0 +1,30 @@
+{
+ "id": "correo-01-dominio",
+ "area": "pasos",
+ "title": "correo-01-dominio",
+ "url": "/index.php?menu=email_domains",
+ "actions": [
+  {
+   "click": "text=Crear Dominio"
+  },
+  {
+   "wait_ms": 800
+  },
+  {
+   "fill": [
+    "#domain_name",
+    "oficina.example"
+   ]
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#domain_name",
+   "label": "Nombre del dominio"
+  },
+  {
+   "selector": "input[name=save]",
+   "label": "Guardar"
+  }
+ ]
+}

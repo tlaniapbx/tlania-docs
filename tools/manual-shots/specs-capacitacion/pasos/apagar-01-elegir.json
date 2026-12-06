@@ -1,0 +1,17 @@
+{
+ "id": "apagar-01-elegir",
+ "area": "pasos",
+ "title": "apagar-01-elegir",
+ "url": "/index.php?menu=shutdown",
+ "actions": [],
+ "boxes": [
+  {
+   "selector": "input[name=shutdown_mode][value='2']",
+   "label": "Reiniciar"
+  },
+  {
+   "selector": "input[name=submit_accept]",
+   "label": "Proceder..."
+  }
+ ]
+}

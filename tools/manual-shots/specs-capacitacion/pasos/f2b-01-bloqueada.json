@@ -1,0 +1,21 @@
+{
+ "id": "f2b-01-bloqueada",
+ "area": "pasos",
+ "title": "f2b-01-bloqueada",
+ "url": "/index.php?menu=sec_fb_banned",
+ "actions": [
+  {
+   "wait_ms": 1000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#JColResizer0 input[name='0']",
+   "label": "Marcar la IP"
+  },
+  {
+   "selector": "button[name=\"delete\"]",
+   "label": "Desbloquear"
+  }
+ ]
+}

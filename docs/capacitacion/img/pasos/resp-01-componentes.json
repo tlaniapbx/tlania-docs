@@ -1,7 +1,7 @@
 {
   "id": "resp-01-componentes",
   "area": "pasos",
-  "title": "Respaldo: marcar todos los componentes",
+  "title": "resp-01-componentes",
   "image": "pasos/resp-01-componentes.png",
   "size": [
     1366,
@@ -12,12 +12,12 @@
     {
       "number": 1,
       "selector": "[name=backup_total]",
-      "label": "Selecciona todas las opciones",
+      "label": "Seleccionar todas las opciones",
       "box": [
-        104,
-        352,
-        13,
-        13
+        285,
+        254,
+        16,
+        16
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "input[name=process]",
       "label": "Procesar",
       "box": [
-        104,
-        283,
-        92,
-        48
+        285,
+        181,
+        91,
+        36
       ]
     }
   ],

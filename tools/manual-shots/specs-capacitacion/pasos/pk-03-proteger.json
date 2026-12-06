@@ -1,0 +1,28 @@
+{
+ "id": "pk-03-proteger",
+ "area": "pasos",
+ "title": "pk-03-proteger",
+ "url": "/index.php?menu=sec_portknock_if",
+ "actions": [
+  {
+   "click": "text=[Activar protección]"
+  },
+  {
+   "wait_ms": 1500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "select[name=eth_in]",
+   "label": "Interfaz"
+  },
+  {
+   "selector": "input[name=port]",
+   "label": "Puerto"
+  },
+  {
+   "selector": "input[name=save]",
+   "label": "Guardar"
+  }
+ ]
+}
