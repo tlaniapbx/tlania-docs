@@ -7,7 +7,7 @@ host), menu (ruta informativa), wait ({selector} o {state}), actions, frame (sel
 (una ruta que se abre dentro de ese iframe antes de la imagen), full_page,
 boxes ([{selector, label}]), masks ([{selector|region, mode}]); el viewport lo fija la herramienta.
 Acciones: {click: sel}, {fill: [sel, texto]}, {select: [sel, valor]}, {press: tecla}, {wait_ms: n}, {scroll_to: sel}, {set: [sel, valor]}, {scroll_by: píxeles}, {upload: [sel, archivo]},
-{drag: [sel_origen, sel_destino]}
+{drag: [sel_origen, sel_destino]}, {dialog: accept|dismiss}
 (set elige el valor de un select, también uno oculto por «chosen», y avisa el cambio a la página).
 """
 import json
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 AREA_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
-ACTIONS = {"click", "fill", "select", "press", "wait_ms", "scroll_to", "set", "scroll_by", "upload", "drag"}
+ACTIONS = {"click", "fill", "select", "press", "wait_ms", "scroll_to", "set", "scroll_by", "upload", "drag", "dialog"}
 
 
 class SpecError(Exception):
@@ -71,4 +71,6 @@ def validate(data, name="spec"):
             raise SpecError(f"{name}: una acción debe ser una de {sorted(ACTIONS)}")
         if "drag" in a and not (isinstance(a["drag"], list) and len(a["drag"]) == 2):
             raise SpecError(f"{name}: drag necesita [selector de origen, selector de destino]")
+        if "dialog" in a and a["dialog"] not in ("accept", "dismiss"):
+            raise SpecError(f"{name}: dialog debe ser accept o dismiss")
     return spec

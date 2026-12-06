@@ -177,6 +177,9 @@ FIXTURE_HOME = """<!doctype html><html lang="es"><head><meta charset="utf-8"><ti
 <script>let dragging=false;document.getElementById('drag-src').onmousedown=()=>{dragging=true};
 document.onmouseup=(e)=>{const t=document.elementFromPoint(e.clientX,e.clientY);
  if(dragging&&t&&t.closest('#drop')){const s=document.getElementById('drag-src');s.style.left='1010px';s.style.top='210px'}dragging=false};</script>
+<button id="btn-confirm" style="position:absolute;left:1000px;top:400px;width:80px;height:30px"
+ onclick="if(confirm('¿Seguro?')){document.getElementById('confirmed').style.display='block'}">Confirmar</button>
+<div id="confirmed" style="position:absolute;left:1000px;top:450px;width:80px;height:30px;display:none">Hecho</div>
 <button id="low">Abajo</button></body></html>"""
 
 FIXTURE_OUTER = """<!doctype html><html><head><meta charset="utf-8"><title>Marco</title></head><body style="margin:0">
@@ -410,6 +413,28 @@ class CaptureTests(unittest.TestCase):
         import spec as specmod
         with self.assertRaises(specmod.SpecError):
             specmod.validate(self.base_spec(actions=[{"drag": "#drag-src"}]))
+
+    def test_dialog_accept_answers_the_next_confirm_box(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "out"
+            sp = self.spec(d, "a.json", self.base_spec(
+                actions=[{"dialog": "accept"}, {"click": "#btn-confirm"}, {"wait_ms": 100}],
+                boxes=[{"selector": "#confirmed", "label": "Hecho"}]))
+            r = self.run_tool(["capture", sp, "--out", str(out)])
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_without_dialog_accept_the_confirm_box_is_dismissed(self):
+        with tempfile.TemporaryDirectory() as d:
+            sp = self.spec(d, "a.json", self.base_spec(
+                actions=[{"click": "#btn-confirm"}, {"wait_ms": 100}],
+                boxes=[{"selector": "#confirmed", "label": "Hecho"}]))
+            r = self.run_tool(["capture", sp, "--out", str(Path(d) / "out")])
+            self.assertNotEqual(r.returncode, 0)
+
+    def test_dialog_only_accepts_accept_or_dismiss(self):
+        import spec as specmod
+        with self.assertRaises(specmod.SpecError):
+            specmod.validate(self.base_spec(actions=[{"dialog": "yes"}]))
 
     def test_below_the_fold_needs_full_page(self):
         with tempfile.TemporaryDirectory() as d:
