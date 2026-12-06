@@ -111,6 +111,9 @@ la ruta.
 7. **Esquema.** Esquema de Superfecta (aquí, «Default»).
 8. **Establecer destino.** A dónde va el resto de las llamadas (aquí, el grupo de extensiones «Sonar todos»).
 
+Si necesita crear o cambiar muchas rutas entrantes a la vez, use
+[DIDs a granel](../10-funciones/17-dids-a-granel.md) con un archivo CSV.
+
 ---
 
 [← Anterior](01-el-camino-de-una-llamada-entrante.md) · [Inicio](../README.md) · [El PBX: llamadas que entran](00-llamadas-entrantes.md) · [Siguiente →](03-ivr-menu-de-voz.md)

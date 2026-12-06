@@ -145,6 +145,9 @@ indispensables son el número, el nombre y, si lo desea, el buzón de voz.
 > **Importante.** Si pone **Eliminar mensaje de voz** en **sí** sin activar **Enviar mensajes del
 > buzón de voz adjuntos en el email**, los mensajes se pierden para siempre.
 
+Si necesita crear o cambiar muchas extensiones a la vez, use
+[Extensiones a granel](../10-funciones/18-extensiones-a-granel.md) con un archivo CSV.
+
 ---
 
 [← Anterior](00-extensiones.md) · [Inicio](../README.md) · [El PBX: extensiones y teléfonos](00-extensiones.md) · [Siguiente →](02-nueva-extension-webrtc.md)
