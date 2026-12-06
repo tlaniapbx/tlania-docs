@@ -1,0 +1,42 @@
+{
+ "id": "lista-negra-01-numero",
+ "area": "pasos",
+ "title": "lista-negra-01-numero",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=blacklist",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "fill": [
+    "input[name=number]",
+    "5551234"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=description]",
+    "Llamadas de prueba molestas"
+   ]
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(input[name=number])",
+   "label": "1"
+  },
+  {
+   "selector": "tr:has(input[name=description])",
+   "label": "2"
+  },
+  {
+   "selector": "#mainformsubmit",
+   "label": "3"
+  }
+ ]
+}

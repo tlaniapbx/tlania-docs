@@ -1,0 +1,22 @@
+{
+ "id": "ext-101-06-aplicado",
+ "area": "pasos",
+ "title": "ext-101-06-aplicado",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=extensions&extdisplay=101",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "nav.rnav a:has-text('101')",
+   "label": "Extensión 101"
+  }
+ ]
+}

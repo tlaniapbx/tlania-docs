@@ -1,0 +1,38 @@
+{
+ "id": "ivr-01-nombre-y-anuncio",
+ "area": "pasos",
+ "title": "ivr-01-nombre-y-anuncio",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=ivr&action=add",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "fill": [
+    "#name",
+    "Menú principal"
+   ]
+  },
+  {
+   "set": [
+    "#announcement",
+    "2"
+   ]
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(> td > #name)",
+   "label": "Nombre"
+  },
+  {
+   "selector": "tr:has(> td > #announcement_chosen)",
+   "label": "Anuncio"
+  }
+ ]
+}

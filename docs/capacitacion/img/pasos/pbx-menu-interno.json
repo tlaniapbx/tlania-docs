@@ -1,57 +1,59 @@
 {
- "id": "pbx-menu-interno",
- "area": "pasos",
- "title": "Menú interno de la PBX",
- "image": "pasos/pbx-menu-interno.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 0,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "a.navbar-link:text-is('Aplicaciones')",
-   "label": "Aplicaciones",
-   "box": [
-    326,
-    279,
-    154,
-    66
-   ]
-  },
-  {
-   "number": 2,
-   "selector": "a.navbar-link:text-is('Conectividad')",
-   "label": "Conectividad",
-   "box": [
-    472,
-    279,
-    158,
-    66
-   ]
-  },
-  {
-   "number": 3,
-   "selector": "a.navbar-link:text-is('Administración')",
-   "label": "Administración",
-   "box": [
-    160,
-    279,
-    174,
-    66
-   ]
-  },
-  {
-   "number": 4,
-   "selector": "a.navbar-link:text-is('Configuración')",
-   "label": "Configuración",
-   "box": [
-    742,
-    279,
-    165,
-    66
-   ]
-  }
- ]
+  "id": "pbx-menu-interno",
+  "area": "pasos",
+  "title": "pbx-menu-interno",
+  "image": "pasos/pbx-menu-interno.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "a.navbar-link:text-is('Aplicaciones')",
+      "label": "Aplicaciones",
+      "box": [
+        628,
+        179,
+        125,
+        58
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "a.navbar-link:text-is('Conectividad')",
+      "label": "Conectividad",
+      "box": [
+        754,
+        179,
+        129,
+        58
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "a.navbar-link:text-is('Administración')",
+      "label": "Administración",
+      "box": [
+        486,
+        179,
+        142,
+        58
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "a.navbar-link:text-is('Configuración')",
+      "label": "Configuración",
+      "box": [
+        986,
+        179,
+        135,
+        58
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=extensions"
 }

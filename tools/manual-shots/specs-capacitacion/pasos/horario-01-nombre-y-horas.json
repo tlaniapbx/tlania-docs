@@ -1,0 +1,76 @@
+{
+ "id": "horario-01-nombre-y-horas",
+ "area": "pasos",
+ "title": "horario-01-nombre-y-horas",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=timegroups",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "fill": [
+    "input[name=description]",
+    "Horario de oficina"
+   ]
+  },
+  {
+   "set": [
+    "[name=\"times[new][hour_start]\"]",
+    "9"
+   ]
+  },
+  {
+   "set": [
+    "[name=\"times[new][minute_start]\"]",
+    "0"
+   ]
+  },
+  {
+   "set": [
+    "[name=\"times[new][hour_finish]\"]",
+    "18"
+   ]
+  },
+  {
+   "set": [
+    "[name=\"times[new][minute_finish]\"]",
+    "0"
+   ]
+  },
+  {
+   "set": [
+    "[name=\"times[new][wday_start]\"]",
+    "mon"
+   ]
+  },
+  {
+   "set": [
+    "[name=\"times[new][wday_finish]\"]",
+    "fri"
+   ]
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(> td:text-is(\"Hora de inicio\"))",
+   "label": "Hora de inicio"
+  },
+  {
+   "selector": "tr:has(> td:text-is(\"Hora de fin\"))",
+   "label": "Hora de fin"
+  },
+  {
+   "selector": "tr:has(> td:text-is(\"Día de la semana de inicio\"))",
+   "label": "Día de inicio"
+  },
+  {
+   "selector": "tr:has(> td:text-is(\"Día de la semana de fin\"))",
+   "label": "Día de fin"
+  }
+ ]
+}

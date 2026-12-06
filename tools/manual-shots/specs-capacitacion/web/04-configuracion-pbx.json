@@ -6,7 +6,7 @@
  "frame": "iframe[name=myframe]",
  "frame_goto": "/admin/config.php?display=extensions&extdisplay=101",
  "wait": {
-  "selector": "#mainnavbar"
+  "selector": "#mainnavbar .navbar-start"
  },
  "boxes": [
   {
@@ -14,7 +14,7 @@
    "label": "Aplicar Cambios"
   },
   {
-   "selector": "#mainnavbar",
+   "selector": "#mainnavbar .navbar-start",
    "label": "Menú interno de la PBX"
   },
   {

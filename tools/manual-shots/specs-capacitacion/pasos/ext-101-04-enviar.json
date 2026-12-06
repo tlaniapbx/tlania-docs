@@ -1,0 +1,37 @@
+{
+ "id": "ext-101-04-enviar",
+ "area": "pasos",
+ "title": "ext-101-04-enviar",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=extensions&tech_hardware=pjsip_generic",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "fill": [
+    "#extension",
+    "101"
+   ]
+  },
+  {
+   "fill": [
+    "#name",
+    "Recepción"
+   ]
+  },
+  {
+   "scroll_to": "#mainformsubmit"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#mainformsubmit",
+   "label": "Enviar"
+  }
+ ]
+}

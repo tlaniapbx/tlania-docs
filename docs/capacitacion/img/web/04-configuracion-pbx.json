@@ -7,27 +7,27 @@
     1366,
     900
   ],
-  "redactions": 6,
+  "redactions": 2,
   "boxes": [
     {
       "number": 1,
       "selector": "#button_reload",
       "label": "Aplicar Cambios",
       "box": [
-        155,
-        285,
-        176,
-        53
+        337,
+        180,
+        157,
+        46
       ]
     },
     {
       "number": 2,
-      "selector": "#mainnavbar",
+      "selector": "#mainnavbar .navbar-start",
       "label": "Menú interno de la PBX",
       "box": [
-        322,
-        283,
-        1014,
+        486,
+        179,
+        717,
         58
       ]
     },
@@ -36,10 +36,10 @@
       "selector": "h2",
       "label": "Elemento abierto",
       "box": [
-        116,
-        355,
-        984,
-        32
+        320,
+        252,
+        721,
+        25
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "nav.rnav",
       "label": "Lista de elementos creados",
       "box": [
-        988,
-        347,
+        1059,
+        235,
         275,
-        200
+        308
       ]
     }
   ],

@@ -1,0 +1,47 @@
+{
+ "id": "grupo-02-extensiones",
+ "area": "pasos",
+ "title": "grupo-02-extensiones",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=ringgroups",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "fill": [
+    "input[name=account]",
+    "600"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=description]",
+    "Sonar todos"
+   ]
+  },
+  {
+   "fill": [
+    "#grplist",
+    "101\n102\n103\n104\n105"
+   ]
+  },
+  {
+   "scroll_to": "#grplist"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(> td > #grplist)",
+   "label": "Lista de extensiones"
+  },
+  {
+   "selector": "tr:has(> td > #insexten_chosen)",
+   "label": "Selector rápido"
+  }
+ ]
+}

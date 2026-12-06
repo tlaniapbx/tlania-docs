@@ -1,0 +1,53 @@
+{
+ "id": "ext-102-03-buzon",
+ "area": "pasos",
+ "title": "ext-102-03-buzon",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=extensions&tech_hardware=webrtcpjsip_generic",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "fill": [
+    "#extension",
+    "102"
+   ]
+  },
+  {
+   "fill": [
+    "#name",
+    "Trabajo en casa"
+   ]
+  },
+  {
+   "set": [
+    "#vm",
+    "enabled"
+   ]
+  },
+  {
+   "fill": [
+    "#vmpwd",
+    "4821"
+   ]
+  },
+  {
+   "scroll_to": "#vmpwd"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(#vm_chosen)",
+   "label": "Estado"
+  },
+  {
+   "selector": "tr:has(#vmpwd)",
+   "label": "Contraseña del buzón de voz"
+  }
+ ]
+}

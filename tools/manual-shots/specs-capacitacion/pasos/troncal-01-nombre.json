@@ -1,0 +1,38 @@
+{
+ "id": "troncal-01-nombre",
+ "area": "pasos",
+ "title": "troncal-01-nombre",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=trunks&tech=DAHDI",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "fill": [
+    "input[name=trunk_name]",
+    "Líneas analógicas"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=outcid]",
+    ""
+   ]
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(input[name=trunk_name])",
+   "label": "Nombre de la línea troncal"
+  },
+  {
+   "selector": "tr:has(input[name=outcid])",
+   "label": "CallerID saliente"
+  }
+ ]
+}
