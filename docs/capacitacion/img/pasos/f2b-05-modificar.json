@@ -1,0 +1,69 @@
+{
+  "id": "f2b-05-modificar",
+  "area": "pasos",
+  "title": "f2b-05-modificar",
+  "image": "pasos/f2b-05-modificar.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 5,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has(> td > input[name=maxretry])",
+      "label": "Nro Intentos Fallidos",
+      "box": [
+        281,
+        281,
+        1052,
+        61
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:has(> td > input[name=bantime])",
+      "label": "Tiempo de Bloqueo (horas)",
+      "box": [
+        281,
+        342,
+        1052,
+        61
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "tr:has(> td > textarea[name=ignoreip])",
+      "label": "Lista Blanca",
+      "box": [
+        281,
+        403,
+        1052,
+        110
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "input[name=save]",
+      "label": "Guardar",
+      "box": [
+        285,
+        181,
+        85,
+        36
+      ]
+    },
+    {
+      "number": 5,
+      "selector": "input[name=cancel]",
+      "label": "Cancelar",
+      "box": [
+        382,
+        181,
+        91,
+        36
+      ]
+    }
+  ],
+  "url": "/index.php?menu=sec_fb_admin&action=view&id=1"
+}

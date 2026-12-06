@@ -1,0 +1,41 @@
+{
+ "id": "f2b-03-administrador",
+ "area": "pasos",
+ "title": "f2b-03-administrador",
+ "url": "/index.php?menu=sec_fb_admin",
+ "actions": [
+  {
+   "wait_ms": 1000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "button[name=stop]",
+   "label": "Desactivar fail2ban"
+  },
+  {
+   "selector": "#JColResizer0 tbody tr:first-child td:nth-child(1)",
+   "label": "Nombre"
+  },
+  {
+   "selector": "#JColResizer0 tbody tr:first-child td:nth-child(2)",
+   "label": "Nro Intentos Fallidos"
+  },
+  {
+   "selector": "#JColResizer0 tbody tr:first-child td:nth-child(3)",
+   "label": "Tiempo de Bloqueo (horas)"
+  },
+  {
+   "selector": "#JColResizer0 tbody tr:first-child td:nth-child(4)",
+   "label": "Lista Blanca"
+  },
+  {
+   "selector": "#JColResizer0 tbody tr:first-child td:nth-child(5)",
+   "label": "Activada"
+  },
+  {
+   "selector": "a[href*='action=view&id=1']",
+   "label": "Ver"
+  }
+ ]
+}
