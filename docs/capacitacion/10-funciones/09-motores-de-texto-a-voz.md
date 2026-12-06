@@ -12,7 +12,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 > **Paquete opcional.** Esta pantalla viene en el mismo paquete opcional que
 > [Texto al habla](08-texto-a-voz.md), que la ISO no incluye. Si no ve esta opción en el menú, pida a
-> su técnico que lo instale.
+> su técnico que lo instale. Igual que Texto al habla, este módulo se sustituirá en una versión posterior.
 
 ## Paso a paso: revisar el motor disponible
 

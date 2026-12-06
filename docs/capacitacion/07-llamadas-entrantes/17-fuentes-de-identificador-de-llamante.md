@@ -35,9 +35,11 @@ la recepcionista ve su nombre antes de contestar.
    cuenta de OpenCNAM. Sin esos datos, el servicio suele rechazar la consulta.
 
 Debajo, cada tipo de fuente muestra sus propios campos. Con **OpenCNAM** aparece además una nota del
-servicio. Cada
-consulta espera poco tiempo, así que un servicio lento no detiene la llamada por mucho rato. Con
-«Interna» no aparece ningún campo más.
+servicio: es de pago y pide la **Cuenta SID** y el **Token de Autenticación**. La consulta se hace por
+una conexión segura (HTTPS) a la versión 3 de su servicio y espera como máximo 3 segundos. Si el
+servicio no responde, tarda más o rechaza las credenciales, la llamada sigue su camino con el nombre
+original y no se detiene. Con «Interna» no aparece ningún campo más.
+
 ---
 
 [← Anterior](16-lista-de-bloqueo.md) · [Inicio](../README.md) · [El PBX: llamadas que entran](00-llamadas-entrantes.md) · [Siguiente →](18-cid-superfecta.md)

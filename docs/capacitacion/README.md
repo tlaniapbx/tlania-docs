@@ -157,6 +157,10 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Destinos personalizados](10-funciones/12-destinos-personalizados.md)
 - [Extensiones personalizadas](10-funciones/13-extensiones-personalizadas.md)
 - [Funciones dinámicas](10-funciones/14-funciones-dinamicas.md)
+- [Despertador de hotel](10-funciones/15-despertador-de-hotel.md)
+- [Agenda telefónica de Asterisk](10-funciones/16-agenda-telefonica-de-asterisk.md)
+- [DIDs a granel](10-funciones/17-dids-a-granel.md)
+- [Extensiones a granel](10-funciones/18-extensiones-a-granel.md)
 
 ### [El PBX: ajustes avanzados](11-ajustes-avanzados/00-ajustes-avanzados.md)
 

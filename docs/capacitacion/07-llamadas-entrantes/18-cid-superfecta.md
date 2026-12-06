@@ -38,7 +38,8 @@ Muchas fuentes son de otros países. Esta pantalla está en inglés.
    y detiene la búsqueda. «Asterisk Phonebook» y «Superfecta Cache» son agendas internas y muy
    rápidas. Las fuentes con nombre de país (AU, UK, DE, SE…) solo sirven para ese país, y varias
    requieren cuenta en un servicio externo. Las que empiezan con «Send to» no buscan: envían el aviso
-   de la llamada a otro sistema. Deje apagado lo que no use.
+   de la llamada a otro sistema. La fuente «OpenCNAM» consulta la versión 3 del servicio por HTTPS, con un máximo de 3 segundos
+   por consulta, y usa la Cuenta SID y el Token que se escriben en sus ajustes. Deje apagado lo que no use.
 
 ![Superfecta CID, parte 3](../img/pbx/superfecta-03.png)
 

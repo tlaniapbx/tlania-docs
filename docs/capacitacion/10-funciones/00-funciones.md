@@ -28,6 +28,10 @@ nunca se tocan, para que sepa qué son y las deje como están.
 12. [Destinos personalizados](12-destinos-personalizados.md)
 13. [Extensiones personalizadas](13-extensiones-personalizadas.md)
 14. [Funciones dinámicas](14-funciones-dinamicas.md)
+15. [Despertador de hotel](15-despertador-de-hotel.md)
+16. [Agenda telefónica de Asterisk](16-agenda-telefonica-de-asterisk.md)
+17. [DIDs a granel](17-dids-a-granel.md)
+18. [Extensiones a granel](18-extensiones-a-granel.md)
 
 ## Resumen
 
@@ -39,6 +43,9 @@ nunca se tocan, para que sepa qué son y las deje como están.
 - Una **sala de conferencia** es un número común para reunirse por teléfono; protéjala con un PIN.
 - **Jefe y secretaria**, **grabación**, **fax** y **texto a voz** se configuran una vez y luego
   funcionan solos.
+- El **despertador de hotel** programa una llamada a una hora fija; la **agenda telefónica** alimenta el
+  `411` y la marcación rápida; **DIDs a granel** y **Extensiones a granel** cargan muchas rutas o
+  extensiones desde un CSV.
 - Las pantallas de destinos y extensiones personalizadas y de funciones dinámicas son del técnico:
   consúltelas, pero no las cambie.
 - Después de **Enviar**, pulse siempre **Aplicar Cambios**.
