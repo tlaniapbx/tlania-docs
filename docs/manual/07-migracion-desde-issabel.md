@@ -189,7 +189,7 @@ Opciones de `tlania-import` (texto de `tlania-import --help`):
 | `--rollback` | Vuelve al punto de restauración (bases de datos, archivos, reglas de nftables), reinicia los servicios que estaban en marcha y borra el estado |
 | `-h`, `--help` | La ayuda |
 
-Qué hace, en este orden (`restore-point`, `mariadb`, `names`, `sqlite`, `schema`, `files`, `mail`, `dialplan`, `firewall`, `services`, `verify`; la lista de `tlania-import --help` aún puede mostrar `schema` antes de `sqlite` hasta que se fusione [tlania-framework #54](https://github.com/tlaniapbx/tlania-framework/pull/54), pero el programa corre `sqlite` primero). La exportación se trata como entrada no confiable: primero se copia a
+Qué hace, en este orden (`restore-point`, `mariadb`, `names`, `sqlite`, `schema`, `files`, `mail`, `dialplan`, `firewall`, `services`, `verify`). La exportación se trata como entrada no confiable: primero se copia a
 `/var/tmp/tlania-import` (solo `root`) y cada archivo se comprueba contra el manifiesto y
 `SHA256SUMS`, cada miembro de los archivos contra el mapa de rutas y cada volcado de base de datos
 contra órdenes del cliente de MariaDB, antes de cambiar nada. Después:
