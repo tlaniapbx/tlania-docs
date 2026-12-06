@@ -39,11 +39,12 @@ Desinstalar el módulo conserva los buzones, la base SASL y la configuración de
 purgarlo borra solo `email.db` y lo que generó el paquete. Los buzones y la base SASL nunca se
 borran.
 
-> **Importante.** Falla conocida de esta versión al [migrar desde Issabel](07-migracion-desde-issabel.md):
-> si el origen es Rocky Linux 8, `tlania-import` se detiene en el paso `mail` con «cannot open the
-> sasldb as bdb: error», porque allí el archivo `sasldb2` no tiene la extensión `.db`. Se corrige en
-> una compilación posterior. Después de importar, compruebe en **Correo Electrónico → Cuentas** que
-> estén los buzones esperados: solo se recrean las cuentas que tenía el `sasldb2` del origen.
+> **Importante.** Al [migrar desde Issabel](07-migracion-desde-issabel.md) con un origen Rocky Linux 8,
+> el `sasldb2` es un archivo Berkeley DB sin extensión; `tlania-import` lo lee (corregido en `main`, para
+> la próxima compilación; una versión anterior se detiene en el paso `mail` con «cannot open the sasldb as
+> bdb: error»). Si el `sasldb2` no se puede leer, la importación lo rechaza en su línea `ANALYSIS` y
+> sigue con lo demás. Después de importar, compruebe en **Correo Electrónico → Cuentas** que estén los
+> buzones esperados: solo se recrean las cuentas que tenía el `sasldb2` del origen.
 
 ## Webmail (Roundcube)
 

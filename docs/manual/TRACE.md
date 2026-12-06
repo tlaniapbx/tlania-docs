@@ -133,6 +133,7 @@ La página lleva además su propia tabla «Fuentes».
 | `tlania-import /home/<usuario>/tlania-export` | `rehearse.sh:41`; prueba en contenedores (11/11 pasos); known-limits «Medidas» (59 s) | trazado |
 | `tlania-import --passphrase-file /root/frase-export /home/<usuario>/tlania-export/tlania-export-<UTC>.tar.gpg` | `rehearse.sh:226-227`; `tlania_import_test.sh:206,260-263` | trazado (prueba) |
 | `tlania-import --status`, `--rollback` (en línea) | `tlania_import_test.sh:215-219`; E1: `no import recorded on this system`, rc 0; `--rollback`: known-limits «Medidas» (62 de 62) | trazado |
+| `curl -s -X POST http://192.0.2.10/pbxapi/authenticate -d 'user=admin' -d 'password=<contraseña web>' -d 'code=<código>'` | `tlania-framework/tests/pbxapi_auth_test.php` (contraseña web de `admin`, 403 idéntico en los demás casos, línea de `audit.log` contra el `failregex` de `tlania-gui`), fusionado en tlania-framework #52 | trazado (prueba); en la VM 110 con los paquetes de `main`: pendiente |
 | Copia de `tlania-export` a `/usr/local/sbin/` en el origen | E1: `/usr/bin/tlania-export` existe en Tlania (`tlania-framework` 5.0.0.44); `/usr/local/sbin` está en el `PATH` de `root` en CentOS 7 / Rocky 8 | código; corregido en la revisión del manual (antes `/root/`, que chocaba con `--output /root/tlania-export`) |
 | `timedatectl` (en línea) | `docs/migration/known-limits.md` de tlania-distro (límite de la zona horaria) | código |
 

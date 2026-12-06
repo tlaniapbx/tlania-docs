@@ -12,13 +12,13 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **245** fallas (191 en `main`, 28 reparadas en rama, 1 reparada en parte, 22 abiertas, 3 no reproducibles).
+Total: **245** fallas (198 en `main`, 28 reparadas en rama, 1 reparada en parte, 15 abiertas, 3 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
-| Transversal | 38 | 23 | 2 | 1 | 12 | 0 |
-| Sistema | 40 | 34 | 3 | 0 | 3 | 0 |
+| Transversal | 38 | 29 | 2 | 1 | 6 | 0 |
+| Sistema | 40 | 35 | 3 | 0 | 2 | 0 |
 | Mi extensión | 2 | 2 | 0 | 0 | 0 | 0 |
 | Extras | 2 | 1 | 0 | 0 | 0 | 1 |
 | Menú PBX | 13 | 11 | 2 | 0 | 0 | 0 |
@@ -28,13 +28,13 @@ SEG-000 solo remite a F-001 y no se cuenta dos veces.
 | Agenda | 9 | 5 | 2 | 0 | 2 | 0 |
 | Correo | 14 | 9 | 5 | 0 | 0 | 0 |
 | Seguridad | 28 | 19 | 8 | 0 | 0 | 1 |
-| **Total** | **245** | **191** | **28** | **1** | **22** | **3** |
+| **Total** | **245** | **198** | **28** | **1** | **15** | **3** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
-| Alta | 21 | 17 | 0 | 0 | 4 | 0 |
-| Media | 61 | 52 | 1 | 0 | 8 | 0 |
-| Baja | 163 | 122 | 27 | 1 | 10 | 3 |
+| Alta | 21 | 21 | 0 | 0 | 0 | 0 |
+| Media | 61 | 54 | 1 | 0 | 6 | 0 |
+| Baja | 163 | 123 | 27 | 1 | 9 | 3 |
 
 ## Para la próxima ISO
 
@@ -42,10 +42,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 ### Prioridad alta
 
-- **F-027** (tlania-framework): `tlania-import --dry-run`, precondiciones (Recorrido con el tema tlania (2026-12-06), R-04) — Parche `R-04-tlania-framework-export-validator-installonly.patch`: con la exportación original, `--dry-run` termina con «preconditions: all met».
-- **F-028** (tlania-framework): `tlania-import`, paso `schema` (Recorrido con el tema tlania (2026-12-06), R-07) — Parche `R-07-tlania-framework-import-sqlite-before-schema.patch`: `sqlite` antes de `schema`.
-- **F-029** (tlania-framework): `tlania-import`, paso `mail` (Recorrido con el tema tlania (2026-12-06), R-08) — Parche `R-08-tlania-framework-import-sasldb-bdb-suffix.patch` (sobre R-07, F-028): la copia de trabajo se renombra a `.db` antes de leerla.
-- **SIS-037** (tlania-system + tlania-framework): Respaldar/Restaurar (`menu=backup_restore`) y `tlania-import`: vistas de `asteriskcdrdb` (Recorrido con el tema tlania (2026-12-06), R-11) — Dos parches.
+- Ninguna.
 
 ### tlania-agenda
 
@@ -64,13 +61,6 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 ### tlania-framework
 
-- **F-027** (alta): `tlania-import --dry-run`, precondiciones (Recorrido con el tema tlania (2026-12-06), R-04) — Parche `R-04-tlania-framework-export-validator-installonly.patch`: con la exportación original, `--dry-run` termina con «preconditions: all met».
-- **F-028** (alta): `tlania-import`, paso `schema` (Recorrido con el tema tlania (2026-12-06), R-07) — Parche `R-07-tlania-framework-import-sqlite-before-schema.patch`: `sqlite` antes de `schema`.
-- **F-029** (alta): `tlania-import`, paso `mail` (Recorrido con el tema tlania (2026-12-06), R-08) — Parche `R-08-tlania-framework-import-sasldb-bdb-suffix.patch` (sobre R-07, F-028): la copia de trabajo se renombra a `.db` antes de leerla.
-- **SIS-037** (alta): Respaldar/Restaurar (`menu=backup_restore`) y `tlania-import`: vistas de `asteriskcdrdb` (Recorrido con el tema tlania (2026-12-06), R-11) — Dos parches.
-- **F-031** (media): `tlania-import`, paso `verify` (Recorrido con el tema tlania (2026-12-06), R-10) — Sin parche.
-- **F-033** (media): Menú PBX › Panel de operador, `menu.db` y `acl.db` (Recorrido con el tema tlania (2026-12-06), R-14) — Parche `R-14-tlania-framework-menumerge-dedupe.patch` (`dedupe_menu_resources()`): deja una fila por menú y un recurso por nombre (el de id menor) y le pasa permisos, ac…
-- **F-032** (baja): `/pbxapi/authenticate` tras importar (Recorrido con el tema tlania (2026-12-06), R-13) — Sin parche.
 - **F-036** (baja): Ayuda (botón *Ayuda*): ilustraciones con el tema oscuro (Recorrido con el tema tlania (2026-12-06), R-24) — Recapturar las imágenes de la ayuda con el tema `tlania` (claro) o servir dos juegos según `data-tl-mode`.
 
 ### tlania-reports
@@ -79,7 +69,6 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 ### tlania-system
 
-- **SIS-037** (alta): Respaldar/Restaurar (`menu=backup_restore`) y `tlania-import`: vistas de `asteriskcdrdb` (Recorrido con el tema tlania (2026-12-06), R-11) — Dos parches.
 - **F-034** (media): Respaldo de Issabel que desaparece de la carpeta de respaldos (Recorrido con el tema tlania (2026-12-06), R-06; por confirmar) — Reproducir: copiar el respaldo, intentar migrar, revisar la carpeta; luego ejecutar `tlania-import` y revisar de nuevo.
 - **SIS-039** (media): Respaldar/Restaurar (`menu=backup_restore`): botón «Subir» (Recorrido con el tema tlania (2026-12-06), R-20) — Dar al contenedor `div.jfilestyle` el mismo alto que los botones y quitar el posicionamiento absoluto del complemento dentro del tema.
 - **SIS-040** (media): Panel de control (`menu=dashboard`) (Recorrido con el tema tlania (2026-12-06), R-22) — (a) Reservar un margen para la leyenda (`legend.container` de flot o una columna aparte).
@@ -419,7 +408,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Localizar qué script llama a `saslpasswd2 -d` en el primer arranque y omitir el borrado cuando la entrada no exista.
 - **Estado:** Abierta, sin diagnosticar. Sin efecto visible en los servicios.
 
-#### F-027 · alta · Abierta
+#### F-027 · alta · En `main`
 
 - **Página:** `tlania-import --dry-run`, precondiciones (Recorrido con el tema tlania (2026-12-06), R-04)
 - **Repositorio:** tlania-framework
@@ -429,9 +418,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen en el repositorio (segunda central de laboratorio, VM 110, 2026-12-06; las capturas y las salidas quedan en el laboratorio).
 - **Causa:** `tlania-framework` `additionals/usr/share/tlania/import/export-validator.php`: en EL8 es normal tener varios kernels (paquetes «installonly») y `tlania-export` los anota todos; el validador exige nombres únicos.
 - **Reparación:** Parche `R-04-tlania-framework-export-validator-installonly.patch`: con la exportación original, `--dry-run` termina con «preconditions: all met». Prueba por agregar en `tests/tlania_import_test.sh`: manifiesto con dos `kernel` de versión distinta es válido; mismo nombre y versión da el error «packages has a duplicate name and version».
-- **Estado:** Abierta. Parche probado en una central de laboratorio; falta la rama del repositorio con su prueba.
+- **Estado:** **En `main`**: [tlania-framework #52](https://github.com/tlaniapbx/tlania-framework/pull/52) (fusionado el 2026-12-06): el validador solo toma como duplicado el mismo nombre con la misma versión; dos `kernel` de versión distinta son válidos. Pendiente: comprobarlo en la VM 110 con los paquetes de `main` (la prueba con parches de laboratorio ya se hizo).
 
-#### F-028 · alta · Abierta
+#### F-028 · alta · En `main`
 
 - **Página:** `tlania-import`, paso `schema` (Recorrido con el tema tlania (2026-12-06), R-07)
 - **Repositorio:** tlania-framework
@@ -441,9 +430,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen en el repositorio (segunda central de laboratorio, VM 110, 2026-12-06; las capturas y las salidas quedan en el laboratorio).
 - **Causa:** `tlania-framework` `additionals/usr/share/tlania/import/TlaniaImport.class.php`: `schema` aplicaba los deltas SQLite de los módulos a las bases de la instalación limpia y después `sqlite` las reemplazaba por las del origen, que no tienen esos deltas.
 - **Reparación:** Parche `R-07-tlania-framework-import-sqlite-before-schema.patch`: `sqlite` antes de `schema`. Probado con una importación nueva: `sqlite` y `schema` correctos (los 9 módulos «update ok»). Falta ajustar el orden en `tests/tlania_import_test.sh` (línea 445) y en `tlania-distro/tests/migration`, y una prueba de que tras importar una `acl.db` sin `password_hash` la columna existe.
-- **Estado:** Abierta. Parche probado en una central de laboratorio; falta la rama del repositorio con su prueba.
+- **Estado:** **En `main`**: [tlania-framework #52](https://github.com/tlaniapbx/tlania-framework/pull/52) (fusionado el 2026-12-06): el paso `sqlite` corre antes de `schema`, de modo que los deltas de los módulos no se aplican dos veces ni se pierden. Pendiente: comprobarlo en la VM 110 con los paquetes de `main` (la prueba con parches de laboratorio ya se hizo).
 
-#### F-029 · alta · Abierta
+#### F-029 · alta · En `main`
 
 - **Página:** `tlania-import`, paso `mail` (Recorrido con el tema tlania (2026-12-06), R-08)
 - **Repositorio:** tlania-framework
@@ -453,7 +442,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen en el repositorio (segunda central de laboratorio, VM 110, 2026-12-06; las capturas y las salidas quedan en el laboratorio).
 - **Causa:** `tlania-framework` `TlaniaImport.class.php` (`sasldb()`): el `sasldb2` de Rocky 8 es Berkeley DB sin extensión y `dbm.ndbm` de Debian siempre abre `NOMBRE.db`.
 - **Reparación:** Parche `R-08-tlania-framework-import-sasldb-bdb-suffix.patch` (sobre R-07, F-028): la copia de trabajo se renombra a `.db` antes de leerla. Probado: paso `mail` correcto. Prueba por agregar: un `sasldb2` Berkeley DB sin extensión (fixture creado con `db_load` o `saslpasswd2 -f`) se lee.
-- **Estado:** Abierta. Parche probado en una central de laboratorio; falta la rama del repositorio con su prueba.
+- **Estado:** **En `main`**: [tlania-framework #52](https://github.com/tlaniapbx/tlania-framework/pull/52) (fusionado el 2026-12-06): la copia de trabajo de un `sasldb2` Berkeley DB sin extensión se renombra a `.db` antes de leerla; si no se puede leer, el elemento se rechaza en su línea `ANALYSIS` y la importación sigue. Pendiente: comprobarlo en la VM 110 con los paquetes de `main` (la prueba con parches de laboratorio ya se hizo).
 
 #### F-030 · alta · En `main`
 
@@ -465,9 +454,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen en el repositorio (segunda central de laboratorio, VM 110, 2026-12-06; las capturas y las salidas quedan en el laboratorio).
 - **Causa:** `tlania-framework` `TlaniaImport.class.php`: Superfecta crea su tabla con `DEFAULT CHARSET=utf8mb4` sin `COLLATE` y MariaDB 11.8 le da `utf8mb4_uca1400_ai_ci`; las 126 tablas importadas usan `utf8mb4_general_ci`.
 - **Reparación:** Parche `R-09-tlania-framework-import-align-collations.patch` (sobre R-08, F-029; `alignCollations()` al final de `stepSchema`): las tablas creadas durante la importación pasan a la intercalación de su base; compara por prefijo porque en MariaDB 10.10 y posteriores el nombre es «uca1400_ai_ci». Probado: `dialplan`, `firewall` y `services` correctos. Prueba por agregar: tabla creada con `DEFAULT CHARSET=utf8mb4` junto a una importada `general_ci` queda en `general_ci`; las importadas no cambian. Decisión abierta: después de migrar, cualquier módulo que se instale o actualice vuelve a crear tablas `uca1400`; de fondo, fijar `character_set_collations` en el MariaDB de Tlania o poner `COLLATE` en los `CREATE TABLE` de los módulos.
-- **Estado:** **En `main`**: [tlania-framework #53](https://github.com/tlaniapbx/tlania-framework/pull/53) (fusionado el 2026-12-06): el servidor de Tlania fija `utf8mb4_general_ci` con `character_set_collations`, de modo que las tablas que crea un módulo (como la de Superfecta) ya no salen con `utf8mb4_uca1400_ai_ci`. Pendiente: comprobarlo en la VM 110 (lote 2). El ajuste del importador (`alignCollations()`) va en la solicitud [tlania-framework #52](https://github.com/tlaniapbx/tlania-framework/pull/52), todavía abierta.
+- **Estado:** **En `main`**: [tlania-framework #52](https://github.com/tlaniapbx/tlania-framework/pull/52) (fusionado el 2026-12-06): `alignCollations()` pasa las tablas creadas por los módulos a la intercalación de su base (además de [tlania-framework #53](https://github.com/tlaniapbx/tlania-framework/pull/53), que fija `utf8mb4_general_ci` en el servidor). Pendiente: comprobarlo en la VM 110 con los paquetes de `main` (la prueba con parches de laboratorio ya se hizo).
 
-#### F-031 · media · Abierta
+#### F-031 · media · En `main`
 
 - **Página:** `tlania-import`, paso `verify` (Recorrido con el tema tlania (2026-12-06), R-10)
 - **Repositorio:** tlania-framework
@@ -477,9 +466,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen en el repositorio (segunda central de laboratorio, VM 110, 2026-12-06; las capturas y las salidas quedan en el laboratorio).
 - **Causa:** `tlania-framework` `TlaniaImport.class.php` (`stepVerify`) compara los conteos del origen con los finales sin descontar lo que los `install.php` de los módulos cambian.
 - **Reparación:** Sin parche. Comparar contra el conteo esperado después de `schema` (o marcar como aviso las tablas que tocan los `install.php`) y fallar solo con menos filas sin explicación; investigar el borrado de la fila de `cidlookup_incoming` con ruta válida; decidir junto con F-034.
-- **Estado:** Abierta. Sin reparar; la fila de `cidlookup_incoming` está por investigar.
+- **Estado:** **En `main`**: [tlania-framework #52](https://github.com/tlaniapbx/tlania-framework/pull/52) (fusionado el 2026-12-06): `verify` trata los cambios conocidos de los módulos como líneas `WARN:` con su motivo, comprueba qué filas siguen (no cuántas) y falla ante cualquier otra diferencia. Pendiente: comprobarlo en la VM 110 con los paquetes de `main` (la prueba con parches de laboratorio ya se hizo).
 
-#### F-032 · baja · Abierta
+#### F-032 · baja · En `main`
 
 - **Página:** `/pbxapi/authenticate` tras importar (Recorrido con el tema tlania (2026-12-06), R-13)
 - **Repositorio:** tlania-framework
@@ -489,9 +478,9 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen en el repositorio (segunda central de laboratorio, VM 110, 2026-12-06; las capturas y las salidas quedan en el laboratorio).
 - **Causa:** `tlania-framework` (`tlania-import`, paso `sqlite`) y `pbxapi` `models/jwtauth.php`: compara con `amiadminpwd` en lugar de con el hash de `acl_user`.
 - **Reparación:** Sin parche. Avisar en el informe de importación que la API usa `amiadminpwd`, o comparar en `jwtauth` contra el hash de `acl_user` (pbkdf2); documentarlo en el manual (migración).
-- **Estado:** Abierta. Sin reparar; gravedad baja.
+- **Estado:** **En `main`**: [tlania-framework #52](https://github.com/tlaniapbx/tlania-framework/pull/52) (fusionado el 2026-12-06): `/pbxapi/authenticate` acepta la contraseña web de `admin` (con el campo `code` si tiene doble factor, fallando cerrado) además de `amiadminpwd`, y escribe los intentos fallidos en `audit.log` para Fail2Ban. Pendiente: comprobarlo en la VM 110 con los paquetes de `main` (la prueba con parches de laboratorio ya se hizo).
 
-#### F-033 · media · Abierta
+#### F-033 · media · En `main`
 
 - **Página:** Menú PBX › Panel de operador, `menu.db` y `acl.db` (Recorrido con el tema tlania (2026-12-06), R-14)
 - **Repositorio:** tlania-framework
@@ -501,7 +490,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen en el repositorio (segunda central de laboratorio, VM 110, 2026-12-06; las capturas y las salidas quedan en el laboratorio).
 - **Causa:** `tlania-framework` `additionals/usr/bin/tlania-menumerge`: junta menús pero no quita los repetidos.
 - **Reparación:** Parche `R-14-tlania-framework-menumerge-dedupe.patch` (`dedupe_menu_resources()`): deja una fila por menú y un recurso por nombre (el de id menor) y le pasa permisos, accesos directos, privilegios, notas y avisos. Probado: «1 repeated menu rows removed», un solo enlace en el menú PBX y segunda corrida sin cambios. Prueba por agregar: `menu.db` y `acl.db` con un menú y un recurso repetidos y permisos en los dos quedan en uno y uno con la unión de permisos; la corrida es idempotente.
-- **Estado:** Abierta. Parche probado en una central de laboratorio; falta la rama del repositorio con su prueba.
+- **Estado:** **En `main`**: [tlania-framework #52](https://github.com/tlaniapbx/tlania-framework/pull/52) (fusionado el 2026-12-06): `tlania-menumerge` deja una fila por menú y un recurso por nombre con la unión de permisos y privilegios; una segunda ejecución no cambia nada. Pendiente: comprobarlo en la VM 110 con los paquetes de `main` (la prueba con parches de laboratorio ya se hizo).
 
 #### F-034 · media · Abierta
 
@@ -997,7 +986,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** La cuenta temporal recibe `CREATE/ALTER ROUTINE` y `EXECUTE`, el `DEFINER` de funciones y procedimientos pasa a `CURRENT_USER` y al final quedan con `SQL SECURITY INVOKER`. Parche `R-11a-tlania-system-backupengine-view-definers.patch` (incluye R-05 y reemplaza a `R-05-tlania-system-backupengine-routine-definers.patch`): en la central de laboratorio se cargaron y quedaron las 21 rutinas. Prueba por agregar: un volcado con una función y un procedimiento con `DEFINER=root@localhost` se carga con la cuenta temporal, queda como `SECURITY INVOKER` y la cuenta se borra.
 - **Estado:** **En `main`**: [tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41) (fusionado el 2026-12-06): el `DEFINER` de rutinas y vistas pasa a `CURRENT_USER` con `SQL SECURITY INVOKER`, la cuenta temporal recibe `CREATE/ALTER ROUTINE` y `EXECUTE`, y las vistas van en un segundo archivo con aviso por cada una que falla. Verificada en la VM 110 (2026-12-06) con la importación del paquete de prueba: 54 vistas y 21 rutinas en `asteriskcdrdb`.
 
-#### SIS-037 · alta · Abierta
+#### SIS-037 · alta · En `main`
 
 - **Página:** Respaldar/Restaurar (`menu=backup_restore`) y `tlania-import`: vistas de `asteriskcdrdb` (Recorrido con el tema tlania (2026-12-06), R-11)
 - **Repositorio:** tlania-system + tlania-framework
@@ -1007,7 +996,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen en el repositorio (segunda central de laboratorio, VM 110, 2026-12-06; las capturas y las salidas quedan en el laboratorio).
 - **Causa:** `tlania-system` `backupengine` (`be_run`, `be_mysql_restore_account`, `be_mysql_routine_definers`, `be_mysql_load_untrusted`): `DEFINER` de las vistas, falta de `EXECUTE` y función ausente. `tlania-framework` `additionals/usr/share/tlania/import/TlaniaImport.class.php` (`stepMariadb`): llama a `be_mysql_strip_definer_views`, pensada para el esquema `mysql`, sobre todas las bases.
 - **Reparación:** Dos parches. `R-11a-tlania-system-backupengine-view-definers.patch`: `DEFINER` de las vistas a `CURRENT_USER` con `SQL SECURITY INVOKER`, `EXECUTE` para la cuenta temporal y vistas en un segundo archivo cargado con `--force`, con un aviso con el nombre de cada vista que falla. `R-11b-tlania-framework-import-keep-views.patch` (sobre R-09, F-030): solo el esquema `mysql` pierde sus vistas. Probados en una central de laboratorio: «Restaurar» terminó con 53 de 54 vistas y el aviso con el nombre de la que falta; `tlania-import` dejó las 54 vistas y 21 rutinas. Pruebas por agregar: vista con `DEFINER` (se crea como `INVOKER`); vista que llama a una función del mismo volcado (se crea); vista que llama a una función ausente (aviso con el nombre y restauración correcta); vistas de una base importada existen después.
-- **Estado:** Abierta. Parche probado en una central de laboratorio; falta la rama del repositorio con su prueba.
+- **Estado:** **En `main`**: [tlania-framework #52](https://github.com/tlaniapbx/tlania-framework/pull/52) (fusionado el 2026-12-06): el paso `mariadb` solo quita las vistas del esquema `mysql`; las demás se cargan con `DEFINER=CURRENT_USER` y `SQL SECURITY INVOKER` mediante el `backupengine` de [tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41); una vista que no se crea queda como `WARN:` del informe. Pendiente: comprobarlo en la VM 110 con los paquetes de `main` (la prueba con parches de laboratorio ya se hizo).
 
 #### SIS-038 · media · En `main`
 
