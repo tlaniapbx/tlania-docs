@@ -33,4 +33,4 @@ pulsar una combinación durante la llamada, se reproduzca un mensaje.
 
 ---
 
-[← Anterior](13-extensiones-personalizadas.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md)
+[← Anterior](13-extensiones-personalizadas.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](15-despertador-de-hotel.md)

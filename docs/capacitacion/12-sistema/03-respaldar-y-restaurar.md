@@ -18,8 +18,8 @@ cambios de troncales o de rutas.
 1. **Crear un respaldo...** Abre la lista de componentes que se pueden respaldar (siguiente figura).
 2. **Establecer Respaldo Automático.** Elige la frecuencia (Desactivado, Diario, Semanal o Mensual); el botón del mismo nombre guarda la programación. El respaldo automático no incluye las grabaciones ni los mensajes de voz.
 3. **Borrar backups más antiguos que.** Borra solos los respaldos con más de 1, 7, 30, 60, 120 o 365 días, para no llenar el disco.
-4. **Subir.** Sube a la central un respaldo guardado en su computadora, para poder restaurarlo.
-5. **Lista de respaldos.** Nombre, fecha y acciones de cada archivo: descargar y restaurar. La casilla de la izquierda junto con **Eliminar** borra los respaldos marcados.
+4. **Subir.** Sube a la central un respaldo guardado en su computadora, para poder restaurarlo. Acepta cualquier archivo cuyo nombre termine en `.tar` o `.TAR`, aunque haya cambiado de nombre; la central lo guarda como `tlaniabackup-<fecha>-up.tar`.
+5. **Lista de respaldos.** Nombre, fecha y acciones de cada archivo: descargar y restaurar. La casilla de la izquierda junto con **Eliminar** borra los respaldos marcados, sea cual sea su nombre.
 
 > **Nota.** Con la alpha.4 el botón se llama *Upload* y puede verse encimado con el de respaldo
 > automático (falla SIS-003, reparada para la siguiente versión). También hay un botón *Respaldo FTP* para enviar los respaldos a otro servidor.

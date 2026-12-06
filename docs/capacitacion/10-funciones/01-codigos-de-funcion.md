@@ -54,6 +54,8 @@ compruébelo en esta misma pantalla).
 
 > **Nota.** El despertador no se probó en la central de laboratorio.
 
+También puede programarlo desde la web: vea [Despertador de hotel](15-despertador-de-hotel.md).
+
 Sirve para que la central llame a una extensión a una hora fija, como despertador o recordatorio (por
 ejemplo, «llámame a las 4:30 para la junta»).
 

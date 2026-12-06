@@ -16,9 +16,12 @@ Al entrar aparece el escritorio (Sistema › Panel de control): un resumen del e
    *Extras* ya no existe (vea [Extras](../17-extras/00-extras.md)).
 3. **Buscar módulo.** Escriba parte del nombre de una pantalla (por ejemplo «colas») para ir
    directo a ella. También se abre con las teclas **Ctrl + K**.
-4. **Tema claro u oscuro.** Botón de una versión anterior del tema; en el tema actual ya no está en
-   la barra superior. El tema se elige en **Sistema › Preferencias › Temas**: **tlania** (claro, el
-   predeterminado) o **tlania3** (negro). Las imágenes de esta guía usan el tema claro.
+4. **Tema.** La barra superior no tiene botón de tema; el que traían las versiones anteriores se
+   quitó. El tema se elige en **Sistema › Preferencias › Temas** y vale para todas las personas:
+   **tlania** (claro, el predeterminado) o **tlania3** (el mismo diseño con fondo negro). El tema
+   tlania tiene la barra de menú en una columna clara a la izquierda y un encabezado blanco. La guía se
+   está recapturando con ese tema: una imagen con fondo oscuro y barra horizontal arriba es del tema
+   anterior y se irá reemplazando.
 5. **Menú del usuario.** Muestra quién entró; desde aquí se cambia la contraseña y se **cierra la
    sesión**.
 6. **Paneles del escritorio.** Uso del procesador, la memoria y el disco; si los servicios
