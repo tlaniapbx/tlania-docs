@@ -991,6 +991,10 @@
   "F-038": [
    "baja",
    "tlania-distro + tlaniaPBX"
+  ],
+  "F-039": [
+   "media",
+   "tlania-theme"
   ]
  },
  "pendiente": {

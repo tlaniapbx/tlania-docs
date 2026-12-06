@@ -12,12 +12,12 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **245** fallas (205 en `main`, 28 reparadas en rama, 1 reparada en parte, 8 abiertas, 3 no reproducibles).
+Total: **246** fallas (205 en `main`, 29 reparadas en rama, 1 reparada en parte, 8 abiertas, 3 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
-| Transversal | 38 | 31 | 2 | 1 | 4 | 0 |
+| Transversal | 39 | 31 | 3 | 1 | 4 | 0 |
 | Sistema | 40 | 37 | 3 | 0 | 0 | 0 |
 | Mi extensión | 2 | 2 | 0 | 0 | 0 | 0 |
 | Extras | 2 | 1 | 0 | 0 | 0 | 1 |
@@ -28,12 +28,12 @@ SEG-000 solo remite a F-001 y no se cuenta dos veces.
 | Agenda | 9 | 6 | 2 | 0 | 1 | 0 |
 | Correo | 14 | 9 | 5 | 0 | 0 | 0 |
 | Seguridad | 28 | 19 | 8 | 0 | 0 | 1 |
-| **Total** | **245** | **205** | **28** | **1** | **8** | **3** |
+| **Total** | **246** | **205** | **29** | **1** | **8** | **3** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 21 | 21 | 0 | 0 | 0 | 0 |
-| Media | 61 | 58 | 1 | 0 | 2 | 0 |
+| Media | 62 | 58 | 2 | 0 | 2 | 0 |
 | Baja | 163 | 126 | 27 | 1 | 6 | 3 |
 
 ## Para la próxima ISO
@@ -536,6 +536,18 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** `tlaniaPBX` `debian/control` y `tlania-distro` (lista de paquetes de la ISO): `tlaniapbx-module-tts` no está entre los paquetes instalados.
 - **Reparación:** **Decidido por el responsable (2026-12-06):** «el modulo tts se va a cambias dejalo como deuda tecnica». No se agrega a la ISO; el manual (06 y 15) y la guía (10, Texto a voz) lo marcan como opcional y deuda técnica. El reemplazo del módulo queda para una versión posterior.
 - **Estado:** Abierta como deuda técnica. Documentación al día; sin cambios de código.
+
+#### F-039 · media · Reparada en rama
+
+- **Página:** PBX › Configuración PBX: grupos de opciones sin la opción marcada resaltada (Recaptura de la guía con el tema tlania (2026-12-06))
+- **Repositorio:** tlania-theme
+- **Pasos:** 1. Con el tema `tlania` (claro u oscuro), abrir PBX › Configuración PBX › Rutas entrantes y editar una ruta. 2. Marcar «Detectar Fax» = Sí. 3. Mirar el grupo No / Sí / Legado (y cualquier otro grupo de opciones de la PBX).
+- **Observado:** La opción marcada se ve igual que las demás: el `input` está marcado, pero su etiqueta no cambia de estilo.
+- **Esperado:** La opción marcada con el fondo primario y texto blanco, como los demás controles activos del tema.
+- **Evidencia:** Guía de capacitación `docs/capacitacion/img/pbx/did-fax-destino.png` (rama `docs/recaptura-tema-guia-3`, tlania-docs #52): «Sí» marcado y sin resaltar
+- **Causa:** `tlania-theme` `setup/var/www/html/themes/tlania/css/tlania-pbx.css` líneas 78-83 (igual en `tlania3`): pinta todas las etiquetas de `.radioset` y `.radiotoggle` con `background: var(--tl-surface) !important` y solo resalta `.ui-state-active` de jQuery UI, que `/admin/` no carga; el `!important` anula `.radiotoggle input:checked + label` de `mainstyle.css`.
+- **Reparación:** Regla `html.tl-pbx .radiotoggle input:checked + label, html.tl-pbx .radioset input:checked + label` con fondo y borde primarios y texto blanco, en `tlania` y `tlania3`. Prueba: `tests/ui_layout_test.sh` (F-039) y banco local claro y oscuro a 1366 px.
+- **Estado:** En revisión: reparada en rama en [tlania-theme #4](https://github.com/tlaniapbx/tlania-theme/pull/4), sin fusionar. Prueba `tests/ui_layout_test.sh` (RED 4 fallas, GREEN 26/26). Pendiente: comprobación en la VM de laboratorio.
 
 ### Sistema
 
