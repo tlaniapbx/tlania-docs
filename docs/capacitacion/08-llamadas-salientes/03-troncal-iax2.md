@@ -62,8 +62,8 @@ Baje hasta **Opciones salientes**.
 3. **Enviar.** Guarda la troncal. Después pulse **Aplicar Cambios**.
 
 > **Importante.** El **Contexto del usuario** debe ser distinto del **Nombre de la línea troncal**
-> de las **Opciones salientes**. Si son iguales, la página no guarda la troncal y no muestra ningún
-> aviso.
+> de las **Opciones salientes**. Si son iguales, la página avisa «El nombre de la línea troncal y el
+> contexto del usuario no pueden tener el mismo valor» y no guarda la troncal.
 
 > **Importante.** `context=from-internal` le da a la otra central el mismo permiso que a una
 > extensión propia. Úselo solo entre centrales de la misma empresa.
