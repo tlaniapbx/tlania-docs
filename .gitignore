@@ -4,7 +4,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# Archivos internos de agentes y de planificación (Claude Code, Gentle AI, ODD); solo locales, nunca se publican
+# Archivos de trabajo y notas locales; nunca se publican
 AGENTS.md
 CLAUDE.md
 GEMINI.md
