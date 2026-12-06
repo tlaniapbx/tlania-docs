@@ -186,8 +186,24 @@ Al recorrer la migración y los reportes con el tema tlania en la VM 110 se hall
 |---|---|---|---|
 | REP-017 (R-15) | `modules/missed_calls/libs/paloSantoMissedCalls.class.php` (`_notMemberLegCondition`) | `IN` sin correlación en lugar de `EXISTS` correlacionado. | CDR con pares Local ;1/;2: el mismo conteo que la consulta anterior. |
 
+**Interfaz con el tema `tlania`** (R-17 a R-26, vistas al recapturar el manual; todas **Abiertas**, sin parche ni rama; las causas marcadas «no confirmada» se verifican en la VM antes de reparar)
+
+| Falla | Archivo | Reparación | Prueba que debe agregarse |
+|---|---|---|---|
+| AGE-009 (R-17) | `tlania-agenda` `modules/address_book/index.php` línea 545; desborde: F-035 | Nombre primero y apellido después. | Contacto «Papelería» / «del Centro» se muestra «Papelería del Centro». |
+| REP-018 (R-18) | `tlania-reports` `modules/missed_calls/` o `tlania-theme` `css/tlania-legacy.css` | Columna de fecha sin recorte. | Captura de la página con la hora completa. |
+| F-035 (R-19) | `tlania-theme` `css/tlania-legacy.css`, `css/tlania-modules.css` | `overflow-x: auto` en la tarjeta de la tabla. | Capturas de Resumen, Tarifas, Auditoría, Permisos de grupo y Fail2Ban dentro de la tarjeta. |
+| SIS-039 (R-20) | `tlania-theme` `css/tlania-modules.css` (`div.jfilestyle`) y `tlania-system` `modules/backup_restore` | Botón «Subir» con el alto de sus vecinos. | Captura de Respaldar/Restaurar con el botón completo. |
+| PBA-047 (R-21) | `tlaniaPBX` módulo `dahdi` y `tlania-theme` `css/tlania-pbx.css` | Encabezados sin anchos fijos. | Captura de Config Hardware DAHDi legible. |
+| SIS-040 (R-22) | `tlania-theme` `css/tlania-modules.css` líneas 75-80 y `tlania-system` `modules/dashboard/applets/HardDrives` | Leyenda fuera de la gráfica; enlace «Obtener reporte de directorios» visible. | Captura del Panel de control. |
+| PBA-048 (R-23) | `tlaniaPBX` `form_action_bar()` y `tlania-theme` `css/tlania-pbx.css` | Barra de acciones visible sin desplazar. | Capturas de Control de flujo y Grupos horarios. |
+| F-036 (R-24) | `tlania-framework` `framework/html/help/` y `tlania-theme` `_common/help.tpl` | Ilustraciones de la ayuda del tema actual. | Ayuda en modo claro sin imágenes oscuras. |
+| F-037 (R-25) | `tlania-docs` `tools/manual-shots/capture.py` línea 23 | No enmascarar versiones como `2.12.0.51`. | `2.12.0.51` se conserva y `172.16.20.1` se tapa. |
+| F-038 (R-26) | `tlaniaPBX` y `tlania-distro` (paquete `tlaniapbx-module-tts`) | **Decisión:** incluir en la ISO o marcar el manual y la guía como «opcional». | Sin prueba hasta decidir. |
+
 **Decisiones abiertas antes de compilar**
 
+- **F-038 (R-26)**: ¿se incluye `tlaniapbx-module-tts` en la ISO o se marca como opcional en el manual y la guía?
 - **Índice en `asteriskcdrdb.cdr.dstchannel`** (REP-017): cambia el esquema de datos existentes; bajaría Llamadas perdidas de un mes de 72 segundos a pocos.
 - **Intercalación de MariaDB 11.8** (F-030): fijar `character_set_collations` del servidor de Tlania o poner `COLLATE` explícito en los `CREATE TABLE` de cada módulo; la reparación de la importación solo corrige lo que se importa.
 - **F-034 (R-06), por confirmar**: el respaldo de Issabel desapareció de la carpeta de respaldos entre el intento de migración y la importación; reproducirlo antes de compilar y decidir junto con F-031.
