@@ -37,7 +37,7 @@ La central usa su fecha y hora para los reportes y para los horarios de las llam
 
 ![Temas](../../manual/img/ui/sistema/18-temas.png)
 
-1. **Temas.** Tema visual de la interfaz: `tania3` (el actual), `tania2`, `tania` y `farsi_rtl` (este último, para idiomas que se leen de derecha a izquierda).
+1. **Temas.** Tema visual de la interfaz: `tlania` (el predeterminado, con fondo blanco) o `tlania3` (el mismo diseño con fondo negro).
 2. **Guardar.** Aplica el tema.
 
 ## Moneda

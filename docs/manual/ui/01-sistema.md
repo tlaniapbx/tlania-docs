@@ -328,7 +328,7 @@ Arriba se ve la fecha y la hora actuales del servidor. No se aplicaron cambios e
 
 ![Temas](../img/ui/sistema/18-temas.png)
 
-1. **Temas.** Tema visual de la interfaz: `tania3` (el actual), `tania2`, `tania` y `farsi_rtl`.
+1. **Temas.** Tema visual de la interfaz: `tlania` (el predeterminado, con fondo blanco) o `tlania3` (el mismo diseño con fondo negro).
 2. **Guardar.** Aplica el tema.
 
 ### Moneda

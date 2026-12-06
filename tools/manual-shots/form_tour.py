@@ -113,13 +113,13 @@ def draw_tour(img, boxes):
 
 
 THEME_JS = r"""(base) => new Promise((done) => {
-  // el mismo tema que el shell de Tlania pone en el iframe de la PBX (tlania-shell.js): atributo + tres hojas
-  document.documentElement.setAttribute('data-tlania-theme', 'dark');
-  const sheets = ['tania-fonts.css', 'tania-tokens.css', 'tania-pbx.css'];
+  // el mismo estilo que el tema tlania pone en el marco de la PBX (tlania-theme.js): clase + cuatro hojas
+  document.documentElement.classList.add('tl-pbx');
+  const sheets = ['tlania-fonts.css', 'tlania-tokens.css', 'tlania-dark.css', 'tlania-pbx.css'];
   let left = sheets.length;
   for (const f of sheets) {
     const l = document.createElement('link');
-    l.rel = 'stylesheet'; l.href = base + '/themes/tania3/css/' + f;
+    l.rel = 'stylesheet'; l.href = base + '/themes/tlania/css/' + f;
     l.onload = l.onerror = () => { if (--left === 0) done(true); };
     document.head.appendChild(l);
   }
