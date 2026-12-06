@@ -14,10 +14,10 @@
       "selector": "[name=group]",
       "label": "Nombre del grupo",
       "box": [
-        209,
-        356,
-        217,
-        46
+        478,
+        232,
+        236,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "[name=description]",
       "label": "Descripción",
       "box": [
-        209,
-        422,
-        217,
-        46
+        478,
+        293,
+        236,
+        36
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "[name=submit_save_group]",
       "label": "Guarda el grupo",
       "box": [
-        104,
-        283,
-        87,
-        48
+        285,
+        181,
+        85,
+        36
       ]
     }
   ],

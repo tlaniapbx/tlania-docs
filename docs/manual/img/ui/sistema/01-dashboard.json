@@ -5,19 +5,19 @@
   "image": "sistema/01-dashboard.png",
   "size": [
     1366,
-    2361
+    1185
   ],
   "redactions": 3,
   "boxes": [
     {
       "number": 1,
-      "selector": "nav.tl-nav__nav",
+      "selector": "nav.tl-nav",
       "label": "Menú principal con las categorías de la interfaz",
       "box": [
-        410,
-        14,
-        677,
-        40
+        0,
+        68,
+        247,
+        1052
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "#applet_grid",
       "label": "Cuadrícula de applets: recursos, procesos, discos, rendimiento y actividad",
       "box": [
-        190,
-        961,
-        982,
-        976
+        270,
+        179,
+        1074,
+        930
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "text=Obtener reporte de directorios",
       "label": "Obtiene el reporte de espacio por directorio",
       "box": [
-        204,
-        1549,
-        188,
-        21
+        309,
+        799,
+        217,
+        27
       ]
     }
   ],

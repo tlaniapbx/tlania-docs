@@ -14,10 +14,10 @@
       "selector": "#message_error",
       "label": "Mensaje con los campos que faltan",
       "box": [
-        103,
-        291,
-        1155,
-        72
+        280,
+        179,
+        1054,
+        95
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "[name=save]",
       "label": "Guardar sin completar el formulario muestra el error",
       "box": [
-        104,
-        373,
-        102,
-        48
+        285,
+        296,
+        105,
+        36
       ]
     }
   ],

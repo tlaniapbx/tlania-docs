@@ -14,10 +14,10 @@
       "selector": "[name=hostname]",
       "label": "Nombre del equipo",
       "box": [
-        234,
-        356,
-        222,
-        46
+        606,
+        232,
+        200,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "[name=ipaddress]",
       "label": "Dirección IP que se reserva",
       "box": [
-        234,
-        422,
-        222,
-        46
+        606,
+        293,
+        200,
+        36
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "[name=macaddress]",
       "label": "Dirección MAC del equipo",
       "box": [
-        234,
-        488,
-        222,
-        46
+        606,
+        354,
+        200,
+        36
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "[name=save_dhcp]",
       "label": "Guarda la reserva",
       "box": [
-        104,
-        283,
-        87,
-        48
+        285,
+        181,
+        85,
+        36
       ]
     }
   ],

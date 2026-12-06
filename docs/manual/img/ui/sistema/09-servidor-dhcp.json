@@ -14,10 +14,10 @@
       "selector": "[name=in_ip_ini_1]",
       "label": "Inicio del rango de direcciones",
       "box": [
-        287,
-        390,
-        52,
-        46
+        577,
+        278,
+        30,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "[name=in_lease_time]",
       "label": "Tiempo de concesión en segundos",
       "box": [
-        287,
-        522,
-        92,
-        46
+        577,
+        400,
+        70,
+        36
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "[name=in_actualizar_conf_red]",
       "label": "Guarda y actualiza la configuración",
       "box": [
-        104,
-        283,
-        157,
-        48
+        285,
+        181,
+        158,
+        36
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "[name=in_iniciar]",
       "label": "Activa el servidor DHCP",
       "box": [
-        273,
-        283,
-        123,
-        48
+        459,
+        181,
+        122,
+        36
       ]
     }
   ],

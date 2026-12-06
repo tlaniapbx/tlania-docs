@@ -14,10 +14,10 @@
       "selector": "[name=submit_create_group]",
       "label": "Crea un grupo nuevo",
       "box": [
-        101,
-        294,
-        169,
-        31
+        299,
+        194,
+        179,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "table.tlania-standard-table",
       "label": "Grupos existentes y su descripción",
       "box": [
-        98,
-        336,
-        1165,
-        119
+        281,
+        245,
+        1052,
+        200
       ]
     }
   ],

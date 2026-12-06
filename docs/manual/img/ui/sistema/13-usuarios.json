@@ -14,10 +14,10 @@
       "selector": "text=Crear Nuevo Usuario",
       "label": "Abre el formulario de alta",
       "box": [
-        101,
-        294,
-        172,
-        30
+        299,
+        194,
+        190,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "[name=delete]",
       "label": "Elimina el usuario seleccionado",
       "box": [
-        291,
-        294,
-        152,
-        31
+        501,
+        194,
+        163,
+        36
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "table.tlania-standard-table",
       "label": "Lista de usuarios",
       "box": [
-        98,
-        336,
-        1165,
-        79
+        281,
+        245,
+        1052,
+        96
       ]
     }
   ],

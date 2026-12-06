@@ -5,7 +5,7 @@
   "image": "sistema/02-applets.png",
   "size": [
     1366,
-    1382
+    1042
   ],
   "redactions": 0,
   "boxes": [
@@ -14,10 +14,10 @@
       "selector": "[name=checkall]",
       "label": "Selecciona o deselecciona todos los applets",
       "box": [
-        109,
-        360,
-        13,
-        13
+        301,
+        238,
+        16,
+        16
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "table.tabForm",
       "label": "Lista de applets con su casilla de activación",
       "box": [
-        98,
-        345,
-        1155,
-        596
+        280,
+        219,
+        1054,
+        727
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "[name=save_new]",
       "label": "Guarda los applets elegidos",
       "box": [
-        98,
-        283,
-        87,
-        48
+        280,
+        181,
+        85,
+        36
       ]
     }
   ],

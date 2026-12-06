@@ -14,10 +14,10 @@
       "selector": "select[name=themes]",
       "label": "Tema visual",
       "box": [
-        248,
-        356,
+        516,
+        232,
         91,
-        46
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "[name=changeTheme]",
       "label": "Guarda el tema",
       "box": [
-        104,
-        283,
-        87,
-        48
+        285,
+        181,
+        85,
+        36
       ]
     }
   ],

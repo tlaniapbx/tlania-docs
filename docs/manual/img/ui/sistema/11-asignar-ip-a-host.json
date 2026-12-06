@@ -14,10 +14,10 @@
       "selector": "[name=new_dhcpconft]",
       "label": "Crea una reserva de dirección",
       "box": [
-        101,
-        294,
-        173,
-        31
+        299,
+        194,
+        184,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "[name=delete_dhcpConf]",
       "label": "Elimina las reservas marcadas",
       "box": [
-        292,
-        294,
-        97,
-        31
+        495,
+        194,
+        107,
+        36
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "table.tlania-standard-table",
       "label": "Reservas existentes",
       "box": [
-        98,
-        336,
-        1165,
-        61
+        281,
+        245,
+        1052,
+        324
       ]
     }
   ],

@@ -14,10 +14,10 @@
       "selector": "[name=host]",
       "label": "Nombre del equipo",
       "box": [
-        288,
-        356,
-        217,
-        46
+        492,
+        235,
+        236,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "[name=dns1]",
       "label": "DNS primario",
       "box": [
-        922,
-        356,
-        217,
-        46
+        1040,
+        235,
+        236,
+        36
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "[name=gateway]",
       "label": "Puerta de enlace",
       "box": [
-        288,
-        422,
-        217,
-        46
+        492,
+        299,
+        236,
+        36
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "[name=dns2]",
       "label": "DNS secundario",
       "box": [
-        922,
-        422,
-        217,
-        46
+        1040,
+        299,
+        236,
+        36
       ]
     }
   ],

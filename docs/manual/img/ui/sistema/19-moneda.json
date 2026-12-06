@@ -14,10 +14,10 @@
       "selector": "select[name=currency]",
       "label": "Símbolo de moneda",
       "box": [
-        178,
-        356,
-        337,
-        46
+        514,
+        232,
+        349,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "[name=save]",
       "label": "Guarda la moneda",
       "box": [
-        104,
-        283,
-        87,
-        48
+        285,
+        181,
+        85,
+        36
       ]
     }
   ],

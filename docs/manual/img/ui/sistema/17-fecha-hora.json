@@ -14,10 +14,10 @@
       "selector": "[name=date]",
       "label": "Fecha nueva",
       "box": [
-        252,
-        390,
-        157,
-        46
+        462,
+        299,
+        140,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "select[name=ServerDate_Hour]",
       "label": "Hora nueva",
       "box": [
-        252,
-        456,
-        60,
-        46
+        462,
+        360,
+        64,
+        36
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "select[name=TimeZone]",
       "label": "Zona horaria",
       "box": [
-        252,
-        522,
-        270,
-        46
+        462,
+        424,
+        279,
+        36
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "[name=Actualizar]",
       "label": "Aplica los cambios",
       "box": [
-        104,
-        283,
+        285,
+        181,
         139,
-        48
+        36
       ]
     }
   ],

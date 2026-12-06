@@ -14,10 +14,10 @@
       "selector": "li:has(i.fa-info-circle) > a",
       "label": "Abre el menú de información",
       "box": [
-        1189,
-        16,
-        34,
-        34
+        1176,
+        14,
+        40,
+        40
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "li:has(i.fa-info-circle) ul.dropdown-menu",
       "label": "Versión, sitio web, documentación y acerca de",
       "box": [
-        1005,
-        64,
-        220,
-        150
+        976,
+        62,
+        240,
+        158
       ]
     }
   ],

@@ -6,7 +6,7 @@
  "menu": "Sistema > Dashboard",
  "boxes": [
   {
-   "selector": "nav.tl-nav__nav",
+   "selector": "nav.tl-nav",
    "label": "Menú principal con las categorías de la interfaz"
   },
   {
