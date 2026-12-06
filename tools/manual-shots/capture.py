@@ -18,15 +18,37 @@ VIEWPORT = {"width": 1366, "height": 900}
 # Reescribe la página antes de la imagen para que direcciones y secretos nunca lleguen a los píxeles:
 # IPv4, direcciones MAC y series largas de dígitos (números de teléfono) en nodos de texto y en valores
 # de campos, y la longitud de cualquier campo de contraseña. Devuelve cuántos reemplazos hizo.
+# F-037: una IPv4 son cuatro números de 0 a 255 sin otro punto y número pegado (1.2.3.4.5 no lo es), y una
+# versión de cuatro números (2.12.0.51) se conserva cuando sigue a «versión»/«version»/«v» o está en una celda
+# cuya columna o fila se rotula «Versión».
 REDACT_JS = r"""() => {
+  const OCTET = '(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)';
+  const IPV4 = new RegExp('(?<![\\d.])(?:' + OCTET + '\\.){3}' + OCTET + '(?!\\.?\\d)', 'g');
+  const VERSION_BEFORE = /(?:\bv|\bver\.?|versi[oó]n|release)\s*:?\s*$/i;
+  const VERSION_LABEL = /versi[oó]n|release/i;
+  // Celda de tabla rotulada como versión: el encabezado de su columna o una celda anterior de la misma fila.
+  const inVersionCell = (el) => {
+    const cell = el && el.closest ? el.closest('td, th') : null;
+    if (!cell) return false;
+    for (let c = cell.previousElementSibling; c; c = c.previousElementSibling) {
+      if (VERSION_LABEL.test(c.textContent)) return true;
+    }
+    const table = cell.closest('table');
+    const head = table && table.tHead && table.tHead.rows[0];
+    const h = head && head !== cell.parentElement ? head.cells[cell.cellIndex] : null;
+    return !!(h && VERSION_LABEL.test(h.textContent));
+  };
   const rules = [
-    [/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, 'x.x.x.x'],
     [/\b[0-9a-f]{2}(?:[:-][0-9a-f]{2}){5}\b/gi, 'xx:xx:xx:xx:xx:xx'],
     [/\b\d{10,}\b/g, '##########'],
   ];
   let count = 0;
-  const fix = (s) => {
-    let out = s;
+  const fix = (s, el) => {
+    const versionCell = inVersionCell(el);
+    let out = s.replace(IPV4, (m, offset, whole) => {
+      if (versionCell || VERSION_BEFORE.test(whole.slice(0, offset))) return m;
+      count++; return 'x.x.x.x';
+    });
     for (const [re, rep] of rules) {
       out = out.replace(re, () => { count++; return rep; });
     }
@@ -38,7 +60,7 @@ REDACT_JS = r"""() => {
   for (const n of nodes) {
     const p = n.parentElement;
     if (p && /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)) continue;
-    const t = fix(n.nodeValue);
+    const t = fix(n.nodeValue, p);
     if (t !== n.nodeValue) n.nodeValue = t;
   }
   for (const el of document.querySelectorAll('input, textarea')) {
@@ -47,7 +69,7 @@ REDACT_JS = r"""() => {
       continue;
     }
     if (el.value) {
-      const v = fix(el.value);
+      const v = fix(el.value, el);
       if (v !== el.value) el.value = v;
     }
   }
