@@ -94,9 +94,9 @@ la sección anterior.
 1. **Descripción del DID.** Un nombre para la línea directa, por ejemplo «Fax».
 2. **Añadir DID entrante.** El número directo (DID) que llega a esta extensión, tal como lo entrega su proveedor. Vacío si no tiene.
 3. **Añadir CID saliente.** Opcional: limita la línea directa a llamadas de cierto número. Normalmente vacío.
-4. **secret.** La contraseña con la que el dispositivo se conecta. Use la que crea el sistema; cópiela con el botón de al lado.
-5. **dtmfmode.** Cómo se envían los tonos de las teclas (DTMF). Deje el valor que propone el sistema.
-6. **nat.** Si el dispositivo se conecta desde otra red (NAT). **Sí** funciona por lo general dentro y fuera de la oficina.
+4. **Contraseña.** La contraseña con la que el dispositivo se conecta. Use la que crea el sistema; cópiela con el botón de al lado.
+5. **Modo DTMF.** Cómo se envían los tonos de las teclas (DTMF). Deje el valor que propone el sistema.
+6. **NAT.** Si el dispositivo se conecta desde otra red (NAT). **Sí** funciona por lo general dentro y fuera de la oficina.
 7. **Estado.** Enciende o apaga el buzón de voz de esta extensión.
 8. **Contraseña del buzón de voz.** Clave numérica para escuchar los mensajes; se cambia con *98.
 9. **Dirección de email.** El correo al que se envían los mensajes de voz.

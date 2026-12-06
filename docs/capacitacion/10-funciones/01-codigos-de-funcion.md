@@ -161,20 +161,22 @@ sirve cada código.
 
 ![Códigos de función, parte 4](../img/pbx/featurecodeadmin-04.png)
 
-1. **Todos: Alternar Flujo de Llamada.** Cambia de un golpe todos los interruptores de «modo día /
+1. **0: Cierre manual.** El interruptor de día/noche que creó en
+   [Control de flujo de llamadas](../07-llamadas-entrantes/09-control-de-flujo-de-llamadas-dia-noche.md). Con este código se pasa de modo día a modo noche y al revés. Código `*280`.
+2. **Todos: Alternar Flujo de Llamada.** Cambia de un golpe todos los interruptores de «modo día /
    modo noche» que tenga la central (por ejemplo, para mandar las llamadas al contestador fuera de
    horario). Código `*28`.
-2. **Enviar dictado por correo.** Envía por correo electrónico un dictado que usted grabó. Código
+3. **Enviar dictado por correo.** Envía por correo electrónico un dictado que usted grabó. Código
    `*35`.
-3. **Realizar dictado.** Graba un dictado: usted habla y la central lo guarda como audio. Código
+4. **Realizar dictado.** Graba un dictado: usted habla y la central lo guarda como audio. Código
    `*34`.
-4. **Activar no molestar.** Su teléfono deja de sonar; las llamadas van a su buzón o al destino
+5. **Activar no molestar.** Su teléfono deja de sonar; las llamadas van a su buzón o al destino
    previsto. Código `*78`.
-5. **Desactivar no molestar.** Su teléfono vuelve a sonar. Código `*79`.
-6. **Cambiar no molestar.** Si está activo lo apaga, y al revés. Código `*76`.
-7. **Marcar Fax del Sistema.** Número para enviar un fax a la central; el fax llega al correo
+6. **Desactivar no molestar.** Su teléfono vuelve a sonar. Código `*79`.
+7. **Cambiar no molestar.** Si está activo lo apaga, y al revés. Código `*76`.
+8. **Marcar Fax del Sistema.** Número para enviar un fax a la central; el fax llega al correo
    configurado en la pantalla «Configuración de Fax». Código `666`.
-8. **Alternar Sígueme.** Enciende o apaga el «sígueme» (la central lo busca en otros números, como su
+9. **Alternar Sígueme.** Enciende o apaga el «sígueme» (la central lo busca en otros números, como su
    celular, si no contesta). Código `*21`.
 
 ![Códigos de función, parte 5](../img/pbx/featurecodeadmin-05.png)
@@ -186,14 +188,15 @@ sirve cada código.
    teléfono funcionan. Código `*43`.
 4. **Decir número de extensión.** La central le dice el número de su extensión. Código `*65`.
 5. **Decir fecha y hora.** La central le dice la fecha y la hora. Código `*60`.
-6. **Prefijo Intercomunicador.** Se marca antes de una extensión para hablarle por el altavoz de su
+6. **Menú de bienvenida.** Un código que creó la central para la aplicación «Menú de bienvenida» (de **Aplicaciones varias**): al marcarlo se oye ese menú. Código `*500`.
+7. **Prefijo Intercomunicador.** Se marca antes de una extensión para hablarle por el altavoz de su
    teléfono sin que tenga que descolgar (intercom). Código `*80`. En la imagen está **Inactivo**:
    actívelo solo si su empresa quiere usar el intercom.
-7. **Permitir Intercomunicador a Usuario.** Cada usuario marca este código para aceptar que le hablen
+8. **Permitir Intercomunicador a Usuario.** Cada usuario marca este código para aceptar que le hablen
    por intercom. Código `*54`.
-8. **Denegar Intercomunicador a Usuario.** Cada usuario marca este código para rechazar el intercom.
+9. **Denegar Intercomunicador a Usuario.** Cada usuario marca este código para rechazar el intercom.
    Código `*55`.
-9. **Prefijo Captura Llamada Aparcada.** Código para recoger una llamada estacionada (vea «Parqueo de
+10. **Prefijo Captura Llamada Aparcada.** Código para recoger una llamada estacionada (vea «Parqueo de
    llamadas»). Código `*85`. Normalmente se deja como está.
 
 ![Códigos de función, parte 6](../img/pbx/featurecodeadmin-06.png)
@@ -215,14 +218,16 @@ sirve cada código.
 
 ![Códigos de función, parte 7](../img/pbx/featurecodeadmin-07.png)
 
-1. **Todas: Ignorar condiciones horarias.** Cambia de un golpe todas las condiciones horarias
+1. **1: Abierto o cerrado.** El interruptor de la condición horaria «Abierto o cerrado» que usted creó en
+   [Condiciones horarias](../07-llamadas-entrantes/08-condiciones-horarias.md): lo cambia a mano entre «coincide» y «no coincide». Código `*271`.
+2. **Todas: Ignorar condiciones horarias.** Cambia de un golpe todas las condiciones horarias
    (reglas que mandan las llamadas a un sitio u otro según el horario de la oficina). Útil en un
    feriado imprevisto. Código `*27`.
-2. **Llamar al buzón de voz.** Entra a un buzón de voz; la central le pregunta qué buzón y su
+3. **Llamar al buzón de voz.** Entra a un buzón de voz; la central le pregunta qué buzón y su
    contraseña. Código `*98`.
-3. **Prefijo de Marcado Directo.** Se marca antes de una extensión para dejar un mensaje directamente
+4. **Prefijo de Marcado Directo.** Se marca antes de una extensión para dejar un mensaje directamente
    en su buzón, sin que suene el teléfono. Código `*` (por ejemplo `*201`).
-4. **Mi buzón de voz.** Entra a su propio buzón desde su teléfono; solo pide la contraseña. Código
+5. **Mi buzón de voz.** Entra a su propio buzón desde su teléfono; solo pide la contraseña. Código
    `*97`.
 
 ---

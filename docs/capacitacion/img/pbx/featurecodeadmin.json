@@ -1,8 +1,8 @@
 {
  "slug": "featurecodeadmin",
- "chapter": "05-funciones",
+ "chapter": "",
  "query": "featurecodeadmin",
- "title": "Códigos de función",
+ "title": "TlaniaPBX",
  "page_title": "TlaniaPBX",
  "strips": [
   {
@@ -218,47 +218,53 @@
     {
      "number": 1,
      "section": "Control de flujo de llamadas",
-     "label": "Todos: Alternar Flujo de Llamada",
+     "label": "0: Cierre manual",
      "help": ""
     },
     {
      "number": 2,
-     "section": "Dictado",
-     "label": "Enviar dictado por correo",
+     "section": "Control de flujo de llamadas",
+     "label": "Todos: Alternar Flujo de Llamada",
      "help": ""
     },
     {
      "number": 3,
      "section": "Dictado",
-     "label": "Realizar dictado",
+     "label": "Enviar dictado por correo",
      "help": ""
     },
     {
      "number": 4,
-     "section": "No molestar (DND, Do Not Disturb)",
-     "label": "Activar no molestar",
+     "section": "Dictado",
+     "label": "Realizar dictado",
      "help": ""
     },
     {
      "number": 5,
      "section": "No molestar (DND, Do Not Disturb)",
-     "label": "Desactivar no molestar",
+     "label": "Activar no molestar",
      "help": ""
     },
     {
      "number": 6,
      "section": "No molestar (DND, Do Not Disturb)",
-     "label": "Cambiar no molestar",
+     "label": "Desactivar no molestar",
      "help": ""
     },
     {
      "number": 7,
+     "section": "No molestar (DND, Do Not Disturb)",
+     "label": "Cambiar no molestar",
+     "help": ""
+    },
+    {
+     "number": 8,
      "section": "Configuración de Fax",
      "label": "Marcar Fax del Sistema",
      "help": ""
     },
     {
-     "number": 8,
+     "number": 9,
      "section": "Sígueme",
      "label": "Alternar Sígueme",
      "help": ""
@@ -300,24 +306,30 @@
     },
     {
      "number": 6,
-     "section": "Intercom y Voceo",
-     "label": "Prefijo Intercomunicador",
+     "section": "Aplicaciones varias",
+     "label": "Menú de bienvenida",
      "help": ""
     },
     {
      "number": 7,
      "section": "Intercom y Voceo",
-     "label": "Permitir Intercomunicador a Usuario",
+     "label": "Prefijo Intercomunicador",
      "help": ""
     },
     {
      "number": 8,
      "section": "Intercom y Voceo",
-     "label": "Denegar Intercomunicador a Usuario",
+     "label": "Permitir Intercomunicador a Usuario",
      "help": ""
     },
     {
      "number": 9,
+     "section": "Intercom y Voceo",
+     "label": "Denegar Intercomunicador a Usuario",
+     "help": ""
+    },
+    {
+     "number": 10,
      "section": "Lote de Parqueo",
      "label": "Prefijo Captura Llamada Aparcada",
      "help": ""
@@ -383,23 +395,29 @@
     {
      "number": 1,
      "section": "Condiciones horarias",
-     "label": "Todas: Ignorar condiciones horarias",
+     "label": "1: Abierto o cerrado",
      "help": ""
     },
     {
      "number": 2,
-     "section": "Buzón de voz",
-     "label": "Llamar al buzón de voz",
+     "section": "Condiciones horarias",
+     "label": "Todas: Ignorar condiciones horarias",
      "help": ""
     },
     {
      "number": 3,
      "section": "Buzón de voz",
-     "label": "Prefijo de Marcado Directo",
+     "label": "Llamar al buzón de voz",
      "help": ""
     },
     {
      "number": 4,
+     "section": "Buzón de voz",
+     "label": "Prefijo de Marcado Directo",
+     "help": ""
+    },
+    {
+     "number": 5,
      "section": "Buzón de voz",
      "label": "Mi buzón de voz",
      "help": ""

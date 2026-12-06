@@ -29,7 +29,7 @@ Entre a **PBX › Configuración PBX** y, en el menú interno, a **Aplicaciones 
 1. **Extensión del usuario.** Escriba `101`.
 2. **Nombre para mostrar.** Escriba `Recepción`.
 
-Deje el campo **secret** como viene: es la contraseña del teléfono. Cópiela con el botón de al lado
+Deje el campo **Contraseña** (en la sección «Opciones del dispositivo») como viene: es la contraseña del teléfono. Cópiela con el botón de al lado
 y entréguela solo a quien configure el teléfono. En las imágenes de esta guía aparece tapada.
 
 ### Paso 3. Buzón de voz
@@ -99,9 +99,9 @@ indispensables son el número, el nombre y, si lo desea, el buzón de voz.
 1. **Descripción del DID.** Un nombre para reconocer el número directo que se asigna en el campo siguiente, por ejemplo «Línea directa de ventas» o «Fax».
 2. **Añadir DID entrante.** El DID (un número telefónico externo que llega directo a esta extensión, sin pasar por la operadora). Escríbalo tal como lo entrega su proveedor: a veces es el número completo y a veces solo los últimos dígitos. Déjelo vacío si la extensión no tiene línea directa.
 3. **Añadir CID saliente.** Opcional y poco usado. Junto con el DID de arriba, hace que la regla se aplique solo a las llamadas que vienen de cierto número. También acepta palabras como Private, Blocked, Unknown o Anonymous para atrapar las llamadas sin número, si su proveedor las envía así. Normalmente se deja vacío.
-4. **secret.** La contraseña con la que el teléfono se conecta a la central. El sistema crea una larga y segura; el botón de al lado la copia para que la escriba en la configuración del teléfono. Debe tener letras y números (al menos dos de cada uno). No la cambie por una fácil de adivinar.
-5. **dtmfmode.** Cómo se envían los tonos de las teclas (DTMF: los sonidos que hace cada tecla cuando, por ejemplo, elige una opción de un menú «marque 1 para ventas»). Deje **RFC 2833**, que sirve para la mayoría de los teléfonos.
-6. **nat.** El NAT es la forma en que un módem o enrutador comparte una sola conexión de internet entre varios equipos; afecta a los teléfonos que se conectan desde otra red, por ejemplo desde casa. **Sí** funciona por lo general tanto para teléfonos de la oficina como de afuera. **No** hace que la central trate siempre al teléfono como interno. Pregunte a su técnico si el teléfono estará fuera de la oficina.
+4. **Contraseña.** La contraseña con la que el teléfono se conecta a la central. El sistema crea una larga y segura; el botón de al lado la copia para que la escriba en la configuración del teléfono. Debe tener letras y números (al menos dos de cada uno). No la cambie por una fácil de adivinar.
+5. **Modo DTMF.** Cómo se envían los tonos de las teclas (DTMF: los sonidos que hace cada tecla cuando, por ejemplo, elige una opción de un menú «marque 1 para ventas»). Deje **RFC 2833**, que sirve para la mayoría de los teléfonos.
+6. **NAT.** El NAT es la forma en que un módem o enrutador comparte una sola conexión de internet entre varios equipos; afecta a los teléfonos que se conectan desde otra red, por ejemplo desde casa. **Sí** funciona por lo general tanto para teléfonos de la oficina como de afuera. **No** hace que la central trate siempre al teléfono como interno. Pregunte a su técnico si el teléfono estará fuera de la oficina.
 7. **Estado.** Enciende (**Habilitado**) o apaga (**Deshabilitado**) el buzón de voz de esta extensión. El buzón de voz es la contestadora: guarda los mensajes de quien llamó cuando usted no atiende. Viene **Deshabilitado**.
 8. **Contraseña del buzón de voz.** La clave numérica para escuchar los mensajes. La persona puede cambiarla después marcando *98 desde su teléfono.
 9. **Dirección de email.** El correo electrónico al que se envían los mensajes del buzón de voz.
