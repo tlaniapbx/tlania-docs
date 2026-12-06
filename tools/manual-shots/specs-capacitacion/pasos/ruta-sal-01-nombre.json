@@ -10,6 +10,12 @@
  },
  "actions": [
   {
+   "click": "nav.rnav a:has-text('Añadir')"
+  },
+  {
+   "wait_ms": 1200
+  },
+  {
    "fill": [
     "input[name=routename]",
     "Celulares_y_nacionales"

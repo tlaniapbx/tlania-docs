@@ -1,24 +1,26 @@
 {
- "id": "pin-04-aplicado",
- "area": "pasos",
- "title": "Ruta aplicada",
- "image": "pasos/pin-04-aplicado.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 0,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "nav.rnav a:has-text('Prueba_PIN')",
-   "label": "Prueba_PIN",
-   "box": [
-    991,
-    494,
-    267,
-    36
-   ]
-  }
- ]
+  "id": "pin-04-aplicado",
+  "area": "pasos",
+  "title": "pin-04-aplicado",
+  "image": "pasos/pin-04-aplicado.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 4,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "nav.rnav a:has-text('Prueba_PIN')",
+      "label": "La ruta",
+      "box": [
+        1066,
+        405,
+        258,
+        25
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=routing"
 }

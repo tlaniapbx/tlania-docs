@@ -1,0 +1,55 @@
+{
+ "id": "pin-01-conjunto",
+ "area": "pasos",
+ "title": "pin-01-conjunto",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=pinsets",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Añadir')"
+  },
+  {
+   "wait_ms": 1200
+  },
+  {
+   "fill": [
+    "input[name=description]",
+    "Gerencia"
+   ]
+  },
+  {
+   "click": "label[for=chkaddtocdr]"
+  },
+  {
+   "fill": [
+    "textarea[name=passwords]",
+    "4711\n5822\n6933"
+   ]
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:not(:has(tr)):has(input[name=description])",
+   "label": "Descripción"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(input[name=addtocdr])",
+   "label": "¿Registrar en el CDR?"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(textarea[name=passwords])",
+   "label": "Lista de PIN"
+  },
+  {
+   "selector": "#mainformsubmit",
+   "label": "Enviar"
+  }
+ ]
+}

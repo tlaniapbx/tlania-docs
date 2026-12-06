@@ -1,24 +1,26 @@
 {
- "id": "ruta-sal-01-nombre",
- "area": "pasos",
- "title": "Nombre de la ruta",
- "image": "pasos/ruta-sal-01-nombre.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 0,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "tr:has(input[name=routename])",
-   "label": "Nombre de Ruta",
-   "box": [
-    104,
-    462,
-    1008,
-    56
-   ]
-  }
- ]
+  "id": "ruta-sal-01-nombre",
+  "area": "pasos",
+  "title": "ruta-sal-01-nombre",
+  "image": "pasos/ruta-sal-01-nombre.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 4,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has(input[name=routename])",
+      "label": "Nombre de Ruta",
+      "box": [
+        290,
+        353,
+        741,
+        42
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=routing"
 }
