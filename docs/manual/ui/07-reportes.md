@@ -54,7 +54,7 @@ El registro se muestra con una letra de ancho fijo. En la prueba, escribir un te
 
 ![Registro de Asterisk.](../img/ui/reportes/04-logs-de-asterisk.png)
 
-1. **Mostrar Filtro.** Abre el filtro: la **fecha** del registro (la lista ofrece los días disponibles), un cuadro de **búsqueda** y el botón *Buscar siguiente*. En esta versión se abre con la flechita de al lado del botón (falla REP-001).
+1. **Mostrar Filtro.** Abre el filtro: la **fecha** del registro (la lista ofrece los días disponibles), un cuadro de **búsqueda** y el botón *Buscar siguiente*. La flechita de al lado hace lo mismo (corrige la falla REP-001).
 2. **Filtro aplicado.** Indica la fecha que se está viendo.
 3. **Registro.** Las líneas de Asterisk con su fecha, nivel (`VERBOSE`, `WARNING`...) y mensaje.
 
@@ -81,7 +81,7 @@ Las columnas de la tabla son: extensión, nombre de usuario, número de llamadas
 
 ![Resumen por extensión: filtro abierto.](../img/ui/reportes/06-resumen-filtro.png)
 
-1. **Flecha del filtro.** Abre y cierra el filtro. El botón *Mostrar Filtro* que está a su izquierda debería hacer lo mismo pero, en esta versión, no responde (falla REP-001).
+1. **Flecha del filtro.** Abre y cierra el filtro, igual que el botón *Mostrar Filtro* que está a su izquierda (corrige la falla REP-001).
 2. **Fecha de inicio.**
 3. **Fecha de fin.**
 4. **Filtrar por.** *Extensión* o *Usuario*.
@@ -90,7 +90,9 @@ Las columnas de la tabla son: extensión, nombre de usuario, número de llamadas
 
 ## Llamadas Perdidas
 
-Menú *Reportes > Llamadas Perdidas*. Lista las llamadas que no se contestaron, con el tiempo desde la última llamada y el número de intentos. En la central de pruebas la lista salió vacía aunque había llamadas *no contestadas* en el CDR, porque el usuario administrador no tiene una extensión asociada; no se pudo comprobar con datos.
+Menú *Reportes > Llamadas Perdidas*. Lista las llamadas que no se contestaron, con el tiempo desde la última llamada y el número de intentos. Los usuarios con el privilegio *viewany* («ver las llamadas perdidas de todos los usuarios», que trae el grupo administrador) ven las llamadas de todas las extensiones. Los demás solo ven las de su extensión asociada; si no la tienen, la página muestra «No hay extensión para llamadas perdidas. Contacte a su administrador.».
+
+> **Aviso (falla REP-017; se corrige en una compilación posterior).** Con muchos registros, un periodo largo (por ejemplo un mes en una central con cientos de miles de llamadas) puede agotar el tiempo del servidor web y mostrar «Gateway Timeout». Consulte periodos cortos, de unos pocos días.
 
 Las columnas son: fecha, origen, destino, tiempo desde la última llamada, número de intentos y estado.
 
@@ -123,7 +125,7 @@ Las columnas son: fecha, tarifa aplicada, valor de la tarifa, fuente, destino, c
 
 ![Reporte de facturación.](../img/ui/reportes/09-reporte-de-facturacion.png)
 
-1. **Mostrar Filtro.** Abre el filtro de fechas y destino (con la flechita, falla REP-001).
+1. **Mostrar Filtro.** Abre y cierra el filtro de fechas y destino; la flechita de al lado hace lo mismo (corrige la falla REP-001).
 2. **Descargar.** Exporta el reporte.
 3. **Filtro aplicado.** El periodo que se está viendo.
 4. **Resumen de gastos.** Suma del costo de las llamadas del periodo.

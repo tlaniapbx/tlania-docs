@@ -12,13 +12,13 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **235** fallas (183 en `main`, 28 reparadas en rama, 1 reparada en parte, 20 abiertas, 3 no reproducibles).
+Total: **235** fallas (184 en `main`, 28 reparadas en rama, 1 reparada en parte, 19 abiertas, 3 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Transversal | 34 | 22 | 2 | 1 | 9 | 0 |
-| Sistema | 38 | 29 | 3 | 0 | 6 | 0 |
+| Sistema | 38 | 30 | 3 | 0 | 5 | 0 |
 | Mi extensión | 2 | 2 | 0 | 0 | 0 | 0 |
 | Extras | 2 | 1 | 0 | 0 | 0 | 1 |
 | Menú PBX | 13 | 11 | 2 | 0 | 0 | 0 |
@@ -28,13 +28,13 @@ SEG-000 solo remite a F-001 y no se cuenta dos veces.
 | Agenda | 8 | 5 | 2 | 0 | 1 | 0 |
 | Correo | 14 | 9 | 5 | 0 | 0 | 0 |
 | Seguridad | 28 | 18 | 8 | 0 | 1 | 1 |
-| **Total** | **235** | **183** | **28** | **1** | **20** | **3** |
+| **Total** | **235** | **184** | **28** | **1** | **19** | **3** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 21 | 14 | 0 | 0 | 7 | 0 |
 | Media | 57 | 49 | 1 | 0 | 7 | 0 |
-| Baja | 157 | 120 | 27 | 1 | 6 | 3 |
+| Baja | 157 | 121 | 27 | 1 | 5 | 3 |
 
 ## Para la próxima ISO
 
@@ -47,7 +47,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **F-029** (tlania-framework): `tlania-import`, paso `mail` (Recorrido con el tema tlania (2026-12-06), R-08) — Parche `R-08-tlania-framework-import-sasldb-bdb-suffix.patch` (sobre R-07, F-028): la copia de trabajo se renombra a `.db` antes de leerla.
 - **F-030** (tlania-framework): `tlania-import`, paso `dialplan` (Recorrido con el tema tlania (2026-12-06), R-09) — Parche `R-09-tlania-framework-import-align-collations.patch` (sobre R-08, F-029; `alignCollations()` al final de `stepSchema`): las tablas creadas durante la importación…
 - **REP-017** (tlania-reports): Llamadas perdidas (`menu=missed_calls`) con un mes de datos (Recorrido con el tema tlania (2026-12-06), R-15) — Parche `R-15-tlania-reports-missed-calls-in-subquery.patch`: `IN` sin correlación, que se materializa una vez.
-- **SIS-034** (tlania-system): `index.php?menu=backup_restore` (Recorrido con el tema tlania (2026-12-06), R-02) — Aceptar `issabelpbx` como equivalente de `tlaniapbx` al leer `versions.xml` (comparando mayor.menor).
+- **SIS-034** (tlania-system): `index.php?menu=backup_restore` (Recorrido con el tema tlania (2026-12-06), R-02) — Cambiada por la decisión del 2026-12-06 (R-27): en `modules/backup_restore/index.php`, ofrecer «Restaurar» solo si `versions.xml` nombra `tlaniapbx`; si nombra `issabelp…
 - **SIS-037** (tlania-system + tlania-framework): Respaldar/Restaurar (`menu=backup_restore`) y `tlania-import`: vistas de `asteriskcdrdb` (Recorrido con el tema tlania (2026-12-06), R-11) — Dos parches.
 
 ### tlania-agenda
@@ -76,7 +76,6 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **F-031** (media): `tlania-import`, paso `verify` (Recorrido con el tema tlania (2026-12-06), R-10) — Sin parche.
 - **F-033** (media): Menú PBX › Panel de operador, `menu.db` y `acl.db` (Recorrido con el tema tlania (2026-12-06), R-14) — Parche `R-14-tlania-framework-menumerge-dedupe.patch` (`dedupe_menu_resources()`): deja una fila por menú y un recurso por nombre (el de id menor) y le pasa permisos, ac…
 - **F-032** (baja): `/pbxapi/authenticate` tras importar (Recorrido con el tema tlania (2026-12-06), R-13) — Sin parche.
-- **SIS-026** (baja): Ayuda (`/help/`): índice — Traducir el nombre de cada entrada en el índice de la ayuda con el catálogo del menú.
 
 ### tlania-reports
 
@@ -88,12 +87,12 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 
 ### tlania-system
 
-- **SIS-034** (alta): `index.php?menu=backup_restore` (Recorrido con el tema tlania (2026-12-06), R-02) — Aceptar `issabelpbx` como equivalente de `tlaniapbx` al leer `versions.xml` (comparando mayor.menor).
+- **SIS-034** (alta): `index.php?menu=backup_restore` (Recorrido con el tema tlania (2026-12-06), R-02) — Cambiada por la decisión del 2026-12-06 (R-27): en `modules/backup_restore/index.php`, ofrecer «Restaurar» solo si `versions.xml` nombra `tlaniapbx`; si nombra `issabelp…
 - **SIS-037** (alta): Respaldar/Restaurar (`menu=backup_restore`) y `tlania-import`: vistas de `asteriskcdrdb` (Recorrido con el tema tlania (2026-12-06), R-11) — Dos parches.
 - **F-034** (media): Respaldo de Issabel que desaparece de la carpeta de respaldos (Recorrido con el tema tlania (2026-12-06), R-06; por confirmar) — Reproducir: copiar el respaldo, intentar migrar, revisar la carpeta; luego ejecutar `tlania-import` y revisar de nuevo.
 - **SIS-036** (media): Importación con `tlania-import`, paso `mariadb`, base `asteriskcdrdb` (Recorrido con el tema tlania (2026-12-06), R-05) — La cuenta temporal recibe `CREATE/ALTER ROUTINE` y `EXECUTE`, el `DEFINER` de funciones y procedimientos pasa a `CURRENT_USER` y al final quedan con `SQL SECURITY INVOKE…
 - **SIS-038** (media): Respaldar/Restaurar: contenido del respaldo de MariaDB (Recorrido con el tema tlania (2026-12-06), R-12) — Agregar `--routines` al volcado de esquema.
-- **SIS-035** (baja): `index.php?menu=backup_restore`, botón «Migrar desde Issabel 4» (Recorrido con el tema tlania (2026-12-06), R-03) — Mostrar el estado final y quitar el aviso de espera; poner la etiqueta según la versión que trae el respaldo.
+- **SIS-035** (baja): `index.php?menu=backup_restore`, botón «Migrar desde Issabel 4» (Recorrido con el tema tlania (2026-12-06), R-03) — Mostrar el estado final y quitar el aviso de espera.
 
 ### tlaniaPBX
 
@@ -814,7 +813,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Reparación:** Guardar la configuración como `/etc/kea/kea-dhcp4.tlania` para que el PID sea `kea-dhcp4.kea-dhcp4.pid`, que el perfil ya permite; el `postinst` renombra el archivo anterior con `mv -T` (si falla, el renombrado no se deshace). Probarlo con un rango válido e iniciar el servicio. Revisión nativa aprobada.
 - **Estado:** Reparada (validación beta.1): la configuración se guarda en `/etc/kea/kea-dhcp4.tlania` y el servicio arranca. Verificada en la VM 110 (lote 5 de PR, 2026-12-05): con un rango aislado el archivo existe, un rango fuera de la red se rechaza sin cambiar el archivo, el servicio queda activo con su PID y arrendamientos, y al desactivar DHCP queda inactivo; sin nuevos rechazos de AppArmor. Imagen: `img/ui/sistema/09-servidor-dhcp-activo.png`. Revisión nativa aprobada. **En `main`**: [tlania-system #34](https://github.com/tlaniapbx/tlania-system/pull/34) (fusión `4ea2ea31`).
 
-#### SIS-026 · baja · Abierta
+#### SIS-026 · baja · En `main`
 
 - **Página:** Ayuda (`/help/`): índice
 - **Repositorio:** tlania-framework
@@ -824,7 +823,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Sin imagen (segunda central de laboratorio, VM 110, ISO de laboratorio de beta.1, 2026-12-05; recorrido del manual).
 - **Causa:** `framework/html/help/frameLeft.php:110` toma el nombre del menú sin pasarlo por el catálogo (la entrada viene de `desc="Dashboard"` en `tlania-system/menu.xml`). No es texto del manual.
 - **Reparación:** Traducir el nombre de cada entrada en el índice de la ayuda con el catálogo del menú.
-- **Estado:** Abierta; repositorio probable: `tlania-framework` (el texto no está en `tlania-docs`). El manual lo avisa en la sección de la ayuda.
+- **Estado:** Reparada. **En `main`**: tlania-framework #45 (commit `e1d037b`, `load_language_menu()` también en `help/frameLeft.php`), con la prueba `tests/help_es_test.php`. El manual ya no lleva el aviso.
 
 #### SIS-027 · baja · Reparada en rama
 
@@ -916,11 +915,11 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Repositorio:** tlania-system
 - **Pasos:** 1. Copiar a la carpeta de respaldos de la central un respaldo hecho en un Issabel 5 (`issabelbackup-AAAAMMDDHHMMSS-al.tar`). 2. Abrir Sistema › Respaldar/Restaurar.
 - **Observado:** La lista muestra el respaldo solo con el botón «Migrar desde Issabel 4»; no hay «Restaurar» y el nombre solo descarga. Un respaldo de Issabel 5 (mismo PBX 2.12) no se puede restaurar desde la interfaz.
-- **Esperado:** El respaldo de Issabel 5 se ofrece con «Restaurar».
+- **Esperado:** Decisión del responsable (2026-12-06): esta versión solo migra desde Issabel 5 con `tlania-export` y `tlania-import`, y Respaldar/Restaurar solo restaura respaldos de Tlania. Un respaldo de Issabel 5 **no** se restaura: su fila muestra, sin botón de acción, un aviso que remite a la importación (manual 07). Un respaldo de otro sistema (Issabel 4, Elastix, FreePBX) se muestra como «no compatible», sin botón de migración.
 - **Evidencia:** Sin imagen en el repositorio (segunda central de laboratorio, VM 110, 2026-12-06; las capturas y las salidas quedan en el laboratorio).
 - **Causa:** `tlania-system` `modules/backup_restore/index.php:203-216` busca el programa `tlaniapbx` en `backup/versions.xml`; el respaldo de Issabel trae `issabelpbx` (2.12.0), la versión queda vacía y `version_compare('', actual, '!=')` es verdadero, así que se ofrece la migración.
-- **Reparación:** Aceptar `issabelpbx` como equivalente de `tlaniapbx` al leer `versions.xml` (comparando mayor.menor). Parche `R-02-tlania-system-backup-restore-issabelpbx.patch`: con él aparece «Restaurar» y la restauración completa (con la reparación de SIS-037) terminó con los mismos conteos que el origen. Prueba por agregar en `tests/`: un `versions.xml` con `issabelpbx` 5.x se clasifica como restaurable.
-- **Estado:** Abierta. Parche probado en una central de laboratorio; falta la rama del repositorio con su prueba.
+- **Reparación:** Cambiada por la decisión del 2026-12-06 (R-27): en `modules/backup_restore/index.php`, ofrecer «Restaurar» solo si `versions.xml` nombra `tlaniapbx`; si nombra `issabelpbx`, mostrar el aviso «Este respaldo es de Issabel 5: para migrar use `tlania-export` y `tlania-import`» sin botón; en cualquier otro caso, «no compatible», sin los botones *Migrar desde Elastix*, *Migrar desde Issabel 4* ni *Migrar desde FreePBX*. El parche anterior `R-02-tlania-system-backup-restore-issabelpbx.patch` (ofrecía «Restaurar») queda descartado. Pruebas por agregar en `tests/`: `versions.xml` con `tlaniapbx` → «Restaurar»; con `issabelpbx` 5.x → aviso de importación y sin botón; sin `tlaniapbx` ni `issabelpbx` → «no compatible».
+- **Estado:** Abierta. Reparación cambiada el 2026-12-06; sin parche nuevo.
 
 #### SIS-035 · baja · Abierta
 
@@ -931,7 +930,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Esperado:** La vista de progreso muestra el estado final (error) y quita el aviso de espera; la etiqueta nombra la versión real del respaldo.
 - **Evidencia:** Sin imagen en el repositorio (segunda central de laboratorio, VM 110, 2026-12-06; las capturas y las salidas quedan en el laboratorio).
 - **Causa:** `tlania-system` `modules/backup_restore` (vista de progreso y textos): no quita el aviso de espera tras el error. Sin diagnosticar a fondo.
-- **Reparación:** Mostrar el estado final y quitar el aviso de espera; poner la etiqueta según la versión que trae el respaldo. Sin parche. Prueba por agregar: tras «Versión no compatible… Error!» el aviso de espera no queda en pantalla.
+- **Reparación:** Mostrar el estado final y quitar el aviso de espera. La etiqueta deja de importar: con la reparación de SIS-034 (decisión del 2026-12-06) se retiran los botones de migración. Sin parche. Prueba por agregar: tras «Versión no compatible… Error!» el aviso de espera no queda en pantalla.
 - **Estado:** Abierta. Sin parche. Con la reparación de SIS-034 un respaldo de Issabel 5 ya no pasa por esta migración.
 
 #### SIS-036 · media · Abierta

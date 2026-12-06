@@ -169,8 +169,8 @@ Al recorrer la migración y los reportes con el tema tlania en la VM 110 se hall
 
 | Falla | Archivo | Reparación | Prueba que debe agregarse |
 |---|---|---|---|
-| SIS-034 (R-02) | `modules/backup_restore/index.php` | Aceptar `issabelpbx` como `tlaniapbx` al leer `versions.xml`. | `versions.xml` con `issabelpbx` 5.x: ofrece «Restaurar», no «Migrar desde Issabel 4». |
-| SIS-035 (R-03) | `modules/backup_restore` (vista de progreso y textos) | Sin parche: mostrar el estado final y quitar «POR FAVOR ESPERE»; etiqueta según la versión real. | Tras «Versión no compatible… Error!» el aviso de espera no queda en pantalla. |
+| SIS-034 (R-02) | `modules/backup_restore/index.php` | Decisión del responsable: esta versión solo migra desde Issabel 5 y solo con `tlania-export` y `tlania-import`. Un respaldo de Issabel 5 no se restaura: muestra el aviso de usar la importación, sin botón; el servidor rechaza la restauración. Rama de tlania-system #41. | Respaldo de Tlania: «Restaurar»; de Issabel 5: aviso de importación, sin acción; de otro sistema: «Respaldo no compatible». |
+| SIS-035 (R-03) | `modules/backup_restore` y los auxiliares de migración | Se quitan el botón «Migrar desde Issabel 4», su vista de progreso y los auxiliares de migración (Issabel 4, Elastix y FreePBX sin soporte). Rama de tlania-system #41. | El paquete no instala los auxiliares de migración; enviar la acción de migrar se rechaza. |
 | SIS-036 (R-05) y SIS-037 (R-11a) | `setup/usr/share/tlania/privileged/backupengine` | Un solo parche (reemplaza al de R-05): `DEFINER` de rutinas y vistas a `CURRENT_USER` con `SQL SECURITY INVOKER`, `CREATE/ALTER ROUTINE` y `EXECUTE` para la cuenta temporal, vistas en un segundo archivo con aviso por cada una que falla. | Volcado con rutinas y vistas con `DEFINER=root`: se cargan con la cuenta temporal; vista con función ausente: aviso con su nombre y la restauración sigue; la cuenta temporal se borra. |
 | SIS-038 (R-12) | mismo archivo (respaldo de MariaDB) | Sin parche: agregar `--routines` al `mysqldump`. | Respaldar y restaurar una base con una función propia. |
 

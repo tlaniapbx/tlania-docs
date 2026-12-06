@@ -60,7 +60,7 @@ Active o desactive las opciones del bloque (2) y pulse Guardar (1). Para cambiar
 
 ## Certificado HTTPS (Let's Encrypt)
 
-Menú: **Seguridad ▸ Certificado HTTPS**
+Menú: **Seguridad ▸ Certificado HTTPS (Let's Encrypt)**
 
 Solicita y renueva el certificado HTTPS de la central con Let's Encrypt.
 
@@ -190,7 +190,7 @@ Formulario para agregar una dirección a la lista blanca.
 
 Escriba la dirección (1) y una nota (2) para recordar por qué está permitida, y pulse Guardar (3).
 
-> **Nota.** Si escribe algo que no es una dirección IP, la página muestra un aviso de validación y no guarda nada.
+> **Nota.** Si escribe algo que no es una dirección IP o una red válida, la página muestra un aviso de validación y no guarda nada.
 
 ## Interfaces del golpeo de puertos
 
@@ -292,9 +292,13 @@ Fail2Ban bloquea durante un tiempo las direcciones que fallan demasiadas veces a
 2. **Jaula, intentos fallidos, tiempo de bloqueo, lista blanca y estado.**
 3. **Muestra el detalle de la jaula.**
 
-El botón (1) apaga o enciende Fail2Ban. La tabla (2) muestra cada jaula: asterisk, sshd, postfix, apache y cyrus. Con (3) abre el detalle de una jaula.
+El botón (1) apaga o enciende Fail2Ban. La tabla (2) agrupa las jaulas en asterisk, sshd, postfix, apache y cyrus; cada fila muestra sus jaulas (por ejemplo `apache-auth` o `postfix-sasl`). Con (3) abre el detalle de una jaula.
 
-> **Nota.** La lista blanca de fábrica contiene `127.0.0.1`, `::1` y las redes locales privadas a las que está conectado el servidor (por ejemplo `192.168.x.0/24`); se agregan al instalar o actualizar, solo en las jaulas cuya lista blanca no se ha cambiado (SEG-005). La captura puede mostrar todavía la lista anterior.
+> **Aviso (falla SEG-005; se corrige en una compilación posterior).** La lista blanca de fábrica contiene `127.0.0.1` y
+> `::1`. Las redes privadas a las que está conectado el servidor se agregan al actualizar el paquete `tlania-security`,
+> pero en una central recién instalada desde la ISO todavía no se agregan. Hasta entonces, agregue usted la red de
+> administración (por ejemplo `192.168.x.0/24`) a la lista blanca de cada jaula desde *Modificar*, para no bloquearse al
+> equivocar la contraseña.
 
 ## Detalle de una jaula de Fail2Ban
 

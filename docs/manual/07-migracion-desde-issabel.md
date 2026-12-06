@@ -1,30 +1,35 @@
 # Migración desde Issabel
 
-Los datos de un Issabel (o de un Tlania anterior) pasan a un
+Los datos de un Issabel 5 (o de un Tlania anterior) pasan a un
 Tlania nuevo sobre Debian 13 en dos pasos: `tlania-export` en el sistema antiguo y `tlania-import`
 en el Tlania nuevo. **No hay actualización en sitio**: el sistema antiguo solo se
 lee, nunca se modifica, y volver atrás consiste en seguir usándolo.
 
+Esta versión **solo migra desde Issabel 5**, y solo con `tlania-export` y `tlania-import`. Issabel 4,
+Elastix, FreePBX y otros sistemas no tienen soporte. Un respaldo de Issabel 5 no se restaura en
+**Sistema → Respaldar/Restaurar**, que solo restaura respaldos de Tlania (vea
+[Respaldar/Restaurar no migra](#respaldarrestaurar-no-migra)).
+
 > **Ensayado en laboratorio, no en producción.** El procedimiento se ensayó con un sistema Tlania de
 > desarrollo y con los respaldos de un Issabel 5 de laboratorio con PHP 8. Después se ensayó la
 > importación de un Issabel 5 real sobre Rocky Linux 8, que con esta versión falla (vea el aviso
-> siguiente). Issabel 4 es de mejor esfuerzo: la exportación se probó en contenedores, la
-> importación no se ha ensayado. Haga primero una prueba completa en un equipo aparte.
+> siguiente). Haga primero una prueba completa en un equipo aparte.
 
 > **Importante.** Fallas conocidas de `tlania-import` en esta versión (0.1.0-alpha.4), corregidas
 > para una compilación posterior. Con la exportación de un Issabel 5 sobre Rocky Linux 8 la
 > importación se detiene:
 >
 > - rechaza la exportación si el origen tiene varios kernels instalados («packages has a duplicate
->   name: "kernel"»);
+>   name: "kernel"», falla F-027);
 > - no carga `asteriskcdrdb` si la base trae funciones o procedimientos propios («alter routine
->   command denied»);
-> - falla en el paso `schema` («duplicate column name: password_hash»), en el paso `mail` («cannot
->   open the sasldb as bdb: error») y en el paso `dialplan` («Illegal mix of collations»);
+>   command denied», falla SIS-036);
+> - falla en el paso `schema` («duplicate column name: password_hash», F-028), en el paso `mail`
+>   («cannot open the sasldb as bdb: error», F-029) y en el paso `dialplan` («Illegal mix of
+>   collations», F-030);
 > - las vistas propias de `asteriskcdrdb` (por ejemplo, las de los reportes) se pierden sin aviso:
->   quedan como tablas vacías;
+>   quedan como tablas vacías (SIS-037);
 > - el paso `verify` termina con error por diferencias que son migraciones normales de los módulos
->   (vea [Comprobaciones](#4-comprobaciones-después-de-importar)).
+>   (F-031; vea [Comprobaciones](#4-comprobaciones-después-de-importar)).
 >
 > Hasta que instale una compilación posterior, no importe un origen real en una central en uso:
 > pruebe en un equipo aparte y, si un paso falla, vuelva al estado anterior con
@@ -52,8 +57,8 @@ lee, nunca se modifica, y volver atrás consiste en seguir usándolo.
 | Tlania de desarrollo (anterior a Debian 13) | Ensayado de extremo a extremo (exportación, importación, comprobaciones) |
 | Issabel 5 de laboratorio con PHP 8 | Ensayado a partir de sus respaldos (bases de datos, SQLite y `/etc/asterisk`); `tlania-export` no se ejecutó en ese sistema |
 | Issabel 5 sobre Rocky Linux 8 | `tlania-export` probado en contenedores y en un Issabel 5 real; la importación de ese sistema real falla con esta versión (vea el aviso al inicio de la página) |
-| Issabel 4 sobre CentOS 7 | Mejor esfuerzo: `tlania-export` probado en contenedores; importación no ensayada |
-| Elastix u otros sistemas | No admitido: `tlania-export` se niega si no encuentra `/etc/issabel.conf` ni `/etc/tlania.conf` |
+| Issabel 4 sobre CentOS 7 | Sin soporte en esta versión |
+| Elastix, FreePBX u otros sistemas | Sin soporte: `tlania-export` se niega si no encuentra `/etc/issabel.conf` ni `/etc/tlania.conf` |
 
 ## Qué se migra y qué no
 
@@ -285,7 +290,7 @@ crecen con el tamaño de los buzones, las grabaciones y los CDR.
 | Juego de caracteres | Las tablas `latin1` o `utf8mb3` del origen siguen así; no se convierten (se listan en el informe) | Ninguna en esta versión |
 | `chan_sip`, `Macro()`, dialplan propio | Se informan, no se convierten | Recrear como PJSIP; revisar el dialplan propio |
 | API REST (`/pbxapi`) | Tras importar, la API rechaza (403) la contraseña web de `admin` importada: valida contra `amiadminpwd` de `/etc/tlania.conf` | Sin efecto en la interfaz web; para la API use como contraseña de `admin` el valor de `amiadminpwd`. Se corrige en una compilación posterior |
-| Issabel 4 e Issabel 5 | Issabel 4 sin ensayo de importación; Issabel 5, con las fallas del aviso al inicio de la página. Además, sin confirmar: `chan_sip`, MyISAM, juegos de caracteres antiguos, spool de Cyrus 2.4, iptables y astdb Berkeley sin confirmar | Pruebe primero en un equipo aparte |
+| Issabel 5 | Con las fallas del aviso al inicio de la página. Además, sin confirmar: `chan_sip`, MyISAM, juegos de caracteres antiguos, spool de Cyrus 2.4, iptables y astdb Berkeley sin confirmar | Pruebe primero en un equipo aparte |
 | Firewall de serie (firewalld, iptables) | Solo se informa | Recrear las reglas en el firewall de Tlania |
 
 Detalle y registro del ensayo: [límites conocidos de la migración](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/migration/known-limits.md).
@@ -305,79 +310,22 @@ Detalle y registro del ensayo: [límites conocidos de la migración](https://git
 | Las llamadas recientes no aparecen arriba en los CDR | Zonas horarias distintas | `--rollback`, ajuste la zona e importe otra vez |
 | `STEP <paso> failed` | Fallo de ese paso (detalle en `/var/log/tlania/import.log`) | Corrija y ejecute de nuevo, o `--rollback` |
 
-## Vía heredada: migrar un respaldo desde Respaldar/Restaurar
+## Respaldar/Restaurar no migra
 
-Tlania conserva, heredada de Issabel, otra vía: cargar un respaldo de un sistema antiguo en
-**Sistema → Respaldar/Restaurar** (*System → Backup/Restore*) y migrarlo desde ahí. Esa vía
-**no se ha ensayado** en Tlania y escribe sobre la configuración actual de la PBX; la vía
-recomendada es la de arriba (`tlania-export` y `tlania-import`). Úsela solo en un Tlania de prueba.
+**Sistema → Respaldar/Restaurar** solo restaura respaldos de Tlania. Para llevar a Tlania una central
+Issabel 5 use `tlania-export` y `tlania-import`, como explica esta página; no copie su respaldo
+(`issabelbackup-*.tar`) a la carpeta de respaldos para restaurarlo.
 
-En el **Listado de Respaldos** (los archivos de `/var/www/backup`), la columna de acción muestra un
-botón según el tipo de archivo:
-
-| Botón | Respaldo que lo muestra | Script que se ejecuta |
-|---|---|---|
-| **Migrar desde Elastix** (*Migrate from Elastix*) | `.tar` cuyo `backup/versions.xml` nombra FreePBX | `/usr/sbin/tlania_migration.sh` |
-| **Migrar desde Issabel 4** (*Migrate from Issabel 4*) | `.tar` cuyo `backup/versions.xml` no trae la versión instalada del programa `tlaniapbx`. En esta versión también lo muestra un respaldo de Issabel 5 (programa `issabelpbx`) | `/usr/sbin/tlania_migration.sh` |
-| **Migrar desde FreePBX** (*Migrate from FreePBX*) | `.tgz` de FreePBX cuyo `manifest` trae `pbx_framework_version` | `/usr/sbin/tlania_migration_fpbx.sh` |
-| **Desencriptar** (*Decrypt*) | `AAAAMMDDhhmmss….tar.aes256` del respaldo en la nube de Issabel | Pide la frase de paso y deja una entrada `cloudbackup-*` en el listado |
-
-> **Importante.** Falla conocida de esta versión: un respaldo de Issabel 5 muestra **Migrar desde
-> Issabel 4** en lugar de **Restaurar**, porque la página solo reconoce la versión del programa
-> `tlaniapbx`. `tlania_migration.sh` solo acepta Elastix 2.5 o 4 y la PBX 2.11, así que con ese
-> respaldo termina con «Versión de Elastix no compatible o archivo de backup incorrecto», y la
-> página puede seguir mostrando «--POR FAVOR ESPERE HASTA QUE FINALICE--» aunque el proceso ya
-> terminó: vuelva a abrir **Respaldar/Restaurar**. No use esta vía con un respaldo de Issabel 5
-> hasta una compilación posterior.
-
-<!-- CAPTURA PENDIENTE: Sistema → Respaldar/Restaurar con un respaldo antiguo y el botón «Migrar desde Elastix» o «Migrar desde Issabel 4» (S4) -->
-
-Al pulsar el botón, la página muestra la salida del script mientras trabaja. La interfaz lo lanza
-como `root` con `tlania-helper migration <archivo>`, que solo acepta un nombre de archivo simple
-(letras, números, `.`, `_` y `-`, terminado en `.tar`, `.tgz` o `.tar.gz`) de un archivo regular
-dentro de `/var/www/backup`; un `.tgz` va a `tlania_migration_fpbx.sh` y lo demás a
-`tlania_migration.sh`. Desde la terminal se usan así:
-
-```sh
-tlania_migration.sh -b /var/www/backup/<respaldo>.tar
-tlania_migration_fpbx.sh -b /var/www/backup/<respaldo>.tgz
-```
-
-| Opción | Qué hace |
-|---|---|
-| `-b`, `--backup-file ARCHIVO` | Respaldo que se migra |
-| `-d`, `--dahdi` | Restaura también `/etc/dahdi` del respaldo. Sin ella (como lo hace la interfaz web) se conservan los archivos DAHDI actuales |
-| `-h`, `--help` | Muestra la ayuda |
-
-Qué hace `tlania_migration.sh`, en orden:
-
-1. Abre el respaldo en un directorio de trabajo `/var/spool/tlania_migration.<fecha>.<sufijo>` y
-   comprueba las versiones: solo acepta respaldos de Elastix 2.5 o 4 o de la PBX 2.11; con otra
-   versión se detiene (`Wrong Elastix Version or Backup File`).
-2. Guarda en ese directorio una copia de lo actual: volcados de `asterisk` y `asteriskcdrdb`
-   (`*.sql.pre`), `/etc/asterisk`, `/etc/dahdi`, los sonidos propios y los archivos de
-   aprovisionamiento (`*.tgz.pre`). Esa copia **no se restaura sola**: es para volver atrás a mano.
-3. Carga la base de la PBX en una base temporal y copia a `asterisk` solo las columnas que existen
-   en las dos; luego los CDR (`asteriskcdrdb`).
-4. Copia los archivos `*_custom.conf` de `/etc/asterisk` (nunca `manager.conf` ni los de conexión a
-   la base), las bases SQLite de `/var/www/db` (sin `menu.db`; de `acl.db` agrega los usuarios que
-   no son `admin`, sus grupos y los grupos propios, sin permisos), sonidos, astdb, música en espera,
-   aprovisionamiento de teléfonos, faxes, correo (buzones de Cyrus y la base del webmail),
-   grabaciones (`monitor`) y buzones de voz. Cada paso dice `OK` o `SKIP`.
-5. Pone en `/etc/tlania.conf` la contraseña AMI que trae el respaldo, reinicia Asterisk, intenta
-   reinstalar los módulos de la PBX que queden rotos o deshabilitados, regenera la configuración
-   (`retrieve_conf`) y recarga la PBX (`amportal a r`).
-
-`tlania_migration_fpbx.sh` hace lo mismo con un respaldo de FreePBX 2.11, 12, 13 o 14 (bases de
-la PBX y de CDR, astdb, archivos propios de Asterisk, música en espera, sonidos, buzones de voz,
-grabaciones y aprovisionamiento) y avisa que **convierte los dispositivos PJSIP en SIP**. En
-Tlania, con Asterisk 24, el canal `chan_sip` está deshabilitado ([Troncales](12-troncales.md)):
-esas extensiones habrá que recrearlas como PJSIP.
-
-Límites de esta vía: no migra la zona horaria, el firewall, fail2ban ni el certificado; los
-módulos de la PBX no se descargan de Internet (Tlania los actualiza con `apt`), así que un módulo
-que el respaldo usa y Tlania no trae queda roto; y no tiene reversión: si sale mal, reinstale
-Tlania o restaure un respaldo de Tlania hecho antes.
+> **Aviso (fallas SIS-034 y SIS-035; se corrige en una compilación posterior).** Esta versión todavía
+> conserva, heredados de Issabel, unos botones de migración en el **Listado de Respaldos**: con un
+> respaldo que no es de Tlania la fila muestra **Migrar desde Issabel 4** (también con un respaldo
+> de Issabel 5), **Migrar desde Elastix**, **Migrar desde FreePBX** o **Desencriptar** (respaldo en
+> la nube de Issabel) en lugar de **Restaurar**. Esas vías no tienen soporte y escriben sobre la
+> configuración actual de la PBX: no las use. Con un respaldo de Issabel 5, además, terminan con
+> «Versión de Elastix no compatible o archivo de backup incorrecto» y la página puede seguir
+> mostrando «--POR FAVOR ESPERE HASTA QUE FINALICE--». En la compilación corregida, un respaldo de
+> Issabel 5 muestra un aviso para usar la importación y los de otros sistemas aparecen como «no
+> compatible».
 
 ## Fuentes
 
@@ -385,7 +333,7 @@ Tlania o restaure un respaldo de Tlania hecho antes.
 |---|---|
 | Opciones, salida, pasos, códigos de salida, espacio, rechazos de `tlania-export` y `tlania-import` | `tlania-export --help` y `tlania-import --help` ejecutados desde tlania-framework `a39f7e0` (`additionals/usr/bin/tlania-export`, `additionals/usr/bin/tlania-import`) |
 | Sin actualización en sitio; el sistema antiguo solo se lee | `docs/migration/manifest-v1.md` y `docs/migration/state-inventory.md` (la exportación solo lee el origen) |
-| Fuentes admitidas, mejor esfuerzo para Issabel 4/5 | `docs/migration/known-limits.md` (fuentes ensayadas y fuente sin ensayo completo) |
+| Fuentes admitidas: solo Issabel 5; Issabel 4 sin soporte | Decisión del responsable del proyecto (2026-12-06); `docs/migration/known-limits.md` (fuentes ensayadas) |
 | Qué se migra, se regenera, se informa o no se migra | `docs/migration/state-inventory.md` §2-§14; `docs/migration/path-map.tsv` |
 | Orden de los pasos, reversión, informe, `prosodygroup`, `need_reload` | tlania-framework `additionals/usr/share/tlania/import/README.md` |
 | Zona horaria | `docs/migration/known-limits.md` (límite de la zona horaria) |
@@ -397,7 +345,7 @@ Tlania o restaure un respaldo de Tlania hecho antes.
 | Sesiones que no pasan | `docs/migration/state-inventory.md` §14 |
 | `chan_sip` deshabilitado en Asterisk 24 | [Troncales](12-troncales.md#equivalencias-chan_sip--pjsip) |
 | `nft list table inet tlania` | [Primer arranque](06-primer-arranque.md#comprobaciones) |
-| `tlania_migration.sh`, `tlania_migration_fpbx.sh`, botones de migración de Respaldar/Restaurar | tlania-system `setup/usr/sbin/tlania_migration.sh` (`parse_args`, `check_versions`, `keep_files`, pasos `restore_*`), `setup/usr/sbin/tlania_migration_fpbx.sh` (`check_versions`), `setup/usr/share/tlania/privileged/migration` (`migration_resolve_backup`, `migration_command`), `modules/backup_restore/index.php` (columna de acción), `modules/backup_restore/restore.php` |
+| Botones de migración de Respaldar/Restaurar | tlania-system `modules/backup_restore/index.php` (columna de acción); fallas SIS-034 y SIS-035 del [registro](ui/FALLAS.md) |
 
 Órdenes del ensayo: `tlania-export --output DIR --dry-run`, `tlania-export --output DIR`,
 `sha256sum -c` en los dos lados, `tlania-import --dry-run`, `tlania-import` y

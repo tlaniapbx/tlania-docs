@@ -4,7 +4,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 -->
 # Menú PBX
 
-El menú **PBX** de la barra superior reúne la administración de la central telefónica. **Configuración PBX** es la entrada principal y contiene la mayoría de los módulos; el resto son herramientas independientes: panel del operador, correo de voz, grabaciones, conferencias, configuración de teléfonos, carga por lotes y herramientas de Asterisk. Las figuras tienen recuadros rojos numerados que corresponden a la lista que las sigue.
+El menú **PBX** del menú lateral reúne la administración de la central telefónica. **Configuración PBX** es la entrada principal y contiene la mayoría de los módulos; el resto son herramientas independientes: panel del operador, correo de voz, grabaciones, conferencias, configuración de teléfonos, carga por lotes y herramientas de Asterisk. Las figuras tienen recuadros rojos numerados que corresponden a la lista que las sigue.
 
 > Las entradas **Configuración por Lotes** y **Herramientas** son solo agrupadores: al elegirlas se abre su primera página (**Lote de Extensiones** y **Asterisk-Cli**), por lo que la pantalla es la misma que la de esa página.
 
@@ -26,6 +26,10 @@ Estado en vivo de las extensiones, agrupadas en áreas, con las extensiones cone
 1. **Título de la página.** Panel del Operador.
 2. **Extensiones en línea.** Resumen de extensiones registradas.
 3. **Extensiones fuera de línea.** Resumen de extensiones sin registrar.
+
+> **Aviso (falla F-033; se corrige en una compilación posterior).** En una central importada desde Issabel 5 la entrada
+> *Panel del Operador* puede aparecer dos veces en el menú PBX, y sus permisos de grupo quedar repartidos entre las dos
+> entradas. La duplicación ya viene del Issabel de origen.
 
 ## Correo de Voz
 
@@ -76,14 +80,18 @@ consola solo sirve para diagnosticar, como administrador del sistema.
 
 ## Lote de Extensiones
 
-Da de alta o modifica muchas extensiones a la vez desde un archivo CSV.
+Da de alta o modifica muchas extensiones a la vez desde un archivo CSV. El botón **Descargar las extensiones actuales en
+formato CSV** genera un archivo con las extensiones del servidor, que sirve como plantilla. Si el archivo que carga trae
+extensiones que ya existen, se actualizan; si repite una extensión, la página no carga nada y muestra las líneas
+repetidas.
 
 ![Lote de Extensiones: elementos marcados](../img/ui/pbx-menu/07-lote-de-extensiones.png)
 
 1. **Título de la página.** Lote de Extensiones.
 2. **Archivo a cargar.** Archivo CSV con una extensión por renglón.
-3. **Botón Cargar.** Procesa el archivo y crea o modifica las extensiones.
-4. **Eliminar todas.** Elimina todas las extensiones creadas por lote. Úsese con mucho cuidado.
+3. **Cargar archivo CSV.** Procesa el archivo y crea o modifica las extensiones.
+4. **Eliminar todas las Extensiones.** Borra **todas** las extensiones del servidor, no solo las creadas por lote; la
+   página pide confirmación. Úselo con mucho cuidado y haga antes un respaldo.
 
 ## Configuraciones QR
 
@@ -98,7 +106,7 @@ Genera códigos QR de configuración para que un softphone se registre en la ext
 
 ## Asterisk-Cli
 
-Consola de comandos de Asterisk dentro de la web. Ejecuta un comando y muestra su salida.
+Consola de consulta de Asterisk dentro de la web, solo para administradores. Por seguridad solo acepta comandos de lectura que empiecen con prefijos como `core show`, `pjsip show`, `dialplan show`, `queue show` o `confbridge list`; si escribe otro, la página lo rechaza y muestra la lista de prefijos permitidos.
 
 ![Asterisk-Cli: elementos marcados](../img/ui/pbx-menu/09-asterisk-cli.png)
 
@@ -142,7 +150,7 @@ Graba o sube los avisos y mensajes de sistema que usan anuncios, IVR y colas.
 
 ![Grabaciones del sistema: elementos marcados](../img/ui/pbx-menu/12-grabaciones-del-sistema.png)
 
-1. **Título de la página.** Grabaciones. El menú tiene dos entradas con este nombre: la de las llamadas grabadas (*Grabaciones de llamadas*, arriba) y esta, la de los avisos del sistema.
+1. **Título de la página.** Grabaciones. El menú tiene dos entradas con este nombre: la de las llamadas grabadas (*Grabaciones*, arriba, que este manual llama *Grabaciones de llamadas*) y esta, la de los avisos del sistema.
 2. **Grabar** (pestaña). La central llama a una extensión para grabar el mensaje.
 3. **Subir Archivo** (pestaña). Sube un archivo de audio ya grabado.
 4. **Nombre de Grabación.** Nombre con el que se guarda el mensaje.

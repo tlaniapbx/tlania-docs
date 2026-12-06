@@ -12,7 +12,7 @@ Cuando se guarda un cambio aparece el botón **Aplicar Cambios** en la barra sup
 
 ## Configuración Asterisk Manager
 
-*Módulo `managersettings`, código de `tlaniaPBX/managersettings`.* Configuración de Asterisk Manager (AMI): usuarios y permisos.
+*Módulo `managersettings`, código de `tlaniaPBX/managersettings`.* Ajustes globales del servicio Asterisk Manager (AMI): acceso por HTTP, mensajes de conexión, marcas de tiempo y variables de canal. Los usuarios y sus permisos se administran en otro módulo, **Usuarios Asterisk Manager** (`manager`).
 
 ![Configuración Asterisk Manager](../img/ui/pbx-m-z/01-managersettings.png)
 
@@ -20,7 +20,7 @@ Cuando se guarda un cambio aparece el botón **Aplicar Cambios** en la barra sup
 2. **Mostrar Conexiones.** Si se habilita, toda conexión a AMI mostrará un mensaje en la consola de Asterisk
 3. **Fechar Eventos.** Agrega a los eventos una marca de tiempo Unix (Epoch), pero no a las respuestas a acciones
 4. **Variables de Canal.** Lista separada por comas de las variables de canal a mostrar en eventos AMI
-5. **Otras configuraciones.** Si lo desea puede agregar cualquier configuración posible de Manager que sea valida en la sección General de manager.conf. No se hará control de errores sobre lo que escriba, así que sea cuidadoso.
+5. **Otras configuraciones.** Si lo desea puede agregar cualquier configuración posible de Manager que sea válida en la sección General de manager.conf. No se hará control de errores sobre lo que escriba, así que sea cuidadoso.
 6. **Enviar.** Guarda el formulario. Los cambios quedan pendientes hasta pulsar **Aplicar Cambios** en la barra superior.
 7. **Restaurar.** Devuelve los campos a los valores con los que se abrió la página.
 
@@ -137,7 +137,7 @@ de datos, pero no generan ninguna troncal. Motif no se instala por omisión: la 
 2. **Nombre del Lote de Parqueo.** Provea un nombre descriptivo para este Lote de Parqueo
 3. **Posición Inicial del Lote.** La posición inicial disponible para este Lote de Parqueo
 4. **Número de Posiciones.** Cantidad total de posiciones disponibles para aparcar llamadas. Por ejemplo, si la extensión de parqueo es 70 e indica 8 lotes, las posiciones disponibles serán de la 71 a 78
-5. **Tiempo Máximo de Parqueo (segundos).** El tiempo máximo que una llamada puede estar aparcada antes de ser devueltaa quien la hubiera aparcado originalmente
+5. **Tiempo Máximo de Parqueo (segundos).** El tiempo máximo que una llamada puede estar aparcada antes de ser devuelta a quien la hubiera aparcado originalmente
 6. **Enviar.** Guarda el formulario. Los cambios quedan pendientes hasta pulsar **Aplicar Cambios** en la barra superior.
 7. **Restaurar.** Devuelve los campos a los valores con los que se abrió la página.
 8. **Añadir.** Abre el formulario para crear un elemento nuevo.
@@ -145,11 +145,11 @@ de datos, pero no generan ninguna troncal. Motif no se instala por omisión: la 
 
 **Prueba.** Se probó el ciclo completo con un elemento de prueba: crear, verlo en la lista de la derecha, abrirlo y borrarlo (el borrado pide confirmar con **Sí**). Resultado: funciona. El filtro de búsqueda funciona.
 
-## Configuración  PHPAGI
+## Configuración PHPAGI
 
 *Módulo `phpagiconf`, código de `tlaniaPBX/phpagiconf`.* Configuración de PHPAGI para los scripts AGI.
 
-![Configuración  PHPAGI](../img/ui/pbx-m-z/09-phpagiconf.png)
+![Configuración PHPAGI](../img/ui/pbx-m-z/09-phpagiconf.png)
 
 1. **Depurar.** Habilitar depuración PHPAGI.
 2. **Manejador de errores.** Usar manejador interno de errores.
@@ -317,7 +317,7 @@ Si el número ya lo usa otro elemento, la página avisa «Esa extensión no est�
 ![Rutas salientes](../img/ui/pbx-m-z/20-routing.png)
 
 1. **Nombre de Ruta.** Nombre de esta ruta. Debería ser usado para describir qué tipo de llamadas permite esta ruta (por ejemplo, 'locales' o 'larga-distancia')
-2. **Identificador CID de Ruta.** CallerID opcional de la ruta. Si se configura, este valor sobreescribirá cualquier otro CID especificado excepto:CID de EMERGENCIA de extensión/dispositivo si la ruta se marca como EMERGENCIACID del troncal si el torncal se configura para forzar su propio…
+2. **Identificador CID de Ruta.** CallerID opcional de la ruta. Si se configura, este valor sobreescribirá cualquier otro CID especificado excepto:CID de EMERGENCIA de extensión/dispositivo si la ruta se marca como EMERGENCIACID del troncal si la troncal se configura para forzar su propio…
 3. **Contraseña de la ruta.** Opcional: una ruta puede solicitar a los usuarios una contraseña antes de permitir el progreso de las llamadas.
 4. **Tipo de Ruta.** Opcional: Si marca Emergencia se utilizará el identificador de emergencia (si estuviera configurado).
 5. **¿Música en espera?.** Puede elegir la clase de música en espera a usar. Por ejemplo, elija una clase apropiada para el país de destino que pueda contener anuncios en el idioma que corresponda.
@@ -337,8 +337,8 @@ Una ruta saliente necesita al menos una troncal; los patrones de marcado se agre
 ![Establecer CallerID](../img/ui/pbx-m-z/21-setcid.png)
 
 1. **Descripción.** Un nombre descriptivo para esta instancia de CallerID.
-2. **Nombre de Identificador.** El nombre de CallerID que desee cambiar. Si desea añadir al existente, no olvide incluir la variable correspondiente "${CALLERID(name)}". Si deja esto en blanco entonces el identifcador de nombre será vaciado.
-3. **Número de Identificador.** El número de CallerID que desee cambiar. Si desea añadir al existente, no olvide incluir la variable correspondiente "${CALLERID(num)}". Si deja esto en blanco entonces el identifcador de nombre será vaciado.
+2. **Nombre de Identificador.** El nombre de CallerID que desee cambiar. Si desea añadir al existente, no olvide incluir la variable correspondiente "${CALLERID(name)}". Si deja esto en blanco entonces el identificador de nombre será vaciado.
+3. **Número de Identificador.** El número de CallerID que desee cambiar. Si desea añadir al existente, no olvide incluir la variable correspondiente "${CALLERID(num)}". Si deja esto en blanco entonces el identificador de número será vaciado.
 4. **Otras Variables.** Puede configurar cualquier variable de canal, con cualquier nombre y valor, del mismo modo que usaría la aplicación Set() en el plan de marcado. Deben ser ingresadas como: [variable] = [valor] en los casilleros abajo.
 5. **Enviar.** Guarda el formulario. Los cambios quedan pendientes hasta pulsar **Aplicar Cambios** en la barra superior.
 6. **Restaurar.** Devuelve los campos a los valores con los que se abrió la página.
@@ -491,7 +491,7 @@ Para una troncal PJSIP hay que rellenar el nombre de la troncal y también el ca
 ![Correo de Voz Masivo](../img/ui/pbx-m-z/30-vmblast.png)
 
 1. **Número.** El número que los usuarios marcarán para enviar correo de voz masivo a este grupo
-2. **Descripción.** Porvea un título descriptivo para este grupo de correo de voz
+2. **Descripción.** Proporcione un título descriptivo para este grupo de correo de voz
 3. **Etiqueta de Audio.** Anunciar este mensaje al llamador para confirmar el grupo.
 4. **Clave opcional.** Opcionalmente puede utilizar una clave de autenticación antes de dar acceso a este grupo.
 5. **Lista de buzones de voz.** Elija buzones de voz a agregar a este grupo.
@@ -558,12 +558,13 @@ Revisa las extensiones y señala las que usan contraseñas débiles.
 
 ## Problemas conocidos de esta sección
 
-- **PBZ-001.** El panel de la derecha tapa parte del formulario en pantallas de 1366 píxeles.
+- **PBZ-001.** El panel de la derecha tapaba parte del formulario en pantallas de 1366 píxeles. Reparada.
 - **PBZ-002.** Las páginas pedían iconos y fuentes a internet (Font Awesome y Google Fonts). Reparada: se sirven desde la propia central.
 - **PBZ-003.** Un mensaje de Administración de módulos aparecía en inglés. Reparada.
-- **PBZ-004.** Algunas páginas muestran una pantalla de carga de varios segundos.
+- **PBZ-004.** Algunas páginas muestran una pantalla de carga de varios segundos. Abierta, sin causa confirmada.
 - **PBZ-005.** Faltaba el campo del nombre en la pestaña de subida de grabaciones. Reparada.
-- **PBZ-006.** Erratas en algunos textos de ayuda.
+- **PBZ-006.** Erratas en algunos textos de ayuda. Reparada (quedan dos erratas del catálogo, PBZ-030).
 - **PBZ-007.** El aviso de nombre de troncal no decía qué campo falta. Reparada.
+- **PBZ-030.** Erratas en la ayuda de Servidor PHPAGI y PIN Sets. Abierta.
 
 El detalle, con la causa y la reparación propuesta, está en `ui/fallas/pbx-m-z.md`; los resultados de las pruebas, en `ui/pruebas/pbx-m-z.md`.

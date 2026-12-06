@@ -77,7 +77,7 @@ Se escribe una red por línea, con su máscara (`127.0.0.1/32` es solo la propia
 
 Menú *Correo Electrónico > Webmail*. Correo web **Roundcube** dentro de la propia interfaz de Tlania.
 
-Se entra con la dirección completa de la cuenta y su contraseña. Sobre el formulario, un aviso lo recuerda: «Inicie sesión con su cuenta de correo (por ejemplo, usuario@dominio). No es el usuario de la consola de Tlania.» (el aviso y los colores de Tlania en Roundcube llegan con los paquetes de la próxima versión; véase COR-005 en el [registro de fallas](FALLAS.md)). Ya dentro se ven la bandeja de entrada, *Redactar*, *Contactos*, *Configuración* y el *Modo oscuro*. En la prueba, el mensaje enviado desde la central apareció en la *Entrada* de la cuenta de ejemplo.
+Se entra con la dirección completa de la cuenta y su contraseña. Sobre el formulario, un aviso lo recuerda: «Inicie sesión con su cuenta de correo (por ejemplo, usuario@dominio). No es el usuario de la consola de Tlania.» (el aviso y los colores de Tlania en Roundcube vienen en los paquetes más recientes; véase COR-005 en el [registro de fallas](FALLAS.md)). Ya dentro se ven la bandeja de entrada, *Redactar*, *Contactos*, *Configuración* y el *Modo oscuro*. En la prueba, el mensaje enviado desde la central apareció en la *Entrada* de la cuenta de ejemplo.
 
 ![Webmail: pantalla de entrada.](../img/ui/correo/07-webmail.png)
 
@@ -125,7 +125,7 @@ La página solo muestra el aviso y una tabla vacía; no se puede crear ni cambia
 
 Menú *Correo Electrónico > Estadísticas*. Gráficas del correo entrante por hora, por día y por mes.
 
-Las gráficas necesitan historial. Mientras no lo hay, cada una explica cuándo aparecerán los datos: la de día, *Aún no hay datos suficientes: esta gráfica se actualiza cada 6 horas y necesita dos actualizaciones (unas 13 horas)*; la de mes, que se actualiza los días 1 y 16 de cada mes y también necesita dos actualizaciones.
+Las gráficas necesitan historial. Mientras no lo hay, cada una explica cuándo aparecerán los datos: la de hora, *Aún no hay datos suficientes: cada hora se cuenta dos horas después de terminar y esta gráfica necesita dos horas contadas (unas 3 horas)*; la de día, *Aún no hay datos suficientes: esta gráfica se actualiza cada 6 horas y necesita dos actualizaciones (unas 13 horas)*; la de mes, que se actualiza los días 1 y 16 de cada mes y también necesita dos actualizaciones.
 
 ![Estadísticas del correo.](../img/ui/correo/11-estadisticas.png)
 

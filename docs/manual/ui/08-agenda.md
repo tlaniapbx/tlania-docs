@@ -5,7 +5,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 # Agenda
 
-El menú **Agenda** tiene dos páginas: el **Calendario** de eventos del usuario y la **Libreta de Direcciones**. Los datos pertenecen al usuario que inició sesión. Los recordatorios por llamada necesitan que ese usuario tenga una **extensión asociada**; cuando no la tiene, la Libreta (y también el Reporte CDR) muestran el aviso *El usuario actual no tiene un número de extensión asociado a él*, con un enlace para asociarla.
+El menú **Agenda** tiene dos páginas: el **Calendario** de eventos del usuario y la **Libreta de Direcciones**. Los datos pertenecen al usuario que inició sesión. Los recordatorios por llamada necesitan que ese usuario tenga una **extensión asociada**; cuando no la tiene, la Libreta (y también el Reporte CDR) muestran el aviso *El usuario actual no tiene un número de extensión asociado a él*, con un enlace para asociarla. Si el usuario no es administrador, el aviso le pide que solicite la extensión al administrador y no incluye el enlace.
 
 ## Calendario
 
@@ -43,7 +43,7 @@ La figura muestra el directorio **externo** con un contacto de ejemplo. Elegir *
 ![Libreta de direcciones (directorio externo).](../img/ui/agenda/03-libreta-de-direcciones.png)
 
 1. **Nuevo Contacto.** Abre el formulario de la figura siguiente.
-2. **Mostrar Filtro.** Abre el filtro: *Directorio Telefónico* (*Interno* o *Externo*), *Nombre* o *Extensión* como campo, y el texto a buscar. Se abre con la flechita de al lado (falla REP-001). Al marcar la casilla de una fila aparece el botón rojo **Eliminar**.
+2. **Mostrar Filtro.** Abre el filtro: *Directorio Telefónico* (*Interno* o *Externo*), *Nombre* o *Extensión* como campo, y el texto a buscar. La flechita de al lado hace lo mismo (corrige la falla REP-001). Al marcar la casilla de una fila aparece el botón rojo **Eliminar**.
 3. **Contactos.** Foto, nombre, teléfono de trabajo, correo electrónico, *Llamar* (icono verde), *Transferir* y tipo de contacto. El nombre abre la ficha del contacto, con los botones *Editar* y *Cancelar*.
 
 Además de los campos marcados el formulario tiene teléfono celular y de casa, dos faxes, provincia, ciudad, dirección, empresa, contacto en la empresa, cargo, notas, fotografía y si el contacto es privado o público.
