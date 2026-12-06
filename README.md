@@ -2,10 +2,21 @@
 SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-horizontal-fondo-oscuro-640.png">
+    <img src="docs/images/logo-horizontal-640.png" alt="Logotipo de Tlania PBX: emblema de la T con greca y el nombre TLANIA PBX" width="420">
+  </picture>
+</p>
+
 # tlania-docs
 
 Documentación de usuario de [Tlania PBX](https://github.com/tlaniapbx), el sistema de comunicaciones
 basado en Issabel 5 para Debian 13.
+
+<p align="center">
+  <img src="docs/images/greca_escalonada_piramide.png" alt="" width="820">
+</p>
 
 | Ruta | Contenido |
 | --- | --- |
@@ -26,6 +37,16 @@ bash .github/ci/docs-tests.sh --install  # instala antes las herramientas (Debia
 ```
 
 El workflow `docs` ejecuta lo mismo en Debian 13 y revisa todo el historial con gitleaks.
+
+## Sobre este repositorio
+
+Este repositorio contiene la documentación de usuario de Tlania PBX: el manual de instalación y uso
+(`docs/manual/`), la guía de capacitación (`docs/capacitacion/`) y las herramientas que toman las
+capturas y construyen los PDF (`tools/`). No produce ningún paquete Debian.
+
+Sus pruebas están en `tests/` y se ejecutan con `.github/ci/docs-tests.sh`, como se indica en la sección
+anterior. Si encuentra un error en el manual o en la guía, repórtelo en los
+[Issues](https://github.com/tlaniapbx/tlania-docs/issues) del repositorio.
 
 ## Licencia
 
