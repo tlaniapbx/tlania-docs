@@ -5,7 +5,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 # Extensiones a granel
 
 **Para qué sirve.** Crea, cambia o borra muchas extensiones a la vez con un archivo CSV, igual que
-[DIDs a granel](17-dids-a-granel.md) lo hace con las rutas entrantes. Ejemplo: abrir una sucursal con 40
+[DIDs a granel](18-dids-a-granel.md) lo hace con las rutas entrantes. Ejemplo: abrir una sucursal con 40
 empleados nuevos.
 
 **Dónde está.** PBX › Configuración PBX › Configuración › Extensiones a granel.
@@ -37,4 +37,4 @@ Abra la lista de extensiones: las del archivo deben aparecer con su nombre y nú
 
 ---
 
-[← Anterior](17-dids-a-granel.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md)
+[← Anterior](18-dids-a-granel.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md)

@@ -33,4 +33,4 @@ en la lista con el destino que escribió.
 
 ---
 
-[← Anterior](16-agenda-telefonica-de-asterisk.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](18-extensiones-a-granel.md)
+[← Anterior](17-agenda-telefonica-de-asterisk.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](19-extensiones-a-granel.md)

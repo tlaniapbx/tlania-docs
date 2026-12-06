@@ -11,8 +11,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 **Dónde está.** PBX › Configuración PBX › Administración › Motores de texto al habla.
 
 > **Paquete opcional.** Esta pantalla viene en el mismo paquete opcional que
-> [Texto al habla](08-texto-a-voz.md), que la ISO no incluye. Si no ve esta opción en el menú, pida a
-> su técnico que lo instale. Igual que Texto al habla, este módulo se sustituirá en una versión posterior.
+> [Texto al habla](08-texto-a-voz.md), que la ISO no incluye y que en esta versión todavía no se puede
+> instalar. Igual que Texto al habla, este módulo se sustituirá en una versión posterior.
 
 ## Paso a paso: revisar el motor disponible
 
@@ -32,4 +32,4 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 ---
 
-[← Anterior](08-texto-a-voz.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](10-aplicaciones-varias.md)
+[← Anterior](08-texto-a-voz.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](10-festival.md)

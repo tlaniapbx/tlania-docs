@@ -27,4 +27,4 @@ celular de guardia; crea un destino vario con ese número y lo elige en el menú
 
 ---
 
-[← Anterior](10-aplicaciones-varias.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](12-destinos-personalizados.md)
+[← Anterior](11-aplicaciones-varias.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](13-destinos-personalizados.md)

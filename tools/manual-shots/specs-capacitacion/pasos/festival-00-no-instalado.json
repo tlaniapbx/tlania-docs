@@ -1,0 +1,10 @@
+{
+ "id": "festival-00-no-instalado",
+ "area": "pasos",
+ "title": "festival-00-no-instalado",
+ "url": "/index.php?menu=festival",
+ "actions": [{"wait_ms": 1500}],
+ "boxes": [
+  {"selector": "#message_error", "label": "Aviso"}
+ ]
+}

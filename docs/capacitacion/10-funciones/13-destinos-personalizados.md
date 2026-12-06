@@ -28,4 +28,4 @@ un servicio especial y lo publica aquí con el nombre «Consulta de saldo».
 
 ---
 
-[← Anterior](11-destinos-varios.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](13-extensiones-personalizadas.md)
+[← Anterior](12-destinos-varios.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](14-extensiones-personalizadas.md)

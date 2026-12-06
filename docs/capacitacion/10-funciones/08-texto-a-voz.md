@@ -11,8 +11,8 @@ el lunes» y la central lo dice a quien llama.
 **Dónde está.** PBX › Configuración PBX › Aplicaciones › Texto al habla.
 
 > **Paquete opcional.** Texto al habla viene en el paquete opcional `tlaniapbx-module-tts`, que la ISO
-> no incluye. Si no ve esta opción en el menú, pida a su técnico que lo instale (vea «Para el
-> técnico»). Una central que ya la tenía la conserva al actualizar.
+> no incluye y que en esta versión todavía no se puede instalar (vea «Para el técnico»). Una central
+> que ya la tenía la conserva al actualizar.
 >
 > **Se va a sustituir.** Este módulo es deuda técnica: se cambiará por otro en una versión
 > posterior de Tlania. Úselo si ya lo tiene; para mensajes nuevos, prefiera grabarlos en
@@ -38,7 +38,10 @@ el lunes» y la central lo dice a quien llama.
 
 ## Para el técnico
 
-El paquete opcional se instala con `sudo apt install tlaniapbx-module-tts`.
+El paquete opcional es `tlaniapbx-module-tts`. En Tlania 0.1.0-alpha.5 todavía no está publicado en
+el repositorio: `sudo apt install tlaniapbx-module-tts` responde que el paquete «no tiene un
+candidato para la instalación». El programa de voz Festival sí se puede instalar y encender
+(vea [Festival](10-festival.md)), pero no agrega estas pantallas.
 
 ---
 

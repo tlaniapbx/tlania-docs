@@ -52,4 +52,4 @@ Los valores de intentos y los números de operador se cambian en **Configuració
 
 ---
 
-[← Anterior](14-funciones-dinamicas.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](16-agenda-telefonica-de-asterisk.md)
+[← Anterior](15-funciones-dinamicas.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](17-agenda-telefonica-de-asterisk.md)
