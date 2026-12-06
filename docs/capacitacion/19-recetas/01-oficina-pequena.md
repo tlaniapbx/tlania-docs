@@ -11,7 +11,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 ## Pasos
 
 1. Cree las extensiones 101 a 105, una por persona: la página explica la 101; repita lo mismo para 102 a 105. Cada una tiene su propia contraseña (*secret*): anótela en la hoja de planificación. Vea [Nueva extensión PJSIP](../05-extensiones/01-nueva-extension-pjsip.md).
-2. Conecte cada teléfono a su extensión (vea también la receta [Conectar un teléfono](08-conectar-un-telefono.md)). Vea [Conectar un softphone](../05-extensiones/12-conectar-un-softphone.md).
+2. Conecte cada teléfono a su extensión; vea [Conectar un softphone](../05-extensiones/12-conectar-un-softphone.md) y la receta [Conectar un teléfono](08-conectar-un-telefono.md).
 3. Cree la troncal de la línea analógica: haga solo la primera parte, hasta «Paso 3. Aplique los cambios»; las llamadas a celulares son la [receta 4](04-llamar-a-celulares.md). Vea [Troncal DAHDI](../08-llamadas-salientes/02-troncal-dahdi-linea-analogica.md).
 4. Cree la ruta entrante «Línea principal» como explica la página, pero en **Tipo de destino** elija **Extensiones** y en la segunda lista **<101> Recepción** (la página usa una condición horaria, que se agrega en la [receta 3](03-horario-de-oficina.md)). Pulse **Enviar** y **Aplicar Cambios**. Vea [Rutas entrantes](../07-llamadas-entrantes/02-rutas-entrantes.md).
 

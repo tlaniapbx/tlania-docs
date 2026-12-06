@@ -25,6 +25,10 @@ La libreta tiene dos directorios. El **interno** se llena solo con las extension
    **Llamar**, **Transferir** (pasar la llamada en curso a ese contacto) y el tipo. Llamar y transferir
    necesitan una extensión asociada a su usuario.
 
+> **Nota.** Con el tema actual la fila de cada contacto puede salir fuera de la tarjeta y el nombre
+> puede verse con el apellido primero. Los datos son correctos. Se corrige en una compilación
+> posterior.
+
 > **Nota.** Al elegir **Externo** en el filtro, la dirección de la barra del navegador sigue diciendo
 > «internal», aunque se vea el directorio externo (falla AGE-003). Es solo estético.
 

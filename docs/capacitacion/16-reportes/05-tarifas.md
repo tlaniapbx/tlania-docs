@@ -24,6 +24,9 @@ Con ellas, el reporte de facturación calcula el costo de las llamadas.
 > (se habilita en [Configuración](08-configuracion-de-facturacion.md)). Sin ella, la lista de troncales
 > queda vacía y al guardar sale «La troncal no está habilitada para tarifación» (falla REP-008).
 
+> **Nota.** Con el tema actual la tabla de tarifas puede salir más ancha que la tarjeta; use el
+> desplazamiento horizontal. Se corrige en una compilación posterior.
+
 ## Cómo comprobar que funciona
 
 Habilite una troncal, cree una tarifa y revise que aparezca en la tabla.
