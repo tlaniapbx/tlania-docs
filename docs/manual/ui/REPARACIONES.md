@@ -186,19 +186,19 @@ Al recorrer la migración y los reportes con el tema tlania en la VM 110 se hall
 |---|---|---|---|
 | REP-017 (R-15) | `modules/missed_calls/libs/paloSantoMissedCalls.class.php` (`_notMemberLegCondition`) | `IN` sin correlación en lugar de `EXISTS` correlacionado. **En `main`:** [tlania-reports #28](https://github.com/tlaniapbx/tlania-reports/pull/28) y [#30](https://github.com/tlaniapbx/tlania-reports/pull/30); índice en [tlaniaPBX #91](https://github.com/tlaniapbx/tlaniaPBX/pull/91). En el banco de 752 mil llamadas, 66,9 s a 1,4 s; en la VM 110 solo se probó #28 (72,9 s sin «Gateway Timeout»); falta comprobar #30 y #91 en la VM. | CDR con pares Local ;1/;2: el mismo conteo que la consulta anterior. |
 
-**Interfaz con el tema `tlania`** (R-17 a R-26, vistas al recapturar el manual; todas **Abiertas**, sin parche ni rama; las causas marcadas «no confirmada» se verifican en la VM antes de reparar)
+**Interfaz con el tema `tlania`** (R-17 a R-26, vistas al recapturar el manual; **Estado al 2026-12-06:** AGE-009, F-035, SIS-039, SIS-040, REP-018, PBA-047 y F-037 ya están **En `main`** con la prueba automática de cada solicitud y **sin comprobar todavía en la VM 110**; PBA-048 y F-036 siguen **Abiertas**; F-038 es deuda técnica)
 
 | Falla | Archivo | Reparación | Prueba que debe agregarse |
 |---|---|---|---|
-| AGE-009 (R-17) | `tlania-agenda` `modules/address_book/index.php` línea 545; desborde: F-035 | Nombre primero y apellido después. | Contacto «Papelería» / «del Centro» se muestra «Papelería del Centro». |
-| REP-018 (R-18) | `tlania-reports` `modules/missed_calls/` o `tlania-theme` `css/tlania-legacy.css` | Columna de fecha sin recorte. | Captura de la página con la hora completa. |
-| F-035 (R-19) | `tlania-theme` `css/tlania-legacy.css`, `css/tlania-modules.css` | `overflow-x: auto` en la tarjeta de la tabla. | Capturas de Resumen, Tarifas, Auditoría, Permisos de grupo y Fail2Ban dentro de la tarjeta. |
-| SIS-039 (R-20) | `tlania-theme` `css/tlania-modules.css` (`div.jfilestyle`) y `tlania-system` `modules/backup_restore` | Botón «Subir» con el alto de sus vecinos. | Captura de Respaldar/Restaurar con el botón completo. |
-| PBA-047 (R-21) | `tlaniaPBX` módulo `dahdi` y `tlania-theme` `css/tlania-pbx.css` | Encabezados sin anchos fijos. | Captura de Config Hardware DAHDi legible. |
-| SIS-040 (R-22) | `tlania-theme` `css/tlania-modules.css` líneas 75-80 y `tlania-system` `modules/dashboard/applets/HardDrives` | Leyenda fuera de la gráfica; enlace «Obtener reporte de directorios» visible. | Captura del Panel de control. |
-| PBA-048 (R-23) | `tlaniaPBX` `form_action_bar()` y `tlania-theme` `css/tlania-pbx.css` | Barra de acciones visible sin desplazar. | Capturas de Control de flujo y Grupos horarios. |
-| F-036 (R-24) | `tlania-framework` `framework/html/help/` y `tlania-theme` `_common/help.tpl` | Ilustraciones de la ayuda del tema actual. | Ayuda en modo claro sin imágenes oscuras. |
-| F-037 (R-25) | `tlania-docs` `tools/manual-shots/capture.py` línea 23 | No enmascarar versiones como `2.12.0.51`. | `2.12.0.51` se conserva y `192.0.2.10` se tapa. |
+| AGE-009 (R-17) | `tlania-agenda` `modules/address_book/index.php` línea 545; desborde: F-035 | Nombre primero y apellido después. **En `main`:** [tlania-agenda #23](https://github.com/tlaniapbx/tlania-agenda/pull/23) (nombre) y [tlania-theme #3](https://github.com/tlaniapbx/tlania-theme/pull/3) (desborde). Comprobación en la VM 110 pendiente. | Contacto «Papelería» / «del Centro» se muestra «Papelería del Centro». |
+| REP-018 (R-18) | `tlania-reports` `modules/missed_calls/` o `tlania-theme` `css/tlania-legacy.css` | Columna de fecha sin recorte. **En `main`:** [tlania-framework #55](https://github.com/tlaniapbx/tlania-framework/pull/55) (el campo de fecha del filtro, no la tabla). Comprobación en la VM 110 pendiente. | Captura de la página con la hora completa. |
+| F-035 (R-19) | `tlania-theme` `css/tlania-legacy.css`, `css/tlania-modules.css` | `overflow-x: auto` en la tarjeta de la tabla. **En `main`:** [tlania-theme #3](https://github.com/tlaniapbx/tlania-theme/pull/3). Comprobación en la VM 110 pendiente. | Capturas de Resumen, Tarifas, Auditoría, Permisos de grupo y Fail2Ban dentro de la tarjeta. |
+| SIS-039 (R-20) | `tlania-theme` `css/tlania-modules.css` (`div.jfilestyle`) y `tlania-system` `modules/backup_restore` | Botón «Subir» con el alto de sus vecinos. **En `main`:** [tlania-theme #3](https://github.com/tlaniapbx/tlania-theme/pull/3). Comprobación en la VM 110 pendiente. | Captura de Respaldar/Restaurar con el botón completo. |
+| PBA-047 (R-21) | `tlaniaPBX` módulo `dahdi` y `tlania-theme` `css/tlania-pbx.css` | Encabezados sin anchos fijos. **En `main`:** [tlaniaPBX #92](https://github.com/tlaniapbx/tlaniaPBX/pull/92). Comprobación en la VM 110 pendiente. | Captura de Config Hardware DAHDi legible. |
+| SIS-040 (R-22) | `tlania-theme` `css/tlania-modules.css` líneas 75-80 y `tlania-system` `modules/dashboard/applets/HardDrives` | Leyenda fuera de la gráfica; enlace «Obtener reporte de directorios» visible. **En `main`:** [tlania-system #43](https://github.com/tlaniapbx/tlania-system/pull/43) (leyenda) y [tlania-theme #3](https://github.com/tlaniapbx/tlania-theme/pull/3) (Discos Duros). Comprobación en la VM 110 pendiente. | Captura del Panel de control. |
+| PBA-048 (R-23) | `tlaniaPBX` `form_action_bar()` y `tlania-theme` `css/tlania-pbx.css` | Barra de acciones visible sin desplazar. **Abierta:** pendiente de medir en la VM 110 `calcHeight` (`iframe.js`) frente a `positionActionBar` (`pbxlib.js`). | Capturas de Control de flujo y Grupos horarios. |
+| F-036 (R-24) | `tlania-framework` `framework/html/help/` y `tlania-theme` `_common/help.tpl` | Ilustraciones de la ayuda del tema actual. **Abierta:** decidido (2026-12-06) recapturar las ilustraciones con el tema tlania claro, un solo juego; se hace en la VM 110. | Ayuda en modo claro sin imágenes oscuras. |
+| F-037 (R-25) | `tlania-docs` `tools/manual-shots/capture.py` línea 23 | No enmascarar versiones como `2.12.0.51`. **En `main`:** [tlania-docs #48](https://github.com/tlaniapbx/tlania-docs/pull/48). | `2.12.0.51` se conserva y `192.0.2.10` se tapa. |
 | F-038 (R-26) | `tlaniaPBX` y `tlania-distro` (paquete `tlaniapbx-module-tts`) | **Decidido (2026-12-06):** deuda técnica; no entra en la ISO y el manual y la guía lo marcan como opcional. | Sin prueba: no cambia código. |
 
 **Decisiones tomadas antes de compilar** (el responsable, 2026-12-06)
@@ -209,6 +209,8 @@ Al recorrer la migración y los reportes con el tema tlania en la VM 110 se hall
 - **F-034 (R-06), por confirmar**: el respaldo de Issabel desapareció de la carpeta de respaldos entre el intento de migración y la importación; reproducirlo antes de compilar y decidir junto con F-031.
 
 Los avisos «se corrige en una compilación posterior» de las reparaciones ya fusionadas (SEG-005, REP-017, SIS-034, SIS-035, F-027 a F-033 y SIS-037) se quitaron del manual y de la guía, que ahora dicen que la corrección está en `main` y que falta comprobarla en la VM 110 con los paquetes de `main`; los de SIS-038 (el respaldo sin rutinas), que también entró en #41, se cambiaron por el comportamiento actual. La guía (`docs/capacitacion/`) la actualiza otro frente de trabajo.
+
+Las reparaciones de interfaz fusionadas el 2026-12-06 (AGE-009, F-035, SIS-039, SIS-040, REP-018, PBA-047 y F-037) no tenían aviso «se corrige en una compilación posterior» en el manual, así que no hubo avisos que quitar. Ninguna se ha comprobado todavía en la VM 110: falta probarla con los paquetes de `main` y recapturar las imágenes afectadas. PBA-048 y F-036 siguen abiertas.
 
 ## Orden y dependencias
 
