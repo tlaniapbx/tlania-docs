@@ -14,11 +14,11 @@
  ],
  "boxes": [
   {
-   "selector": "input[name=date_start]",
+   "selector": "input[name=date_start] + input",
    "label": "Fecha de inicio"
   },
   {
-   "selector": "input[name=date_end]",
+   "selector": "input[name=date_end] + input",
    "label": "Fecha de fin"
   },
   {

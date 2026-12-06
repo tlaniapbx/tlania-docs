@@ -5,19 +5,19 @@
   "image": "reportes/02-cdr-resultados.png",
   "size": [
     1366,
-    1492
+    1089
   ],
-  "redactions": 6,
+  "redactions": 0,
   "boxes": [
     {
       "number": 1,
       "selector": "text=Mostrar Filtro",
       "label": "Abre el panel de filtro",
       "box": [
-        98,
-        356,
-        133,
-        48
+        280,
+        260,
+        137,
+        36
       ]
     },
     {
@@ -25,9 +25,9 @@
       "selector": "text=Filtro aplicado",
       "label": "Resumen del filtro aplicado",
       "box": [
-        98,
-        421,
-        105,
+        280,
+        321,
+        104,
         17
       ]
     },
@@ -36,10 +36,10 @@
       "selector": "text=CSV",
       "label": "Exporta a CSV, Excel o PDF",
       "box": [
-        521,
-        471,
-        29,
-        16
+        718,
+        395,
+        30,
+        14
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "select[name=CDRreport_length]",
       "label": "Registros por página",
       "box": [
-        163,
-        503,
-        97,
-        46
+        345,
+        434,
+        75,
+        36
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "#CDRreport",
       "label": "Tabla de llamadas",
       "box": [
-        108,
-        560,
-        1146,
-        207
+        290,
+        493,
+        1034,
+        138
       ]
     },
     {
@@ -69,10 +69,10 @@
       "selector": "input[type=search]",
       "label": "Búsqueda rápida en la tabla",
       "box": [
-        1036,
-        503,
-        217,
-        46
+        1088,
+        434,
+        236,
+        36
       ]
     }
   ],

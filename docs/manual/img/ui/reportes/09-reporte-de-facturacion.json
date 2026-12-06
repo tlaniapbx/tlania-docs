@@ -14,10 +14,10 @@
       "selector": "text=Mostrar Filtro",
       "label": "Filtro por fecha y destino",
       "box": [
-        98,
-        366,
-        103,
-        31
+        299,
+        288,
+        134,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "text=Descargar",
       "label": "Descarga el reporte",
       "box": [
-        237,
-        366,
-        87,
-        31
+        473,
+        288,
+        115,
+        36
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "text=Filtro aplicado",
       "label": "Filtro en uso",
       "box": [
-        107,
-        405,
-        459,
-        17
+        297,
+        350,
+        446,
+        21
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "text=RESUMEN DE GASTOS",
       "label": "Total del costo",
       "box": [
-        1076,
-        433,
-        187,
-        32
+        1609,
+        384,
+        206,
+        44
       ]
     }
   ],

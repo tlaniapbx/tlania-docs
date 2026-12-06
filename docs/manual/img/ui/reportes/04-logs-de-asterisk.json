@@ -5,7 +5,7 @@
   "image": "reportes/04-logs-de-asterisk.png",
   "size": [
     1366,
-    1637
+    1451
   ],
   "redactions": 1,
   "boxes": [
@@ -14,10 +14,10 @@
       "selector": "text=Mostrar Filtro",
       "label": "Filtro por fecha y texto",
       "box": [
-        98,
-        293,
-        103,
-        31
+        299,
+        194,
+        134,
+        36
       ]
     },
     {
@@ -25,10 +25,10 @@
       "selector": "text=Filtro aplicado",
       "label": "Filtro en uso",
       "box": [
-        107,
-        462,
-        237,
-        17
+        297,
+        256,
+        238,
+        21
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "#log_view",
       "label": "Líneas del registro de Asterisk",
       "box": [
-        98,
-        490,
-        1165,
-        676
+        281,
+        290,
+        1052,
+        1007
       ]
     }
   ],

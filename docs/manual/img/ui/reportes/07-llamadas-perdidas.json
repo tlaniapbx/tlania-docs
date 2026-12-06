@@ -11,24 +11,24 @@
   "boxes": [
     {
       "number": 1,
-      "selector": "input[name=date_start]",
+      "selector": "input[name=date_start] + input",
       "label": "Fecha de inicio",
       "box": [
-        200,
-        373,
-        157,
-        46
+        367,
+        294,
+        140,
+        36
       ]
     },
     {
       "number": 2,
-      "selector": "input[name=date_end]",
+      "selector": "input[name=date_end] + input",
       "label": "Fecha de fin",
       "box": [
-        200,
-        443,
-        157,
-        46
+        367,
+        371,
+        140,
+        36
       ]
     },
     {
@@ -36,10 +36,10 @@
       "selector": "select[name=filter_field]",
       "label": "Campo del filtro",
       "box": [
-        639,
-        349,
-        92,
-        46
+        753,
+        256,
+        97,
+        36
       ]
     },
     {
@@ -47,10 +47,10 @@
       "selector": "input[name=filter_value]",
       "label": "Valor",
       "box": [
-        432,
-        396,
-        217,
-        46
+        622,
+        292,
+        236,
+        36
       ]
     },
     {
@@ -58,10 +58,10 @@
       "selector": "input[name=show]",
       "label": "Mostrar",
       "box": [
-        652,
-        395,
-        85,
-        48
+        771,
+        330,
+        83,
+        36
       ]
     }
   ],

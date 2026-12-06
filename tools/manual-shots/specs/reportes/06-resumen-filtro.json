@@ -18,11 +18,11 @@
    "label": "Flecha que abre el filtro (el botón no lo abre)"
   },
   {
-   "selector": "input[name=date_from]",
+   "selector": "input[name=date_from] + input",
    "label": "Fecha de inicio"
   },
   {
-   "selector": "input[name=date_to]",
+   "selector": "input[name=date_to] + input",
    "label": "Fecha de fin"
   },
   {

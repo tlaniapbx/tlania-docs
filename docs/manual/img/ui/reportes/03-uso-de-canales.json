@@ -14,9 +14,9 @@
       "selector": "canvas",
       "label": "Gráfica de canales en uso por tipo (Total, DAHDI, SIP, IAX, H323, Local)",
       "box": [
-        98,
-        283,
-        1165,
+        297,
+        196,
+        1020,
         420
       ]
     },
@@ -25,10 +25,10 @@
       "selector": "text=PDF",
       "label": "Descarga la gráfica en PDF",
       "box": [
-        1192,
-        703,
-        71,
-        34
+        1251,
+        655,
+        79,
+        36
       ]
     }
   ],

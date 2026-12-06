@@ -23,5 +23,6 @@
    "label": "Abre la tarifa"
   }
  ],
- "masks": []
+ "masks": [],
+ "full_page": true
 }
