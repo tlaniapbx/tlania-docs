@@ -1,0 +1,37 @@
+{
+  "id": "cola-24-entrada-y-musica",
+  "area": "pasos",
+  "title": "cola-24-entrada-y-musica",
+  "image": "pasos/cola-24-entrada-y-musica.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has([name=music])",
+      "label": "Música y timbrado",
+      "box": [
+        290,
+        273,
+        741,
+        35
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:has([name=joinannounce_id])",
+      "label": "Anuncio de entrada y cuándo",
+      "box": [
+        290,
+        308,
+        741,
+        50
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=queues"
+}

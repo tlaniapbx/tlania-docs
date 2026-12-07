@@ -1,0 +1,37 @@
+{
+  "id": "cola-23-agente-reintento",
+  "area": "pasos",
+  "title": "cola-23-agente-reintento",
+  "image": "pasos/cola-23-agente-reintento.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has([name=timeout])",
+      "label": "Tiempo de espera de agente",
+      "box": [
+        290,
+        299,
+        741,
+        51
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:has([name=retry])",
+      "label": "Reintentar",
+      "box": [
+        290,
+        400,
+        741,
+        41
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=queues"
+}

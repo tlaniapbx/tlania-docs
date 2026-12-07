@@ -1,0 +1,37 @@
+{
+  "id": "cola-27-grabacion",
+  "area": "pasos",
+  "title": "cola-27-grabacion",
+  "image": "pasos/cola-27-grabacion.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has([name=monitor-format])",
+      "label": "Grabación de llamadas",
+      "box": [
+        290,
+        270,
+        741,
+        41
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:has([name=monitor_type])",
+      "label": "Modo de Grabación",
+      "box": [
+        290,
+        311,
+        741,
+        41
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=queues"
+}

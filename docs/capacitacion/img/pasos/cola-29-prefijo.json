@@ -1,0 +1,26 @@
+{
+  "id": "cola-29-prefijo",
+  "area": "pasos",
+  "title": "cola-29-prefijo",
+  "image": "pasos/cola-29-prefijo.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has([name=prefix])",
+      "label": "Prefijo del nombre del CID",
+      "box": [
+        290,
+        347,
+        741,
+        42
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=queues"
+}

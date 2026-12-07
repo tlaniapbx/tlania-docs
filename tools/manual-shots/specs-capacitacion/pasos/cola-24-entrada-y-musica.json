@@ -1,0 +1,57 @@
+{
+ "id": "cola-24-entrada-y-musica",
+ "area": "pasos",
+ "title": "cola-24-entrada-y-musica",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=queues",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Soporte')"
+  },
+  {
+   "wait_ms": 1800
+  },
+  {
+   "set": [
+    "[name=music]",
+    "default"
+   ]
+  },
+  {
+   "click": "input[name=rtone][value='0'] + label"
+  },
+  {
+   "set": [
+    "[name=joinannounce_id]",
+    "4"
+   ]
+  },
+  {
+   "click": "input[name=skip_joinannounce][value='free'] + label"
+  },
+  {
+   "scroll_to": "tr:has([name=music])"
+  },
+  {
+   "scroll_by": 250
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has([name=music])",
+   "label": "Música y timbrado"
+  },
+  {
+   "selector": "tr:has([name=joinannounce_id])",
+   "label": "Anuncio de entrada y cuándo"
+  }
+ ],
+ "full_page": false
+}

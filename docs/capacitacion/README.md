@@ -29,6 +29,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 | Poner un menú «para ventas marque 1» | [IVR (menú de voz)](07-llamadas-entrantes/03-ivr-menu-de-voz.md) |
 | Atender distinto fuera del horario de oficina | [Condiciones horarias](07-llamadas-entrantes/08-condiciones-horarias.md) |
 | Hacer esperar a los clientes con música hasta que alguien conteste | [Colas](07-llamadas-entrantes/11-colas.md) |
+| Repartir las llamadas de una cola por turnos o dejar un agente de respaldo | [Colas: reparto y agentes](07-llamadas-entrantes/11a-colas-reparto-y-agentes.md) |
 | Bloquear un número molesto | [Lista de bloqueo](07-llamadas-entrantes/16-lista-de-bloqueo.md) |
 | Conectar la línea de la compañía telefónica | [El PBX: líneas y teléfonos analógicos (tarjeta DAHDI)](09-linea-analogica/00-linea-analogica.md) |
 | Llamar a celulares y números fijos | [Troncal DAHDI (línea analógica)](08-llamadas-salientes/02-troncal-dahdi-linea-analogica.md) |
@@ -117,6 +118,8 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Control de flujo de llamadas (día/noche)](07-llamadas-entrantes/09-control-de-flujo-de-llamadas-dia-noche.md)
 - [Grupos de timbrado](07-llamadas-entrantes/10-grupos-de-timbrado.md)
 - [Colas](07-llamadas-entrantes/11-colas.md)
+- [Colas: cómo reparte las llamadas y cómo entran los agentes](07-llamadas-entrantes/11a-colas-reparto-y-agentes.md)
+- [Colas: espera, anuncios y grabación](07-llamadas-entrantes/11b-colas-espera-y-anuncios.md)
 - [Prioridades de cola](07-llamadas-entrantes/12-prioridades-de-cola.md)
 - [Directorio](07-llamadas-entrantes/13-directorio.md)
 - [Rutas dinámicas](07-llamadas-entrantes/14-rutas-dinamicas.md)

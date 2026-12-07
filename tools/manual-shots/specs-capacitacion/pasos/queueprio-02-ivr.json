@@ -1,0 +1,35 @@
+{
+ "id": "queueprio-02-ivr",
+ "area": "pasos",
+ "title": "queueprio-02-ivr",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=ivr",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Salida de cola')"
+  },
+  {
+   "wait_ms": 1800
+  },
+  {
+   "scroll_to": "#ivr_entries"
+  },
+  {
+   "scroll_by": 250
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#ivr_entries tbody tr:has(input[name='entries[ext][]'][value='1'])",
+   "label": "Opción 1"
+  }
+ ],
+ "full_page": false
+}

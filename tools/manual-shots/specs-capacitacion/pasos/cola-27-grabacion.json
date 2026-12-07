@@ -1,0 +1,51 @@
+{
+ "id": "cola-27-grabacion",
+ "area": "pasos",
+ "title": "cola-27-grabacion",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=queues",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Soporte')"
+  },
+  {
+   "wait_ms": 1800
+  },
+  {
+   "set": [
+    "[name=monitor-format]",
+    "wav"
+   ]
+  },
+  {
+   "set": [
+    "[name=monitor_type]",
+    "b"
+   ]
+  },
+  {
+   "scroll_to": "tr:has([name=monitor-format])"
+  },
+  {
+   "scroll_by": 250
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has([name=monitor-format])",
+   "label": "Grabación de llamadas"
+  },
+  {
+   "selector": "tr:has([name=monitor_type])",
+   "label": "Modo de Grabación"
+  }
+ ],
+ "full_page": false
+}

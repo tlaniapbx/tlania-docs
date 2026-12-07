@@ -1,0 +1,37 @@
+{
+  "id": "cola-25-anuncio-agente",
+  "area": "pasos",
+  "title": "cola-25-anuncio-agente",
+  "image": "pasos/cola-25-anuncio-agente.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has([name=agentannounce_id])",
+      "label": "Anuncio de agente",
+      "box": [
+        290,
+        308,
+        741,
+        41
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:has([name=reportholdtime])",
+      "label": "Reportar Tiempo de Espera",
+      "box": [
+        290,
+        349,
+        741,
+        35
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=queues"
+}
