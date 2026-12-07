@@ -47,5 +47,6 @@
    "selector": "#mainformsubmit",
    "label": "Enviar"
   }
- ]
+ ],
+ "badge": "left"
 }

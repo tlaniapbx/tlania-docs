@@ -34,5 +34,6 @@
    "selector": "tr:has(> td > #recording_id_chosen)",
    "label": "Grabación"
   }
- ]
+ ],
+ "badge": "left"
 }

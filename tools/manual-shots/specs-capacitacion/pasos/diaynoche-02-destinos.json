@@ -68,5 +68,6 @@
    "label": "Enviar"
   }
  ],
- "full_page": true
+ "full_page": true,
+ "badge": "left"
 }

@@ -1,0 +1,70 @@
+{
+  "id": "directorio-02-entradas",
+  "area": "pasos",
+  "title": "directorio-02-entradas",
+  "image": "pasos/directorio-02-entradas.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#dir_entries_tbl tfoot tr",
+      "label": "Añadir",
+      "box": [
+        290,
+        711,
+        741,
+        34
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:has(input[name=\"entries[3][name]\"])",
+      "label": "204",
+      "box": [
+        290,
+        581,
+        741,
+        44
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "tr:has(input[name=\"entries[2][name]\"])",
+      "label": "203",
+      "box": [
+        290,
+        624,
+        741,
+        43
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "tr:has(input[name=\"entries[1][name]\"])",
+      "label": "202",
+      "box": [
+        290,
+        667,
+        741,
+        44
+      ]
+    },
+    {
+      "number": 5,
+      "selector": "#mainformsubmit",
+      "label": "Enviar",
+      "box": [
+        1120,
+        725,
+        60,
+        26
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=directory"
+}
