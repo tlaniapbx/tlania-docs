@@ -1,0 +1,37 @@
+{
+  "id": "disa-03-entrante",
+  "area": "pasos",
+  "title": "disa-03-entrante",
+  "image": "pasos/disa-03-entrante.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:not(:has(tr)):has(#goto0)",
+      "label": "Destino",
+      "box": [
+        290,
+        636,
+        741,
+        75
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#mainformsubmit",
+      "label": "Enviar",
+      "box": [
+        1111,
+        724,
+        60,
+        26
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=did"
+}

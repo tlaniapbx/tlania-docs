@@ -1,0 +1,67 @@
+{
+ "id": "disa-02-aplicacion",
+ "area": "pasos",
+ "title": "disa-02-aplicacion",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=miscapps",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Añadir')"
+  },
+  {
+   "wait_ms": 1200
+  },
+  {
+   "fill": [
+    "input[name=description]",
+    "Acceso vendedores"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=ext]",
+    "3472"
+   ]
+  },
+  {
+   "set": [
+    "#goto0",
+    "disa_51d495f76c66165f7695cfefa94182910"
+   ]
+  },
+  {
+   "wait_ms": 400
+  },
+  {
+   "set": [
+    "#disa_51d495f76c66165f7695cfefa94182910",
+    "disa,1,1"
+   ]
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:not(:has(tr)):has(input[name=description])",
+   "label": "Descripción"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(input[name=ext])",
+   "label": "Código de función"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(#goto0)",
+   "label": "Destino"
+  },
+  {
+   "selector": "#mainformsubmit",
+   "label": "Enviar"
+  }
+ ]
+}
