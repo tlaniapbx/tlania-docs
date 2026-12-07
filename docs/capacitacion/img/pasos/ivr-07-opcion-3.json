@@ -1,0 +1,37 @@
+{
+  "id": "ivr-07-opcion-3",
+  "area": "pasos",
+  "title": "ivr-07-opcion-3",
+  "image": "pasos/ivr-07-opcion-3.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:not(:has(tr)):has(input[name=\"entries[ext][]\"][value=\"9\"])",
+      "label": "Opción 9",
+      "box": [
+        290,
+        351,
+        741,
+        76
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:not(:has(tr)):has(input[name=\"entries[ext][]\"][value=\"3\"])",
+      "label": "Opción 3",
+      "box": [
+        290,
+        428,
+        741,
+        76
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=ivr"
+}

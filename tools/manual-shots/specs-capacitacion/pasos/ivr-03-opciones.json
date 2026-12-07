@@ -54,19 +54,19 @@
   {
    "set": [
     "#coreDESTID",
-    "from-did-direct,103,1"
+    "from-did-direct,202,1"
    ]
   },
   {
    "set": [
     "#goto2",
-    "queues_64119a4d17fb1cb0300749e725d1adc82"
+    "core2"
    ]
   },
   {
    "set": [
-    "#queues_64119a4d17fb1cb0300749e725d1adc82",
-    "ext-queues,400,1"
+    "#core2",
+    "from-did-direct,203,1"
    ]
   },
   {
@@ -109,5 +109,6 @@
    "label": "Enviar"
   }
  ],
- "full_page": false
+ "full_page": false,
+ "badge": "left"
 }

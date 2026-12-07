@@ -1,0 +1,39 @@
+{
+ "id": "ivr-06-submenu",
+ "area": "pasos",
+ "title": "ivr-06-submenu",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=ivr",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Menú ventas')"
+  },
+  {
+   "wait_ms": 1500
+  },
+  {
+   "scroll_to": "tr:not(:has(tr)):has(input[name=\"entries[ext][]\"][value=\"9\"])"
+  },
+  {
+   "scroll_by": 120
+  },
+  {
+   "wait_ms": 400
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:not(:has(tr)):has(input[name=\"entries[ext][]\"][value=\"9\"])",
+   "label": "Opción 9"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(input[name=\"entries[ext][]\"][value=\"1\"])",
+   "label": "Opción 1"
+  }
+ ],
+ "badge": "left"
+}
