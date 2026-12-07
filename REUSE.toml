@@ -50,6 +50,14 @@ precedence = "closest"
 SPDX-FileCopyrightText = "2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
+# Guía de capacitación: diagramas dibujados con Excalidraw; el archivo .excalidraw es la fuente editable y el
+# .png su exportación. Obra original de Tlania.
+[[annotations]]
+path = "docs/capacitacion/img/diagramas/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
 # Capturas de pantalla del instalador de Debian (debian-installer, GPL-2.0-or-later) durante una instalación de
 # Tlania, con los recuadros numerados de tools/manual-shots/console_boxes.py.
 [[annotations]]
