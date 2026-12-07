@@ -1,0 +1,38 @@
+{
+ "id": "grupo-05-cdr",
+ "area": "pasos",
+ "title": "grupo-05-cdr",
+ "url": "/index.php?menu=cdrreport",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "wait_ms": 2000
+  },
+  {
+   "fill": [
+    "input[type=search][aria-controls]",
+    "Sonar todos"
+   ]
+  },
+  {
+   "press": "Enter"
+  },
+  {
+   "wait_ms": 2500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "table tbody tr:has(td:has-text('Sonar todos')):has(td:has-text('CONTESTADO')):not(:has(td:has-text('NO CONTESTADO'))) >> nth=0",
+   "label": "Llamada contestada"
+  },
+  {
+   "selector": "table tbody tr:has(td:has-text('Sonar todos')):has(td:has-text('NO CONTESTADO')) >> nth=0",
+   "label": "Llamada sin contestar"
+  }
+ ],
+ "badge": "left",
+ "full_page": true
+}

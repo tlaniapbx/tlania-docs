@@ -30,7 +30,7 @@
   {
    "set": [
     "#core_fe6219378c89cf6e0c4269471e6eecb80",
-    "ext-local,vmu300,1"
+    "ext-local,vmu201,1"
    ]
   },
   {
@@ -47,11 +47,12 @@
   },
   {
    "selector": "#core_fe6219378c89cf6e0c4269471e6eecb80_chosen",
-   "label": "Buzón 300"
+   "label": "Buzón 201"
   },
   {
    "selector": "#mainformsubmit",
    "label": "Enviar"
   }
- ]
+ ],
+ "badge": "left"
 }

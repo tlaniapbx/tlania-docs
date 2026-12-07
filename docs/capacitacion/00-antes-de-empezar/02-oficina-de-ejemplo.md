@@ -34,6 +34,24 @@ pasos en una central de prueba antes de hacerlo con sus datos reales.
 | Aviso a todo el personal | Buzón masivo 500 «Todo el personal» | [Extensiones](../05-extensiones/00-extensiones.md) |
 | Reuniones por teléfono | Sala de conferencia 800 con PIN | [Funciones](../10-funciones/00-funciones.md) |
 
+## La sucursal
+
+Oficina Ejemplo tiene además una **sucursal** con su propia central, unida a la de la oficina (vea
+[Troncal IAX2](../08-llamadas-salientes/03-troncal-iax2.md)). Sus extensiones van del 201 al 299. Las
+páginas de grupos de timbrado, IVR, horarios y funciones se probaron en la central de la sucursal, por
+eso sus imágenes muestran estas extensiones:
+
+| Extensión | Nombre | Para qué |
+|---|---|---|
+| 201 | Recepción 208 | Contesta las llamadas que entran a la sucursal |
+| 202 | Ventas sucursal | Atiende la opción 1 del menú |
+| 203 | Soporte sucursal | Atiende la opción 2 del menú |
+| 204 | Almacen sucursal | El teléfono de la bodega |
+
+La sucursal usa los mismos nombres que la oficina: grupo «Sonar todos» (600, con 202, 203 y 204), IVR
+«Menú principal», grupo horario «Horario de oficina», anuncio «Aviso cerrado», control «Cierre
+manual» y grupo de voceo «Bodega» (450).
+
 > **Consejo.** Antes de configurar su propia central, llene la
 > [Hoja de planificación](03-hoja-de-planificacion.md) con sus datos, usando esta tabla como modelo.
 
