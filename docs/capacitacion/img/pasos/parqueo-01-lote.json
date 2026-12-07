@@ -1,0 +1,59 @@
+{
+  "id": "parqueo-01-lote",
+  "area": "pasos",
+  "title": "parqueo-01-lote",
+  "image": "pasos/parqueo-01-lote.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has(#parkext)",
+      "label": "70",
+      "box": [
+        290,
+        353,
+        741,
+        42
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:has(#parkpos)",
+      "label": "71",
+      "box": [
+        290,
+        437,
+        741,
+        42
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "tr:has(#numslots)",
+      "label": "n",
+      "box": [
+        290,
+        479,
+        741,
+        64
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "tr:has(#parkingtime)",
+      "label": "t",
+      "box": [
+        290,
+        543,
+        741,
+        42
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=parking&extdisplay=1"
+}

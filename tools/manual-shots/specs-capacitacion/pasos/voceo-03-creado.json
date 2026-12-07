@@ -28,5 +28,6 @@
    "selector": "#selected_dev",
    "label": "Seleccionados"
   }
- ]
+ ],
+ "badge": "left"
 }

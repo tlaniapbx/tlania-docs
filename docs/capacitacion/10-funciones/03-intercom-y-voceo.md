@@ -21,7 +21,7 @@ derecha tapa los campos, pliéguelo con el botón **»**.
 
 1. **Extensión de Voceo.** Un número libre, por ejemplo `450`. Es el que se marcará para vocear.
 2. **Descripción del Grupo.** Escriba «Bodega».
-3. **Seleccionados.** Arrastre con el mouse los teléfonos de la bodega desde **No Seleccionados** hasta esta caja. En el ejemplo, 103 y 104.
+3. **Seleccionados.** Arrastre con el mouse los teléfonos de la bodega desde **No Seleccionados** hasta esta caja. En el ejemplo, 203 y 204 (la [sucursal](../00-antes-de-empezar/02-oficina-de-ejemplo.md#la-sucursal)).
 
 **Paso 2.** Baje hasta el final del formulario.
 

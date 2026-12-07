@@ -1,0 +1,41 @@
+{
+ "id": "parqueo-01-lote",
+ "area": "pasos",
+ "title": "parqueo-01-lote",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=parking&extdisplay=1",
+ "wait": {
+  "selector": "body"
+ },
+ "badge": "left",
+ "actions": [
+  {
+   "wait_ms": 1000
+  },
+  {
+   "scroll_to": "tr:has(#parkingtime)"
+  },
+  {
+   "wait_ms": 400
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(#parkext)",
+   "label": "70"
+  },
+  {
+   "selector": "tr:has(#parkpos)",
+   "label": "71"
+  },
+  {
+   "selector": "tr:has(#numslots)",
+   "label": "n"
+  },
+  {
+   "selector": "tr:has(#parkingtime)",
+   "label": "t"
+  }
+ ]
+}

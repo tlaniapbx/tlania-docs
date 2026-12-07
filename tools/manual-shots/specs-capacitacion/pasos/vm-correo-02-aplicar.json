@@ -4,7 +4,7 @@
  "title": "vm-correo-02-aplicar",
  "url": "/index.php?menu=pbxadmin",
  "frame": "iframe[name=myframe]",
- "frame_goto": "/admin/config.php?display=extensions&extdisplay=300",
+ "frame_goto": "/admin/config.php?display=extensions&extdisplay=204",
  "wait": {
   "selector": "body"
  },
