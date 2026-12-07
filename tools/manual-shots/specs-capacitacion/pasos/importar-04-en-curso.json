@@ -1,0 +1,36 @@
+{
+ "id": "importar-04-en-curso",
+ "area": "pasos",
+ "title": "importar-04-en-curso",
+ "url": "/index.php?menu=backup_restore",
+ "actions": [
+  {
+   "click": "input[name^='submit_import']"
+  },
+  {
+   "wait_ms": 330000
+  },
+  {
+   "dialog": "accept"
+  },
+  {
+   "click": "input[name=process_import]"
+  },
+  {
+   "wait_ms": 20000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#import_status",
+   "label": "Importación en curso"
+  }
+ ],
+ "masks": [
+  {
+   "selector": "#import_report",
+   "mode": "blur"
+  }
+ ],
+ "badge": "left"
+}

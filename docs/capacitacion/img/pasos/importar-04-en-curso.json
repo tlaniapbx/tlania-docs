@@ -1,0 +1,25 @@
+{
+  "id": "importar-04-en-curso",
+  "area": "pasos",
+  "title": "importar-04-en-curso",
+  "image": "pasos/importar-04-en-curso.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#import_status",
+      "label": "Importación en curso",
+      "box": [
+        285,
+        229,
+        1043,
+        21
+      ]
+    }
+  ],
+  "url": "/index.php?menu=backup_restore"
+}

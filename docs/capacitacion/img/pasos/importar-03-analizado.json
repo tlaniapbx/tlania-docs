@@ -1,0 +1,58 @@
+{
+  "id": "importar-03-analizado",
+  "area": "pasos",
+  "title": "importar-03-analizado",
+  "image": "pasos/importar-03-analizado.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 5,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#import_status",
+      "label": "Análisis terminado",
+      "box": [
+        285,
+        229,
+        1043,
+        42
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#import_report",
+      "label": "Informe",
+      "box": [
+        285,
+        448,
+        1043,
+        420
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "input[name=keep_admin_password]",
+      "label": "Conservar la contraseña de admin de este sistema",
+      "box": [
+        285,
+        295,
+        16,
+        16
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "input[name=process_import]",
+      "label": "Importar ahora",
+      "box": [
+        285,
+        339,
+        130,
+        36
+      ]
+    }
+  ],
+  "url": "/index.php?menu=backup_restore"
+}

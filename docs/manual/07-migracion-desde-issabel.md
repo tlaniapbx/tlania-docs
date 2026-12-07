@@ -5,23 +5,48 @@ Tlania nuevo sobre Debian 13 en dos pasos: `tlania-export` en el sistema antiguo
 en el Tlania nuevo. **No hay actualización en sitio**: el sistema antiguo solo se
 lee, nunca se modifica, y volver atrás consiste en seguir usándolo.
 
-Esta versión **solo migra desde Issabel 5**, y solo con `tlania-export` y `tlania-import`. Issabel 4,
-Elastix, FreePBX y otros sistemas no tienen soporte. Un respaldo de Issabel 5 no se restaura en
-**Sistema → Respaldar/Restaurar**, que solo restaura respaldos de Tlania (vea
-[Respaldar/Restaurar no migra](#respaldarrestaurar-no-migra)).
+Esta versión **solo migra desde Issabel 5**, de dos maneras que terminan en el mismo `tlania-import`:
+
+- **Desde la web, con el respaldo de Issabel 5** (`issabelbackup-<fecha>-<xx>.tar`, el que crea su
+  módulo Respaldar/Restaurar): se sube en **Sistema → Respaldar/Restaurar** y se pulsa **Importar**
+  (vea [Importar desde la web](#importar-desde-la-web-respaldarrestaurar)). No hace falta entrar al
+  sistema antiguo.
+- **Por consola**, con `tlania-export` en el sistema antiguo y `tlania-import` en Tlania (el resto de
+  esta página). Copia además lo que el respaldo de Issabel 5 no trae (vea
+  [Qué se migra y qué no](#qué-se-migra-y-qué-no)).
+
+Issabel 4, Elastix, FreePBX y otros sistemas no tienen soporte. Un respaldo de Issabel 5 no se
+**restaura**: se importa.
 
 > **Ensayado en laboratorio, no en producción.** El procedimiento se ensayó con un sistema Tlania de
-> desarrollo y con los respaldos de un Issabel 5 de laboratorio con PHP 8. El primer ensayo de la
-> importación de un Issabel 5 real sobre Rocky Linux 8 se detuvo en varios pasos; esas fallas (F-027 a
-> F-033 y SIS-037) ya están corregidas en `main` de tlania-framework
-> ([#52](https://github.com/tlaniapbx/tlania-framework/pull/52), fusionada el 2026-12-06) y llegan en la
-> próxima compilación. **La corrección todavía no se comprobó en la máquina virtual de laboratorio con
-> los paquetes de `main`**; con una instalación anterior a esa compilación la importación puede detenerse
-> como en el ensayo (por ejemplo, «packages has a duplicate name: "kernel"» o «duplicate column name:
-> password_hash»). Haga primero una prueba completa en un equipo aparte y, si un paso falla, vuelva al
-> estado anterior con `tlania-import --rollback`.
+> desarrollo, con los respaldos de un Issabel 5 de laboratorio con PHP 8 y con el respaldo real de un
+> Issabel 5 sobre Rocky Linux 8. El primer ensayo de ese sistema real se detuvo en varios pasos (fallas
+> F-027 a F-033 y SIS-037, corregidas en tlania-framework
+> [#52](https://github.com/tlaniapbx/tlania-framework/pull/52)). Con `main` de tlania-framework
+> ([#56](https://github.com/tlaniapbx/tlania-framework/pull/56)) y de tlania-system
+> ([#44](https://github.com/tlaniapbx/tlania-system/pull/44)), fusionadas el 2026-12-06, la importación
+> de ese respaldo (657 MB) desde la web terminó en la máquina virtual de laboratorio (alpha.5 con esos
+> cambios): 79 extensiones, troncales, 8 buzones, música en espera y 750 316 registros de llamadas, los
+> mismos del origen. Llega a los paquetes en la próxima compilación; con una instalación anterior la
+> fila del respaldo no ofrece **Importar** y la importación por consola puede detenerse como en el
+> primer ensayo (por ejemplo, «packages has a duplicate name: "kernel"»). Haga primero una prueba
+> completa en un equipo aparte y, si un paso falla, vuelva al estado anterior con
+> `tlania-import --rollback`.
 
 ## Ruta rápida
+
+Desde la web, con el respaldo de Issabel 5:
+
+1. Instale un Tlania nuevo, complete el primer arranque y ponga la misma zona horaria que el sistema
+   antiguo.
+2. En Issabel 5, cree un respaldo con todo marcado en **Sistema → Respaldar/Restaurar** y descárguelo.
+3. En Tlania, **Sistema → Respaldar/Restaurar → Subir**, elija el `issabelbackup-….tar` y pulse
+   **Importar** en su fila: primero se analiza (no cambia nada), después **Importar ahora**.
+4. Revise las troncales (llegan activas) y haga las
+   [comprobaciones](#4-comprobaciones-después-de-importar). Borre el respaldo del servidor cuando ya
+   no lo necesite: contiene contraseñas.
+
+Por consola, con `tlania-export`:
 
 1. Instale un Tlania nuevo ([ISO](03-instalacion-iso.md) o [netinstall](04-netinstall.md)),
    complete el [primer arranque](06-primer-arranque.md) y ponga **la misma zona horaria** que el
@@ -42,7 +67,7 @@ Elastix, FreePBX y otros sistemas no tienen soporte. Un respaldo de Issabel 5 no
 |---|---|
 | Tlania de desarrollo (anterior a Debian 13) | Ensayado de extremo a extremo (exportación, importación, comprobaciones) |
 | Issabel 5 de laboratorio con PHP 8 | Ensayado a partir de sus respaldos (bases de datos, SQLite y `/etc/asterisk`); `tlania-export` no se ejecutó en ese sistema |
-| Issabel 5 sobre Rocky Linux 8 | `tlania-export` probado en contenedores y en un Issabel 5 real; la importación de ese sistema real se corrigió en `main` (próxima compilación) y falta comprobarla en la máquina virtual de laboratorio (vea el aviso al inicio de la página) |
+| Issabel 5 sobre Rocky Linux 8 | `tlania-export` probado en contenedores y en un Issabel 5 real. Su respaldo web (`issabelbackup-*.tar`, issabelpbx 2.12) se importó de extremo a extremo desde la web en la máquina virtual de laboratorio con `main` (próxima compilación); vea el aviso al inicio de la página |
 | Issabel 4 sobre CentOS 7 | Sin soporte en esta versión: `tlania-import` rechaza la exportación (vea [Análisis por elemento](#análisis-por-elemento)) |
 | Elastix, FreePBX u otros sistemas | Sin soporte: `tlania-export` se niega si no encuentra `/etc/issabel.conf` ni `/etc/tlania.conf` |
 
@@ -171,6 +196,10 @@ Lea las líneas `WARNING`, `ITEM` y `ANALYSIS`. Después, la importación:
 ```sh
 tlania-import /home/<usuario>/tlania-export
 ```
+
+`EXPORT` también puede ser el respaldo de Issabel 5 (`issabelbackup-<fecha>-<xx>.tar`): se convierte
+en una exportación dentro de `/var/tmp/tlania-import` y sigue igual. Es lo que hace la web (vea
+[Importar desde la web](#importar-desde-la-web-respaldarrestaurar)).
 
 Con una exportación cifrada:
 
@@ -305,7 +334,9 @@ crecen con el tamaño de los buzones, las grabaciones y los CDR.
 | Juego de caracteres | Las tablas `latin1` o `utf8mb3` del origen siguen así; no se convierten (se listan en el informe) | Ninguna en esta versión |
 | `chan_sip`, `Macro()`, dialplan propio | Se informan, no se convierten | Recrear como PJSIP; revisar el dialplan propio |
 | API REST (`/pbxapi`) | La API acepta la contraseña web de `admin` importada, además de `amiadminpwd` (vea [API REST](#api-rest-pbxapi-tras-importar)) | Nada que hacer; si `admin` tiene doble factor, la API pide el campo `code` |
-| Issabel 5 | Corregido en `main` y pendiente de comprobar en la máquina virtual (aviso al inicio de la página). Sin confirmar: `chan_sip`, MyISAM, juegos de caracteres antiguos, spool de Cyrus 2.4, iptables y astdb Berkeley sin confirmar | Pruebe primero en un equipo aparte |
+| Issabel 5 | Importado desde la web en la máquina virtual de laboratorio con `main` (aviso al inicio de la página). Sin confirmar: spool de Cyrus 2.4, iptables y astdb Berkeley | Pruebe primero en un equipo aparte |
+| Troncales importadas | Llegan activas, como en el origen | Deshabilítelas hasta conectar la central al proveedor correcto |
+| Módulos que Tlania no trae (por ejemplo, `tts`) | Pueden quedar como «módulo roto» | Ninguna; no afectan al resto |
 | Firewall de serie (firewalld, iptables) | Solo se informa | Recrear las reglas en el firewall de Tlania |
 
 Detalle y registro del ensayo: [límites conocidos de la migración](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/migration/known-limits.md).
@@ -355,19 +386,44 @@ Ejemplo (dirección de documentación; omita `code` si `admin` no tiene doble fa
 curl -s -X POST http://192.0.2.10/pbxapi/authenticate -d 'user=admin' -d 'password=<contraseña web>' -d 'code=<código>'
 ```
 
-## Respaldar/Restaurar no migra
+## Importar desde la web (Respaldar/Restaurar)
 
-**Sistema → Respaldar/Restaurar** solo restaura respaldos de Tlania. Para llevar a Tlania una central
-Issabel 5 use `tlania-export` y `tlania-import`, como explica esta página; no copie su respaldo
-(`issabelbackup-*.tar`) a la carpeta de respaldos para restaurarlo.
+**Sistema → Respaldar/Restaurar** importa el respaldo web de un Issabel 5 sin usar la consola. El
+paso a paso, con capturas, está en la guía:
+[Importar desde Issabel 5](../capacitacion/12-sistema/09-importar-desde-issabel.md).
 
-Respaldar/Restaurar distingue tres casos en el **Listado de Respaldos** (fallas SIS-034 y SIS-035, reparadas en [tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41)):
+1. **Subir** el `issabelbackup-<fecha>-<xx>.tar` (conserva su nombre; tamaño máximo de una subida,
+   3 GB). En el **Listado de Respaldos** su fila muestra **Importar** en lugar de **Restaurar**.
+2. **Importar** lanza el análisis (`tlania-import --dry-run`, no cambia nada) y muestra su informe:
+   qué se importa, qué se adapta y qué no.
+3. Si se cumplen todas las condiciones aparece **Importar ahora**, con la casilla **Conservar la
+   contraseña de admin de este sistema** (marcada: `--keep-admin-password`). La importación corre
+   como `root` mediante el ayudante privilegiado del módulo y la página muestra el avance y el
+   resultado (`tlania-import --status`, `/var/log/tlania/import.log`).
 
-- **Respaldo de Tlania:** la fila muestra **Restaurar**.
-- **Respaldo de Issabel 5:** la fila muestra el aviso «Los respaldos de Issabel 5 no se restauran aquí: migre la central con tlania-export y tlania-import», sin botón; el servidor también rechaza restaurarlo.
-- **Respaldo de otro sistema** (Issabel 4, Elastix, FreePBX): la fila muestra «Respaldo no compatible: esta versión solo restaura respaldos de Tlania».
+Lo que la página distingue en el listado:
 
-Los botones *Migrar desde Issabel 4*, *Migrar desde Elastix* y *Migrar desde FreePBX* y sus auxiliares ya no existen. En la VM 110 se comprobó el aviso sin botón y que un envío falsificado de la restauración no hace nada.
+- **Respaldo de Tlania:** **Restaurar**, como siempre.
+- **Respaldo de Issabel 5:** **Importar**. Si se intenta restaurarlo, el servidor lo rechaza («Los
+  respaldos de Issabel 5 no se restauran: impórtelos con el botón «Importar» de la lista.»).
+- **Respaldo de otro sistema** (Issabel 4, Elastix, FreePBX): «Respaldo no compatible: esta versión solo
+  restaura respaldos de Tlania».
+
+Qué hay que saber:
+
+| Tema | Detalle |
+|---|---|
+| Qué no trae el respaldo | El respaldo web de Issabel 5 no incluye todo lo que copia `tlania-export` (por ejemplo, el correo o las reglas del firewall si no se marcaron). Lo que no trae queda como omitido (`absent`) en el informe |
+| Qué no se importa | El código web del origen (`var.www.html.admin.tgz`), la base `mysql` (cuentas y permisos de MariaDB), la configuración de FOP2 (`fop2settings.db`), `a_options.xml` y los enlaces simbólicos: se listan como `WARNING` |
+| Una sola a la vez | No se acepta una importación ni `--rollback` mientras corre otra (web o consola), un respaldo o una restauración; mientras corre, los respaldos y las restauraciones se rechazan con el motivo en la página. Varios análisis pueden correr a la vez, pero no con una importación |
+| Asterisk | Se detiene durante la importación: las llamadas se cortan |
+| Troncales | Llegan **activas**, como en el origen. Revíselas y deshabilite las que no deban usarse antes de conectar la central al proveedor |
+| `chan_sip` | El análisis avisa de los dispositivos y troncales `tech=sip` («convert them: sip2pjsip»): no tienen endpoint en Asterisk 24 hasta convertirlos a PJSIP |
+| Módulos ausentes | Un módulo que el origen tenía y Tlania no trae (por ejemplo, `tts`) puede aparecer como «módulo roto» en Administración de módulos |
+| Deshacer | `tlania-import --rollback` como `root`, en la consola (vea [Si falla o quiere volver atrás](#si-falla-o-quiere-volver-atrás)) |
+| Tiempos medidos | Respaldo real de 657 MB en la máquina virtual de laboratorio: análisis de 3,5 a 4 minutos (208 y 240 s), importación de 38 a 43 minutos (2300 y 2570 s) (la mayor parte, 750 316 registros de llamadas y la comprobación final) |
+
+Los botones *Migrar desde Issabel 4*, *Migrar desde Elastix* y *Migrar desde FreePBX* y sus auxiliares ya no existen.
 
 ## Fuentes
 
@@ -387,6 +443,7 @@ Los botones *Migrar desde Issabel 4*, *Migrar desde Elastix* y *Migrar desde Fre
 | Sesiones que no pasan | `docs/migration/state-inventory.md` §14 |
 | `chan_sip` deshabilitado en Asterisk 24 | [Troncales](12-troncales.md#equivalencias-chan_sip--pjsip) |
 | `nft list table inet tlania` | [Primer arranque](06-primer-arranque.md#comprobaciones) |
+| Importar desde la web | tlania-framework [#56](https://github.com/tlaniapbx/tlania-framework/pull/56) (`IssabelBackup.class.php`, `tlania-import --help`) y tlania-system [#44](https://github.com/tlaniapbx/tlania-system/pull/44) (`modules/backup_restore`, ayuda del módulo, ayudante `tlaniaimport`); ensayo en la máquina virtual de laboratorio del 2026-12-06 |
 | Botones de migración de Respaldar/Restaurar | tlania-system `modules/backup_restore/index.php` (columna de acción); fallas SIS-034 y SIS-035 del [registro](ui/FALLAS.md) |
 
 Órdenes del ensayo: `tlania-export --output DIR --dry-run`, `tlania-export --output DIR`,
@@ -399,5 +456,5 @@ vienen de `--help` y de las pruebas de las herramientas.
 
 | Marcador | Lo completa |
 |---|---|
-| Ensayo con un Issabel 5 real (fuente (c)) | hecho con esta versión: la importación falló (vea el aviso al inicio de la página); falta repetirlo con la compilación que trae las correcciones |
+| Ensayo con un Issabel 5 real (fuente (c)) | hecho: el primer ensayo falló; la importación de su respaldo web desde la web terminó con `main` en la máquina virtual de laboratorio (2026-12-06). Falta repetirlo con la compilación que trae las correcciones |
 | Cada orden de esta página ejecutada tal como está escrita | una verificación posterior de la página completa, aún pendiente |
