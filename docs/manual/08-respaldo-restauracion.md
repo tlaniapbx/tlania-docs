@@ -20,12 +20,28 @@ Para restaurar: en la misma página, elija un respaldo del servidor (o súbalo) 
 | Dónde quedan | `/var/www/backup` en el servidor |
 | Nombre de los archivos | `tlaniabackup-` + fecha y hora (`AAAAMMDDhhmmss`) + dos caracteres + `.tar`, por ejemplo `tlaniabackup-20261123101530-a7.tar`. Un `.tar` subido desde otro equipo se guarda como `tlaniabackup-<fecha y hora>-up.tar` |
 | Tamaño máximo de una subida | 3 GB |
-| Respaldos de otros sistemas | Esta página solo restaura respaldos de Tlania. En la lista, un respaldo de Tlania muestra **Restaurar**; uno de Issabel 5 (`issabelbackup-*.tar`) muestra un aviso para usar la [migración](07-migracion-desde-issabel.md) (`tlania-export` y `tlania-import`), sin botón, y el servidor rechaza restaurarlo; los de Issabel 4, Elastix, FreePBX u otros sistemas aparecen como «Respaldo no compatible» (fallas SIS-034 y SIS-035, reparadas en [tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41)) |
+| Respaldos de otros sistemas | Esta página solo **restaura** respaldos de Tlania. En la lista, un respaldo de Tlania muestra **Restaurar**; uno de Issabel 5 (`issabelbackup-*.tar`) muestra **Importar**, que lo pasa a este Tlania con `tlania-import` (vea [Importar un respaldo de Issabel 5](#importar-un-respaldo-de-issabel-5)), y el servidor rechaza restaurarlo; los de Issabel 4, Elastix, FreePBX u otros sistemas aparecen como «Respaldo no compatible» (fallas SIS-034 y SIS-035, reparadas en [tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41); **Importar**, en [tlania-system #44](https://github.com/tlaniapbx/tlania-system/pull/44)) |
+| Durante una importación | Mientras corre una importación (web o `tlania-import` en la consola) no se puede crear un respaldo ni restaurar: la página muestra «Hay una importación en curso. Espere a que termine e inténtelo de nuevo.» |
 | Correo | El respaldo incluye la base de contraseñas de los buzones (`/etc/sasldb2`); al restaurar, los buzones entran con su contraseña y conservan el correo |
 | Respaldos programados | En la misma página: **Establecer Respaldo Automático** crea un respaldo diario, semanal o mensual, y **Borrar backups más antiguos que** borra los respaldos con más de 1, 7, 30, 60, 120 o 365 días |
 
-Para pasar una central Issabel 5 a Tlania, use la [migración](07-migracion-desde-issabel.md):
-copia también buzones, grabaciones, correo y reglas del firewall.
+## Importar un respaldo de Issabel 5
+
+Para pasar una central Issabel 5 a un Tlania nuevo basta su respaldo web, sin consola:
+
+1. **Subir** el `issabelbackup-<fecha>-<xx>.tar` (conserva su nombre).
+2. **Importar** en su fila: primero se analiza el respaldo (`tlania-import --dry-run`, no cambia nada)
+   y la página muestra el informe.
+3. Si se cumplen las condiciones (un Tlania recién instalado), **Importar ahora**. Asterisk se
+   detiene y la página muestra el avance hasta «Importación terminada».
+
+Las troncales importadas llegan activas: revíselas antes de conectar la central al proveedor. Para
+deshacer la importación, `tlania-import --rollback` como `root`. Detalles, límites y tiempos en
+[Importar desde la web](07-migracion-desde-issabel.md#importar-desde-la-web-respaldarrestaurar); el
+paso a paso con capturas, en la guía:
+[Importar desde Issabel 5](../capacitacion/12-sistema/09-importar-desde-issabel.md). La
+[migración por consola](07-migracion-desde-issabel.md) (`tlania-export` y `tlania-import`) copia
+además lo que el respaldo de Issabel 5 no incluya.
 
 ## El motor de respaldo (`backupengine`)
 
