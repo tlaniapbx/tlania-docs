@@ -1,0 +1,36 @@
+{
+  "id": "importar-02-analisis",
+  "area": "pasos",
+  "title": "importar-02-analisis",
+  "image": "pasos/importar-02-analisis.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 1,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#import_status",
+      "label": "Análisis en curso",
+      "box": [
+        285,
+        229,
+        1043,
+        21
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "input[name=back]",
+      "label": "Regresar",
+      "box": [
+        285,
+        260,
+        91,
+        36
+      ]
+    }
+  ],
+  "url": "/index.php?menu=backup_restore"
+}

@@ -1,0 +1,25 @@
+{
+ "id": "importar-02-analisis",
+ "area": "pasos",
+ "title": "importar-02-analisis",
+ "url": "/index.php?menu=backup_restore",
+ "actions": [
+  {
+   "click": "input[name^='submit_import']"
+  },
+  {
+   "wait_ms": 5000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#import_status",
+   "label": "Análisis en curso"
+  },
+  {
+   "selector": "input[name=back]",
+   "label": "Regresar"
+  }
+ ],
+ "badge": "left"
+}

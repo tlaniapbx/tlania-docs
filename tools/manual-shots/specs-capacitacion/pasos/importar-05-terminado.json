@@ -1,0 +1,40 @@
+{
+ "id": "importar-05-terminado",
+ "area": "pasos",
+ "title": "importar-05-terminado",
+ "url": "/index.php?menu=backup_restore",
+ "actions": [
+  {
+   "click": "input[name^='submit_import']"
+  },
+  {
+   "wait_ms": 330000
+  },
+  {
+   "dialog": "accept"
+  },
+  {
+   "click": "input[name=process_import]"
+  },
+  {
+   "wait_ms": 3000000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#import_status",
+   "label": "Importación terminada"
+  },
+  {
+   "selector": "#import_report",
+   "label": "Informe"
+  }
+ ],
+ "masks": [
+  {
+   "selector": "#import_report",
+   "mode": "blur"
+  }
+ ],
+ "badge": "left"
+}

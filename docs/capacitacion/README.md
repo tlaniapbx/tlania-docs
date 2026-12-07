@@ -38,6 +38,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 | Grabar las llamadas | [Grabación de llamadas](10-funciones/06-grabacion-de-llamadas.md) |
 | Escuchar el correo de voz | [Correo de voz](18-uso-diario/02-correo-de-voz.md) |
 | Ver quién llamó y cuánto duró | [Reporte de llamadas (CDR)](18-uso-diario/04-reporte-de-llamadas-cdr.md) |
+| Pasar a Tlania lo que tenía una central Issabel 5 | [Importar desde Issabel 5](12-sistema/09-importar-desde-issabel.md) |
 | Configurar una tarea completa de principio a fin | [Recetas](19-recetas/00-recetas.md) |
 | Saber qué revisar cuando algo no funciona | [El PBX: diagnóstico y estado](20-si-algo-falla/00-si-algo-falla.md) |
 | Un teléfono no suena o no salen llamadas | [El teléfono no suena](20-si-algo-falla/04-el-telefono-no-funciona.md) · [No salen llamadas](20-si-algo-falla/05-no-salen-llamadas.md) |
@@ -196,6 +197,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Usuarios, grupos y permisos](12-sistema/06-usuarios-y-grupos.md)
 - [Preferencias: idioma, fecha, tema y moneda](12-sistema/07-preferencias.md)
 - [Apagar o reiniciar](12-sistema/08-apagar.md)
+- [Importar desde Issabel 5](12-sistema/09-importar-desde-issabel.md)
 
 ### [Seguridad](13-seguridad/00-seguridad.md)
 

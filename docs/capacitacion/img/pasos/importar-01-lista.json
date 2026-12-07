@@ -1,0 +1,47 @@
+{
+  "id": "importar-01-lista",
+  "area": "pasos",
+  "title": "importar-01-lista",
+  "image": "pasos/importar-01-lista.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 1,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "label:has-text('Subir')",
+      "label": "Subir",
+      "box": [
+        775,
+        190,
+        66,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "a:has-text('issabelbackup')",
+      "label": "Respaldo de Issabel 5",
+      "box": [
+        378,
+        350,
+        233,
+        17
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "input[name^='submit_import']",
+      "label": "Importar",
+      "box": [
+        1140,
+        341,
+        88,
+        36
+      ]
+    }
+  ],
+  "url": "/index.php?menu=backup_restore"
+}
