@@ -38,7 +38,28 @@ troncal PJSIP**.
 3. **Canales máximos.** Escriba `10`, las llamadas simultáneas que contrató. Así la central nunca
    intenta una llamada que el proveedor va a rechazar.
 
-### Paso 2. Datos de la conexión
+### Paso 2. Reglas de marcado: el formato que pide netelip
+
+netelip solo acepta los números de México en formato internacional, con `0052` delante de los 10
+dígitos. Baje a **Reglas de Manipulación Número Marcado**.
+
+![Reglas de marcado de la troncal del proveedor](../img/pasos/netelip-01b-reglas.png)
+
+1. **anteponer.** Escriba `0052`.
+2. **prefijo.** Déjelo vacío.
+3. **patrón de coincidencia.** Escriba `NXXXXXXXXX`: diez dígitos.
+
+> **Importante.** Ponga el `0052` aquí, en la troncal, y no en la ruta. Lo que se antepone en la ruta
+> se manda a todas sus troncales: si netelip falla y la ruta pasa a otra troncal (por ejemplo, la
+> línea analógica u otra central), esa troncal recibiría el número con `0052` y no podría marcarlo.
+> En la central de prueba, con el `0052` en la troncal, las llamadas salieron por netelip y, con
+> netelip deshabilitada, pasaron a la otra central con los 10 dígitos y salieron por su línea
+> analógica.
+>
+> Con otro formato, netelip no deja pasar la llamada: con los 10 dígitos solos no contesta, y con
+> `52` o `521` delante responde «número no encontrado».
+
+### Paso 3. Datos de la conexión
 
 Baje hasta **Configuración PJSIP**.
 
@@ -53,7 +74,7 @@ Baje hasta **Configuración PJSIP**.
 7. **Puerto Servidor SIP.** Escriba `5060`.
 8. **Enviar.** Guarda la troncal.
 
-### Paso 3. Aplique los cambios
+### Paso 4. Aplique los cambios
 
 ![Aplicar la troncal del proveedor](../img/pasos/netelip-03-aplicar.png)
 
@@ -63,7 +84,7 @@ Baje hasta **Configuración PJSIP**.
 > **¿Qué es el registro?** Es el «aviso» que la central envía al proveedor para decirle «aquí
 > estoy, mándame las llamadas». Si el registro falla, no entran ni salen llamadas por esa troncal.
 
-### Paso 4. Compruebe el registro
+### Paso 5. Compruebe el registro
 
 Entre a **PBX › Herramientas › Asterisk-Cli**.
 
@@ -72,7 +93,7 @@ Entre a **PBX › Herramientas › Asterisk-Cli**.
 1. **Comando.** Escriba `pjsip show registrations`.
 2. **Ejecutar.** Púlselo.
 3. **Registered.** La línea de `netelip` dice **Registered** (registrada). Si dice **Rejected** o
-   **Unregistered**, revise el usuario, la contraseña y el servidor del paso 2.
+   **Unregistered**, revise el usuario, la contraseña y el servidor del paso 3.
 
 > **Importante.** En la versión 0.1.0 alpha.5, la página **Información sobre Asterisk › Registros**
 > corta la tabla y no deja ver la columna del estado: use **Asterisk-Cli** como se muestra arriba. Desde

@@ -1,0 +1,48 @@
+{
+  "id": "netelip-01b-reglas",
+  "area": "pasos",
+  "title": "netelip-01b-reglas",
+  "image": "pasos/netelip-01b-reglas.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 5,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "input[name=prepend_digit\\[0\\]]",
+      "label": "anteponer",
+      "box": [
+        355,
+        731,
+        112,
+        35
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "input[name=pattern_prefix\\[0\\]]",
+      "label": "prefijo",
+      "box": [
+        489,
+        731,
+        56,
+        35
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "input[name=pattern_pass\\[0\\]]",
+      "label": "patrón de coincidencia",
+      "box": [
+        558,
+        731,
+        252,
+        35
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=trunks"
+}
