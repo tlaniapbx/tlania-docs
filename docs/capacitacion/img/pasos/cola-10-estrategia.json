@@ -1,0 +1,26 @@
+{
+  "id": "cola-10-estrategia",
+  "area": "pasos",
+  "title": "cola-10-estrategia",
+  "image": "pasos/cola-10-estrategia.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has([name=strategy])",
+      "label": "Estrategia de Timbrado",
+      "box": [
+        290,
+        535,
+        741,
+        41
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=queues"
+}

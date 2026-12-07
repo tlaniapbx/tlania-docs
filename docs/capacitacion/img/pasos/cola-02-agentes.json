@@ -11,13 +11,13 @@
   "boxes": [
     {
       "number": 1,
-      "selector": "tr:has(#members)",
+      "selector": "tr:has([name=members])",
       "label": "Agentes fijos",
       "box": [
         290,
-        543,
+        293,
         741,
-        40
+        82
       ]
     }
   ],

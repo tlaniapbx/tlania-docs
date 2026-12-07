@@ -1,0 +1,26 @@
+{
+  "id": "cola-14-descanso",
+  "area": "pasos",
+  "title": "cola-14-descanso",
+  "image": "pasos/cola-14-descanso.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has([name=wrapuptime])",
+      "label": "Tiempo Wrap-up",
+      "box": [
+        290,
+        308,
+        741,
+        41
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=queues"
+}

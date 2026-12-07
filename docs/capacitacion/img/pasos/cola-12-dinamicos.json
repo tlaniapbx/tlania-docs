@@ -1,0 +1,26 @@
+{
+  "id": "cola-12-dinamicos",
+  "area": "pasos",
+  "title": "cola-12-dinamicos",
+  "image": "pasos/cola-12-dinamicos.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has([name=dynmembers])",
+      "label": "Miembros Dinámicos",
+      "box": [
+        290,
+        282,
+        741,
+        61
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=queues"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "cola-13-saltar-ocupados",
+  "area": "pasos",
+  "title": "cola-13-saltar-ocupados",
+  "image": "pasos/cola-13-saltar-ocupados.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has([name=cwignore])",
+      "label": "Saltear Agentes Ocupados",
+      "box": [
+        290,
+        580,
+        741,
+        41
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=queues"
+}

@@ -10,6 +10,7 @@ simples. Cada página explica también la palabra la primera vez que la usa.
 | Palabra | Qué significa |
 |---|---|
 | **Adjunto** | Un archivo que viaja dentro de un correo electrónico, por ejemplo el audio de un mensaje de voz. |
+| **Agente** | La persona o extensión que atiende las llamadas de una cola. El **agente fijo** siempre recibe llamadas; el **agente dinámico** entra y sale de la cola desde su teléfono. |
 | **Anuncio** | Un mensaje grabado que la central reproduce, por ejemplo «Estamos cerrados». |
 | **Aplicar Cambios** | El botón rojo de la configuración de la PBX que pone en marcha lo que usted guardó con **Enviar**. |
 | **Archivo CSV** | Una tabla guardada como texto, con las columnas separadas por comas. Se abre y se edita con una hoja de cálculo; sirve para cargar muchas extensiones a la vez. |
@@ -36,6 +37,7 @@ simples. Cada página explica también la palabra la primera vez que la usa.
 | **Música en espera** | La música que oye quien espera en una cola o en una llamada retenida. |
 | **Parqueo** | Dejar una llamada «estacionada» en un número para tomarla desde otro teléfono. |
 | **Patrón de marcación** | Una plantilla de dígitos que reconoce un tipo de número, por ejemplo «cualquier número de 10 dígitos». |
+| **Penalidad** | En una cola, un número que se pone a un agente para darle menos preferencia: la cola llama primero a los de penalidad más baja. |
 | **PIN** | Una clave de números que la central pide antes de permitir algo, como entrar a una sala de conferencia. |
 | **PJSIP, SIP** | El «idioma» que usan los teléfonos IP para hablar con la central. PJSIP es la versión moderna dentro de la central. |
 | **Proveedor SIP** | Una empresa que vende líneas telefónicas que funcionan por Internet. |
