@@ -45,6 +45,25 @@ Pulse **Enviar** y después **Aplicar Cambios**.
 > **Ojo con la hora.** La central compara contra su propio reloj, que se ve arriba como **Hora del
 > servidor**. Si esa hora no es la de su oficina, corrija la zona horaria antes de seguir.
 
+## Paso a paso: días festivos
+
+Para cerrar en días festivos aunque caigan entre semana, cree un segundo grupo horario solo con esos
+días. Pulse **Añadir** otra vez:
+
+![Grupo horario de días festivos](../img/pasos/horario-05-festivos.png)
+
+1. **Descripción.** Escriba «Días festivos».
+2. **Nombre.** Escriba el nombre del festivo, por ejemplo «Navidad».
+3. **Día del mes de inicio.** Elija `25`.
+4. **Día del mes de fin.** Elija `25`.
+5. **Mes de inicio.** Elija **Diciembre**.
+6. **Mes de fin.** Elija **Diciembre**.
+
+Deje las horas y los días de la semana con «-»: así el grupo vale el día completo. Pulse **Enviar** y
+**Aplicar Cambios**. Para añadir otro festivo, abra el grupo y llene otra vez **Nueva hora**: cada
+festivo es una fila. Después use el grupo en una
+[condición horaria de días festivos](08-condiciones-horarias.md#paso-a-paso-días-festivos).
+
 ## Las opciones de la pantalla
 
 ![Grupos horarios, parte 1](../img/pbx/timegroups-01.png)

@@ -1,0 +1,82 @@
+{
+ "id": "horario-05-festivos",
+ "area": "pasos",
+ "title": "horario-05-festivos",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "wait": {
+  "selector": "body"
+ },
+ "frame_goto": "/admin/config.php?display=timegroups",
+ "badge": "left",
+ "actions": [
+  {
+   "fill": [
+    "input[name=description]",
+    "Días festivos"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=\"times[new][display_name]\"]",
+    "Navidad"
+   ]
+  },
+  {
+   "set": [
+    "[name=\"times[new][mday_start]\"]",
+    "25"
+   ]
+  },
+  {
+   "set": [
+    "[name=\"times[new][mday_finish]\"]",
+    "25"
+   ]
+  },
+  {
+   "set": [
+    "[name=\"times[new][month_start]\"]",
+    "dec"
+   ]
+  },
+  {
+   "set": [
+    "[name=\"times[new][month_finish]\"]",
+    "dec"
+   ]
+  },
+  {
+   "scroll_to": "tr:has(> td:text-is(\"Mes de fin\"))"
+  },
+  {
+   "wait_ms": 400
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(> td > input[name=description])",
+   "label": "Descripción"
+  },
+  {
+   "selector": "tr:has(> td:text-is(\"Nombre\"))",
+   "label": "Nombre"
+  },
+  {
+   "selector": "tr:has(> td:text-is(\"Día del mes de inicio\"))",
+   "label": "a"
+  },
+  {
+   "selector": "tr:has(> td:text-is(\"Día del mes de fin\"))",
+   "label": "b"
+  },
+  {
+   "selector": "tr:has(> td:text-is(\"Mes de inicio\"))",
+   "label": "c"
+  },
+  {
+   "selector": "tr:has(> td:text-is(\"Mes de fin\"))",
+   "label": "d"
+  }
+ ]
+}

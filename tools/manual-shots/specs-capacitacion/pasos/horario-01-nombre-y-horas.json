@@ -72,5 +72,6 @@
    "selector": "tr:has(> td:text-is(\"Día de la semana de fin\"))",
    "label": "Día de fin"
   }
- ]
+ ],
+ "badge": "left"
 }

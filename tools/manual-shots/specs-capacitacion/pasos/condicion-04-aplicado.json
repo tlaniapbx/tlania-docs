@@ -24,5 +24,6 @@
    "selector": "nav.rnav a:has-text('Abierto')",
    "label": "Abierto o cerrado"
   }
- ]
+ ],
+ "badge": "left"
 }
