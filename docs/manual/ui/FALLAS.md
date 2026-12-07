@@ -12,7 +12,7 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **248** fallas (207 en `main`, 29 reparadas en rama, 1 reparada en parte, 8 abiertas, 3 no reproducibles).
+Total: **250** fallas (209 en `main`, 29 reparadas en rama, 1 reparada en parte, 8 abiertas, 3 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
@@ -22,19 +22,19 @@ SEG-000 solo remite a F-001 y no se cuenta dos veces.
 | Mi extensión | 2 | 2 | 0 | 0 | 0 | 0 |
 | Extras | 2 | 1 | 0 | 0 | 0 | 1 |
 | Menú PBX | 13 | 11 | 2 | 0 | 0 | 0 |
-| Módulos PBX a-l | 50 | 47 | 2 | 0 | 1 | 0 |
+| Módulos PBX a-l | 52 | 49 | 2 | 0 | 1 | 0 |
 | Módulos PBX m-z | 33 | 28 | 2 | 0 | 2 | 1 |
 | Reportes | 18 | 16 | 2 | 0 | 0 | 0 |
 | Agenda | 9 | 6 | 2 | 0 | 1 | 0 |
 | Correo | 14 | 9 | 5 | 0 | 0 | 0 |
 | Seguridad | 28 | 19 | 8 | 0 | 0 | 1 |
-| **Total** | **248** | **207** | **29** | **1** | **8** | **3** |
+| **Total** | **250** | **209** | **29** | **1** | **8** | **3** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 21 | 21 | 0 | 0 | 0 | 0 |
-| Media | 63 | 59 | 2 | 0 | 2 | 0 |
-| Baja | 164 | 127 | 27 | 1 | 6 | 3 |
+| Media | 64 | 60 | 2 | 0 | 2 | 0 |
+| Baja | 165 | 128 | 27 | 1 | 6 | 3 |
 
 ## Para la próxima ISO
 
@@ -1842,6 +1842,30 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** Traducción en `es_ES/amp.po` de `tlaniaPBX` (`framework/amp_conf/htdocs/admin/i18n`).
 - **Reparación:** Traducción nueva: «…el CID de la extensión o del usuario, salvo que marque «Anular Extensión»», sin la errata; prueba `tests/route_cid_help_i18n_test.php`.
 - **Estado:** Reparada y comprobada en la VM 208 con el paquete del CI (2026-12-06). **En `main`**: [tlaniaPBX #93](https://github.com/tlaniapbx/tlaniaPBX/pull/93). Llega a la ISO siguiente a la alpha.5.
+
+#### PBA-051 · media · En `main`
+
+- **Página:** Colas (`display=queues`), «Entrar si la cola está vacía» y «Salir si la cola está vacía» (plan de pruebas alpha.5, P2.5, 2026-12-06)
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Abrir una cola. 2. Abrir cualquiera de las dos listas.
+- **Observado:** Además de Sí, Estricto, Ultra Estricto, No y Tolerante, ofrecían «Yes in all queues» (valor `all`), que Asterisk no acepta en esos campos y que se guardaba tal cual.
+- **Esperado:** Solo las opciones que describe la ayuda.
+- **Evidencia:** `casos/P2.5` del plan alpha.5 y el PR
+- **Causa:** `tlaniaPBX` `queues/page.queues.php`: las dos listas se armaban sobre el `$items` de «Pausa Automática» sin vaciarlo.
+- **Reparación:** `$items = array();` antes de cada lista; prueba `tests/queues_empty_options_test.php`. Una cola que ya tenga `all` muestra «Sí» y queda en `yes` al guardarla.
+- **Estado:** Reparada y comprobada en la VM 208 con el paquete del CI (2026-12-06). **En `main`**: [tlaniaPBX #94](https://github.com/tlaniapbx/tlaniaPBX/pull/94). Llega a la ISO siguiente a la alpha.5.
+
+#### PBA-052 · baja · En `main`
+
+- **Página:** Colas (`display=queues`), «Pausa Automática» (plan de pruebas alpha.5, 2026-12-06)
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Abrir una cola. 2. Abrir la lista «Pausa Automática».
+- **Observado:** Opciones en inglés: «Yes in this queue only», «Yes in all queues».
+- **Esperado:** «Sí, solo en esta cola», «Sí, en todas las colas».
+- **Evidencia:** El PR
+- **Causa:** Faltaban en `queues/i18n/es_ES/LC_MESSAGES/queues.po`.
+- **Reparación:** Traducciones nuevas; la misma prueba.
+- **Estado:** Reparada y comprobada en la VM 208 (2026-12-06). **En `main`**: [tlaniaPBX #94](https://github.com/tlaniapbx/tlaniaPBX/pull/94).
 
 ### Módulos PBX m-z
 

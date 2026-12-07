@@ -1003,6 +1003,14 @@
   "PBA-050": [
    "baja",
    "tlaniaPBX"
+  ],
+  "PBA-051": [
+   "media",
+   "tlaniaPBX"
+  ],
+  "PBA-052": [
+   "baja",
+   "tlaniaPBX"
   ]
  },
  "pendiente": {
