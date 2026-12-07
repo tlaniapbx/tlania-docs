@@ -65,7 +65,7 @@ Escuchará «gracias» y tono; marque el número (por ejemplo, otra extensión) 
 > - Con el PIN correcto, la central dio tono y la llamada a otra extensión sonó.
 > - Con un PIN equivocado, la central dijo «contraseña incorrecta», pidió el PIN de nuevo y, tras
 >   tres intentos, dijo «adiós» y colgó sin dar tono.
-> - Sin marcar nada, colgó sola después de 30 a 50 segundos (tres intentos sin respuesta).
+> - Sin marcar nada, colgó sola: en las pruebas tardó entre 15 y 50 segundos.
 > - Con el PIN correcto y sin marcar ningún número, colgó al pasar el **Tiempo de espera para la
 >   respuesta**.
 
