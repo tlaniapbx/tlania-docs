@@ -1,0 +1,62 @@
+{
+ "id": "netelip-02b-codecs",
+ "area": "pasos",
+ "title": "netelip-02b-codecs",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=trunks",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Añadir')"
+  },
+  {
+   "wait_ms": 500
+  },
+  {
+   "click": "a:has-text(\"Añadir línea troncal PJSIP\")"
+  },
+  {
+   "wait_ms": 1800
+  },
+  {
+   "fill": [
+    "input[name=trunk_name]",
+    "netelip"
+   ]
+  },
+  {
+   "click": "label[for=gsm]"
+  },
+  {
+   "click": "label[for=g726]"
+  },
+  {
+   "click": "label[for=g722]"
+  },
+  {
+   "scroll_to": "label[for=ulaw]"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": ":has(> label[for=ulaw])",
+   "label": "ulaw"
+  },
+  {
+   "selector": ":has(> label[for=alaw])",
+   "label": "alaw"
+  },
+  {
+   "selector": ":has(> label[for=gsm])",
+   "label": "gsm"
+  }
+ ],
+ "full_page": true,
+ "badge": "left"
+}

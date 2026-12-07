@@ -74,6 +74,18 @@ Baje hasta **Configuración PJSIP**.
 7. **Puerto Servidor SIP.** Escriba `5060`.
 8. **Enviar.** Guarda la troncal.
 
+Más abajo, en **Codecs de Audio**, deje marcados solo los dos que usa la telefonía en México.
+
+![Códecs de la troncal del proveedor](../img/pasos/netelip-02b-codecs.png)
+
+1. **ulaw.** Marcado.
+2. **alaw.** Marcado.
+3. **gsm.** Desmárquelo, y también **g726** y **g722**.
+
+> **Importante.** Si la troncal ofrece **gsm**, netelip lo elige y en la central de prueba la persona
+> del celular no se oyó: a la oficina solo llegó un tono fijo. Con **ulaw** y **alaw** se oyó en los
+> dos sentidos.
+
 ### Paso 4. Aplique los cambios
 
 ![Aplicar la troncal del proveedor](../img/pasos/netelip-03-aplicar.png)
