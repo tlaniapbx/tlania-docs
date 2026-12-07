@@ -23,11 +23,12 @@ dejan la central sin red o apagada.
 6. [Usuarios, grupos y permisos](06-usuarios-y-grupos.md)
 7. [Preferencias: idioma, fecha, tema y moneda](07-preferencias.md)
 8. [Apagar o reiniciar](08-apagar.md)
+9. [Importar desde Issabel 5](09-importar-desde-issabel.md)
 
 ## Resumen
 
 - **Panel de control**: el estado de la central de un vistazo.
-- **Respaldar/Restaurar**: la copia de seguridad de la configuración.
+- **Respaldar/Restaurar**: la copia de seguridad de la configuración y la importación desde Issabel 5.
 - **Red**: nombre del equipo, DHCP, reservas de direcciones y pruebas de conexión.
 - **Usuarios, Grupos y Permisos**: quién entra a la web y a qué pantallas.
 - **Preferencias**: idioma, fecha y hora, tema y moneda, para toda la central.
