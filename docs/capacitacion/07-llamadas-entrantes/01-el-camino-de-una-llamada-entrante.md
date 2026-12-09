@@ -6,27 +6,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 Toda llamada que entra sigue el mismo camino, paso a paso:
 
-```text
-Compañía telefónica
-      │
-      ▼
-Troncal  (la conexión de la central con la compañía telefónica)
-      │
-      ▼
-Ruta entrante  (decide qué hacer según el número al que llamaron)
-      │
-      ▼
-Condición horaria  (opcional: ¿estamos en horario de oficina?)
-      │                         │
-   sí, abierto               no, cerrado
-      │                         │
-      ▼                         ▼
-IVR (menú de voz)          Anuncio o buzón de voz
-      │
-      ├── 1 ▶ Grupo de timbrado de ventas
-      ├── 2 ▶ Cola de soporte
-      └── 0 ▶ Extensión de recepción
-```
+![Diagrama del camino de una llamada entrante: la compañía telefónica entrega la llamada a la troncal, la troncal a la ruta entrante y la ruta entrante a la condición horaria; en horario de oficina pasa al IVR, donde la tecla 1 lleva al grupo de timbrado de ventas, la 2 a la cola de soporte y la 0 a la extensión de recepción; fuera de horario pasa a un anuncio o al buzón de voz](../img/diagramas/camino-llamada-entrante.png)
 
 En cada pantalla de este capítulo verá un campo de **destino**.
 

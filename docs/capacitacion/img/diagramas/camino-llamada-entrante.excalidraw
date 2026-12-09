@@ -1,0 +1,699 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "https://excalidraw.com",
+ "elements": [
+  {
+   "type": "rectangle",
+   "id": "e1",
+   "x": 260.0,
+   "y": 0,
+   "width": 520,
+   "height": 64,
+   "strokeColor": "#12505a",
+   "backgroundColor": "#f7ebdd",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 1,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 7919
+  },
+  {
+   "type": "text",
+   "id": "e2",
+   "x": 260.0,
+   "y": 16,
+   "width": 520,
+   "height": 32,
+   "text": "Compañía telefónica",
+   "originalText": "Compañía telefónica",
+   "fontSize": 26,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#12505a",
+   "lineHeight": 1.25,
+   "baseline": 25,
+   "seed": 209458
+  },
+  {
+   "type": "rectangle",
+   "id": "e3",
+   "x": 260.0,
+   "y": 120,
+   "width": 520,
+   "height": 96,
+   "strokeColor": "#12505a",
+   "backgroundColor": "#eef3ef",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 1,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 23757
+  },
+  {
+   "type": "text",
+   "id": "e4",
+   "x": 260.0,
+   "y": 134,
+   "width": 520,
+   "height": 32,
+   "text": "Troncal",
+   "originalText": "Troncal",
+   "fontSize": 26,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#12505a",
+   "lineHeight": 1.25,
+   "baseline": 25,
+   "seed": 418916
+  },
+  {
+   "type": "text",
+   "id": "e5",
+   "x": 260.0,
+   "y": 172,
+   "width": 520,
+   "height": 21,
+   "text": "la conexión de la central con la compañía telefónica",
+   "originalText": "la conexión de la central con la compañía telefónica",
+   "fontSize": 17,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#3f5450",
+   "lineHeight": 1.25,
+   "baseline": 16,
+   "seed": 523645
+  },
+  {
+   "type": "arrow",
+   "id": "e6",
+   "x": 520,
+   "y": 70,
+   "width": 0,
+   "height": 44,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     44
+    ]
+   ],
+   "strokeColor": "#12505a",
+   "strokeWidth": 2,
+   "roughness": 1,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "seed": 188022
+  },
+  {
+   "type": "rectangle",
+   "id": "e7",
+   "x": 260.0,
+   "y": 272,
+   "width": 520,
+   "height": 96,
+   "strokeColor": "#12505a",
+   "backgroundColor": "#eef3ef",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 1,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 55433
+  },
+  {
+   "type": "text",
+   "id": "e8",
+   "x": 260.0,
+   "y": 286,
+   "width": 520,
+   "height": 32,
+   "text": "Ruta entrante",
+   "originalText": "Ruta entrante",
+   "fontSize": 26,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#12505a",
+   "lineHeight": 1.25,
+   "baseline": 25,
+   "seed": 837832
+  },
+  {
+   "type": "text",
+   "id": "e9",
+   "x": 260.0,
+   "y": 324,
+   "width": 520,
+   "height": 21,
+   "text": "decide qué hacer según el número al que llamaron",
+   "originalText": "decide qué hacer según el número al que llamaron",
+   "fontSize": 17,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#3f5450",
+   "lineHeight": 1.25,
+   "baseline": 16,
+   "seed": 942561
+  },
+  {
+   "type": "arrow",
+   "id": "e10",
+   "x": 520,
+   "y": 222,
+   "width": 0,
+   "height": 44,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     44
+    ]
+   ],
+   "strokeColor": "#12505a",
+   "strokeWidth": 2,
+   "roughness": 1,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "seed": 313370
+  },
+  {
+   "type": "rectangle",
+   "id": "e11",
+   "x": 260.0,
+   "y": 424,
+   "width": 520,
+   "height": 96,
+   "strokeColor": "#8a4f12",
+   "backgroundColor": "#fdf5e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 1,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 87109
+  },
+  {
+   "type": "text",
+   "id": "e12",
+   "x": 260.0,
+   "y": 438,
+   "width": 520,
+   "height": 32,
+   "text": "Condición horaria",
+   "originalText": "Condición horaria",
+   "fontSize": 26,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#8a4f12",
+   "lineHeight": 1.25,
+   "baseline": 25,
+   "seed": 1256748
+  },
+  {
+   "type": "text",
+   "id": "e13",
+   "x": 260.0,
+   "y": 476,
+   "width": 520,
+   "height": 21,
+   "text": "opcional: ¿estamos en horario de oficina?",
+   "originalText": "opcional: ¿estamos en horario de oficina?",
+   "fontSize": 17,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#3f5450",
+   "lineHeight": 1.25,
+   "baseline": 16,
+   "seed": 1361477
+  },
+  {
+   "type": "arrow",
+   "id": "e14",
+   "x": 520,
+   "y": 374,
+   "width": 0,
+   "height": 44,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     44
+    ]
+   ],
+   "strokeColor": "#12505a",
+   "strokeWidth": 2,
+   "roughness": 1,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "seed": 438718
+  },
+  {
+   "type": "rectangle",
+   "id": "e15",
+   "x": 70.0,
+   "y": 640,
+   "width": 400,
+   "height": 96,
+   "strokeColor": "#086f6b",
+   "backgroundColor": "#d6f1ee",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 1,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 118785
+  },
+  {
+   "type": "text",
+   "id": "e16",
+   "x": 70.0,
+   "y": 654,
+   "width": 400,
+   "height": 32,
+   "text": "IVR",
+   "originalText": "IVR",
+   "fontSize": 26,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#086f6b",
+   "lineHeight": 1.25,
+   "baseline": 25,
+   "seed": 1675664
+  },
+  {
+   "type": "text",
+   "id": "e17",
+   "x": 70.0,
+   "y": 692,
+   "width": 400,
+   "height": 21,
+   "text": "menú de voz: el cliente pulsa una tecla",
+   "originalText": "menú de voz: el cliente pulsa una tecla",
+   "fontSize": 17,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#3f5450",
+   "lineHeight": 1.25,
+   "baseline": 16,
+   "seed": 1780393
+  },
+  {
+   "type": "rectangle",
+   "id": "e18",
+   "x": 590.0,
+   "y": 640,
+   "width": 400,
+   "height": 96,
+   "strokeColor": "#c84032",
+   "backgroundColor": "#fbeeec",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 1,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 142542
+  },
+  {
+   "type": "text",
+   "id": "e19",
+   "x": 590.0,
+   "y": 654,
+   "width": 400,
+   "height": 32,
+   "text": "Anuncio o buzón de voz",
+   "originalText": "Anuncio o buzón de voz",
+   "fontSize": 26,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#c84032",
+   "lineHeight": 1.25,
+   "baseline": 25,
+   "seed": 1989851
+  },
+  {
+   "type": "text",
+   "id": "e20",
+   "x": 590.0,
+   "y": 692,
+   "width": 400,
+   "height": 21,
+   "text": "fuera de horario",
+   "originalText": "fuera de horario",
+   "fontSize": 17,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#3f5450",
+   "lineHeight": 1.25,
+   "baseline": 16,
+   "seed": 2094580
+  },
+  {
+   "type": "arrow",
+   "id": "e21",
+   "x": 400,
+   "y": 526,
+   "width": 130,
+   "height": 108,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -130,
+     108
+    ]
+   ],
+   "strokeColor": "#12505a",
+   "strokeWidth": 2,
+   "roughness": 1,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "seed": 658077
+  },
+  {
+   "type": "arrow",
+   "id": "e22",
+   "x": 640,
+   "y": 526,
+   "width": 150,
+   "height": 108,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     150,
+     108
+    ]
+   ],
+   "strokeColor": "#12505a",
+   "strokeWidth": 2,
+   "roughness": 1,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "seed": 689414
+  },
+  {
+   "type": "text",
+   "id": "e23",
+   "x": 100,
+   "y": 554,
+   "width": 220,
+   "height": 28,
+   "text": "sí, abierto",
+   "originalText": "sí, abierto",
+   "fontSize": 22,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#14613a",
+   "lineHeight": 1.25,
+   "baseline": 21,
+   "seed": 2408767
+  },
+  {
+   "type": "text",
+   "id": "e24",
+   "x": 740,
+   "y": 554,
+   "width": 220,
+   "height": 28,
+   "text": "no, cerrado",
+   "originalText": "no, cerrado",
+   "fontSize": 22,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#c84032",
+   "lineHeight": 1.25,
+   "baseline": 21,
+   "seed": 2513496
+  },
+  {
+   "type": "rectangle",
+   "id": "e25",
+   "x": 7.5,
+   "y": 846,
+   "width": 365,
+   "height": 96,
+   "strokeColor": "#12505a",
+   "backgroundColor": "#eef3ef",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 1,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 197975
+  },
+  {
+   "type": "text",
+   "id": "e26",
+   "x": 7.5,
+   "y": 860,
+   "width": 365,
+   "height": 28,
+   "text": "Grupo de timbrado de ventas",
+   "originalText": "Grupo de timbrado de ventas",
+   "fontSize": 22,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#12505a",
+   "lineHeight": 1.25,
+   "baseline": 21,
+   "seed": 2722954
+  },
+  {
+   "type": "text",
+   "id": "e27",
+   "x": 7.5,
+   "y": 898,
+   "width": 365,
+   "height": 21,
+   "text": "tecla 1",
+   "originalText": "tecla 1",
+   "fontSize": 17,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#3f5450",
+   "lineHeight": 1.25,
+   "baseline": 16,
+   "seed": 2827683
+  },
+  {
+   "type": "arrow",
+   "id": "e28",
+   "x": 150,
+   "y": 742,
+   "width": 40,
+   "height": 98,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     40,
+     98
+    ]
+   ],
+   "strokeColor": "#12505a",
+   "strokeWidth": 2,
+   "roughness": 1,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "seed": 877436
+  },
+  {
+   "type": "rectangle",
+   "id": "e29",
+   "x": 382.5,
+   "y": 846,
+   "width": 365,
+   "height": 96,
+   "strokeColor": "#12505a",
+   "backgroundColor": "#eef3ef",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 1,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 229651
+  },
+  {
+   "type": "text",
+   "id": "e30",
+   "x": 382.5,
+   "y": 860,
+   "width": 365,
+   "height": 28,
+   "text": "Cola de soporte",
+   "originalText": "Cola de soporte",
+   "fontSize": 22,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#12505a",
+   "lineHeight": 1.25,
+   "baseline": 21,
+   "seed": 3141870
+  },
+  {
+   "type": "text",
+   "id": "e31",
+   "x": 382.5,
+   "y": 898,
+   "width": 365,
+   "height": 21,
+   "text": "tecla 2",
+   "originalText": "tecla 2",
+   "fontSize": 17,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#3f5450",
+   "lineHeight": 1.25,
+   "baseline": 16,
+   "seed": 3246599
+  },
+  {
+   "type": "arrow",
+   "id": "e32",
+   "x": 330,
+   "y": 742,
+   "width": 235,
+   "height": 98,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     235,
+     98
+    ]
+   ],
+   "strokeColor": "#12505a",
+   "strokeWidth": 2,
+   "roughness": 1,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "seed": 1002784
+  },
+  {
+   "type": "rectangle",
+   "id": "e33",
+   "x": 757.5,
+   "y": 846,
+   "width": 365,
+   "height": 96,
+   "strokeColor": "#12505a",
+   "backgroundColor": "#eef3ef",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 1,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 261327
+  },
+  {
+   "type": "text",
+   "id": "e34",
+   "x": 757.5,
+   "y": 860,
+   "width": 365,
+   "height": 28,
+   "text": "Extensión de recepción",
+   "originalText": "Extensión de recepción",
+   "fontSize": 22,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#12505a",
+   "lineHeight": 1.25,
+   "baseline": 21,
+   "seed": 3560786
+  },
+  {
+   "type": "text",
+   "id": "e35",
+   "x": 757.5,
+   "y": 898,
+   "width": 365,
+   "height": 21,
+   "text": "tecla 0",
+   "originalText": "tecla 0",
+   "fontSize": 17,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#3f5450",
+   "lineHeight": 1.25,
+   "baseline": 16,
+   "seed": 3665515
+  },
+  {
+   "type": "arrow",
+   "id": "e36",
+   "x": 450,
+   "y": 742,
+   "width": 490,
+   "height": 98,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     490,
+     98
+    ]
+   ],
+   "strokeColor": "#12505a",
+   "strokeWidth": 2,
+   "roughness": 1,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "seed": 1128132
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff",
+  "gridSize": null
+ },
+ "files": {}
+}
