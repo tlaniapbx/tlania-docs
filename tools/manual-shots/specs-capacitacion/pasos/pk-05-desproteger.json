@@ -1,0 +1,24 @@
+{
+ "id": "pk-05-desproteger",
+ "area": "pasos",
+ "title": "pk-05-desproteger",
+ "url": "/index.php?menu=sec_portknock_if",
+ "actions": [
+  {
+   "click": "tr:not(:has(tr)):has(td:text-is('ens18')) input[type=radio]"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:not(:has(tr)):has(td:text-is('ens18')) input[type=radio]",
+   "label": "Marca la interfaz"
+  },
+  {
+   "selector": "button[name=unprotect]",
+   "label": "Desproteger interfaz"
+  }
+ ]
+}

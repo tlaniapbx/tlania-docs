@@ -62,7 +62,7 @@ está en el paso 3: pulse **Procesar** una sola vez.
 
 ![Respaldo completado](../img/pasos/resp-02-completado.png)
 
-1. **¡Respaldo completado!** El mensaje dice el nombre del archivo nuevo, con la forma
+1. **Respaldo completado!** El mensaje dice el nombre del archivo nuevo, con la forma
    `tlaniabackup-AAAAMMDDhhmmss-xx.tar` (en las capturas, la fecha aparece tapada con `#`).
 
 ### Paso 5. Descargar la copia
@@ -81,14 +81,10 @@ Restaurar reemplaza la configuración actual por la del respaldo: todo lo hecho 
 se pierde. Antes de restaurar haga un respaldo nuevo del estado actual, y hágalo fuera del horario
 de llamadas. Si el respaldo es de otra versión de Tlania, consulte primero a soporte.
 
-Esta pantalla solo restaura respaldos hechos con Tlania. Una central Issabel 5 no se pasa a Tlania con
-un respaldo, sino con una **importación** (las herramientas `tlania-export` y `tlania-import`, que usa
-el técnico; vea la [migración desde Issabel](../../manual/07-migracion-desde-issabel.md) en el
-manual). Issabel 4 y Elastix no tienen soporte en esta versión.
-
-> **Importante.** En esta versión la importación de un Issabel 5 real se detiene por fallas conocidas
-> (F-027 a F-031); pruébela antes en un equipo aparte, nunca en una central en uso. Se corrige en una
-> compilación posterior.
+Esta pantalla solo restaura respaldos hechos con Tlania. Un respaldo de Issabel 5 no se restaura: se
+**importa** con el botón **Importar** de su fila, en un Tlania recién instalado (vea
+[Importar desde Issabel 5](09-importar-desde-issabel.md)). Issabel 4 y Elastix no tienen soporte en
+esta versión.
 
 > **Nota.** El respaldo incluye las funciones y los procedimientos propios de la base de datos, y al
 > restaurar se vuelven a crear.
@@ -101,9 +97,8 @@ computadora, súbalo antes con **Subir** (**Upload** en la alpha.4).
 La fila del respaldo muestra una de tres cosas:
 
 - **Respaldo de Tlania:** el botón **Restaurar**.
-- **Respaldo de Issabel 5:** un aviso («Los respaldos de Issabel 5 no se restauran aquí: migre la
-  central con tlania-export y tlania-import») y ningún botón de restaurar. Esa central se pasa con una
-  importación; vea la [migración desde Issabel](../../manual/07-migracion-desde-issabel.md).
+- **Respaldo de Issabel 5:** el botón **Importar**, en lugar de **Restaurar**; vea
+  [Importar desde Issabel 5](09-importar-desde-issabel.md).
 - **Respaldo de otro sistema** (Issabel 4, Elastix, FreePBX): «Respaldo no compatible: esta versión solo
   restaura respaldos de Tlania».
 
@@ -127,7 +122,7 @@ Si al elegir el respaldo la central avisa que las versiones a restaurar son dist
 
 ![Restauración completada](../img/pasos/resp-06-restaurado.png)
 
-1. **¡Proceso de restauración completado!** La central ya tiene la configuración del respaldo. En la
+1. **Proceso de restauración completado!** La central ya tiene la configuración del respaldo. En la
    central de prueba tardó un poco más de un minuto. Si aparece «No se pudo restaurar desde el archivo
    de respaldo», el mensaje trae el detalle: cópielo y envíelo a soporte.
 

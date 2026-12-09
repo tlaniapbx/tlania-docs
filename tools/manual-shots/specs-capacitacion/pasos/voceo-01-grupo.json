@@ -28,6 +28,24 @@
    ]
   },
   {
+   "drag": [
+    "#notselected_dev div[data-ext='103']",
+    "#selected_dev"
+   ]
+  },
+  {
+   "wait_ms": 400
+  },
+  {
+   "drag": [
+    "#notselected_dev div[data-ext='104']",
+    "#selected_dev"
+   ]
+  },
+  {
+   "wait_ms": 400
+  },
+  {
    "wait_ms": 500
   }
  ],

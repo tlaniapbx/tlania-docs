@@ -1,0 +1,33 @@
+{
+ "id": "f2b-04-jaula",
+ "area": "pasos",
+ "title": "f2b-04-jaula",
+ "url": "/index.php?menu=sec_fb_admin&action=view&id=1",
+ "actions": [
+  {
+   "wait_ms": 800
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(> td > input[name=maxretry])",
+   "label": "Nro Intentos Fallidos"
+  },
+  {
+   "selector": "tr:has(> td > input[name=bantime])",
+   "label": "Tiempo de Bloqueo (horas)"
+  },
+  {
+   "selector": "tr:has(> td > textarea[name=ignoreip])",
+   "label": "Lista Blanca"
+  },
+  {
+   "selector": "tr:has(> td > input[name=chkoldenabled])",
+   "label": "Activada"
+  },
+  {
+   "selector": "input[name=edit]",
+   "label": "Modificar"
+  }
+ ]
+}

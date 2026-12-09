@@ -1,0 +1,33 @@
+{
+ "id": "lote-02-cargado",
+ "area": "pasos",
+ "title": "lote-02-cargado",
+ "url": "/index.php?menu=extensions_batch",
+ "actions": [
+  {
+   "wait_ms": 1500
+  },
+  {
+   "upload": [
+    "input[type=file]",
+    "lote-ejemplo.csv"
+   ]
+  },
+  {
+   "click": "text=Cargar archivo CSV"
+  },
+  {
+   "wait_ms": 8000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#message_error, .tl-alert",
+   "label": "Mensaje"
+  },
+  {
+   "selector": "text=Descargar las extensiones actuales en formato CSV",
+   "label": "Descargar"
+  }
+ ]
+}

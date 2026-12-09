@@ -1,0 +1,24 @@
+{
+ "id": "pk-04b-autorizaciones",
+ "area": "pasos",
+ "title": "pk-04b-autorizaciones",
+ "url": "/index.php?menu=sec_portknock_if&action=viewauths&eth_in=ens18",
+ "actions": [
+  {
+   "click": "tr:not(:has(tr)):has(input[name=id_user_ip]) input[name=id_user_ip]"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:not(:has(tr)):has(input[name=id_user_ip])",
+   "label": "Autorización vigente"
+  },
+  {
+   "selector": "button[name=delete]",
+   "label": "Revocar autorización"
+  }
+ ]
+}

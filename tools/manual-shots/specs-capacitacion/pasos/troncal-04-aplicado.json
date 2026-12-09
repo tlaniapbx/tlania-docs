@@ -10,16 +10,20 @@
  },
  "actions": [
   {
-   "wait_ms": 800
+   "click": "nav.rnav a:has-text('Líneas analóg')"
   },
   {
-   "wait_ms": 500
+   "wait_ms": 2000
   }
  ],
  "boxes": [
   {
    "selector": "nav.rnav a:has-text('Líneas analóg')",
-   "label": "La troncal"
+   "label": "Líneas analógicas (dahdi)"
+  },
+  {
+   "selector": "text=/En uso por/",
+   "label": "En uso por 2 rutas"
   }
  ]
 }

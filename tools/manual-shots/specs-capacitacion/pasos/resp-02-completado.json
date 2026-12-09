@@ -1,0 +1,35 @@
+{
+ "id": "resp-02-completado",
+ "area": "pasos",
+ "title": "resp-02-completado",
+ "url": "/index.php?menu=backup_restore",
+ "actions": [
+  {
+   "click": "[name=backup]"
+  },
+  {
+   "wait_ms": 900
+  },
+  {
+   "click": "[name=backup_total]"
+  },
+  {
+   "wait_ms": 300
+  },
+  {
+   "click": "input[name=process]"
+  },
+  {
+   "wait_ms": 45000
+  }
+ ],
+ "wait": {
+  "selector": "[name=backup]"
+ },
+ "boxes": [
+  {
+   "selector": "text=Respaldo Completado",
+   "label": "Respaldo completado!"
+  }
+ ]
+}

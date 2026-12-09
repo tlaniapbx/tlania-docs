@@ -1,0 +1,32 @@
+{
+ "id": "resp-05-en-curso",
+ "area": "pasos",
+ "title": "resp-05-en-curso",
+ "url": "/index.php?menu=backup_restore",
+ "actions": [
+  {
+   "click": "input[name^='submit_restore']"
+  },
+  {
+   "wait_ms": 2500
+  },
+  {
+   "click": "[name=backup_total]"
+  },
+  {
+   "wait_ms": 300
+  },
+  {
+   "click": "input[name=process]"
+  },
+  {
+   "wait_ms": 2500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#restore_status",
+   "label": "Restauración en curso"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "endpoint-03-cargar",
+  "area": "pasos",
+  "title": "endpoint-03-cargar",
+  "image": "pasos/endpoint-03-cargar.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 1,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "button:has(img[src*='upload.png'])",
+      "label": "Cargar",
+      "box": [
+        632,
+        198,
+        24,
+        24
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "input[type=file]",
+      "label": "Seleccionar archivo",
+      "box": [
+        629,
+        226,
+        334,
+        22
+      ]
+    }
+  ],
+  "url": "/index.php?menu=endpoint_configurator"
+}

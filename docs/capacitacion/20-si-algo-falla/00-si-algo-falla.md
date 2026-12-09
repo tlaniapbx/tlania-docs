@@ -30,6 +30,8 @@ cambian nada, así que puede abrirlas sin miedo y no hace falta pulsar **Aplicar
 5. [No salen las llamadas a la calle](05-no-salen-llamadas.md)
 6. [Llaman de fuera y nadie contesta](06-llaman-y-nadie-contesta.md)
 7. [Para el técnico: comandos de diagnóstico](07-para-el-tecnico.md)
+8. [Asterisk-Cli: la consola desde el navegador](08-asterisk-cli.md)
+9. [Editor de archivos de Asterisk](09-editor-de-archivos.md)
 
 ---
 

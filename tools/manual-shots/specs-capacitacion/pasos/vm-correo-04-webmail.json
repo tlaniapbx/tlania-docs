@@ -1,0 +1,41 @@
+{
+ "area": "pasos",
+ "url": "/index.php?menu=webmail",
+ "frame": "iframe[name=myframe]",
+ "wait": {
+  "selector": "#rcmloginuser"
+ },
+ "id": "vm-correo-04-webmail",
+ "title": "vm-correo-04-webmail",
+ "actions": [
+  {
+   "fill": [
+    "#rcmloginuser",
+    "recepcion@oficina.example"
+   ]
+  },
+  {
+   "fill": [
+    "#rcmloginpwd",
+    "Ejemplo-2026"
+   ]
+  },
+  {
+   "wait_ms": 300
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#rcmloginuser",
+   "label": "Nombre de usuario"
+  },
+  {
+   "selector": "#rcmloginpwd",
+   "label": "Contraseña"
+  },
+  {
+   "selector": "#rcmloginsubmit",
+   "label": "Iniciar sesión"
+  }
+ ]
+}

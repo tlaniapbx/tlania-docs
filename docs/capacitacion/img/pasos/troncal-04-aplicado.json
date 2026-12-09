@@ -7,17 +7,28 @@
     1366,
     900
   ],
-  "redactions": 2,
+  "redactions": 5,
   "boxes": [
     {
       "number": 1,
       "selector": "nav.rnav a:has-text('Líneas analóg')",
-      "label": "La troncal",
+      "label": "Líneas analógicas (dahdi)",
       "box": [
         1066,
         324,
         258,
         25
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "text=/En uso por/",
+      "label": "En uso por 2 rutas",
+      "box": [
+        297,
+        289,
+        127,
+        21
       ]
     }
   ],

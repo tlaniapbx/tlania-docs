@@ -69,4 +69,4 @@ de laboratorio con Tlania 0.1.0-alpha.4.
 
 ---
 
-[← Anterior](06-llaman-y-nadie-contesta.md) · [Inicio](../README.md) · [El PBX: diagnóstico y estado](00-si-algo-falla.md)
+[← Anterior](06-llaman-y-nadie-contesta.md) · [Inicio](../README.md) · [El PBX: diagnóstico y estado](00-si-algo-falla.md) · [Siguiente →](08-asterisk-cli.md)

@@ -38,11 +38,15 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 | Grabar las llamadas | [Grabación de llamadas](10-funciones/06-grabacion-de-llamadas.md) |
 | Escuchar el correo de voz | [Correo de voz](18-uso-diario/02-correo-de-voz.md) |
 | Ver quién llamó y cuánto duró | [Reporte de llamadas (CDR)](18-uso-diario/04-reporte-de-llamadas-cdr.md) |
+| Pasar a Tlania lo que tenía una central Issabel 5 | [Importar desde Issabel 5](12-sistema/09-importar-desde-issabel.md) |
 | Configurar una tarea completa de principio a fin | [Recetas](19-recetas/00-recetas.md) |
 | Saber qué revisar cuando algo no funciona | [El PBX: diagnóstico y estado](20-si-algo-falla/00-si-algo-falla.md) |
 | Un teléfono no suena o no salen llamadas | [El teléfono no suena](20-si-algo-falla/04-el-telefono-no-funciona.md) · [No salen llamadas](20-si-algo-falla/05-no-salen-llamadas.md) |
 
 ## Contenido
+
+> **Nota.** Los números de las partes saltan del 05 al 07: no falta ninguna. Al dividir la guía, la
+> antigua parte 06 pasó a ser la 07 y se dejó la numeración de carpetas como estaba.
 
 ### [Antes de empezar](00-antes-de-empezar/00-antes-de-empezar.md)
 
@@ -96,6 +100,9 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Contraseñas débiles](05-extensiones/10-contrasenas-debiles.md)
 - [Reinicio de teléfonos](05-extensiones/11-reinicio-de-telefonos.md)
 - [Conectar un softphone (Linphone)](05-extensiones/12-conectar-un-softphone.md)
+- [Configurador de Endpoint](05-extensiones/13-configurador-de-endpoint.md)
+- [Lote de extensiones](05-extensiones/14-lote-de-extensiones.md)
+- [Configuraciones QR](05-extensiones/15-configuraciones-qr.md)
 
 ### [El PBX: llamadas que entran](07-llamadas-entrantes/00-llamadas-entrantes.md)
 
@@ -152,15 +159,16 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Fax](10-funciones/07-fax.md)
 - [Texto a voz](10-funciones/08-texto-a-voz.md)
 - [Motores de texto a voz](10-funciones/09-motores-de-texto-a-voz.md)
-- [Aplicaciones varias](10-funciones/10-aplicaciones-varias.md)
-- [Destinos varios](10-funciones/11-destinos-varios.md)
-- [Destinos personalizados](10-funciones/12-destinos-personalizados.md)
-- [Extensiones personalizadas](10-funciones/13-extensiones-personalizadas.md)
-- [Funciones dinámicas](10-funciones/14-funciones-dinamicas.md)
-- [Despertador de hotel](10-funciones/15-despertador-de-hotel.md)
-- [Agenda telefónica de Asterisk](10-funciones/16-agenda-telefonica-de-asterisk.md)
-- [DIDs a granel](10-funciones/17-dids-a-granel.md)
-- [Extensiones a granel](10-funciones/18-extensiones-a-granel.md)
+- [Festival](10-funciones/10-festival.md)
+- [Aplicaciones varias](10-funciones/11-aplicaciones-varias.md)
+- [Destinos varios](10-funciones/12-destinos-varios.md)
+- [Destinos personalizados](10-funciones/13-destinos-personalizados.md)
+- [Extensiones personalizadas](10-funciones/14-extensiones-personalizadas.md)
+- [Funciones dinámicas](10-funciones/15-funciones-dinamicas.md)
+- [Despertador de hotel](10-funciones/16-despertador-de-hotel.md)
+- [Agenda telefónica de Asterisk](10-funciones/17-agenda-telefonica-de-asterisk.md)
+- [DIDs a granel](10-funciones/18-dids-a-granel.md)
+- [Extensiones a granel](10-funciones/19-extensiones-a-granel.md)
 
 ### [El PBX: ajustes avanzados](11-ajustes-avanzados/00-ajustes-avanzados.md)
 
@@ -189,6 +197,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Usuarios, grupos y permisos](12-sistema/06-usuarios-y-grupos.md)
 - [Preferencias: idioma, fecha, tema y moneda](12-sistema/07-preferencias.md)
 - [Apagar o reiniciar](12-sistema/08-apagar.md)
+- [Importar desde Issabel 5](12-sistema/09-importar-desde-issabel.md)
 
 ### [Seguridad](13-seguridad/00-seguridad.md)
 
@@ -259,3 +268,5 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [No salen las llamadas a la calle](20-si-algo-falla/05-no-salen-llamadas.md)
 - [Llaman de fuera y nadie contesta](20-si-algo-falla/06-llaman-y-nadie-contesta.md)
 - [Para el técnico: comandos de diagnóstico](20-si-algo-falla/07-para-el-tecnico.md)
+- [Asterisk-Cli: la consola desde el navegador](20-si-algo-falla/08-asterisk-cli.md)
+- [Editor de archivos de Asterisk](20-si-algo-falla/09-editor-de-archivos.md)

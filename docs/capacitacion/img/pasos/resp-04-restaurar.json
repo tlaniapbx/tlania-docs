@@ -1,35 +1,36 @@
 {
- "id": "resp-04-restaurar",
- "area": "pasos",
- "title": "Restaurar: marcar todos los componentes",
- "image": "pasos/resp-04-restaurar.png",
- "size": [
-  1366,
-  900
- ],
- "redactions": 1,
- "boxes": [
-  {
-   "number": 1,
-   "selector": "[name=backup_total]",
-   "label": "Selecciona todas las opciones",
-   "box": [
-    94,
-    348,
-    21,
-    21
-   ]
-  },
-  {
-   "number": 2,
-   "selector": "input[name=process]",
-   "label": "Procesar",
-   "box": [
-    94,
-    279,
-    100,
-    56
-   ]
-  }
- ]
+  "id": "resp-04-restaurar",
+  "area": "pasos",
+  "title": "resp-04-restaurar",
+  "image": "pasos/resp-04-restaurar.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 1,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "[name=backup_total]",
+      "label": "Seleccionar todas las opciones",
+      "box": [
+        285,
+        254,
+        16,
+        16
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "input[name=process]",
+      "label": "Procesar",
+      "box": [
+        285,
+        181,
+        91,
+        36
+      ]
+    }
+  ],
+  "url": "/index.php?menu=backup_restore"
 }

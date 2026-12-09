@@ -1,0 +1,47 @@
+{
+  "id": "editor-01-lista",
+  "area": "pasos",
+  "title": "editor-01-lista",
+  "image": "pasos/editor-01-lista.png",
+  "size": [
+    1366,
+    1764
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "text=Nuevo Archivo",
+      "label": "Nuevo Archivo",
+      "box": [
+        299,
+        194,
+        149,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "text=Mostrar Filtro",
+      "label": "Mostrar Filtro",
+      "box": [
+        460,
+        194,
+        134,
+        36
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "a:text-is('extensions_custom.conf')",
+      "label": "Archivo",
+      "box": [
+        297,
+        1398,
+        163,
+        17
+      ]
+    }
+  ],
+  "url": "/index.php?menu=file_editor"
+}

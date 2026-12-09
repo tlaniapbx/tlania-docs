@@ -1,0 +1,45 @@
+{
+ "id": "iax-05-ruta-patron",
+ "area": "pasos",
+ "title": "iax-05-ruta-patron",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=routing",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "fill": [
+    "input[name=routename]",
+    "A_sucursal_208"
+   ]
+  },
+  {
+   "fill": [
+    "#pattern_pass_0",
+    "2XX"
+   ]
+  },
+  {
+   "scroll_to": "#pattern_pass_0"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#prepend_digit_0",
+   "label": "anteponer"
+  },
+  {
+   "selector": "#pattern_prefix_0",
+   "label": "prefijo"
+  },
+  {
+   "selector": "#pattern_pass_0",
+   "label": "patrón de coincidencia"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "id": "iax-02-saliente",
+ "area": "pasos",
+ "title": "iax-02-saliente",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=trunks",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Añadir')"
+  },
+  {
+   "wait_ms": 500
+  },
+  {
+   "click": "a:has-text(\"Añadir línea troncal IAX2\")"
+  },
+  {
+   "wait_ms": 1800
+  },
+  {
+   "fill": [
+    "input[name=trunk_name]",
+    "Sucursal 208"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=channelid]",
+    "sucursal208"
+   ]
+  },
+  {
+   "fill": [
+    "textarea[name=peerdetails]",
+    "host=192.168.100.183\nusername=desde205\nsecret=contrasena-larga-compartida\ntype=peer\nqualify=yes"
+   ]
+  },
+  {
+   "scroll_to": "input[name=channelid]"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:not(:has(tr)):has(input[name=channelid])",
+   "label": "Nombre de la línea troncal"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(textarea[name=peerdetails])",
+   "label": "Detalles del par"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "iax-08-cdr",
+  "area": "pasos",
+  "title": "iax-08-cdr",
+  "image": "pasos/iax-08-cdr.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 8,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has(td:text-is('201')) >> nth=0",
+      "label": "Llamada a la 201",
+      "box": [
+        290,
+        632,
+        1056,
+        75
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:has(td:has-text('IAX2/desde208')) >> nth=0",
+      "label": "Llamada desde la 208",
+      "box": [
+        290,
+        557,
+        1056,
+        75
+      ]
+    }
+  ],
+  "url": "/index.php?menu=cdrreport"
+}

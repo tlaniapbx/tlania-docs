@@ -1,0 +1,25 @@
+{
+  "id": "qr-02-codigos",
+  "area": "pasos",
+  "title": "qr-02-codigos",
+  "image": "pasos/qr-02-codigos.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "img[alt=qrcode] >> nth=0",
+      "label": "Código QR",
+      "box": [
+        280,
+        200,
+        255,
+        255
+      ]
+    }
+  ],
+  "url": "/index.php?menu=qr_batch"
+}

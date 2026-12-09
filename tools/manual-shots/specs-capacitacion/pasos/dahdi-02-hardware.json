@@ -1,0 +1,37 @@
+{
+ "id": "dahdi-02-hardware",
+ "area": "pasos",
+ "title": "dahdi-02-hardware",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=dahdi",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "wait_ms": 800
+  },
+  {
+   "click": "text=Deshabilitar"
+  },
+  {
+   "wait_ms": 2500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#digital_cards_table.alt_table tr:has-text(\"Puertos FXO\")",
+   "label": "Puertos FXO"
+  },
+  {
+   "selector": "[value*=\"Recargar\"], button:has-text(\"Recargar\"), a:has-text(\"Recargar\")",
+   "label": "Recargar módulo Dahdi en Asterisk"
+  },
+  {
+   "selector": "div:has-text(\"DAHDI Version\") >> nth=-1",
+   "label": "DAHDI Version"
+  }
+ ],
+ "full_page": true
+}

@@ -1,0 +1,25 @@
+{
+ "id": "importar-01-lista",
+ "area": "pasos",
+ "title": "importar-01-lista",
+ "url": "/index.php?menu=backup_restore",
+ "actions": [
+  {
+   "wait_ms": 1000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "label:has-text('Subir')",
+   "label": "Subir"
+  },
+  {
+   "selector": "a:has-text('issabelbackup')",
+   "label": "Respaldo de Issabel 5"
+  },
+  {
+   "selector": "input[name^='submit_import']",
+   "label": "Importar"
+  }
+ ]
+}

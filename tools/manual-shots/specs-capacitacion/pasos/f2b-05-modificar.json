@@ -1,0 +1,42 @@
+{
+ "id": "f2b-05-modificar",
+ "area": "pasos",
+ "title": "f2b-05-modificar",
+ "url": "/index.php?menu=sec_fb_admin&action=view&id=1",
+ "actions": [
+  {
+   "click": "input[name=edit]"
+  },
+  {
+   "wait_ms": 1200
+  },
+  {
+   "fill": [
+    "textarea[name=ignoreip]",
+    "127.0.0.1 ::1 192.168.100.0/24 203.0.113.7"
+   ]
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(> td > input[name=maxretry])",
+   "label": "Nro Intentos Fallidos"
+  },
+  {
+   "selector": "tr:has(> td > input[name=bantime])",
+   "label": "Tiempo de Bloqueo (horas)"
+  },
+  {
+   "selector": "tr:has(> td > textarea[name=ignoreip])",
+   "label": "Lista Blanca"
+  },
+  {
+   "selector": "input[name=save]",
+   "label": "Guardar"
+  },
+  {
+   "selector": "input[name=cancel]",
+   "label": "Cancelar"
+  }
+ ]
+}

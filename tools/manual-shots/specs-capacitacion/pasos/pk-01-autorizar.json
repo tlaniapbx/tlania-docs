@@ -9,6 +9,12 @@
   },
   {
    "wait_ms": 1500
+  },
+  {
+   "click": "input[name='auth_port[2]']"
+  },
+  {
+   "wait_ms": 300
   }
  ],
  "boxes": [
@@ -17,7 +23,7 @@
    "label": "Usuario"
   },
   {
-   "selector": "tr:not(:has(tr)):has(input[name='auth_port[1]'])",
+   "selector": "tr:not(:has(tr)):has(input[name='auth_port[2]'])",
    "label": "HTTPS"
   },
   {

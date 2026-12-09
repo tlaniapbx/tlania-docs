@@ -1,0 +1,37 @@
+{
+  "id": "iax-01-nombre",
+  "area": "pasos",
+  "title": "iax-01-nombre",
+  "image": "pasos/iax-01-nombre.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 5,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:not(:has(tr)):has(input[name=trunk_name])",
+      "label": "Nombre de la línea troncal",
+      "box": [
+        290,
+        386,
+        741,
+        42
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:not(:has(tr)):has(input[name=outcid])",
+      "label": "CallerID Saliente",
+      "box": [
+        290,
+        428,
+        741,
+        42
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=trunks"
+}

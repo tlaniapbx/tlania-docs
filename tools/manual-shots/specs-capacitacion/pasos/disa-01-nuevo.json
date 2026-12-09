@@ -1,0 +1,56 @@
+{
+ "id": "disa-01-nuevo",
+ "area": "pasos",
+ "title": "disa-01-nuevo",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=disa",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Añadir')"
+  },
+  {
+   "wait_ms": 1200
+  },
+  {
+   "fill": [
+    "input[name=displayname]",
+    "Acceso vendedores"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=pin]",
+    "2468"
+   ]
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:not(:has(tr)):has(input[name=displayname])",
+   "label": "Nombre de DISA"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(input[name=pin])",
+   "label": "PIN"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(input[name=resptimeout])",
+   "label": "Tiempo de espera para la respuesta"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(input[name=digittimeout])",
+   "label": "Tiempo de espera de marcado"
+  },
+  {
+   "selector": "#mainformsubmit",
+   "label": "Enviar"
+  }
+ ]
+}

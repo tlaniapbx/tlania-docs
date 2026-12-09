@@ -1,0 +1,34 @@
+{
+ "id": "cli-01-comando",
+ "area": "pasos",
+ "title": "cli-01-comando",
+ "url": "/index.php?menu=asterisk_cli",
+ "actions": [
+  {
+   "wait_ms": 1500
+  },
+  {
+   "fill": [
+    "input[name=txtCommand]",
+    "pjsip show endpoints"
+   ]
+  },
+  {
+   "click": "input[value=Ejecutar]"
+  },
+  {
+   "wait_ms": 3000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "input[name=txtCommand]",
+   "label": "Comando"
+  },
+  {
+   "selector": "pre",
+   "label": "Resultado"
+  }
+ ],
+ "full_page": true
+}

@@ -146,7 +146,7 @@ indispensables son el número, el nombre y, si lo desea, el buzón de voz.
 > buzón de voz adjuntos en el email**, los mensajes se pierden para siempre.
 
 Si necesita crear o cambiar muchas extensiones a la vez, use
-[Extensiones a granel](../10-funciones/18-extensiones-a-granel.md) con un archivo CSV.
+[Extensiones a granel](../10-funciones/19-extensiones-a-granel.md) con un archivo CSV.
 
 ---
 

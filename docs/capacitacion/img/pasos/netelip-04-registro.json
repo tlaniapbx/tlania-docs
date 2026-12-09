@@ -1,0 +1,47 @@
+{
+  "id": "netelip-04-registro",
+  "area": "pasos",
+  "title": "netelip-04-registro",
+  "image": "pasos/netelip-04-registro.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "input[name=txtCommand]",
+      "label": "Comando",
+      "box": [
+        356,
+        179,
+        686,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "input[type=submit][value=Ejecutar]",
+      "label": "Ejecutar",
+      "box": [
+        356,
+        217,
+        86,
+        36
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "pre:has-text('Registered')",
+      "label": "Registered",
+      "box": [
+        356,
+        296,
+        972,
+        174
+      ]
+    }
+  ],
+  "url": "/index.php?menu=asterisk_cli"
+}

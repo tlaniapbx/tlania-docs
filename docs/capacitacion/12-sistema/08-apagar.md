@@ -55,4 +55,4 @@ la tarjeta de la línea analógica funcionando.
 
 ---
 
-[← Anterior](07-preferencias.md) · [Inicio](../README.md) · [Sistema](00-sistema.md) · [Siguiente →](../13-seguridad/00-seguridad.md)
+[← Anterior](07-preferencias.md) · [Inicio](../README.md) · [Sistema](00-sistema.md) · [Siguiente →](09-importar-desde-issabel.md)

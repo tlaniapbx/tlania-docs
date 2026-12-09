@@ -1,0 +1,21 @@
+{
+ "id": "resp-03-lista",
+ "area": "pasos",
+ "title": "resp-03-lista",
+ "url": "/index.php?menu=backup_restore",
+ "actions": [
+  {
+   "wait_ms": 1000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:not(:has(tr)):has(input[name^='submit_restore']) a[href*='download_file']",
+   "label": "Nombre del respaldo"
+  },
+  {
+   "selector": "input[name^='submit_restore']",
+   "label": "Restaurar"
+  }
+ ]
+}

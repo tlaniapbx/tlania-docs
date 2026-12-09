@@ -1,0 +1,48 @@
+{
+  "id": "netelip-02b-codecs",
+  "area": "pasos",
+  "title": "netelip-02b-codecs",
+  "image": "pasos/netelip-02b-codecs.png",
+  "size": [
+    1366,
+    984
+  ],
+  "redactions": 5,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": ":has(> label[for=ulaw])",
+      "label": "ulaw",
+      "box": [
+        696,
+        443,
+        64,
+        17
+      ]
+    },
+    {
+      "number": 2,
+      "selector": ":has(> label[for=alaw])",
+      "label": "alaw",
+      "box": [
+        696,
+        472,
+        64,
+        17
+      ]
+    },
+    {
+      "number": 3,
+      "selector": ":has(> label[for=gsm])",
+      "label": "gsm",
+      "box": [
+        696,
+        501,
+        62,
+        17
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=trunks"
+}

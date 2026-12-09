@@ -1,0 +1,58 @@
+{
+  "id": "editor-02-archivo",
+  "area": "pasos",
+  "title": "editor-02-archivo",
+  "image": "pasos/editor-02-archivo.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "textarea#content",
+      "label": "Contenido",
+      "box": [
+        280,
+        241,
+        941,
+        539
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "input[name=Guardar]",
+      "label": "Guardar",
+      "box": [
+        666,
+        203,
+        85,
+        36
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "text=/cambios han sido guardados/",
+      "label": "Mensaje",
+      "box": [
+        280,
+        182,
+        288,
+        16
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "input[name=Reload]",
+      "label": "Recargar Asterisk",
+      "box": [
+        766,
+        203,
+        151,
+        36
+      ]
+    }
+  ],
+  "url": "/index.php?menu=file_editor"
+}
