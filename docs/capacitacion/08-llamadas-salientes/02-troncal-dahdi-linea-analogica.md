@@ -100,9 +100,11 @@ número marcado y canal `DAHDI/…`.
 > lado: el reporte marca la llamada como **contestada** apenas termina de marcar, aunque nadie
 > conteste.
 
-> **Importante.** En esta versión los tonos de la línea analógica son los de Estados Unidos, no los
-> de México (vea los [límites conocidos](../../manual/15-limites-conocidos.md)). Las llamadas
-> funcionan; pida al técnico que los cambie.
+> **Importante.** En la 0.1.0 alpha.5 y en las anteriores, los tonos de la línea analógica son los de
+> Estados Unidos, no los de México; las instalaciones nuevas de las compilaciones siguientes ya nacen
+> con los de México (vea los [límites conocidos](../../manual/15-limites-conocidos.md)). Las llamadas
+> funcionan; si su central es antigua, pida al técnico que los cambie como explica
+> [Tarjetas analógicas](../09-linea-analogica/01-tarjetas-analogicas-dahdi.md#tonos-de-méxico).
 
 ## Las opciones de la pantalla
 

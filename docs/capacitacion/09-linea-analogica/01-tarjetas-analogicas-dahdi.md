@@ -69,15 +69,18 @@ instalación del paquete de Tlania para DAHDI; no use el botón **Habilitar** pa
 La zona de tonos decide cómo suenan el tono de marcar, el de ocupado y el de llamada en espera en los
 puertos analógicos.
 
-> **Importante.** En esta versión, la instalación deja los tonos de Estados Unidos (zona `us`),
-> aunque la central esté en México. Las llamadas funcionan, pero los tonos que genera la tarjeta no
-> son los que se oyen en México. Esta pantalla no lo cambia, porque aquí siempre se pulsa
-> **Deshabilitar**: pida al técnico que haga el cambio de abajo una sola vez, después de instalar.
->
-> Es un límite conocido (falla PBA-007): todavía falta decidir el valor por omisión.
+Desde la compilación siguiente a la 0.1.0 alpha.5, una instalación nueva deja los tonos de México
+(zona `mx`) en `/etc/dahdi/system.conf`. Una central que se actualiza conserva la zona que ya tenía.
 
-Para usar los tonos de México, el técnico edita `/etc/dahdi/system.conf`, cambia las líneas
-`loadzone` y `defaultzone` a `mx` y aplica el cambio:
+> **Importante.** En la 0.1.0 alpha.5 y en las anteriores, la instalación deja los tonos de Estados
+> Unidos (zona `us`), aunque la central esté en México. Las llamadas funcionan, pero los tonos que
+> genera la tarjeta no son los que se oyen en México. Esta pantalla no lo cambia, porque aquí siempre
+> se pulsa **Deshabilitar**: pida al técnico que haga el cambio de abajo una sola vez, después de
+> instalar (falla PBA-007).
+
+Para cambiar la zona de tonos, a `mx` en una central antigua o a `us` u otro país en una nueva, el
+técnico edita `/etc/dahdi/system.conf`, pone la misma zona en las líneas `loadzone` y `defaultzone`
+(por ejemplo `us` para Estados Unidos, `es` para España o `ar` para Argentina) y aplica el cambio:
 
 ```sh
 dahdi_cfg -vv
