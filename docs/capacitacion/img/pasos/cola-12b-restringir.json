@@ -1,0 +1,26 @@
+{
+  "id": "cola-12b-restringir",
+  "area": "pasos",
+  "title": "cola-12b-restringir",
+  "image": "pasos/cola-12b-restringir.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has([name=dynmemberonly])",
+      "label": "Restringir Agentes Dinámicos",
+      "box": [
+        290,
+        443,
+        741,
+        51
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=queues"
+}

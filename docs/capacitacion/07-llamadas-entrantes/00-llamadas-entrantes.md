@@ -20,6 +20,8 @@ esa llamada: a recepción, a un menú de voz, a una fila de espera o a un buzón
 9. [Control de flujo de llamadas (día/noche)](09-control-de-flujo-de-llamadas-dia-noche.md)
 10. [Grupos de timbrado](10-grupos-de-timbrado.md)
 11. [Colas](11-colas.md)
+    - [Colas: cómo reparte las llamadas y cómo entran los agentes](11a-colas-reparto-y-agentes.md)
+    - [Colas: espera, anuncios y grabación](11b-colas-espera-y-anuncios.md)
 12. [Prioridades de cola](12-prioridades-de-cola.md)
 13. [Directorio](13-directorio.md)
 14. [Rutas dinámicas](14-rutas-dinamicas.md)

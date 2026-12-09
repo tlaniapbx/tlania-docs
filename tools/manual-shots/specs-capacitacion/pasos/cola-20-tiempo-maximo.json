@@ -1,0 +1,51 @@
+{
+ "id": "cola-20-tiempo-maximo",
+ "area": "pasos",
+ "title": "cola-20-tiempo-maximo",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=queues",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Espera')"
+  },
+  {
+   "wait_ms": 1800
+  },
+  {
+   "set": [
+    "[name=maxwait]",
+    "10"
+   ]
+  },
+  {
+   "set": [
+    "[name=timeoutpriority]",
+    "app"
+   ]
+  },
+  {
+   "scroll_to": "tr:has([name=maxwait])"
+  },
+  {
+   "scroll_by": 250
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has([name=maxwait])",
+   "label": "Tiempo máximo de espera"
+  },
+  {
+   "selector": "tr:has([name=timeoutpriority])",
+   "label": "Modo de Tiempo máximo"
+  }
+ ],
+ "full_page": false
+}

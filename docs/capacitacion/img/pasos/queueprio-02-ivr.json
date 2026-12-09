@@ -1,0 +1,26 @@
+{
+  "id": "queueprio-02-ivr",
+  "area": "pasos",
+  "title": "queueprio-02-ivr",
+  "image": "pasos/queueprio-02-ivr.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#ivr_entries tbody tr:has(input[name='entries[ext][]'][value='1'])",
+      "label": "Opción 1",
+      "box": [
+        290,
+        586,
+        741,
+        76
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=ivr"
+}

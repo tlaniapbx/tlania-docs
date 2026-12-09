@@ -1,0 +1,26 @@
+{
+  "id": "cola-30-peso",
+  "area": "pasos",
+  "title": "cola-30-peso",
+  "image": "pasos/cola-30-peso.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has([name=weight])",
+      "label": "Peso de Cola",
+      "box": [
+        290,
+        270,
+        741,
+        41
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=queues"
+}

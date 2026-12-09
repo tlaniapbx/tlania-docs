@@ -1,0 +1,35 @@
+{
+ "id": "cola-30-peso",
+ "area": "pasos",
+ "title": "cola-30-peso",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=queues",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Mayoristas')"
+  },
+  {
+   "wait_ms": 1800
+  },
+  {
+   "scroll_to": "tr:has([name=weight])"
+  },
+  {
+   "scroll_by": 250
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has([name=weight])",
+   "label": "Peso de Cola"
+  }
+ ],
+ "full_page": false
+}

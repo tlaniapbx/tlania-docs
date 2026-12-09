@@ -30,8 +30,9 @@ Entre a **PBX › Configuración PBX › Aplicaciones › Colas**.
 
 ![Agentes fijos de la cola](../img/pasos/cola-02-agentes.png)
 
-1. **Agentes fijos.** Escriba una extensión por renglón, con una coma y un cero al final: `104,0`.
-   El cero es la prioridad; si todos llevan cero, todos tienen la misma.
+1. **Agentes fijos.** Escriba una extensión por renglón, con una coma y un cero al final: `103,0`,
+   `104,0` y `105,0`. El número después de la coma es la penalidad (cuanto más alto, menos preferencia);
+   si todos llevan cero, todos tienen la misma.
 
 ### Paso 3. Cuánto puede esperar el cliente
 
@@ -51,6 +52,24 @@ Entre a **PBX › Configuración PBX › Aplicaciones › Colas**.
 ![Cola creada](../img/pasos/cola-06-aplicado.png)
 
 1. **400: Soporte.** La cola ya está en la lista.
+
+## Cómo comprobar que funciona
+
+Marque `400` desde la extensión 101. Uno de los tres agentes contesta enseguida y los dos se oyen.
+Después abra **Reportes › Reporte CDR**: la llamada aparece con destino `400` y contestada.
+
+![La llamada a la cola en el reporte de llamadas](../img/pasos/cola-07-comprobar.png)
+
+1. **Llamada a la cola 400.** Destino `400`, estado contestada, y en el canal de destino la extensión
+   del agente que atendió.
+
+## Más sobre colas
+
+- [Cómo reparte las llamadas y cómo entran los agentes](11a-colas-reparto-y-agentes.md): estrategias,
+  penalidad, agentes que entran y salen, agentes ocupados y descanso entre llamadas.
+- [Espera, anuncios y grabación](11b-colas-espera-y-anuncios.md): cuánto espera el cliente, qué oye,
+  qué pasa si no hay agentes, la grabación y el menú para salir de la fila.
+- [Prioridades de cola](12-prioridades-de-cola.md): qué llamadas se atienden primero.
 
 ## Las opciones de la pantalla
 
@@ -180,6 +199,15 @@ Entre a **PBX › Configuración PBX › Aplicaciones › Colas**.
    estadísticas de la cola: nunca, cada hora, diariamente (medianoche), semanalmente, mensualmente,
    anualmente, en cada reinicio o en un horario personalizado. «Nunca» es el valor por omisión.
 
+
+## Si algo falla
+
+| Lo que pasa | Qué revisar |
+|---|---|
+| Al guardar la cola aparece un aviso de número en uso | El número ya lo usa otra cosa; por ejemplo, `411` es el código del directorio. Use otro, como `420`. |
+| Nadie contesta y el cliente sale al destino en caso de fallo | Que los agentes estén escritos en **Agentes fijos** (`103,0`, uno por renglón), que sus teléfonos estén conectados y que se haya pulsado **Aplicar Cambios**. |
+| El cliente no oye música | **Clase de música en espera** no debe estar en **Ninguna**. Con un agente libre no se oye música: la llamada pasa enseguida. |
+
 ---
 
-[← Anterior](10-grupos-de-timbrado.md) · [Inicio](../README.md) · [El PBX: llamadas que entran](00-llamadas-entrantes.md) · [Siguiente →](12-prioridades-de-cola.md)
+[← Anterior](10-grupos-de-timbrado.md) · [Inicio](../README.md) · [El PBX: llamadas que entran](00-llamadas-entrantes.md) · [Siguiente →](11a-colas-reparto-y-agentes.md)

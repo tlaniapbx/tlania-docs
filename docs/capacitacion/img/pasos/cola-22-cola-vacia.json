@@ -1,0 +1,37 @@
+{
+  "id": "cola-22-cola-vacia",
+  "area": "pasos",
+  "title": "cola-22-cola-vacia",
+  "image": "pasos/cola-22-cola-vacia.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has([name=joinempty])",
+      "label": "Entrar si la cola está vacía",
+      "box": [
+        290,
+        308,
+        741,
+        41
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:has([name=leavewhenempty])",
+      "label": "Salir si la cola está vacía",
+      "box": [
+        290,
+        349,
+        741,
+        41
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=queues"
+}

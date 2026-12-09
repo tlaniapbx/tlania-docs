@@ -1,0 +1,38 @@
+{
+ "id": "cola-12b-restringir",
+ "area": "pasos",
+ "title": "cola-12b-restringir",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=queues",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Turno')"
+  },
+  {
+   "wait_ms": 1800
+  },
+  {
+   "click": "input[name=dynmemberonly][value='yes'] + label"
+  },
+  {
+   "scroll_to": "tr:has([name=dynmemberonly])"
+  },
+  {
+   "scroll_by": 250
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has([name=dynmemberonly])",
+   "label": "Restringir Agentes Dinámicos"
+  }
+ ],
+ "full_page": false
+}

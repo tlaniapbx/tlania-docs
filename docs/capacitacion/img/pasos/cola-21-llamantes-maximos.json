@@ -1,0 +1,26 @@
+{
+  "id": "cola-21-llamantes-maximos",
+  "area": "pasos",
+  "title": "cola-21-llamantes-maximos",
+  "image": "pasos/cola-21-llamantes-maximos.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has([name=maxlen])",
+      "label": "Llamantes máximos",
+      "box": [
+        290,
+        308,
+        741,
+        41
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=queues"
+}

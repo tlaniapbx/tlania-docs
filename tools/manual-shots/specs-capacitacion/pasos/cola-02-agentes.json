@@ -10,25 +10,34 @@
  },
  "actions": [
   {
-   "fill": [
-    "input[name=account]",
+   "set": [
+    "[name=account]",
     "400"
    ]
   },
   {
    "fill": [
-    "input[name=name]",
+    "[name=name]",
     "Soporte"
    ]
   },
   {
+   "press": "End"
+  },
+  {
    "fill": [
-    "#members",
-    "104,0"
+    "[name=members]",
+    "103,0\n104,0\n105,0"
    ]
   },
   {
-   "scroll_to": "#members"
+   "press": "End"
+  },
+  {
+   "scroll_to": "tr:has([name=members])"
+  },
+  {
+   "scroll_by": 250
   },
   {
    "wait_ms": 500
@@ -36,8 +45,9 @@
  ],
  "boxes": [
   {
-   "selector": "tr:has(#members)",
+   "selector": "tr:has([name=members])",
    "label": "Agentes fijos"
   }
- ]
+ ],
+ "full_page": false
 }

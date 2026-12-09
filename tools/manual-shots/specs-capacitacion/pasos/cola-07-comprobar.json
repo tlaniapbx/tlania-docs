@@ -1,0 +1,32 @@
+{
+ "id": "cola-07-comprobar",
+ "area": "pasos",
+ "title": "cola-07-comprobar",
+ "url": "/index.php?menu=cdrreport",
+ "wait": {
+  "selector": "body"
+ },
+ "actions": [
+  {
+   "wait_ms": 2000
+  },
+  {
+   "fill": [
+    "input[type=search]",
+    "Soporte"
+   ]
+  },
+  {
+   "press": "Enter"
+  },
+  {
+   "wait_ms": 2500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "table tbody tr:has-text('Soporte'):not(:has-text('NO CONTESTADO')) >> visible=true >> nth=0",
+   "label": "Llamada a la cola 400 contestada"
+  }
+ ]
+}
