@@ -29,7 +29,7 @@
   },
   {
    "drag": [
-    "#notselected_dev div[data-ext='103']",
+    "#notselected_dev div[data-ext='203']",
     "#selected_dev"
    ]
   },
@@ -38,7 +38,7 @@
   },
   {
    "drag": [
-    "#notselected_dev div[data-ext='104']",
+    "#notselected_dev div[data-ext='204']",
     "#selected_dev"
    ]
   },
@@ -62,5 +62,6 @@
    "selector": "#selected_dev",
    "label": "Seleccionados"
   }
- ]
+ ],
+ "badge": "left"
 }

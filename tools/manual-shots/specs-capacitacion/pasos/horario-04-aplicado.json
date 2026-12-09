@@ -24,5 +24,6 @@
    "selector": "nav.rnav a:has-text('Horario')",
    "label": "Horario de oficina"
   }
- ]
+ ],
+ "badge": "left"
 }

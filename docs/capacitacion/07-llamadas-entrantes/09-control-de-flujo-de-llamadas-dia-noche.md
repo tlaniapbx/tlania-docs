@@ -67,6 +67,13 @@ aviso de cerrado aunque sea horario de oficina. Marque `*280` otra vez y repita:
 seguir el horario. En el laboratorio, con el modo normal la llamada pasó por la condición horaria, y
 con el modo anulado fue directo al aviso.
 
+También se probó en el laboratorio:
+
+- **Con contraseña.** Al marcar `*280` el teléfono pide la contraseña y se termina con `#`. Con una
+  contraseña equivocada el interruptor no cambió; con la correcta sí.
+- **`*28` cambia todos a la vez.** Marcar `*28` pasó «Cierre manual» a anulado, y marcarlo otra vez lo
+  regresó a normal. Si tiene varios interruptores, `*28` los cambia todos.
+
 ## Las opciones de la pantalla
 
 ![Control de flujo de llamadas (día/noche), parte 1](../img/pbx/daynight-01.png)

@@ -1,0 +1,81 @@
+{
+  "id": "condicion-05-festivo",
+  "area": "pasos",
+  "title": "condicion-05-festivo",
+  "image": "pasos/condicion-05-festivo.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has(> td > input[name=displayname])",
+      "label": "Nombre",
+      "box": [
+        290,
+        353,
+        741,
+        42
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#time_chosen",
+      "label": "Grupo horario",
+      "box": [
+        690,
+        399,
+        100,
+        34
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#goto0_chosen",
+      "label": "Si coincide",
+      "box": [
+        320,
+        527,
+        704,
+        34
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "#announcement_3781419dee1e743238ceaf1192df35df0_chosen",
+      "label": "Aviso cerrado",
+      "box": [
+        320,
+        561,
+        704,
+        34
+      ]
+    },
+    {
+      "number": 5,
+      "selector": "#goto1_chosen",
+      "label": "Si no coincide",
+      "box": [
+        320,
+        690,
+        704,
+        34
+      ]
+    },
+    {
+      "number": 6,
+      "selector": "#timeconditions_8ff1288e04bd9df7dc26b0361253ae0c1_chosen",
+      "label": "Abierto o cerrado",
+      "box": [
+        320,
+        724,
+        704,
+        34
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=timeconditions"
+}

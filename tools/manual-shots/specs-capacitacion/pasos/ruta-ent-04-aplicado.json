@@ -24,5 +24,6 @@
    "selector": "nav.rnav a:has-text('principal')",
    "label": "Línea principal"
   }
- ]
+ ],
+ "badge": "left"
 }

@@ -4,7 +4,7 @@
  "title": "vm-correo-01-direccion",
  "url": "/index.php?menu=pbxadmin",
  "frame": "iframe[name=myframe]",
- "frame_goto": "/admin/config.php?display=extensions&extdisplay=300",
+ "frame_goto": "/admin/config.php?display=extensions&extdisplay=204",
  "wait": {
   "selector": "body"
  },
@@ -34,5 +34,6 @@
    "selector": "tr:has(#attach0)",
    "label": "2"
   }
- ]
+ ],
+ "badge": "left"
 }

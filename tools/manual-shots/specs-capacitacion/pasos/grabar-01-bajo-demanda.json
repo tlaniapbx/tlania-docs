@@ -4,7 +4,7 @@
  "title": "grabar-01-bajo-demanda",
  "url": "/index.php?menu=pbxadmin",
  "frame": "iframe[name=myframe]",
- "frame_goto": "/admin/config.php?display=extensions&extdisplay=103",
+ "frame_goto": "/admin/config.php?display=extensions&extdisplay=202",
  "wait": {
   "selector": "body"
  },

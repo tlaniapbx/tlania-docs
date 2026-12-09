@@ -24,5 +24,6 @@
    "selector": "nav.rnav a:has-text('Sonar todos')",
    "label": "Sonar todos"
   }
- ]
+ ],
+ "badge": "left"
 }

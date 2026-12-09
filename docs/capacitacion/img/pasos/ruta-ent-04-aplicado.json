@@ -7,7 +7,7 @@
     1366,
     900
   ],
-  "redactions": 2,
+  "redactions": 4,
   "boxes": [
     {
       "number": 1,
@@ -15,7 +15,7 @@
       "label": "Línea principal",
       "box": [
         1066,
-        324,
+        372,
         258,
         46
       ]

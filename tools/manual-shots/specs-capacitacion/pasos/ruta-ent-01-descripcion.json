@@ -28,5 +28,6 @@
    "selector": "tr:has(> td > input[name=extension])",
    "label": "Número DID (vacío = cualquiera)"
   }
- ]
+ ],
+ "badge": "left"
 }

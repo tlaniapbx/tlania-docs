@@ -35,8 +35,9 @@ Baje hasta **Establecer destino**:
 
 ![Ruta entrante creada](../img/pasos/ruta-ent-04-aplicado.png)
 
-1. **Línea principal.** La ruta ya está en la lista. Debajo dice «Cualquier DID / Cualquier CID»:
-   acepta todas las llamadas que entran.
+1. **Línea principal.** La ruta ya está en la lista. Debajo dice el número DID y el identificador que
+   acepta: «5550100 / Cualquier CID» en el ejemplo, o «Cualquier DID / Cualquier CID» si dejó el número
+   vacío.
 
 ## Las opciones de la pantalla
 

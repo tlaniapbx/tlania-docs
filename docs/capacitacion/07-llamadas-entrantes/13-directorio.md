@@ -12,10 +12,32 @@ la persona».
 
 ## Paso a paso: directorio de la empresa
 
-1. Pulse **Añadir**. En **Nombre** escriba «Directorio general».
-2. Con **Añadir nueva entrada** agregue a cada persona.
-3. Pulse **Enviar** y **Aplicar Cambios**.
-4. En el IVR, añada una opción (por ejemplo `9`) con destino **Directorio** › «Directorio general».
+Pulse **Añadir**:
+
+![Nombre del directorio](../img/pasos/directorio-01-nombre.png)
+
+1. **Nombre.** Escriba «Directorio general».
+
+Baje hasta **Entradas de Directorio** y agregue a cada persona:
+
+![Entradas del directorio](../img/pasos/directorio-02-entradas.png)
+
+1. **Añadir nueva entrada.** Elija una extensión de la lista; se agrega un renglón con su nombre.
+2. **Almacen sucursal.** En **Anuncio de nombre**, «Deletrear nombre» hace que la central deletree el
+   nombre al confirmar. Si la persona grabó su nombre en el buzón, puede elegir «Saludo de buzón de
+   voz».
+3. **Soporte sucursal.**
+4. **Ventas sucursal.**
+5. **Enviar.** Pulse **Enviar** y después **Aplicar Cambios**.
+
+Para usarlo, en el [IVR](03-ivr-menu-de-voz.md) añada una opción (por ejemplo `9`) con destino
+**Directorio** › «Directorio general».
+
+## Cómo comprobar que funciona
+
+Llame al menú y marque `9`. La central pide las primeras letras del nombre: marque `7` `6` `7`
+(«SOP», de «Soporte»). Le dice el nombre que encontró; marque `1` para aceptarlo. En el laboratorio
+la llamada pasó a la 203 (Soporte sucursal).
 
 ## Las opciones de la pantalla
 

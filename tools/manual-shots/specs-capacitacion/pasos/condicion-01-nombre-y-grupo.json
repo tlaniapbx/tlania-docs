@@ -34,5 +34,6 @@
    "selector": "tr:has(> td > #time_chosen)",
    "label": "Grupo horario"
   }
- ]
+ ],
+ "badge": "left"
 }

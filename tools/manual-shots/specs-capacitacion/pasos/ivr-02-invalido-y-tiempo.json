@@ -62,5 +62,6 @@
    "label": "Destino tiempo excedido"
   }
  ],
- "full_page": true
+ "full_page": true,
+ "badge": "left"
 }

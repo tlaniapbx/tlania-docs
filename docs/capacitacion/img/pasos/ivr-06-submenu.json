@@ -1,0 +1,37 @@
+{
+  "id": "ivr-06-submenu",
+  "area": "pasos",
+  "title": "ivr-06-submenu",
+  "image": "pasos/ivr-06-submenu.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:not(:has(tr)):has(input[name=\"entries[ext][]\"][value=\"9\"])",
+      "label": "Opción 9",
+      "box": [
+        290,
+        510,
+        741,
+        76
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:not(:has(tr)):has(input[name=\"entries[ext][]\"][value=\"1\"])",
+      "label": "Opción 1",
+      "box": [
+        290,
+        587,
+        741,
+        76
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=ivr"
+}

@@ -1,0 +1,82 @@
+{
+ "id": "condicion-05-festivo",
+ "area": "pasos",
+ "title": "condicion-05-festivo",
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "wait": {
+  "selector": "body"
+ },
+ "frame_goto": "/admin/config.php?display=timeconditions",
+ "badge": "left",
+ "actions": [
+  {
+   "fill": [
+    "input[name=displayname]",
+    "Día festivo"
+   ]
+  },
+  {
+   "set": [
+    "[name=time]",
+    "2"
+   ]
+  },
+  {
+   "set": [
+    "#goto0",
+    "announcement_3781419dee1e743238ceaf1192df35df0"
+   ]
+  },
+  {
+   "set": [
+    "#announcement_3781419dee1e743238ceaf1192df35df0",
+    "app-announcement-1,s,1"
+   ]
+  },
+  {
+   "set": [
+    "#goto1",
+    "timeconditions_8ff1288e04bd9df7dc26b0361253ae0c1"
+   ]
+  },
+  {
+   "set": [
+    "#timeconditions_8ff1288e04bd9df7dc26b0361253ae0c1",
+    "timeconditions,1,1"
+   ]
+  },
+  {
+   "scroll_to": "#goto0_chosen"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:has(> td > input[name=displayname])",
+   "label": "Nombre"
+  },
+  {
+   "selector": "#time_chosen",
+   "label": "Grupo horario"
+  },
+  {
+   "selector": "#goto0_chosen",
+   "label": "Si coincide"
+  },
+  {
+   "selector": "#announcement_3781419dee1e743238ceaf1192df35df0_chosen",
+   "label": "Aviso cerrado"
+  },
+  {
+   "selector": "#goto1_chosen",
+   "label": "Si no coincide"
+  },
+  {
+   "selector": "#timeconditions_8ff1288e04bd9df7dc26b0361253ae0c1_chosen",
+   "label": "Abierto o cerrado"
+  }
+ ]
+}

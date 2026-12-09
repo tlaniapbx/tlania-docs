@@ -22,10 +22,31 @@
    ]
   },
   {
-   "fill": [
-    "#grplist",
-    "101\n102\n103\n104\n105"
+   "set": [
+    "#insexten",
+    "202"
    ]
+  },
+  {
+   "wait_ms": 300
+  },
+  {
+   "set": [
+    "#insexten",
+    "203"
+   ]
+  },
+  {
+   "wait_ms": 300
+  },
+  {
+   "set": [
+    "#insexten",
+    "204"
+   ]
+  },
+  {
+   "wait_ms": 300
   },
   {
    "scroll_to": "#grplist"

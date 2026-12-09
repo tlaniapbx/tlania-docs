@@ -16,6 +16,29 @@ más cercano y habla.
 
 **Dónde está.** PBX › Configuración PBX › Aplicaciones › Parqueo.
 
+## Paso a paso: revisar el lote de parqueo
+
+El lote ya viene creado; solo revise que tenga los números que va a usar. Abra **Lote predeterminado**
+en la lista de la derecha:
+
+![Números del lote de parqueo](../img/pasos/parqueo-01-lote.png)
+
+1. **Extensión del Lote de Parqueo.** El número al que se transfiere la llamada para estacionarla:
+   `70`.
+2. **Posición Inicial del Lote.** La primera posición: `71`.
+3. **Número de Posiciones.** Cuántas llamadas caben; debajo se ven las posiciones (`71-78`).
+4. **Tiempo Máximo de Parqueo (segundos).** Cuánto espera una llamada estacionada antes de regresar:
+   `45`.
+
+Más abajo está qué pasa si nadie la recoge:
+
+![Regreso de la llamada estacionada](../img/pasos/parqueo-02-regreso.png)
+
+1. **Retornar al Origen.** Con **Activar**, la llamada vuelve a sonar en el teléfono de quien la
+   estacionó.
+
+Si cambia algo, pulse **Enviar** y **Aplicar Cambios**.
+
 ## Paso a paso: estacionar una llamada y recogerla
 
 1. Durante la llamada, transfiérala al número `70`: use el botón de transferencia de su teléfono o
@@ -26,9 +49,9 @@ más cercano y habla.
 5. Si nadie la recoge en el tiempo máximo (45 segundos en la imagen), la llamada vuelve a sonar en
    el teléfono de quien la estacionó.
 
-> **Cómo comprobar que funciona.** En la central de prueba, la 103 llamó a la 104; la 104 marcó `##70`
-> y la central dejó la llamada en la posición `71`. Después la 105 marcó `71` y quedó hablando con la
-> 103.
+> **Cómo comprobar que funciona.** En la central de prueba, la 201 llamó a la 202; la 202 marcó `##70`
+> y la central dejó la llamada en la posición `71`. Después la 203 marcó `71` y quedó hablando con la
+> 201.
 
 > **Consejo.** Si su teléfono tiene teclas con luz (BLF), el técnico puede programar una tecla por
 > posición: la luz se enciende cuando hay una llamada estacionada y, al pulsarla, la recoge.

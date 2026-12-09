@@ -16,7 +16,10 @@
    "wait_ms": 1500
   },
   {
-   "scroll_to": "#mainformsubmit"
+   "scroll_to": "tr:not(:has(tr)):has(input[name=duplex])"
+  },
+  {
+   "scroll_by": 300
   },
   {
    "wait_ms": 500
@@ -35,5 +38,6 @@
    "selector": "#mainformsubmit",
    "label": "Enviar"
   }
- ]
+ ],
+ "badge": "left"
 }

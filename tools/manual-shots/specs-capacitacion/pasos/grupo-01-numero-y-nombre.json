@@ -44,5 +44,6 @@
    "selector": "tr:has(> td > select[name=strategy])",
    "label": "Estrategia"
   }
- ]
+ ],
+ "badge": "left"
 }

@@ -12,6 +12,7 @@ menos llamadas que transferir.
 
 ## Paso a paso: menú «Para ventas marque 1…»
 
+En el ejemplo, el menú es el de la [sucursal](../00-antes-de-empezar/02-oficina-de-ejemplo.md#la-sucursal).
 Antes, suba el mensaje del menú en [Grabaciones del sistema](05-grabaciones-del-sistema.md). Después
 entre a **PBX › Configuración PBX › Aplicaciones › IVR**.
 
@@ -20,14 +21,14 @@ entre a **PBX › Configuración PBX › Aplicaciones › IVR**.
 ![Nombre y anuncio del IVR](../img/pasos/ivr-01-nombre-y-anuncio.png)
 
 1. **Nombre.** Escriba «Menú principal». En **Descripción** puede poner una nota para usted.
-2. **Anuncio.** Elija `bienvenida-menu`: es lo que oye quien llama.
+2. **Anuncio.** Elija `bienvenida`: es lo que oye quien llama («Para ventas marque 1…»).
 
 ### Paso 2. Si se equivoca o no marca nada
 
 ![Destino inválido y por tiempo excedido](../img/pasos/ivr-02-invalido-y-tiempo.png)
 
 1. **Destino Inválido.** Elija **Grupos de extensiones** › **Sonar todos <600>**. Ahí va quien marca
-   una opción que no existe (después de 3 intentos).
+   una opción que no existe: con **Reintentos Inválidos** en 3, al cuarto intento.
 2. **Destino Tiempo Excedido.** Elija lo mismo. Ahí va quien no marca nada. Así nadie se queda sin
    atender.
 
@@ -37,14 +38,50 @@ Pulse dos veces **Añadir Opción** para tener tres renglones y llénelos:
 
 ![Entradas del IVR](../img/pasos/ivr-03-opciones.png)
 
-1. **Opción 1.** Escriba `1` y elija **Extensiones** › **<103> Ventas**.
-2. **Opción 2.** Escriba `2` y elija **Colas** › **Soporte <400>**.
+1. **Opción 1.** Escriba `1` y elija **Extensiones** › **<202> Ventas sucursal**.
+2. **Opción 2.** Escriba `2` y elija **Extensiones** › **<203> Soporte sucursal**. Si tiene una
+   [cola](11-colas.md) de soporte, elija **Colas** y la cola.
 3. **Opción 0.** Escriba `0` y elija **Grupos de extensiones** › **Sonar todos <600>**.
 4. **Enviar.** Pulse **Enviar** y después **Aplicar Cambios**.
 
 ![IVR creado](../img/pasos/ivr-05-aplicado.png)
 
 1. **Menú principal.** El IVR ya está en la lista.
+
+## Paso a paso: un submenú
+
+Un IVR puede mandar a otro IVR. En el ejemplo, la opción 3 del «Menú principal» lleva al «Menú
+ventas», que tiene su propio mensaje y una opción para regresar.
+
+Cree el segundo IVR igual que el primero, con el nombre «Menú ventas» y el anuncio `menu-ventas`, y
+llene sus opciones:
+
+![Opciones del submenú](../img/pasos/ivr-06-submenu.png)
+
+1. **Opción 1.** Escriba `1` y elija **Extensiones** › **<202> Ventas sucursal**.
+2. **Opción 9.** Escriba `9` y elija **IVR** › «Menú principal»: así quien llama puede regresar al
+   menú anterior.
+
+Pulse **Enviar**. Después abra «Menú principal», añada la opción que lleva al submenú y pulse
+**Enviar** y **Aplicar Cambios**:
+
+![Opción 3 del menú principal](../img/pasos/ivr-07-opcion-3.png)
+
+1. **Opción 3.** Escriba `3` y elija **IVR** › «Menú ventas».
+2. **Opción 9.** En el ejemplo, la opción 9 lleva al [directorio](13-directorio.md).
+
+## Cómo comprobar que funciona
+
+Llame a la ruta entrante que manda al menú. En el laboratorio se comprobó con llamadas de prueba:
+
+- Al marcar `1` sonó la 202; al marcar `2`, la 203; al marcar `0`, las tres del grupo «Sonar todos».
+- Al marcar `3` se oyó el mensaje del «Menú ventas»; ahí `1` llevó a la 202 y `9` regresó al
+  «Menú principal».
+- Al marcar una opción que no existe (`7`), el menú pidió otra opción; al cuarto `7` (el primero y 3
+  reintentos) la llamada pasó al grupo «Sonar todos». Sin marcar nada pasó lo mismo al agotar los
+  reintentos por tiempo excedido.
+- Con **Marcado Directo** en «Deshabilitado», marcar una extensión (`203`) no funciona; con
+  «Habilitado», sí.
 
 ## Las opciones de la pantalla
 
