@@ -51,7 +51,7 @@ Si cambia algo, pulse **Enviar** y **Aplicar Cambios**.
 
 > **Cómo comprobar que funciona.** En la central de prueba, la 201 llamó a la 202; la 202 marcó `##70`
 > y la central dejó la llamada en la posición `71`. Después la 203 marcó `71` y quedó hablando con la
-> 201. En otra prueba nadie marcó `71`: a los 45 segundos la llamada volvió a sonar en la 202.
+> 201.
 
 > **Consejo.** Si su teléfono tiene teclas con luz (BLF), el técnico puede programar una tecla por
 > posición: la luz se enciende cuando hay una llamada estacionada y, al pulsarla, la recoge.
