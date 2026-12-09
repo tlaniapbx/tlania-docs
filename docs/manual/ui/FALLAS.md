@@ -12,7 +12,7 @@ Fallas encontradas al probar la interfaz web de Tlania en la ISO: primero en la 
 
 ## Resumen
 
-Total: **250** fallas (209 en `main`, 29 reparadas en rama, 1 reparada en parte, 8 abiertas, 3 no reproducibles).
+Total: **253** fallas (212 en `main`, 29 reparadas en rama, 1 reparada en parte, 8 abiertas, 3 no reproducibles).
 SEG-000 solo remite a F-001 y no se cuenta dos veces.
 
 | Área | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
@@ -22,19 +22,19 @@ SEG-000 solo remite a F-001 y no se cuenta dos veces.
 | Mi extensión | 2 | 2 | 0 | 0 | 0 | 0 |
 | Extras | 2 | 1 | 0 | 0 | 0 | 1 |
 | Menú PBX | 13 | 11 | 2 | 0 | 0 | 0 |
-| Módulos PBX a-l | 52 | 49 | 2 | 0 | 1 | 0 |
+| Módulos PBX a-l | 55 | 52 | 2 | 0 | 1 | 0 |
 | Módulos PBX m-z | 33 | 28 | 2 | 0 | 2 | 1 |
 | Reportes | 18 | 16 | 2 | 0 | 0 | 0 |
 | Agenda | 9 | 6 | 2 | 0 | 1 | 0 |
 | Correo | 14 | 9 | 5 | 0 | 0 | 0 |
 | Seguridad | 28 | 19 | 8 | 0 | 0 | 1 |
-| **Total** | **250** | **209** | **29** | **1** | **8** | **3** |
+| **Total** | **253** | **212** | **29** | **1** | **8** | **3** |
 
 | Gravedad | Total | En `main` | Reparadas en rama | En parte | Abiertas | No reproducibles |
 |---|---:|---:|---:|---:|---:|---:|
 | Alta | 21 | 21 | 0 | 0 | 0 | 0 |
-| Media | 64 | 60 | 2 | 0 | 2 | 0 |
-| Baja | 165 | 128 | 27 | 1 | 6 | 3 |
+| Media | 66 | 62 | 2 | 0 | 2 | 0 |
+| Baja | 166 | 129 | 27 | 1 | 6 | 3 |
 
 ## Para la próxima ISO
 
@@ -1325,7 +1325,7 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Evidencia:** Central de laboratorio alpha.4 con TDM410P (2026-12-03). Se cambió a mano a `mx` y se aplicó con `dahdi_cfg`; la tarjeta siguió en `OK`.
 - **Causa:** El valor por omisión es `us` en `dahdiconfig/includes/dahdi_cards.class.php:39-41` y `dahdiconfig/install.php:36` y `:292`; la prueba `framework/tests/dahdiconfig_default_language_test.php:88` lo fija a propósito. La opción `mx` ya existe en la pantalla (`views/dahdi_system_settings.php:47`).
 - **Reparación:** Decidir el valor por omisión: `mx` fijo, o tomarlo del país elegido en la instalación o el primer arranque. En sistemas existentes hay que actualizar la fila `tone_region` de `dahdi_advanced`. Mientras tanto, la guía explica cómo cambiarlo.
-- **Estado:** Reparada en la rama `fix/pbx-tonezone-mx` de `tlaniaPBX` (commit `9d37e904`), con la prueba nueva `tests/tonezone_mx_default_test.php`. Decisión del responsable del proyecto (2026-12-04): «ponlos para mx y has la anotacion de como cambiarlos a us o a otras». En una instalación nueva `TONEZONE` nace con `mx`; en una actualización se conserva el valor guardado, y la descripción del ajuste explica cómo volver a `us` u otro país desde Configuración avanzada. **En `main`**: [tlaniaPBX #33](https://github.com/tlaniapbx/tlaniaPBX/pull/33) (comprobado el 2026-12-04).
+- **Estado:** Reparada en la rama `fix/pbx-tonezone-mx` de `tlaniaPBX` (commit `9d37e904`), con la prueba nueva `tests/tonezone_mx_default_test.php`. Decisión del responsable del proyecto (2026-12-04): «ponlos para mx y has la anotacion de como cambiarlos a us o a otras». En una instalación nueva `TONEZONE` nace con `mx`; en una actualización se conserva el valor guardado, y la descripción del ajuste explica cómo volver a `us` u otro país desde Configuración avanzada. **En `main`**: [tlaniaPBX #33](https://github.com/tlaniapbx/tlaniaPBX/pull/33) (comprobado el 2026-12-04). **En `main`**: [tlaniaPBX #95](https://github.com/tlaniapbx/tlaniaPBX/pull/95) (2026-12-09): `tone_region` nace en `mx` en `dahdiconfig`; en la VM 110 una actualización conservó `us`. Falta verla en una instalación nueva de la ISO siguiente.
 
 #### PBA-008 · baja · En `main`
 
@@ -1866,6 +1866,42 @@ Lo que sigue abierto (o abierto en parte), de más a menos grave y agrupado por 
 - **Causa:** Faltaban en `queues/i18n/es_ES/LC_MESSAGES/queues.po`.
 - **Reparación:** Traducciones nuevas; la misma prueba.
 - **Estado:** Reparada y comprobada en la VM 208 (2026-12-06). **En `main`**: [tlaniaPBX #94](https://github.com/tlaniapbx/tlaniaPBX/pull/94).
+
+#### PBA-053 · media · En `main`
+
+- **Página:** Códigos de función de desvío: `*720`, `*900` y `*520` (plan de pruebas alpha.5, P4.6, VM 208, 2026-12-06)
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Desde una extensión marcar `*720`.
+- **Observado:** No pide nada: guarda el desvío al «0» y dice «desvío a la extensión 0». Lo mismo con `*900` (si está ocupado) y `*520` (si no está disponible).
+- **Esperado:** Pide el número y lo guarda, como dice la pantalla de códigos de función.
+- **Evidencia:** `casos/P4.6/codigos.log` del plan alpha.5; en la VM 110, `dialplan show *720@from-internal` caía en `app-cf-on`
+- **Causa:** `tlaniaPBX` `callforward/functions.inc.php`: el include de `app-cf-on` (patrón `_*72.`) iba antes que el de `app-cf-prompting-on`, y Asterisk se queda con el primero que coincide.
+- **Reparación:** Generar los códigos del más largo al más corto; prueba `tests/callforward_include_order_test.php`.
+- **Estado:** Reparada y comprobada en la VM 110 con el paquete del CI (2026-12-09): `*720`, `*900` y `*520` llegan a su contexto y `*72101` sigue en `app-cf-on`. **En `main`**: [tlaniaPBX #97](https://github.com/tlaniapbx/tlaniaPBX/pull/97).
+
+#### PBA-054 · baja · En `main`
+
+- **Página:** Reporte CDR (`menu=cdrreport`), paginación de la tabla (plan de pruebas alpha.5, P3.1, 2026-12-06)
+- **Repositorio:** tlania-theme
+- **Pasos:** 1. Abrir Reportes › Reporte CDR con más de 50 registros. 2. Bajar al pie de la tabla.
+- **Observado:** Después del botón 5 salen unos diez círculos vacíos; «Siguiente» y «Último» bajan a otras líneas y tapan «(filtrado de un total de …)».
+- **Esperado:** Primero, Anterior, 1 a 5, …, Siguiente y Último en una línea.
+- **Evidencia:** `casos/P3.1/img/cdr-paginacion.png` del plan alpha.5; reproducida en Chromium con el DataTables del módulo y la hoja del tema
+- **Causa:** `tlania-theme` `tlania-modules.css`: con el estilo de Bootstrap la clase `paginate_button` va en el `<li>` (el botón es su `<a>` flotante) y el tema le daba borde y 34 px de ancho mínimo.
+- **Reparación:** El `<li>` de esa paginación ya no se dibuja (dos temas); 6 revisiones nuevas en `tests/ui_layout_test.sh`.
+- **Estado:** Reparada (2026-12-09); comprobada en la reproducción local, antes y después. **En `main`**: [tlania-theme #7](https://github.com/tlaniapbx/tlania-theme/pull/7).
+
+#### PBA-055 · media · En `main`
+
+- **Página:** Troncales (`display=trunks`), **Deshabilitar troncal** en una troncal PJSIP (anotada en tlania-framework #57, 2026-12-07)
+- **Repositorio:** tlaniaPBX
+- **Pasos:** 1. Deshabilitar una troncal PJSIP. 2. Aplicar Cambios. 3. `pjsip show endpoints` y `pjsip show registrations`.
+- **Observado:** La troncal sigue en `pjsip.conf`: se registra con el proveedor y recibe llamadas; solo se bloquea la salida (`OUTDISABLE`). Una troncal chan_sip deshabilitada sí desaparece.
+- **Esperado:** Una troncal deshabilitada no se registra ni recibe llamadas.
+- **Evidencia:** VM 110: `trunk2` (PJSIP) con 4 entradas en `pjsip show endpoints` antes, 0 al deshabilitarla y 4 al habilitarla otra vez
+- **Causa:** `tlaniaPBX` `core/functions.inc.php`, `generate_pjsip_additional()`: la consulta de troncales PJSIP no miraba `trunks.disabled`.
+- **Reparación:** Excluir `disabled='on'` en los dos SELECT y en los dos motores; prueba `framework/tests/pjsip_disabled_trunk_test.php`.
+- **Estado:** Reparada y comprobada en la VM 110 (2026-12-09). **En `main`**: [tlaniaPBX #98](https://github.com/tlaniapbx/tlaniaPBX/pull/98).
 
 ### Módulos PBX m-z
 
