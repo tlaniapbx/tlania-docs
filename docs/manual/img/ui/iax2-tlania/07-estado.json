@@ -1,0 +1,47 @@
+{
+  "id": "07-estado",
+  "area": "iax2-tlania",
+  "title": "Estado de la troncal IAX2",
+  "image": "iax2-tlania/07-estado.png",
+  "size": [
+    1505,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "input[name=txtCommand]",
+      "label": "Comando",
+      "box": [
+        348,
+        179,
+        686,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "input[type=submit][value=Ejecutar]",
+      "label": "Ejecutar",
+      "box": [
+        348,
+        217,
+        86,
+        36
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "pre:has-text('OK (')",
+      "label": "OK",
+      "box": [
+        348,
+        296,
+        1157,
+        82
+      ]
+    }
+  ],
+  "url": "/index.php?menu=asterisk_cli"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "05-ruta-patron",
+  "area": "iax2-tlania",
+  "title": "Patrón de la ruta por el Issabel",
+  "image": "iax2-tlania/05-ruta-patron.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 4,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "input[name=routename]",
+      "label": "Nombre de la ruta",
+      "box": [
+        690,
+        316,
+        334,
+        35
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#prepend_digit_0",
+      "label": "anteponer",
+      "box": [
+        355,
+        838,
+        108,
+        25
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#pattern_prefix_0",
+      "label": "prefijo",
+      "box": [
+        485,
+        838,
+        90,
+        25
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "#pattern_pass_0",
+      "label": "patrón de coincidencia",
+      "box": [
+        593,
+        838,
+        216,
+        25
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=routing"
+}

@@ -50,6 +50,7 @@ posterior.
 | 14 | [Actualizaciones con `apt`](14-actualizaciones.md) | Canales, firma y política de actualización |
 | 15 | [Límites conocidos](15-limites-conocidos.md) | Qué no incluye o no se ha probado en esta alfa |
 | 16 | [Mantenimiento del sistema](16-mantenimiento.md) | Tareas programadas, rotación de registros, Apache y PHP-FPM |
+| 17 | [Troncal IAX2 por un Issabel](17-troncal-iax2-issabel.md) | Salir a la calle por las troncales de una central Issabel |
 
 No hay página 5: la página 5 (instalación remota con RDP) era del instalador de AlmaLinux y se retiró al pasar a Debian 13; los números se conservan para que los enlaces no cambien.
 

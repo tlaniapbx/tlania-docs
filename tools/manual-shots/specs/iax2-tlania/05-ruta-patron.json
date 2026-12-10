@@ -1,0 +1,55 @@
+{
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=routing",
+ "wait": {
+  "selector": "body"
+ },
+ "id": "05-ruta-patron",
+ "area": "iax2-tlania",
+ "title": "Patrón de la ruta por el Issabel",
+ "actions": [
+  {
+   "fill": [
+    "input[name=routename]",
+    "Por_Issabel"
+   ]
+  },
+  {
+   "fill": [
+    "#prepend_digit_0",
+    "9"
+   ]
+  },
+  {
+   "fill": [
+    "#pattern_pass_0",
+    "NXXXXXXXXX"
+   ]
+  },
+  {
+   "scroll_to": "#pattern_pass_0"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "input[name=routename]",
+   "label": "Nombre de la ruta"
+  },
+  {
+   "selector": "#prepend_digit_0",
+   "label": "anteponer"
+  },
+  {
+   "selector": "#pattern_prefix_0",
+   "label": "prefijo"
+  },
+  {
+   "selector": "#pattern_pass_0",
+   "label": "patrón de coincidencia"
+  }
+ ]
+}

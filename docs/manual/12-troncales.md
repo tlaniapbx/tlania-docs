@@ -5,6 +5,9 @@ GXW410x (GXW4104/4108, firmware 1.4.1.5 probado). Se crea una troncal PJSIP en l
 se registra con Tlania; la misma troncal recibe y hace las llamadas. Asterisk 24 solo tiene PJSIP
 (`chan_sip` no existe).
 
+Para unir Tlania con una central Issabel y salir a la calle por ella, vea
+[Troncal IAX2 por un Issabel](17-troncal-iax2-issabel.md).
+
 Las troncales y rutas se configuran en **PBX → Configuración PBX** (*PBX → PBX Configuration*).
 Los nombres de los campos se citan como en la interfaz en inglés; en español aparecen traducidos
 (por ejemplo *Trunks* = «Líneas troncales», *Apply Config* = «Aplicar Cambios»).
