@@ -12,14 +12,23 @@ import time
 from datetime import date
 from urllib.parse import urlparse
 
-TREE_JS = r"""() => [...document.querySelectorAll('nav.tl-nav__nav > ul > li.tl-nav__item')].map(li => ({
-  name: (li.querySelector('button.tl-nav__link span') || {}).textContent?.trim() || null,
-  head: (li.querySelector('a.tl-dd__head') || {getAttribute: () => null}).getAttribute('href'),
-  groups: [...li.querySelectorAll('.tl-dd__group')].map(g => ({
-    eyebrow: (g.querySelector('.tl-dd__eyebrow') || {}).textContent?.trim() || null,
-    links: [...g.querySelectorAll('a.tl-dd__link')].map(a => ({name: a.textContent.trim(), href: a.getAttribute('href')}))
-  }))
-}))"""
+# El menú es la barra lateral del tema (nav.tl-nav): cada categoría es un li.tl-nav__group con su enlace
+# de cabecera; sus páginas directas forman un grupo sin rótulo y cada submenú (li.has-sub) un grupo rotulado.
+TREE_JS = r"""() => {
+  const link = a => ({name: a.textContent.trim(), href: a.getAttribute('href')});
+  const kids = li => { const ul = li.querySelector(':scope > ul'); return ul ? [...ul.children].filter(c => c.tagName === 'LI') : []; };
+  const own = li => li.querySelector(':scope > a');
+  return [...document.querySelectorAll('nav.tl-nav > ul > li.tl-nav__group')].map(li => {
+    const head = own(li);
+    const direct = kids(li).filter(c => !c.classList.contains('has-sub') && own(c)).map(c => link(own(c)));
+    const groups = direct.length ? [{eyebrow: null, links: direct}] : [];
+    for (const sub of kids(li).filter(c => c.classList.contains('has-sub') && own(c))) {
+      const a = own(sub);
+      groups.push({eyebrow: a.textContent.trim(), links: [link(a), ...kids(sub).filter(own).map(c => link(own(c)))]});
+    }
+    return {name: head ? head.textContent.trim() : null, head: head ? head.getAttribute('href') : null, groups};
+  });
+}"""
 
 PAGE_JS = r"""() => {
   const t = (document.body && document.body.innerText) || '';
