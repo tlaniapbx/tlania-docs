@@ -309,7 +309,7 @@ La página lleva además su propia tabla «Fuentes».
 | `iax2 show peers` / `iax2 show peers like tlania`: estado **OK** | laboratorio: `issabel/desde-t … OK (1 ms)` en Tlania, `tlania110/desde … OK (2 ms)` en el Issabel | ejecutado (2026-12-09) |
 | Ruta `Por_Issabel`: `NXXXXXXXXX` con anteponer `9` | laboratorio: `dialplan show 5512345678@from-internal` → `macro-dialout-trunk,s,1(1,9${EXTEN},,off)` | ejecutado (2026-12-09) |
 | `9_outside` queda en la primera troncal creada | laboratorio: `outbound_route_trunks` de `9_outside` = troncal 1 (`Issabel`) | ejecutado (2026-12-09) |
-| Llamada a la calle por el Issabel y CDR en las dos centrales | — | pendiente: número de prueba del usuario |
+| Llamada a la calle por el Issabel y CDR en las dos centrales | laboratorio: `channel originate Local/<número>@from-internal application Echo` en Tlania; Tlania `IAX2/issabel` → Issabel `IAX2/desde-tlania` → proveedor SIP con `0052` + 10 dígitos; CDR `ANSWERED` en las dos centrales, 18 s hablados | ejecutado (2026-12-09) |
 
 ## Ejecuciones de la revisión del manual
 
