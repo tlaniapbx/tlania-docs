@@ -301,6 +301,16 @@ La página lleva además su propia tabla «Fuentes».
 | `asterisk_cleanup` solo borra la caché de texto a voz | tlania-pbx `setup/etc/cron.daily/asterisk_cleanup` | código |
 | Tareas de vacaciones y antispam | tlania-email_admin `setup/usr/share/tlania/privileged/vacationconfig` (`/etc/cron.d/vacations`), `spamconfig` (`spam_cron_path`: `/etc/cron.d/checkSpamFolder.cron`, con punto) | código; ejecución del antispam: pendiente: validación en la VM (beta.1) |
 
+## 17-troncal-iax2-issabel.md
+
+| Comando o hecho | Evidencia | Estado |
+|---|---|---|
+| Troncal IAX2 `Tlania 110` en el Issabel y `Issabel` en Tlania, configuradas por la web | laboratorio: Issabel 5 (issabelPBX 2.12, Asterisk 18.19) y VM 110 con la ISO 0.1.0-alpha.6; `iax_additional.conf` con `[tlania110]` y `[desde-tlania]`; specs `tools/manual-shots/specs-issabel/iax2-issabel/`, `tools/manual-shots/specs/iax2-tlania/` | ejecutado (2026-12-09) |
+| `iax2 show peers` / `iax2 show peers like tlania`: estado **OK** | laboratorio: `issabel/desde-t … OK (1 ms)` en Tlania, `tlania110/desde … OK (2 ms)` en el Issabel | ejecutado (2026-12-09) |
+| Ruta `Por_Issabel`: `NXXXXXXXXX` con anteponer `9` | laboratorio: `dialplan show 5512345678@from-internal` → `macro-dialout-trunk,s,1(1,9${EXTEN},,off)` | ejecutado (2026-12-09) |
+| `9_outside` queda en la primera troncal creada | laboratorio: `outbound_route_trunks` de `9_outside` = troncal 1 (`Issabel`) | ejecutado (2026-12-09) |
+| Llamada a la calle por el Issabel y CDR en las dos centrales | — | pendiente: número de prueba del usuario |
+
 ## Ejecuciones de la revisión del manual
 
 Ejecutadas el 2026-11-23 sin laboratorio y sin QEMU. Las salidas completas quedaron en la máquina

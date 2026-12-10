@@ -1,0 +1,75 @@
+{
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=trunks",
+ "wait": {
+  "selector": "body"
+ },
+ "id": "03-troncal-entrante",
+ "area": "iax2-issabel",
+ "title": "Opciones entrantes de la troncal IAX2",
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Añadir')"
+  },
+  {
+   "wait_ms": 500
+  },
+  {
+   "click": "a:has-text(\"Añadir línea troncal IAX2\")"
+  },
+  {
+   "wait_ms": 1800
+  },
+  {
+   "fill": [
+    "input[name=trunk_name]",
+    "Tlania 110"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=channelid]",
+    "tlania110"
+   ]
+  },
+  {
+   "fill": [
+    "textarea[name=peerdetails]",
+    "host=192.0.2.20\nusername=desde-issabel\nsecret=contrasena-larga-compartida\ntype=peer\nqualify=yes"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=usercontext]",
+    "desde-tlania"
+   ]
+  },
+  {
+   "fill": [
+    "textarea[name=userconfig]",
+    "secret=contrasena-larga-compartida\ntype=user\ncontext=from-internal\ndeny=0.0.0.0/0.0.0.0\npermit=192.0.2.20/255.255.255.255"
+   ]
+  },
+  {
+   "scroll_to": "input[name=usercontext]"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:not(:has(tr)):has(input[name=usercontext])",
+   "label": "Contexto del usuario"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(textarea[name=userconfig])",
+   "label": "Detalles del usuario"
+  },
+  {
+   "selector": "#mainformsubmit",
+   "label": "Enviar"
+  }
+ ]
+}

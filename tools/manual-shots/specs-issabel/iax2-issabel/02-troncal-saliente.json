@@ -1,0 +1,59 @@
+{
+ "url": "/index.php?menu=pbxadmin",
+ "frame": "iframe[name=myframe]",
+ "frame_goto": "/admin/config.php?display=trunks",
+ "wait": {
+  "selector": "body"
+ },
+ "id": "02-troncal-saliente",
+ "area": "iax2-issabel",
+ "title": "Opciones salientes de la troncal IAX2",
+ "actions": [
+  {
+   "click": "nav.rnav a:has-text('Añadir')"
+  },
+  {
+   "wait_ms": 500
+  },
+  {
+   "click": "a:has-text(\"Añadir línea troncal IAX2\")"
+  },
+  {
+   "wait_ms": 1800
+  },
+  {
+   "fill": [
+    "input[name=trunk_name]",
+    "Tlania 110"
+   ]
+  },
+  {
+   "fill": [
+    "input[name=channelid]",
+    "tlania110"
+   ]
+  },
+  {
+   "fill": [
+    "textarea[name=peerdetails]",
+    "host=192.0.2.20\nusername=desde-issabel\nsecret=contrasena-larga-compartida\ntype=peer\nqualify=yes"
+   ]
+  },
+  {
+   "scroll_to": "input[name=channelid]"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "tr:not(:has(tr)):has(input[name=channelid])",
+   "label": "Nombre de la línea troncal"
+  },
+  {
+   "selector": "tr:not(:has(tr)):has(textarea[name=peerdetails])",
+   "label": "Detalles del par"
+  }
+ ]
+}

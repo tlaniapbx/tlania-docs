@@ -1,0 +1,47 @@
+{
+  "id": "05-estado",
+  "area": "iax2-issabel",
+  "title": "Estado de la troncal IAX2",
+  "image": "iax2-issabel/05-estado.png",
+  "size": [
+    1366,
+    993
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "input[name=txtCommand]",
+      "label": "Comando",
+      "box": [
+        361,
+        133,
+        511,
+        26
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "input[type=submit][value=Ejecutar]",
+      "label": "Ejecutar",
+      "box": [
+        361,
+        159,
+        74,
+        30
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "pre:has-text('OK (')",
+      "label": "OK",
+      "box": [
+        361,
+        224,
+        980,
+        65
+      ]
+    }
+  ],
+  "url": "/index.php?menu=asterisk_cli"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "03-troncal-entrante",
+  "area": "iax2-issabel",
+  "title": "Opciones entrantes de la troncal IAX2",
+  "image": "iax2-issabel/03-troncal-entrante.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 9,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:not(:has(tr)):has(input[name=usercontext])",
+      "label": "Contexto del usuario",
+      "box": [
+        305,
+        628,
+        1000,
+        48
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:not(:has(tr)):has(textarea[name=userconfig])",
+      "label": "Detalles del usuario",
+      "box": [
+        305,
+        709,
+        1000,
+        136
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#mainformsubmit",
+      "label": "Enviar",
+      "box": [
+        1105,
+        795,
+        65,
+        30
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=trunks"
+}

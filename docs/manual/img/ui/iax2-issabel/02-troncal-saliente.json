@@ -1,0 +1,37 @@
+{
+  "id": "02-troncal-saliente",
+  "area": "iax2-issabel",
+  "title": "Opciones salientes de la troncal IAX2",
+  "image": "iax2-issabel/02-troncal-saliente.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 5,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:not(:has(tr)):has(input[name=channelid])",
+      "label": "Nombre de la línea troncal",
+      "box": [
+        305,
+        342,
+        1000,
+        48
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "tr:not(:has(tr)):has(textarea[name=peerdetails])",
+      "label": "Detalles del par",
+      "box": [
+        305,
+        422,
+        1000,
+        136
+      ]
+    }
+  ],
+  "url": "/index.php?menu=pbxadmin",
+  "frame_goto": "/admin/config.php?display=trunks"
+}
