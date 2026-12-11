@@ -1,0 +1,58 @@
+{
+  "id": "05-cambiar-clave",
+  "area": "web",
+  "title": "Cambiar clave de Tlania",
+  "image": "web/05-cambiar-clave.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 3,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#curr_pass",
+      "label": "Clave Actual",
+      "box": [
+        489,
+        390,
+        388,
+        34
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#curr_pass_new",
+      "label": "Nueva Clave",
+      "box": [
+        489,
+        455,
+        388,
+        34
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#curr_pass_renew",
+      "label": "Confirme la nueva clave",
+      "box": [
+        489,
+        520,
+        388,
+        34
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "text=Actualizar",
+      "label": "Actualizar",
+      "box": [
+        774,
+        560,
+        103,
+        40
+      ]
+    }
+  ],
+  "url": "/index.php?menu=sysdash"
+}
