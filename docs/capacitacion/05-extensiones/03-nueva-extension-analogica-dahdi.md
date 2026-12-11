@@ -18,7 +18,7 @@ DAHDI y pulse **Enviar**. Solo sirve si la central tiene una tarjeta con puertos
 
 1. Entre a Extensiones, elija el tipo DAHDI y pulse **Enviar**.
 2. Escriba `150` en **Extensión del usuario** y `Vigilancia` en **Nombre para mostrar**.
-3. En **Canal**, elija el puerto donde está conectado el teléfono. Si la central no tiene puertos FXS libres,
+3. En **Canal** (está en la sección **Opciones del dispositivo**), elija el puerto donde está conectado el teléfono. Si la central no tiene puertos FXS libres,
    la lista no aparece: escriba el número del canal en el campo de texto **Canal**, que muestra el aviso
    «No hay canales DAHDI libres».
 4. Pulse **Enviar** y luego **Aplicar Cambios**.
@@ -26,8 +26,9 @@ DAHDI y pulse **Enviar**. Solo sirve si la central tiene una tarjeta con puertos
 
 ## Las opciones de la pantalla
 
-Los campos son los mismos que en la extensión PJSIP, salvo **Canal**, que es propio de los
-teléfonos analógicos. Esta extensión no tiene contraseña de dispositivo.
+Los campos son los mismos que en la extensión PJSIP, salvo **Canal**, **Grupo de llamada** y
+**Grupo de captura**, que son propios de los teléfonos analógicos y están en la sección **Opciones
+del dispositivo**. Esta extensión no tiene contraseña de dispositivo.
 
 ![Nueva extensión analógica (DAHDI), parte 1](../img/pbx/extensions-dahdi-01.png)
 
@@ -66,7 +67,7 @@ teléfonos analógicos. Esta extensión no tiene contraseña de dispositivo.
 ![Nueva extensión analógica (DAHDI), parte 3](../img/pbx/extensions-dahdi-03.png)
 
 1. **Código de idioma.** El idioma de las grabaciones de voz, por ejemplo «es». Vacío usa el idioma general.
-2. **Canal.** El canal FXS: el puerto de la tarjeta telefónica donde está conectado el teléfono analógico. Elija el puerto donde conectó el cable del teléfono.
+2. **Canal.** El canal FXS: el puerto de la tarjeta telefónica donde está conectado el teléfono analógico. Elija el puerto donde conectó el cable del teléfono. En esta versión el campo está antes, en **Opciones del dispositivo** (vea la imagen de abajo), no después de **Código de idioma**.
 3. **Llamadas Entrantes Externas.** Grabar las llamadas recibidas desde afuera: **Siempre**, **Indistinto** (deciden las reglas generales) o **Nunca**.
 4. **Llamadas Salientes Externas.** Grabar las llamadas hechas hacia afuera. Normalmente **Indistinto**.
 5. **Llamadas Entrantes Internas.** Grabar las llamadas recibidas de otras extensiones. Normalmente **Indistinto**.
@@ -85,7 +86,13 @@ el número del puerto (por ejemplo `7`).
 
 ![Campo de texto Canal de una extensión DAHDI](../img/pbx/extensions-dahdi-canal.png)
 
-1. **Canal.** Escriba el número del puerto (en el ejemplo, `7`).
+1. **Canal.** Escriba el número del puerto (en el ejemplo, `7`). Se encuentra en la sección
+   **Opciones del dispositivo**, junto con los dos campos siguientes, y el aviso «No hay canales
+   DAHDI libres» se repite en esa sección.
+
+Justo debajo de **Canal** están dos campos más, que normalmente se dejan vacíos: **Grupo de
+llamada** (agrupa extensiones para que una pueda contestar la llamada que suena en otra del mismo
+grupo) y **Grupo de captura** (los grupos de llamada cuyas llamadas puede contestar esta extensión).
 
 ![Nueva extensión analógica (DAHDI), parte 4](../img/pbx/extensions-dahdi-04.png)
 

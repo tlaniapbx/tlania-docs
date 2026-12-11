@@ -13,6 +13,14 @@ proveedor de Internet, que es más barato.
 El paso a paso para crear la ruta «Celulares_y_nacionales» está en
 [Troncal DAHDI (línea analógica)](02-troncal-dahdi-linea-analogica.md#paso-a-paso-crear-la-ruta-celulares_y_nacionales).
 
+> **Importante.** Después de **Enviar**, pulse siempre **Aplicar Cambios**. Hasta entonces la ruta
+> (o el cambio de **Secuencia de troncal**) no entra al plan de marcado de la central y las llamadas
+> siguen como antes.
+
+> **Si el proveedor pide un prefijo** (por ejemplo `0052` más 10 dígitos), no lo ponga aquí: se
+> escribe en las **Reglas de Manipulación Número Marcado** de la troncal, en **anteponer**. Lo que
+> se antepone en la ruta se manda a todas sus troncales.
+
 > **Importante.** Las rutas se revisan en orden, de arriba hacia abajo. La primera cuyo patrón
 > coincide con el número marcado es la que se usa. Una ruta con un patrón muy amplio (por ejemplo,
 > solo un punto) colocada arriba «se come» las llamadas de las rutas de abajo.

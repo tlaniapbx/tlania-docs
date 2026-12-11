@@ -49,6 +49,11 @@ dígitos. Baje a **Reglas de Manipulación Número Marcado**.
 2. **prefijo.** Déjelo vacío.
 3. **patrón de coincidencia.** Escriba `NXXXXXXXXX`: diez dígitos.
 
+> **Si su proveedor pide otro prefijo.** Cualquier prefijo que el proveedor exija (por ejemplo
+> `0052` más los 10 dígitos, o el que indique su contrato) se escribe en estas mismas **Reglas de
+> Manipulación Número Marcado** de la troncal, en **anteponer**, con el **patrón de coincidencia**
+> de los números a los que se aplica. Así la ruta no cambia.
+
 > **Importante.** Ponga el `0052` aquí, en la troncal, y no en la ruta. Lo que se antepone en la ruta
 > se manda a todas sus troncales: si netelip falla y la ruta pasa a otra troncal (por ejemplo, la
 > línea analógica u otra central), esa troncal recibiría el número con `0052` y no podría marcarlo.
@@ -62,6 +67,13 @@ dígitos. Baje a **Reglas de Manipulación Número Marcado**.
 ### Paso 3. Datos de la conexión
 
 Baje hasta **Configuración PJSIP**.
+
+> **Importante: escriba primero 4 y 5, y el Usuario después.** Los números de la imagen siguen el
+> orden de la pantalla, pero llene los campos en este orden: **Autenticación** (4), **Registro**
+> (5), **Usuario** (2) y **Contraseña** (3). En algunas versiones, al cambiar **Autenticación** la
+> pantalla borra el **Usuario** y la central se registraría con el nombre de la troncal; el proveedor
+> responde «403» y el registro queda **Rejected**. Antes de pulsar **Enviar**, compruebe que el
+> **Usuario** sigue escrito.
 
 ![Datos PJSIP del proveedor](../img/pasos/netelip-02-pjsip.png)
 
@@ -134,7 +146,8 @@ Entre a **Conectividad › Rutas salientes** y pulse **Añadir**.
 ![Troncal de la ruta por el proveedor](../img/pasos/netelip-07-ruta-troncal.png)
 
 1. **Secuencia de troncal.** Elija `netelip`.
-2. **Enviar.** Guarda la ruta. Después pulse **Aplicar Cambios**.
+2. **Enviar.** Guarda la ruta. Después pulse **Aplicar Cambios**: mientras no lo haga, la ruta no
+   entra al plan de marcado de la central y las llamadas no salen por ella.
 
 ![Ruta por el proveedor creada](../img/pasos/netelip-08-ruta-aplicada.png)
 
