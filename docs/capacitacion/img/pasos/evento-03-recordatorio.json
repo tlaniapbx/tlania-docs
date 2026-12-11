@@ -1,0 +1,58 @@
+{
+  "id": "evento-03-recordatorio",
+  "area": "pasos",
+  "title": "evento-03-recordatorio",
+  "image": "pasos/evento-03-recordatorio.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#call_to",
+      "label": "Llamar a",
+      "box": [
+        569,
+        439,
+        70,
+        27
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#ReminderTime",
+      "label": "Cuánto antes",
+      "box": [
+        569,
+        474,
+        123,
+        36
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#tts",
+      "label": "Texto del recordatorio",
+      "box": [
+        479,
+        533,
+        365,
+        36
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "button:has-text('Guardar')",
+      "label": "Guarda el evento",
+      "box": [
+        700,
+        644,
+        85,
+        36
+      ]
+    }
+  ],
+  "url": "/index.php?menu=calendar"
+}

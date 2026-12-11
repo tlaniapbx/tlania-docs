@@ -38,6 +38,15 @@ Pulse **Crear Nuevo Evento** y llene el cuadro.
 6. **Configure llamadas de recordatorio.** Despliega las opciones para que la central llame a su extensión como
    recordatorio. Necesita una extensión asociada a su usuario.
 
+   Al desplegarlo aparecen los datos de la llamada:
+
+   ![Recordatorio por llamada](../img/pasos/evento-03-recordatorio.png)
+
+   1. **Llamar a.** La extensión a la que la central llama como recordatorio.
+   2. **Recordar.** Cuánto tiempo antes del evento llama (por ejemplo, 30 minutos antes).
+   3. **Texto a voz.** El mensaje que la central dice al contestar, de hasta 140 caracteres.
+   4. **Guardar.** Guarda el evento junto con el recordatorio.
+
    > **Importante.** En la 0.1.0-beta.1 el recordatorio por llamada no se puede guardar: al pulsar
    > **Guardar** aparece «No se pudo crear el evento: No se pudo programar el recordatorio - La
    > conversión de texto a voz no está disponible…» y el evento no se crea. Cree el evento sin
