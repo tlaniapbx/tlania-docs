@@ -5,7 +5,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 # Primer arranque
 
 Después de la instalación, el equipo se reinicia y Tlania termina de prepararse. Este primer arranque
-ocurre **una sola vez**. En una máquina virtual de 2 núcleos y 8 GB tardó unos 5 minutos; pide tres cosas: dos contraseñas (cada una escrita
+ocurre **una sola vez** y tarda entre 5 y 10 minutos, según el equipo; pide tres cosas: dos contraseñas (cada una escrita
 dos veces) y el idioma de la central.
 
 > **Importante.** Estas pantallas aparecen en la pantalla del propio equipo (o en la consola de la

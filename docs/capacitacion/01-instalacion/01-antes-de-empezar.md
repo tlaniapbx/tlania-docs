@@ -45,18 +45,19 @@ version 2.12-…» arriba:
 
 ![Menú de arranque de la ISO con UEFI](../img/instalacion/01-menu-arranque.png)
 
-1. **Install Tlania PBX 0.1.0 alpha.4.** La opción marcada con un asterisco (`*`): la instalación en
-   modo texto, la que muestra esta guía. Pulse **Intro** o no haga nada.
+1. **Install Tlania PBX 0.1.0 beta.1.** La opción marcada con un asterisco (`*`): la instalación en
+   modo texto, la que muestra esta guía. Pulse **Intro** o no haga nada. (La imagen, tomada de una
+   versión anterior, dice «alpha.4»; el nombre lleva siempre la versión de la ISO.)
 2. **Cuenta regresiva.** Si no pulsa ninguna tecla, la opción marcada empieza sola a los 10 segundos
    («automatically in 10s»).
 
 Con **BIOS** (equipos antiguos o máquinas virtuales sin UEFI) el menú lleva arriba el título
-«Tlania PBX 0.1.0 alpha.4», sobre el fondo de Debian 13. La opción elegida no lleva asterisco: va
+«Tlania PBX 0.1.0 beta.1», sobre el fondo de Debian 13. La opción elegida no lleva asterisco: va
 resaltada con una barra. Abajo, «Automatic boot in 10 seconds...» cuenta los segundos que faltan.
 
 <!-- CAPTURA PENDIENTE: menú BIOS (S4) -->
 
-En los dos menús la primera opción es **Install Tlania PBX 0.1.0 alpha.4**. Las otras dos son para
+En los dos menús la primera opción es **Install Tlania PBX 0.1.0 beta.1**. Las otras dos son para
 casos especiales: **(graphical)** hace la misma instalación con ventanas y ratón, y **Rescue** sirve
 para reparar un sistema que ya no arranca.
 

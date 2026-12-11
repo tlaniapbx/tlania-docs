@@ -50,8 +50,8 @@ Caja,107,Caja2026yz,pjsip
 2. **Descargar las extensiones actuales en formato CSV.** Descárguelo de nuevo si quiere comprobar
    cómo quedaron.
 
-> **Nota.** En esta versión el aviso de éxito sale en rojo, con el ícono de error. Si dice «Total de
-> extensiones actualizadas», la carga salió bien.
+> **Nota.** Si la carga salió bien, el aviso sale en verde y dice «Total de extensiones actualizadas»
+> con el número de extensiones cargadas. Las líneas con problemas se listan debajo con su motivo.
 
 ## Cómo comprobar que funciona
 

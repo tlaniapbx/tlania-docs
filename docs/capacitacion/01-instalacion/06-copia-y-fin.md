@@ -5,8 +5,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
 # Copia de los programas y fin
 
 Después de la última confirmación del disco, el instalador trabaja solo. No pulse nada ni apague el
-equipo hasta que aparezca la pantalla «Terminar la instalación». En una máquina virtual de 2
-núcleos y 8 GB, toda la instalación tardó unos 13 minutos.
+equipo hasta que aparezca la pantalla «Terminar la instalación». Toda la instalación tarda entre 15 y
+40 minutos, según la velocidad del disco y del procesador (en el laboratorio, 28 minutos en una
+máquina virtual de 4 núcleos y 8 GB con el servidor cargado). Lo más largo es el paso 20.
 
 ## Paso 19. Sistema base
 
@@ -29,7 +30,8 @@ Al terminar el sistema base aparece unos segundos la ventana «Configurando apt�
    administración, el correo y los demás programas de Tlania. Es la parte más larga.
 2. **Barra de avance.** Cerca del 94 % configura el soporte para tarjetas analógicas; abajo se lee
    «Configurando dahdi-dkms (amd64)» (en la imagen, tomada de una versión anterior, dice
-   `tlania-dahdi`). Puede quedarse varios minutos en un mismo programa: es normal.
+   `tlania-dahdi`). Ahí prepara los controladores de la tarjeta para este equipo y puede quedarse
+   varios minutos (en el laboratorio, unos 6) en el mismo programa: es normal.
 
 <!-- CAPTURA PENDIENTE: paso 20 en 94 % con «Configurando dahdi-dkms (amd64)» (D7) -->
 
@@ -41,10 +43,11 @@ Al terminar el sistema base aparece unos segundos la ventana «Configurando apt�
    enciende el sistema cada vez que se prende el equipo.
 2. **Barra de avance.** Se instala solo, sin preguntas.
 
-Después aparece unos segundos la ventana «Finalizando la instalación» («Configurando el reloj...»).
-Tampoco hay que pulsar nada.
+Después aparece unos segundos la ventana «Finalizando la instalación». Abajo pasan textos como
+«Configurando usuarios y contraseñas…», «Ejecutando preseed…» y «Ejecutando update-initramfs…»; si
+el equipo tiene red, también puede salir «Configurando el reloj...». Tampoco hay que pulsar nada.
 
-<!-- CAPTURA PENDIENTE: ventana «Finalizando la instalación» — «Configurando el reloj...» (D7) -->
+<!-- CAPTURA PENDIENTE: ventana «Finalizando la instalación» con «Ejecutando update-initramfs…» (D7) -->
 
 ## Paso 22. Fin de la instalación
 

@@ -4,8 +4,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 -->
 # Si algo falla en el primer arranque
 
-Si la ventana «Installing TlaniaPBX» se queda mucho tiempo, espere: en una máquina virtual de 2
-núcleos y 8 GB, del encendido a la pantalla final pasaron unos 5 minutos.
+Si la ventana «Installing TlaniaPBX» se queda mucho tiempo, espere: del encendido a la pantalla final
+pasan entre 5 y 10 minutos, según el equipo.
 
 ![Instalación de TlaniaPBX en curso](../img/primer-arranque/01-instalando-la-central.png)
 

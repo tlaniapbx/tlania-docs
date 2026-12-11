@@ -13,7 +13,9 @@ tomen de una vez.
 ## Paso a paso: reiniciar todos los teléfonos
 
 1. Entre a Reinicio de Teléfonos.
-2. En **Lista de dispositivos** elija los teléfonos, o pulse **Seleccionar todos**.
+2. En **Lista de dispositivos** elija los teléfonos, o pulse **Seleccionar todos**. La lista solo
+   muestra los teléfonos registrados de cinco marcas: Aastra, Snom, Polycom, Grandstream y Cisco. Si
+   está vacía, no hay teléfonos de esas marcas conectados.
 3. Pulse **Reiniciar Teléfonos**.
 
 ## Las opciones de la pantalla
@@ -26,6 +28,9 @@ tomen de una vez.
 El botón **Seleccionar todos**, junto a la lista, los marca todos. Como advierte la
 propia pantalla, el resultado depende de la marca del teléfono: algunos solo se reinician si su
 configuración cambió o si hay una versión nueva de su programa interno.
+
+> **Importante.** Los teléfonos de otras marcas y los teléfonos de software (por ejemplo, Linphone)
+> no aparecen en la lista y no se pueden reiniciar desde aquí: reinícielos desde el propio teléfono.
 
 > **Consejo.** Reinicie los teléfonos fuera del horario de atención, cuando nadie esté hablando.
 

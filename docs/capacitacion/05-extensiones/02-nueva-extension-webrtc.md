@@ -46,7 +46,7 @@ Pulse **Enviar** (abajo a la derecha) y después **Aplicar Cambios**, como en la
 
 ## Cómo se usa desde el navegador
 
-Tlania 0.1.0 alpha no trae una página de teléfono web: la extensión WebRTC se usa con un **cliente
+Tlania 0.1.0-beta.1 no trae una página de teléfono web: la extensión WebRTC se usa con un **cliente
 WebRTC**, una página web que hace de teléfono. El técnico la elige y la deja lista; la persona solo
 abre la página y escribe su extensión. El cliente pide estos datos:
 
