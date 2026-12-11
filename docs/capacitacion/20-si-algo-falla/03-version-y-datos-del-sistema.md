@@ -21,7 +21,7 @@ Información sobre Asterisk.
 
 1. **Icono de signo de interrogación.** Abre el menú.
 2. **Opciones.** *Versión* muestra la versión de Tlania instalada, que es el dato que pide el soporte;
-   las demás abren el sitio web, la documentación y el aviso de licencia.
+   las demás abren el sitio web, la documentación y **Acerca de Tlania** (el aviso de licencia).
 
 ## Cómo está la central
 

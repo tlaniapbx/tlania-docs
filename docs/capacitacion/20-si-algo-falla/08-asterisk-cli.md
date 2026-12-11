@@ -10,10 +10,15 @@ Ejemplo: el técnico, desde la oficina, quiere ver qué teléfonos están conect
 
 **Dónde está.** PBX › Herramientas › Asterisk-Cli.
 
-> **Importante.** Algunos comandos cambian o detienen la central (por ejemplo, los que empiezan con
-> `core stop`, `core restart` o `channel request hangup`): cortan llamadas al momento. Use aquí solo
-> comandos de consulta, como los de [Para el técnico: comandos de diagnóstico](07-para-el-tecnico.md)
-> (sin el `asterisk -rx` del principio).
+> **Importante.** Esta pantalla **solo admite comandos de consulta**: los que empiezan con `core
+> show`, `core ping`, `pjsip show`, `pjsip list`, `iax2 show`, `dahdi show`, `dialplan show`,
+> `queue show`, `confbridge list`, `confbridge show`, `module show`, `manager show`,
+> `voicemail show`, `agent show`, `features show`, `cdr show`, `cel show`, `moh show`,
+> `logger show`, `bridge show`, `http show`, `stun show`, `devicestate list` y
+> `presencestate list`. Cualquier otro (por ejemplo, `core restart`, que cortaría las llamadas) se
+> rechaza sin ejecutarse. Los comandos que cambian la central se dan por SSH; vea
+> [Para el técnico: comandos de diagnóstico](07-para-el-tecnico.md) (aquí se escriben sin el
+> `asterisk -rx` del principio).
 
 ## Paso a paso: ver los teléfonos de la central
 
@@ -39,7 +44,7 @@ Escriba el comando en **Comando**, por ejemplo `pjsip show endpoints`, y pulse *
 
 | Lo que pasa | Qué revisar |
 |---|---|
-| «No such command» | El comando está mal escrito; los de `sip` de centrales antiguas no existen, use los de `pjsip`. |
+| «Comando denegado: solo se permiten comandos de lectura…» | El comando no empieza con uno de los prefijos permitidos (arriba), o está mal escrito. Los de `sip` de centrales antiguas tampoco se admiten: use los de `pjsip`. |
 | La respuesta sale vacía | Algunos comandos solo responden si hay algo que mostrar (por ejemplo, llamadas en curso). |
 
 ---

@@ -16,7 +16,7 @@ perdidas, controlar el uso de las líneas o atender una queja de un cliente.
 3. **Campo por el que se busca.** Por ejemplo origen (quién llamó) o destino (a quién se llamó).
 4. **Texto a buscar.** El número o la extensión.
 5. **Estado de la llamada.** Contestada, no contestada, ocupada o todas.
-6. **Aplicar el filtro.** Muestra las llamadas que cumplen lo elegido.
+6. **Aplicar el filtro.** Pulse **Filtrar**: muestra las llamadas que cumplen lo elegido.
 
 ![Resultados del reporte de llamadas](../../manual/img/ui/reportes/02-cdr-resultados.png)
 
@@ -39,8 +39,9 @@ demás quedan como **NO CONTESTADO** o con 0 s.
   llamada que entró por la línea analógica.
 - **Canal destino.** Qué teléfono o línea atendió. `Local/FM…` son los intentos de Sígueme.
 
-> **Nota.** Con la alpha.4 la gráfica de abajo sale en un recuadro blanco en el tema oscuro (falla
-> REP-009). Los datos son correctos.
+> **Nota.** En la 0.1.0-beta.1, en una pantalla de 1366 px de ancho, la **Duración** y el **ID único**
+> no caben en la tabla: pulse el **+** al inicio de la fila para verlos. El archivo CSV exportado
+> tampoco los trae. La versión siguiente muestra la duración en la tabla y la incluye en el CSV.
 
 > **Cómo comprobar que funciona.** En la central de prueba se hicieron llamadas entre extensiones,
 > al buzón de voz y por la línea analógica; todas aparecieron en el reporte al momento, con su

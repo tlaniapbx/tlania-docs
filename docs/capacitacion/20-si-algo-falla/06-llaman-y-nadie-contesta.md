@@ -35,9 +35,9 @@ Si sale el aviso de cerrado en horario de oficina, revise dos cosas:
 1. **Código.** El código que cambia el interruptor.
 2. **Modo actual.** Si dice **Anulado**, marque `*280` desde una extensión para regresar a **Normal**.
 
-> **Nota.** En **Grupos horarios** y **Control de flujo de llamadas** la barra con **Enviar**,
-> **Restaurar** y **Volver** puede quedar bajo el borde de la pantalla; baje la página para verla. Se
-> corrige en una compilación posterior.
+> **Nota.** En la 0.1.0-beta.1, en **Grupos horarios** y **Control de flujo de llamadas** la barra con
+> **Enviar**, **Restaurar** y **Volver** puede quedar bajo el borde de la pantalla; baje la página para
+> verla. La corrección llega con la versión siguiente.
 
 ## Paso 3. ¿Suena en los teléfonos correctos?
 
