@@ -2,15 +2,15 @@
 SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
-# Guía de capacitación de Tlania 0.1.0-alpha.4
+# Guía de capacitación de Tlania 0.1.0-beta.1
 
 Esta guía enseña, paso a paso y con imágenes, a instalar Tlania y a administrar su central
 telefónica (PBX) desde el navegador. Está pensada para quien administra la central en una oficina
 sin ser especialista en telefonía.
 
-> **Versión alfa.** Tlania 0.1.0-alpha.4 es una versión de prueba. Úsela en un equipo de pruebas;
-> los comentarios y los reportes de errores son bienvenidos. La próxima versión se planea como
-> 0.1.0-beta.1, cuando terminen las correcciones.
+> **Versión beta.** Tlania 0.1.0-beta.1 es una versión de prueba: las funciones de la versión 0.1.0 ya
+> están definidas, pero sigue en pruebas y corrección de errores. Úsela en un equipo de pruebas; los
+> comentarios y los reportes de errores son bienvenidos.
 
 Si es la primera vez que la usa, empiece por [Antes de empezar](00-antes-de-empezar/00-antes-de-empezar.md):
 explica cómo leer las imágenes con **recuadros rojos numerados**, qué necesita tener listo y las
