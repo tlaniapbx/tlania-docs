@@ -46,10 +46,10 @@ version 2.12-…» arriba:
 ![Menú de arranque de la ISO con UEFI](../img/instalacion/01-menu-arranque.png)
 
 1. **Install Tlania PBX 0.1.0 beta.1.** La opción marcada con un asterisco (`*`): la instalación en
-   modo texto, la que muestra esta guía. Pulse **Intro** o no haga nada. (La imagen, tomada de una
-   versión anterior, dice «alpha.4»; el nombre lleva siempre la versión de la ISO.)
+   modo texto, la que muestra esta guía. Pulse **Intro** o no haga nada. (El nombre lleva siempre la
+   versión de la ISO.)
 2. **Cuenta regresiva.** Si no pulsa ninguna tecla, la opción marcada empieza sola a los 10 segundos
-   («automatically in 10s»).
+   («automatically in 10s»; la imagen se tomó con la cuenta en 7 s).
 
 Con **BIOS** (equipos antiguos o máquinas virtuales sin UEFI) el menú lleva arriba el título
 «Tlania PBX 0.1.0 beta.1», sobre el fondo de Debian 13. La opción elegida no lleva asterisco: va

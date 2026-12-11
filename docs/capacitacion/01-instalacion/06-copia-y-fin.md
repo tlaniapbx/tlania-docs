@@ -29,11 +29,8 @@ Al terminar el sistema base aparece unos segundos la ventana «Configurando apt�
 1. **Ventana «Seleccionar e instalar programas».** Instala la central telefónica, la página web de
    administración, el correo y los demás programas de Tlania. Es la parte más larga.
 2. **Barra de avance.** Cerca del 94 % configura el soporte para tarjetas analógicas; abajo se lee
-   «Configurando dahdi-dkms (amd64)» (en la imagen, tomada de una versión anterior, dice
-   `tlania-dahdi`). Ahí prepara los controladores de la tarjeta para este equipo y puede quedarse
+   «Configurando dahdi-dkms (amd64)». Ahí prepara los controladores de la tarjeta para este equipo y puede quedarse
    varios minutos (en el laboratorio, unos 6) en el mismo programa: es normal.
-
-<!-- CAPTURA PENDIENTE: paso 20 en 94 % con «Configurando dahdi-dkms (amd64)» (D7) -->
 
 ## Paso 21. Cargador de arranque
 
@@ -47,7 +44,10 @@ Después aparece unos segundos la ventana «Finalizando la instalación». Abajo
 «Configurando usuarios y contraseñas…», «Ejecutando preseed…» y «Ejecutando update-initramfs…»; si
 el equipo tiene red, también puede salir «Configurando el reloj...». Tampoco hay que pulsar nada.
 
-<!-- CAPTURA PENDIENTE: ventana «Finalizando la instalación» con «Ejecutando update-initramfs…» (D7) -->
+![Ventana Finalizando la instalación](../img/instalacion/21-finalizando-la-instalacion.png)
+
+1. **Ventana «Finalizando la instalación».** Termina de preparar el sistema recién copiado.
+2. **Texto de avance.** Cambia solo; en la imagen dice «Ejecutando update-initramfs...».
 
 ## Paso 22. Fin de la instalación
 
