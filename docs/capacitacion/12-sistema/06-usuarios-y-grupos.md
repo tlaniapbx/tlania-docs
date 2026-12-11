@@ -67,9 +67,6 @@ Define a qué menús y pantallas puede entrar cada grupo.
 > **Importante.** Quitar permisos al grupo Administrador puede dejarlo sin acceso a pantallas
 > necesarias. Cambie los permisos de grupos de personal, no los del administrador.
 
-> **Nota.** En esta versión las casillas de las filas de grupo se ven como cuadrados blancos grandes
-> (falla SIS-010). Funcionan igual.
-
 ## Cómo comprobar que funciona
 
 Entre con el usuario nuevo en otra ventana del navegador (modo privado): debe ver solo las pantallas

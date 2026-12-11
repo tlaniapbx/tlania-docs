@@ -19,21 +19,18 @@ un servicio gratuito (DB-IP); la clave de MaxMind es opcional.
    página muestra «Error de Validación: Clave de licencia no válida».
 2. **Guarda la clave.**
 
-> **Nota.** Con la alpha.4 parte del texto de esta página está mezclado con inglés y tiene erratas
-> (falla SEG-004, reparada para la siguiente versión; la imagen ya muestra el texto corregido). No
-> afecta el funcionamiento.
-
 ## Mapa de GeoIP
 
 ![Mapa de GeoIP](../../manual/img/ui/seguridad/15-geoip-mapa.png)
 
 1. **Sin datos GeoIP no hay mapa.** Mientras los datos de países no se han descargado, la página lo
-   avisa y ofrece un enlace a la página de la clave. En una central con salida a internet, los
-   datos llegan solos unos minutos después de encenderla, sin clave.
+   avisa («Datos GeoIP no instalados…») y ofrece el enlace **Abrir GeoIP KEY**, que lleva a la
+   página de la clave. En una central con salida a internet los datos llegan solos, sin clave.
 
-> **Nota.** Con la alpha.4 la página no avisaba que faltaban los datos: el panel salía vacío (falla
-> SEG-006, reparada). Si el mapa sigue vacío horas después de encender la central, revise que tenga
-> salida a internet.
+> **Nota.** La primera descarga no es inmediata: corre a una hora al azar dentro de las primeras
+> cuatro horas después de encender la central (o de instalar el paquete), para que no todas las
+> centrales descarguen a la vez; después se repite cada día. Si el mapa sigue sin datos más de cuatro
+> horas después de encenderla, revise que la central tenga salida a internet.
 
 ![Mapa de GeoIP con datos de DB-IP](../../manual/img/ui/seguridad/16-geoip-mapa-datos.png)
 

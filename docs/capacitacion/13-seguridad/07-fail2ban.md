@@ -7,7 +7,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 **Para qué sirve.** Fail2Ban vigila los intentos de entrada y, si una dirección falla demasiadas
 veces (por ejemplo, contraseña equivocada), la bloquea durante unas horas. Cada servicio vigilado
 tiene su «jaula» (*jail*): asterisk (los teléfonos), sshd (el acceso remoto del técnico), postfix
-(el correo), apache (la interfaz web) y cyrus (los buzones de correo).
+(el correo) y apache (la interfaz web).
 
 **Dónde está.** Seguridad › Fail2Ban › Administrador y Seguridad › Fail2Ban › IPs Bloqueadas.
 
@@ -34,11 +34,9 @@ tiene su «jaula» (*jail*): asterisk (los teléfonos), sshd (el acceso remoto d
 La tabla muestra los valores que la central está usando en ese momento, incluidas las redes locales
 que se agregan solas.
 
-> **Nota.** En esta versión la tabla puede salir un poco más ancha que la tarjeta; use el
-> desplazamiento horizontal para ver el enlace **Ver**.
-
-> **Nota.** Falla SEG-000: abrir la Configuración PBX varias veces seguidas podía bloquear al
-> administrador 12 horas. Existe reparación, pero aún no viene en la instalación.
+> **Nota.** En la 0.1.0-beta.1 la tabla muestra además una fila **cyrus** con «Activada: Sí», pero
+> esa jaula no existe en la central: no protege nada. No la tome en cuenta; la versión siguiente ya
+> no la muestra.
 
 ## Detalle de una jaula
 
@@ -152,7 +150,8 @@ bloqueo nuevo), la central no desbloquea otra dirección por error.
 - Los valores de la página salen de `/etc/fail2ban/jail.d/tlania.conf`; la web lo cambia con
   `/usr/share/tlania/privileged/fb_client setjail`, y `fb_client getjails` muestra lo que la web lee.
 - Las redes locales las agrega `fb_client localnets`, que corre en el primer arranque y cada vez que
-  una interfaz se activa (dispatcher de NetworkManager `tlania-f2b-localnets`). Para forzarlo:
+  una interfaz se activa (dispatcher de NetworkManager `tlania-f2b-localnets`, en
+  `/usr/lib/NetworkManager/dispatcher.d/`, no en `/etc/NetworkManager/dispatcher.d/`). Para forzarlo:
   `/usr/share/tlania/privileged/fb_client localnets` y compruebe con
   `grep ignoreip /etc/fail2ban/jail.d/tlania.conf`.
 - `fb_client` usa el bloqueo `/run/lock/tlania-fail2ban-jails.lock`: si otro cambio está en curso,

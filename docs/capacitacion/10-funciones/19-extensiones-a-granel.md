@@ -22,6 +22,9 @@ empleados nuevos.
 4. Espere: con muchas extensiones el proceso tarda (la pantalla advierte que agregar 100 extensiones puede
    tomar de 30 a 60 segundos en un sistema pequeño, y cerca de 5 minutos en uno con 2000).
 5. Revise la acción mostrada para cada fila y pulse **Aplicar Cambios**.
+   En la 0.1.0-beta.1 el botón **Aplicar Cambios** no aparece en la página de resultados: abra
+   **Extensiones** y ahí aparece. La corrección llega con la versión
+   siguiente.
 
 ![Extensiones a granel: exportar, subir archivo y notificación de correo](../../manual/img/ui/pbx-a-l/42-bulkextensions.png)
 

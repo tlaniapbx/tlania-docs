@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 **Qué logra.** Quien llama oye un saludo y elige con el teclado a dónde lo pasan.
 
-**Antes de empezar.** Cree antes la extensión de ventas (103), la [cola](../07-llamadas-entrantes/11-colas.md) «Soporte» (400) con la 104 como agente y el [grupo de timbrado](../07-llamadas-entrantes/10-grupos-de-timbrado.md) «Sonar todos» (600). Tenga el saludo en un archivo de audio llamado, por ejemplo, `bienvenida-menu.wav`. Si no tiene el archivo, puede crearlo con [Texto a Voz](../10-funciones/08-texto-a-voz.md), pero ese módulo no viene en la instalación: pida al técnico que lo instale (paquete opcional).
+**Antes de empezar.** Cree antes la extensión de ventas (103), la [cola](../07-llamadas-entrantes/11-colas.md) «Soporte» (400) con la 104 como agente y el [grupo de timbrado](../07-llamadas-entrantes/10-grupos-de-timbrado.md) «Sonar todos» (600). Tenga el saludo en un archivo de audio llamado, por ejemplo, `bienvenida-menu.wav`. Si no tiene el archivo, puede crear el saludo con [Texto a voz](../10-funciones/08-texto-a-voz.md) (**Mensajes de voz sintetizada**, que viene instalado): el mensaje queda en **Grabaciones del sistema** con su descripción y se elige como anuncio del IVR igual que un archivo grabado.
 
 ## Pasos
 

@@ -73,8 +73,8 @@ grabación empezó. Para detenerla, vuelva a marcar `*1`; oirá dos pitidos.
 3. **Descargar.** Guarda el archivo `.wav` en su computadora.
 
 > **Si `*1` no hace nada.** Revise que la extensión tenga **Grabación a Demanda** en **Habilitar**.
-> En la alpha.4 el código `*1` no grababa en ninguna extensión (falla PBA-010); la reparación ya
-> está incluida en la versión actual de tlaniaPBX.
+> `*1` solo funciona durante una llamada ya contestada; marcado solo, la central responde que la
+> extensión no es válida.
 
 ---
 

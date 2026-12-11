@@ -33,10 +33,6 @@ grabado). En el ejemplo se usó `promocion-tono.wav`.
 1. **Escoja un archivo...** Abre la ventana para buscar el archivo en su computadora. A la derecha aparece el nombre del archivo elegido.
 2. **Enviar.** Sube el archivo. Espere a que termine; con archivos grandes tarda un poco.
 
-> **Nota.** En la versión 0.1.0-alpha.4 el botón «Escoja un archivo...» sale casi blanco y su texto
-> no se lee (falla PBZ-008, ya corregida pero todavía no incluida en la ISO). Haga clic en el
-> recuadro blanco a la izquierda del campo del nombre.
-
 **Paso 3.** Revise que el audio quedó en la lista.
 
 ![Audio en la categoría](../img/pasos/moh-03-subido.png)

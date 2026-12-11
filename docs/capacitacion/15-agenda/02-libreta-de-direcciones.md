@@ -20,17 +20,10 @@ La libreta tiene dos directorios. El **interno** se llena solo con las extension
 
 1. **Crea un contacto.** Abre el formulario de contacto nuevo.
 2. **Abre el filtro (con la flecha).** Permite elegir el directorio (**Interno** o **Externo**) y buscar
-   por nombre o extensión. Se abre con la flechita de al lado del botón (falla REP-001).
+   por nombre o extensión. También se abre con **Mostrar Filtro**.
 3. **Contactos.** Una fila por contacto: foto, nombre, teléfono de trabajo, correo, el icono verde de
    **Llamar**, **Transferir** (pasar la llamada en curso a ese contacto) y el tipo. Llamar y transferir
    necesitan una extensión asociada a su usuario.
-
-> **Nota.** Con el tema actual la fila de cada contacto puede salir fuera de la tarjeta y el nombre
-> puede verse con el apellido primero. Los datos son correctos. Se corrige en una compilación
-> posterior.
-
-> **Nota.** Al elegir **Externo** en el filtro, la dirección de la barra del navegador sigue diciendo
-> «internal», aunque se vea el directorio externo (falla AGE-003). Es solo estético.
 
 ### Paso 2. Llenar el contacto
 
@@ -41,13 +34,18 @@ Pulse **Nuevo Contacto**.
 1. **Alta de un contacto.** Para agregar un solo contacto con este formulario.
 2. **Alta desde un archivo CSV.** Para agregar varios contactos de una vez desde un archivo.
 3. **Nombre.** Obligatorio.
-4. **Apellido.** El apellido del contacto.
+4. **Apellido.** El apellido del contacto. Obligatorio.
 5. **Teléfono de trabajo.** El número al que la central llamará cuando usted pulse **Llamar**.
+   Obligatorio.
 6. **Correo electrónico.** Su dirección de correo.
 7. **Guarda el contacto.** Pulse **Guardar** (está arriba, en la barra de botones).
 
 El formulario tiene más datos opcionales (celular, casa, empresa, cargo, notas, fotografía y si el
 contacto es privado o público). Normalmente se dejan vacíos.
+
+> **Nota.** Si falta un dato obligatorio, aparece «Error de Validación» con los campos que faltan. En
+> la 0.1.0-beta.1 el formulario que vuelve ya no trae el campo **Apellido**: pulse otra vez **Nuevo
+> Contacto** y llénelo completo. La versión siguiente conserva el formulario entero.
 
 ### Paso 3. Cambiar o borrar un contacto
 
@@ -74,7 +72,6 @@ directorio **Externo**. Así se hizo en la central de prueba:
 | Lo que pasa | Qué revisar |
 |---|---|
 | Aparece «El usuario actual no tiene un número de extensión asociado» | Use el enlace del aviso para asociar una extensión a su usuario. |
-| El botón **Mostrar Filtro** no responde | Use la flechita de al lado (falla REP-001). |
 | No veo un contacto | Revise que esté en el directorio correcto, **Interno** o **Externo**. |
 
 ---

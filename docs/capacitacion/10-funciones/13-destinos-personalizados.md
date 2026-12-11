@@ -26,6 +26,11 @@ un servicio especial y lo publica aquí con el nombre «Consulta de saldo».
 3. **Descripción.** El nombre que verán las demás pantallas, por ejemplo «Consulta de saldo».
 4. **Notas.** Notas para documentar el destino. No se usan en ningún otro sitio.
 
+> **Importante.** No se puede registrar aquí un destino que ya pertenece a otra pantalla (por
+> ejemplo, la extensión directa de una ruta entrante). En la 0.1.0-beta.1 la pantalla lo rechaza sin
+> avisar: el formulario vuelve vacío y el destino no aparece en la lista. La versión siguiente dice
+> qué pantalla ya lo usa.
+
 ---
 
 [← Anterior](12-destinos-varios.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](14-extensiones-personalizadas.md)

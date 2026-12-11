@@ -30,8 +30,8 @@ Entre a **PBX › Configuración PBX › Administración › Grabaciones del sis
 ![Nombrar la grabación](../img/pasos/grab-02-nombre.png)
 
 1. **Archivo subido.** La central confirma que recibió el archivo.
-2. **Asigne un nombre a esta grabación.** En el apartado «Paso 2: Nombrar», escriba un nombre corto y sin espacios, por ejemplo `bienvenida-menu`. Con ese nombre
-   la verá después en el IVR y en los anuncios.
+2. **Asigne un nombre a esta grabación.** En el apartado «Paso 2: Nombrar», escriba un nombre corto y sin espacios, por ejemplo `bienvenida-menu`. El campo ya trae el
+   nombre del archivo subido; cámbielo si no es claro. Con ese nombre la verá después en el IVR y en los anuncios.
 3. **Guardar.** Pulse **Guardar**.
 
 ### Paso 3. Revise la lista

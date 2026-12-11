@@ -2,222 +2,191 @@
 SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
-# Matriz de pruebas de la guía (Tlania 0.1.0-alpha.4)
+# Matriz de pruebas de la guía (Tlania 0.1.0-beta.1)
 
-Cada fila es una opción de Tlania probada en la central de laboratorio (máquina virtual con tarjeta
-analógica TDM410P y una línea FXO). La guía solo enseña lo que aquí dice **funciona**; lo que dice
-**falla** aparece en la guía como aviso **Importante.** y en el
-[registro de fallos](../manual/15-limites-conocidos.md).
+Recorrido de la guía completa sobre Tlania 0.1.0-beta.1, el **2026-12-11**, en cuatro máquinas
+virtuales instaladas ese día desde la ISO beta.1, sin otros cambios. Cada página de la guía se siguió
+paso a paso; lo que la guía decía distinto de la pantalla se corrigió en la guía, y los defectos del
+programa se repararon (sección 3) o quedaron anotados en la página como aviso.
 
-Resultados: **funciona**, **falla**, **no disponible** (Tlania no lo trae), **pendiente** (aún no
-probado). La evidencia es una imagen de la guía, un registro de llamadas (CDR), una grabación o la
-salida de la consola.
+Resultados:
 
-## 1. Pruebas de funcionamiento
+- **funciona**: la pantalla y el resultado coinciden con la guía;
+- **con nota**: funciona, con una diferencia menor que la página ya explica;
+- **falla**: no funciona como dice la guía en la beta.1 (error de la guía, ya corregido en el texto,
+  o defecto del programa, con su aviso en la página);
+- **no probado**: no se pudo probar, con el motivo.
 
-| # | Prueba | Resultado | Fecha | Evidencia |
-|---|---|---|---|---|
-| 1 | Instalación desde la ISO, modo texto, con red | funciona | 2026-12-03 | `01-instalacion/` (22 pasos); 2074 s |
-| 2 | Primer arranque: contraseñas, idioma y dirección web | funciona | 2026-12-03 | `02-primer-arranque/` (9 pasos); 574 s hasta el acceso web |
-| 3 | Aviso de certificado y entrada a la interfaz web | funciona | 2026-12-03 | `img/web/00-aviso-certificado.png`, `01-inicio-sesion.png` |
-| 4 | Cambiar la clave de admin desde el menú del usuario | falla | 2026-12-03 | El botón «Actualizar» queda escondido; con clave incorrecta avisa bien (`03-interfaz-web/04-salir.md`). Falla F-002, reparada en la rama `fix/ui-change-password-dialog` de `tlania-framework` |
-| 5 | Cerrar sesión y volver con «Atrás» | funciona | 2026-12-03 | Pide otra vez el inicio de sesión |
-| 6 | Extensión PJSIP registrada en un teléfono de software | funciona | 2026-12-04 | 103 y 104 registradas con baresip (`pjsip show contacts`: Avail); 101 registrada con Linphone 5.0.2 y llamada a la 103 contestada (canal Up, colgado limpio); pasos en `img/pasos/ext-101-*` y `img/pasos/linphone-*` |
-| 7 | Extensión WebRTC: hablar desde el navegador | funciona | 2026-12-04 | La 102 (`transport-wss`, `media_encryption=dtls`) se registró desde Chrome por `wss://<central>:8089/ws` y llamó a `*43`: oferta `UDP/TLS/RTP/SAVPF`, ICE y DTLS conectados, SRTP AES128, PCMU, 349 paquetes de vuelta con pico 0,71 (el tono del micrófono simulado devuelto por el eco). Cliente SIP mínimo de prueba, porque Tlania no trae página de teléfono web |
-| 8 | Llamada interna entre dos extensiones | funciona | 2026-12-03 | CDR 103 → 104 ANSWERED 14 s; la 104 recibió 13,9 s de audio |
-| 9 | Troncal DAHDi de la línea analógica (puerto FXO) | funciona | 2026-12-03 | Troncal `g0`: salta los puertos 1, 2 y 4 (sin línea, Red Alarm) y usa el 3; `img/pasos/troncal-*` |
-| 10 | Llamada saliente por la línea analógica (solo al número de prueba) | funciona | 2026-12-03 | CDR 103 → número de prueba por `DAHDI/3-1`, 21 s; la línea no avisa la contestación (marca ANSWERED al marcar). El usuario confirmó que su teléfono sonó (2026-12-04) |
-| 11 | Llamada entrante por la línea analógica (sesión con una persona) | pendiente |  |  |
-| 12 | IVR «Menú principal» (llamada interna al menú) | funciona | 2026-12-03 | Llamada metida a `ivr-1` desde la 104: al marcar 1 sonó y contestó la 103; `img/pasos/ivr-*`, `ruta-ent-*`. La ruta entrante con una llamada real de la línea es la fila 11, todavía pendiente |
-| 13 | Condición horaria «Horario de oficina» | funciona | 2026-12-03 | A las 23:45 (fuera de horario) la llamada fue al «Aviso cerrado» (14 s) y después al buzón 300; `img/pasos/horario-*`, `condicion-*`, `anuncio-*`. La rama en horario (al IVR) no se vio a través de la condición; el IVR se probó solo (fila 12) |
-| 14 | Grupo de timbrado «Sonar todos» | funciona | 2026-12-03 | 103 → 600: sonó y contestó la 104; `img/pasos/grupo-*` |
-| 15 | Cola «Soporte» con música de espera | funciona | 2026-12-03 | 103 → 400: la cola llamó al agente 104 y contestó; `img/pasos/cola-*`. La música de espera no se escuchó porque el agente estaba libre |
-| 16 | Correo de voz: dejar y escuchar un mensaje | funciona | 2026-12-04 | Dejar: `300/INBOX/msg0000.wav` tras el aviso de cerrado. Escuchar: desde la 103, `*98`, buzón 300 y su clave: anunció «un mensaje nuevo» y lo reprodujo |
-| 17 | Correo de voz enviado por correo electrónico | funciona | 2026-12-04 | Buzón 300 → `recepcion@oficina.example`: postfix lo entregó a Cyrus con el audio adjunto y se vio en el Webmail. El texto salía en inglés con `AMPWEBADDRESS` (PBA-012, reparada) |
-| 18 | Sala de conferencia 800 | funciona | 2026-12-03 | 103 → 800: pidió el PIN, aceptó el PIN de la sala y entró a la sala (`confbridge list`: 800, 1 usuario); `img/pasos/conferencia-*`. El aviso de entrada de la sala salía en inglés: falla PBA-008, reparada en la rama `fix/pbx-spanish-defaults` de `tlaniaPBX` y verificada |
-| 19 | Grabación de llamadas y su escucha | funciona | 2026-12-04 | `*1` en una llamada 103 → 104: pitido y archivo `exten-104-103-….wav`, que se escucha y descarga en *PBX › Grabaciones*. Requisitos: *Grabación a Demanda* en *Habilitar* en la extensión y la reparación de PBA-010 (en la alpha.4 `*1` no graba). Falta probar la grabación «Siempre» |
-| 20 | Reporte de llamadas (CDR) | funciona | 2026-12-04 | Llamadas internas, al buzón y por la línea analógica aparecen con duración y estado. La gráfica salía en fondo blanco (REP-009, reparada en la rama `fix/ui-cdr-chart-dark`, todavía no incluida en la ISO) |
-| 21 | Códigos de función: desvío, no molestar, captura, estacionamiento | funciona | 2026-12-04 | No molestar `*78`/`*79` y desvío `*72300`/`*73` en la 104. Captura dirigida: la 103 llamó a la 105 y la 104 contestó con `**105` (CDR: contestada por `PJSIP/104`). Estacionamiento: la 104 marcó `##70` (posición 71) y la 105 la recogió marcando `71`. Con un tercer teléfono baresip (105) |
-| 22 | Transferencia de llamadas | funciona | 2026-12-04 | Transferencia ciega: en una llamada 103 → 104, la 104 marcó `##300` y la 103 pasó al buzón 300 (`Started DTMF blind transfer`) |
-| 23 | Lista de bloqueo | funciona | 2026-12-04 | Se agregó `5551234` desde la página. Una llamada entrante simulada con ese número oyó `ss-noservice` y colgó; una del `5559999` llegó al aviso de fuera de horario. Contexto de prueba temporal, ya quitado |
-| 24 | Conjunto de PIN para llamadas salientes | funciona | 2026-12-04 | Ruta de prueba hacia extensiones internas (troncal `Local/$OUTNUM$@from-internal`): PIN equivocado y solo `#` rechazados; PIN correcto pasa y queda como código de cuenta en el CDR |
-| 25 | Sígueme (follow me) | funciona | 2026-12-04 | Lista de la 104: `104` y `105`, `ringallv2`, 20 s. La 103 llamó a la 104: sonaron la 104 y la 105 y contestó la 105. El número externo con `#` no se probó |
-| 26 | Eco de la línea analógica y ajuste (`fxotune`) | funciona | 2026-12-04 | `fxotune -i 4` con Asterisk detenido: los 4 puertos FXO de la TDM410P quedaron en `0,0,0,0,0,0,0,0,0` (los valores de fábrica eran los mejores); `oslec` activo; DAHDI lo aplica al arrancar (`span_config.d/20-fxotune`) |
-| 27 | Panel del operador | funciona | 2026-12-04 | Llamada 103 → 105 contestada: el panel mostró las dos ocupadas con tiempo y número; también colas, conferencia, estacionamiento y troncales. Textos en inglés (PBX-001, reparada en `fix/ui-control-panel-spanish`) |
-| 28 | Agenda y calendario | funciona | 2026-12-04 | Contacto externo «Papelería del Centro» y evento «Reunión de ventas» creados y visibles. Calendario en inglés (AGE-001, reparada en `fix/agenda-calendar-spanish`; verificada en la central); recordatorio por llamada no probado |
-| 29 | Servidor de correo: cuentas y correo web | funciona | 2026-12-04 | Dominio `oficina.example`, cuentas `recepcion@` y `prueba@` creadas y editadas; entrega local por postfix a Cyrus; lectura en el Webmail con adjunto. SMTP remoto y listas no probados (listas no disponibles, COR-001) |
-| 30 | Respaldo y restauración | funciona | 2026-12-04 | Respaldo con todos los componentes (`tlaniabackup-…-b2.tar`, 39 MB); se borró la ruta `Prueba_PIN` y la restauración con todos los componentes la devolvió (`backupengine --restore-status`: STATE ok); Asterisk, Apache y MariaDB activos después. Avisos inofensivos: `asteriskrealtime.sql not found` y «kept existing file» de los archivos web |
-| 31 | Cortafuegos, Fail2ban y Port Knocking | funciona | 2026-12-04 | Cortafuegos: desde otra máquina 443, 8089, 5060 y 22 abiertos; 3306 y 5038 (AMI escucha en 0.0.0.0) cerrados. Fail2ban: 5 registros SIP fallidos desde el host Proxmox → bloqueo de 12 h (SIP y web sin respuesta); desbloqueo desde la interfaz. Golpeo: interfaz ens18 protegida → web bloqueada para todos; toque válido desde la LAN → HTTPS abierto solo para esa IP; desprotegida y autorización revocada. Fallas SEG-009 (reparada en rama), SEG-010 y SEG-011 |
-| 32 | Cambio de parámetros de red | funciona | 2026-12-04 | Se agregó el DNS secundario: llegó a NetworkManager y a `resolv.conf`; luego se quitó. Solo con las correcciones de SIS-011 (sin ellas no se puede guardar) y SIS-012 (`hostname -f` respondía `localhost`), rama `fix/system-network-fqdn`; Asterisk y Postfix siguieron activos con 4 teléfonos registrados; `img/pasos/red-*` |
-| 33 | Reinicio y apagado desde la interfaz | funciona | 2026-12-04 | Reiniciar: el aviso sale y la central reinicia al minuto; volvió en ~1 min con Asterisk, Apache, Postfix, MariaDB y Fail2ban activos, la tarjeta TDM410P sin alarma y la web en 200. Apagar: la máquina virtual quedó detenida; al encenderla desde Proxmox, los 4 teléfonos se registraron de nuevo y el puerto 3 siguió con línea; `img/pasos/apagar-*` |
-| 34 | Extensión analógica (puerto FXS) | no disponible |  | La tarjeta del laboratorio (TDM410P) tiene 4 puertos FXO y ninguno FXS |
-| 35 | Nombre de ruta saliente con espacios | falla | 2026-12-03 | «El nombre de la ruta no es válido»: solo `[a-zA-Z0-9_-]` (`core/page.routing.php:841`); la guía usa `Celulares_y_nacionales` |
-| 36 | Zona de tonos de la línea analógica | falla | 2026-12-03 | `system.conf` trae `loadzone = us`; en el laboratorio se cambió a `mx` y se aplicó con `dahdi_cfg`. Falla PBA-007: falta decidir el valor por omisión |
-| 37 | Idioma de Texto a Voz en un anuncio nuevo | falla | 2026-12-03 | Proponía `en-US`. Falla PBA-009, reparada en la rama `fix/pbx-spanish-defaults` de `tlaniaPBX` y verificada |
-| 38 | Categoría propia de música en espera con un audio subido | funciona | 2026-12-04 | Categoría `promociones` con `promocion-tono.wav` (440, 523 y 659 Hz); llamada a la 103 con esa música: el teléfono recibió los tres tonos en orden. Falla PBZ-008 (botón del archivo ilegible), corregida en rama; `img/pasos/moh-*` |
-| 39 | Interruptor día/noche «Cierre manual» con `*280` | funciona | 2026-12-04 | `*280` desde la 105 cambió DAY → NIGHT y de regreso; registro de Asterisk: en DAY la llamada a `app-daynight` pasó por `timeconditions`, en NIGHT fue directo a `app-announcement-1`. Falla PBA-014 («encencido»), corregida en rama; `img/pasos/diaynoche-*` |
-| 40 | Grupo de voceo «Bodega» (450) | funciona | 2026-12-04 | La 105 marcó 450; Asterisk unió la 103 a la sala de voceo (`ConfBridge`) y la 103 contestó sola y recibió el tono de la 105 durante los 14 s de la llamada; `img/pasos/voceo-*` |
-| 41 | Llamada saliente por troncal SIP hacia la pasarela (solo al número de prueba) | funciona | 2026-12-04 | Segundo laboratorio (VM 110, sin tarjeta): troncal PJSIP `trunk2` (Registro «Recibir», Autenticación «Entrante») y ruta `Por_pasarela`; la Grandstream GXW4104 se registró por su cuenta 2. Asterisk marcó por `PJSIP/trunk2`, el número de prueba sonó a los 3 s y contestó a los 9 s; el usuario confirmó que su teléfono sonó. `08-llamadas-salientes/13-…`, `img/pasos/gxw-*`, `troncal-sip-*`, `ruta-sip-*` |
-| 42 | Colgar desde el número externo en una llamada por la pasarela | falla | 2026-12-04 | El usuario colgó en el destino y la llamada siguió abierta en Tlania (`PJSIP/trunk2` activo hasta colgarlo a mano). La pasarela tiene los tonos de Norteamérica (ocupado 480+620 Hz); el de México es de 425 Hz, así que no reconoce el colgado. Es configuración de la pasarela, no de Tlania. Corregido en la prueba 43 |
-| 43 | Colgar desde el número externo, con los tonos y la desconexión de la pasarela ajustados | funciona | 2026-12-04 | Causa de la prueba 42: en el firmware 1.4.1.5 la cadencia `c=` va en unidades de 10 ms (`c=500/500` = 5 s). Con P3002 `c=50/50`, P3003 `c=25/25`, P3001 `c=200/400` y la desconexión por tono y por corriente, `core show channels` mostró que el canal se cerró unos 11 s después de contestar, cuando el destino colgó. Prueba de eco: audio claro en ambos sentidos, sin cortes. `08-llamadas-salientes/13-…` parte C |
+Las máquinas del recorrido no tienen tarjeta analógica ni teléfonos de verdad: las llamadas se
+hicieron con teléfonos de software (baresip) y con llamadas generadas desde la consola. Lo que
+necesita una línea analógica, un teléfono con teclado o un micrófono queda **no probado**.
 
-## 2. Páginas del menú
+## 1. Resultado por capítulo
 
-Recorrido automático del menú (`tools/manual-shots/shots.py crawl`, solo navegación) del 2026-12-03:
-76 páginas, ninguna con errores PHP o JavaScript. «abre» significa que la página carga
-sin errores; la prueba de sus opciones está en la sección 1 o en la página de la guía que la explica.
+Número de funciones revisadas en cada capítulo.
 
-| Menú | Página | Resultado |
+| Capítulo | Funciona | Con nota | Falla | No probado | Lo principal |
+|---|---|---|---|---|---|
+| [Antes de empezar](00-antes-de-empezar/00-antes-de-empezar.md) | 5 | 0 | 0 | 1 | Datos de la oficina de ejemplo: no probado (son datos ficticios) |
+| [Instalación](01-instalacion/00-instalacion.md) | 4 | 3 | 1 | 12 | Instalación desatendida: 28 min (la guía decía 13; ahora da un rango). Las ventanas interactivas no aparecen en ese modo: no probado |
+| [Primer arranque](02-primer-arranque/00-primer-arranque.md) | 2 | 5 | 0 | 6 | Con archivo de respuestas los diálogos salen como texto de consola; menos de 8 min |
+| [Interfaz web](03-interfaz-web/00-interfaz-web.md) | 9 | 3 | 0 | 3 | Ejemplo de Ctrl+K corregido; ventana «Cambiar clave» sin estilo (reparada) |
+| [PBX: primeros pasos](04-pbx-primeros-pasos/00-pbx-primeros-pasos.md) | 5 | 4 | 0 | 0 | Barra de botones bajo el borde y ayuda «?» poco legible (reparadas) |
+| [Extensiones](05-extensiones/00-extensiones.md) | 17 | 11 | 0 | 4 | Reinicio de teléfonos: solo cinco marcas; aviso del lote ahora en verde |
+| [Llamadas entrantes](07-llamadas-entrantes/00-llamadas-entrantes.md) | 34 | 10 | 1 | 7 | Superfecta ya en español; barra de botones (reparada) |
+| [Llamadas salientes](08-llamadas-salientes/00-llamadas-salientes.md) | 15 | 4 | 2 | 4 | `9_outside` nace sin troncal a propósito (error de la guía, corregido) |
+| [Línea analógica](09-linea-analogica/00-linea-analogica.md) | — | — | — | todas | No probado: VM con la tarjeta ocupada (la única del laboratorio con tarjeta analógica estaba en uso por otro trabajo) |
+| [Funciones](10-funciones/00-funciones.md) | 36 | 23 | 3 | 6 | Texto a voz: la pantalla es «Mensajes de voz sintetizada» con Piper (guía reescrita) |
+| [Ajustes avanzados](11-ajustes-avanzados/00-ajustes-avanzados.md) | 10 | 6 | 1 | 0 | Configuración PJSIP: Enviar borra los ajustes (reparada; aviso para la beta.1) |
+| [Sistema](12-sistema/00-sistema.md) | 32 | 10 | 0 | 4 | Respaldar y restaurar de punta a punta; notas de la alpha retiradas |
+| [Seguridad](13-seguridad/00-seguridad.md) | 18 | 9 | 2 | 5 | Puertos de las reglas nuevas en HTTP y jaula `cyrus` inexistente (reparadas); GeoIP descarga en las primeras 4 h |
+| [Correo electrónico](14-correo/00-correo.md) | 9 | 7 | 0 | 1 | Gráfica por hora vacía sin tráfico SMTP; fecha de vacaciones y antispam (reparadas) |
+| [Agenda](15-agenda/00-agenda.md) | 5 | 2 | 2 | 2 | Recordatorio por llamada y validación de la libreta (reparados) |
+| [Reportes](16-reportes/00-reportes.md) | 7 | 5 | 0 | 2 | Notas de la alpha retiradas; tarifas sin troncal habilitada: no probado |
+| [Extras](17-extras/00-extras.md) | 1 | 0 | 0 | 0 | El menú Extras ya no aparece, como dice la página |
+| [Uso diario](18-uso-diario/00-uso-diario.md) | 23 | 9 | 2 | 2 | Duración del CDR y contadores del Panel del operador (reparados) |
+| [Recetas](19-recetas/00-recetas.md) | 29 | 7 | 0 | 7 | IVR, cola, Sígueme, horario, buzón al correo y respaldo, de punta a punta |
+| [Si algo falla](20-si-algo-falla/00-si-algo-falla.md) | 22 | 6 | 4 | 4 | Asterisk-Cli ahora solo admite comandos de consulta (guía corregida) |
+| [README](README.md) | 4 | 1 | 0 | 0 | Los enlaces de la guía existen y llevan a la página correcta |
+
+## 2. Pruebas de funcionamiento
+
+Las pruebas de punta a punta de la guía, con su resultado en la beta.1. «Última prueba con llamada
+real» indica, cuando la beta.1 no se pudo probar, cuándo pasó la prueba en una versión anterior.
+
+| # | Prueba | Resultado (beta.1) | Nota |
+|---|---|---|---|
+| 1 | Instalación desde la ISO | con nota | Desatendida, 28 min con el servidor de máquinas virtuales cargado; ventanas interactivas no vistas |
+| 2 | Primer arranque: contraseñas, idioma y dirección web | con nota | Con archivo de respuestas; la central quedó en marcha en menos de 8 min |
+| 3 | Aviso de certificado y entrada a la interfaz web | funciona | |
+| 4 | Cambiar la clave de admin desde el menú del usuario | con nota | Funciona; la ventana sale sin el estilo de la interfaz (reparada, ver sección 3) |
+| 5 | Cerrar sesión y volver con «Atrás» | funciona | Pide otra vez el inicio de sesión |
+| 6 | Extensión PJSIP registrada en un teléfono de software | funciona | Registradas con baresip |
+| 7 | Extensión WebRTC: hablar desde el navegador | no probado | Sin micrófono; el puerto WebSocket responde. Última prueba con llamada real: alpha.4, 2026-12-04 |
+| 8 | Llamada interna entre dos extensiones | funciona | Con baresip, contestada y en el CDR |
+| 9 | Troncal DAHDi de la línea analógica | no probado | VM con la tarjeta ocupada. Última prueba: alpha.4, 2026-12-03 |
+| 10 | Llamada saliente por la línea analógica | no probado | VM con la tarjeta ocupada. Última prueba: alpha.4, 2026-12-03 |
+| 11 | Llamada entrante por la línea analógica | no probado | VM con la tarjeta ocupada |
+| 12 | IVR «Menú principal» | funciona | Teclas 1, 2 y 0 llevan a la extensión, la cola y el grupo |
+| 13 | Condición horaria «Horario de oficina» | funciona | |
+| 14 | Grupo de timbrado «Sonar todos» | funciona | Sonaron las dos extensiones del grupo |
+| 15 | Cola «Soporte» con música de espera | con nota | La llamada espera en la cola con la música asignada; el audio no se escuchó |
+| 16 | Correo de voz: dejar y escuchar un mensaje | funciona | |
+| 17 | Correo de voz enviado por correo electrónico | funciona | Aviso en español con el audio adjunto |
+| 18 | Sala de conferencia con PIN | funciona | PIN de usuario y de administración entran; PIN equivocado rechazado |
+| 19 | Grabación de llamadas con `*1` y su escucha | funciona | |
+| 20 | Reporte de llamadas (CDR) | con nota | La duración queda oculta tras el «+» y no sale en el CSV (reparada) |
+| 21 | Códigos de función | con nota | `*78`/`*79`, `*72`/`*73`, `*98` y `*68` funcionan; `**`, `##` y `*8` necesitan teléfono: no probado |
+| 22 | Transferencia de llamadas | no probado | Necesita teléfono con teclado. Última prueba: alpha.4, 2026-12-04 |
+| 23 | Lista de bloqueo | con nota | El número entra en la lista; la llamada con ese número no se pudo simular |
+| 24 | Conjunto de PIN para llamadas salientes | con nota | Se crea y se asigna a la ruta; marcar el PIN necesita teléfono |
+| 25 | Sígueme | funciona | |
+| 26 | Eco de la línea analógica (`fxotune`) | no probado | VM con la tarjeta ocupada |
+| 27 | Panel del operador | con nota | Contadores vacíos y «s» al abrirlo con una llamada en curso (reparados) |
+| 28 | Agenda y calendario | con nota | Eventos y contactos sí; el recordatorio por llamada falla y la libreta pierde el apellido tras un error (reparados) |
+| 29 | Servidor de correo: cuentas y correo web | funciona | La cuota es obligatoria al crear la cuenta |
+| 30 | Respaldo y restauración | funciona | La extensión borrada volvió al restaurar |
+| 31 | Cortafuegos, Fail2ban y golpeo de puertos | con nota | Reglas nuevas con los puertos en HTTP (reparada); el bloqueo real y el golpeo de puertos no se probaron (cortarían el acceso) |
+| 32 | Cambio de parámetros de red | no probado | No se cambió la red; el campo Host ya llega con el nombre completo |
+| 33 | Reinicio y apagado desde la interfaz | con nota | La pantalla y sus opciones son correctas; no se apagó la central |
+| 34 | Extensión analógica (puerto FXS) | no disponible | La tarjeta del laboratorio no tiene puertos FXS |
+| 35 | Nombre de ruta saliente con espacios | funciona | Se rechaza, como dice la guía: los nombres llevan solo letras, números, `_` y `-` |
+| 36 | Zona de tonos de la línea analógica | funciona | Una instalación nueva ya nace con los tonos de México |
+| 37 | Idioma de Texto a Voz en un anuncio nuevo | funciona | Propone español |
+| 38 | Categoría propia de música en espera con un audio subido | funciona | |
+| 39 | Interruptor día/noche «Cierre manual» con `*280` | funciona | |
+| 40 | Grupo de voceo | con nota | El grupo llama a cada teléfono; el audio por el altavoz no se oyó |
+| 41 | Llamada saliente por troncal SIP hacia la pasarela | no probado | Sin pasarela en este recorrido. Última prueba: 2026-12-04 |
+| 42 | Colgar desde el número externo por la pasarela | no probado | Configuración de la pasarela, no de Tlania. Última prueba: 2026-12-04 |
+| 43 | Mensaje de voz sintetizada (Piper) | funciona | Nueva en la beta.1: genera el audio y lo registra como grabación del sistema |
+
+## 3. Defectos reparados el 2026-12-11
+
+Defectos del programa encontrados en este recorrido y reparados el mismo día. Cada reparación se
+probó primero en una de las máquinas virtuales y ya está en la rama `main` de su repositorio; llegan
+con la versión siguiente a la beta.1. Mientras tanto, la página de la guía avisa qué hacer en la
+beta.1.
+
+| Defecto | Página de la guía | PR |
 |---|---|---|
-| Sistema | Dashboard (`sysdash`) | abre |
-| Sistema | Apagar (`shutdown`) | abre |
-| Sistema | Detector de Hardware (`hardware_detector`) | abre |
-| Sistema | Canal Beta (`betachannel`) | abre |
-| Sistema | Respaldar/Restaurar (`backup_restore`) | abre |
-| Sistema | Almacenamiento (`storage`) | abre |
-| Sistema | Dashboard (`dashboard`) | abre |
-| Sistema | Administrador de Applets (`applet_admin`) | abre |
-| Sistema | Red (`network`) | abre |
-| Sistema | Parámetros de Red (`network_parameters`) | abre |
-| Sistema | Servidor DHCP (`dhcp_server`) | abre |
-| Sistema | Lista de Clientes DHCP (`dhcp_clientlist`) | abre |
-| Sistema | Asignar Dirección IP a Host (`dhcp_by_mac`) | abre |
-| Sistema | Ping & Tracepath (`ping`) | abre |
-| Sistema | Usuarios (`usermgr`) | abre |
-| Sistema | Usuarios (`userlist`) | abre |
-| Sistema | Grupos (`grouplist`) | abre |
-| Sistema | Permisos de Grupo (`group_permission`) | abre |
-| Sistema | Preferencias (`preferences`) | abre |
-| Sistema | Idioma (`language`) | abre |
-| Sistema | Fecha/Hora (`time_config`) | abre |
-| Sistema | Temas (`themes_system`) | abre |
-| Sistema | Moneda (`currency`) | abre |
-| Agenda | Calendario (`calendar`) | abre |
-| Agenda | Libreta de Direcciones (`address_book`) | abre |
-| Correo Electrónico | Dominios (`email_domains`) | abre |
-| Correo Electrónico | Cuentas (`email_accounts`) | abre |
-| Correo Electrónico | Relay (`email_relay`) | abre |
-| Correo Electrónico | Webmail (`webmail`) | abre |
-| Correo Electrónico | Antispam (`antispam`) | abre |
-| Correo Electrónico | SMTP Remoto (`remote_smtp`) | abre |
-| Correo Electrónico | Listas de Correo (`email_list`) | abre |
-| Correo Electrónico | Estadísticas (`email_stats`) | abre |
-| Correo Electrónico | Vacaciones (`vacations`) | abre |
-| PBX | Configuración PBX (`pbxadmin`) | abre |
-| PBX | Panel del Operador (`control_panel`) | abre |
-| PBX | Correo de Voz (`voicemail`) | abre |
-| PBX | Grabaciones (`monitoring`) | abre |
-| PBX | Conferencia (`conference`) | abre |
-| PBX | Configurador de Endpoint (`endpoint_configurator`) | abre |
-| PBX | Configuración por Lotes (`endpoints`) | abre |
-| PBX | Lote de Extensiones (`extensions_batch`) | abre |
-| PBX | Configuraciones QR (`qr_batch`) | abre |
-| PBX | Herramientas (`tools`) | abre |
-| PBX | Asterisk-Cli (`asterisk_cli`) | abre |
-| PBX | Editor Archivos Asterisk (`file_editor`) | abre |
-| PBX | Festival (`festival`) | abre |
-| PBX | Grabaciones (`recordings`) | abre |
-| Reportes | Reporte CDR (`cdrreport`) | abre |
-| Reportes | Uso de Canales (`channelusage`) | abre |
-| Reportes | Logs de Asterisk (`asterisk_log`) | abre |
-| Reportes | Reporte Gráfico (`graphic_report`) | abre |
-| Reportes | Resumen (`summary_by_extension`) | abre |
-| Reportes | Llamadas Perdidas (`missed_calls`) | abre |
-| Reportes | Facturación (`billing`) | abre |
-| Reportes | Tarifas (`billing_rates`) | abre |
-| Reportes | Reporte de Facturación (`billing_report`) | abre |
-| Reportes | Distribución de Destinos (`dest_distribution`) | abre |
-| Reportes | Configuración de Facturación (`billing_setup`) | abre |
-| Extras | Tlania Meet (`meet`) | abre (Meet no se incluye en esta versión: el menú se quitó después de esta prueba) |
-| Mi extensión | Ajustes (`myex_config`) | abre |
-| Seguridad | Cortafuegos (`sec_firewall`) | abre |
-| Seguridad | Auditoría (`sec_accessaudit`) | abre |
-| Seguridad | Claves Débiles (`sec_weak_keys`) | abre |
-| Seguridad | Configuraciones Avanzadas (`sec_advanced_settings`) | abre |
-| Seguridad | Certificado HTTPS (Let's Encrypt) (`sec_letsencrypt`) | abre |
-| Seguridad | Reglas del Cortafuegos (`sec_rules`) | abre |
-| Seguridad | Definir Puertos (`sec_ports`) | abre |
-| Seguridad | Interfaces Golpeo de Puertos (`sec_portknock_if`) | abre |
-| Seguridad | Usuarios Golpeo de Puertos (`sec_portknock_users`) | abre |
-| Seguridad | Lista Blanca (`sec_whitelist`) | abre |
-| Seguridad | GeoIP KEY (`sec_geoip_key`) | abre |
-| Seguridad | Mapa GeoIP (`sec_geoip_map`) | abre |
-| Seguridad | Fail2Ban (`fail2ban`) | abre |
-| Seguridad | Administrador (`sec_fb_admin`) | abre |
-| Seguridad | IPs Bloqueadas (`sec_fb_banned`) | abre |
+| Configuración PJSIP: Enviar deja la página en blanco y borra los ajustes | [Configuración PJSIP](11-ajustes-avanzados/02-configuracion-pjsip.md) | tlaniaPBX#115 |
+| Superfecta: «Testear todos los esquemas CID» cambia «Activar intercepción SPAM» | [Superfecta CID](07-llamadas-entrantes/18-cid-superfecta.md) | tlaniaPBX#116 |
+| Destinos personalizados: un destino ya usado se rechaza sin aviso | [Destinos personalizados](10-funciones/13-destinos-personalizados.md) | tlaniaPBX#117 |
+| Grabaciones del sistema: audio que queda al borrar y botón «Delete» en inglés | [Grabaciones del sistema](07-llamadas-entrantes/05-grabaciones-del-sistema.md) | tlaniaPBX#118 |
+| Directorio 411: no encuentra nombres con acentos, Ñ, guion o apóstrofo | [Agenda telefónica de Asterisk](10-funciones/17-agenda-telefonica-de-asterisk.md) | tlaniaPBX#119 |
+| Encabezados verde sobre verde y ayuda «?» poco legible | [Configuración de extensiones](05-extensiones/05-configuracion-de-extensiones.md) | tlaniaPBX#120 |
+| Ayuda de Rutas dinámicas en italiano | [Rutas dinámicas](07-llamadas-entrantes/14-rutas-dinamicas.md) | tlaniaPBX#121 |
+| DIDs y Extensiones a granel: no aparece «Aplicar Cambios» | [DIDs a granel](10-funciones/18-dids-a-granel.md) | tlaniaPBX#122 |
+| Barra Enviar/Restaurar/Volver bajo el borde en formularios largos | [La pantalla de Configuración PBX](04-pbx-primeros-pasos/02-la-pantalla-de-configuracion-pbx.md) | tlaniaPBX#123 |
+| Ventana «Cambiar clave de Tlania» sin estilo | [Salir](03-interfaz-web/04-salir.md) | tlania-framework#65 |
+| Libreta de direcciones: el apellido desaparece tras un error de validación | [Libreta de direcciones](15-agenda/02-libreta-de-direcciones.md) | tlania-agenda#26 |
+| Calendario: el recordatorio por llamada no se puede guardar | [Calendario](15-agenda/01-calendario.md) | tlania-agenda#27 |
+| Reporte CDR: duración oculta y CSV sin duración ni ID único | [Reporte de llamadas](18-uso-diario/04-reporte-de-llamadas-cdr.md) | tlania-reports#35 |
+| Reglas del cortafuegos: los puertos de una regla nueva quedan en HTTP | [Reglas del cortafuegos](13-seguridad/03-reglas-del-cortafuegos.md) | tlania-security#43 |
+| Fail2Ban: jaula `cyrus` que no existe mostrada como activa | [Fail2Ban](13-seguridad/07-fail2ban.md) | tlania-security#44 |
+| Auditoría: tabla más ancha que su tarjeta | [Auditoría y claves débiles](13-seguridad/01-auditoria-y-claves-debiles.md) | tlania-security#45 |
+| Estadísticas del correo: eje de la gráfica por hora en inglés | [Listas y estadísticas](14-correo/06-listas-y-estadisticas.md) | tlania-email_admin#30 |
+| Vacaciones: la fecha de regreso sale con el mes en inglés | [Vacaciones](14-correo/03-vacaciones.md) | tlania-email_admin#31 |
+| Antispam: no se puede apagar sin texto del asunto | [Antispam y relay](14-correo/04-antispam-y-relay.md) | tlania-email_admin#32 |
+| Panel del operador: contadores vacíos | [Panel del operador](18-uso-diario/01-panel-del-operador.md) | tlania-control-panel#18 |
+| Panel del operador: «s» en lugar del número al abrirlo con una llamada en curso | [Panel del operador](18-uso-diario/01-panel-del-operador.md) | tlania-control-panel#19 |
+| Mi extensión: texto cortado en Desvíos | [Mi extensión](18-uso-diario/06-mi-extension.md) | tlania-my_extension#17 |
+| Contraseñas visibles en Configuración avanzada y en el secreto de las extensiones | [Configuración avanzada](11-ajustes-avanzados/01-configuracion-avanzada.md) | tlania-theme#17 |
 
-## 3. Módulos de la configuración PBX
+Pendientes al cerrar este recorrido:
 
-69 módulos de **PBX › Configuración PBX**, recorridos el 2026-12-03.
+- Otros campos de contraseña o PIN que siguen visibles (buzón de voz, colas, rutas salientes,
+  grabaciones): reparación en curso, sin PR fusionado.
+- Reporte CDR: el **Destino** de algunas llamadas entre extensiones sale como `s`; causa sin
+  confirmar.
+- Vacaciones: la respuesta que programa la tarea automática todavía escribe el mes en inglés.
 
-| Módulo | Resultado |
+No eran defectos del programa: la ruta `9_outside` sin troncal (es a propósito), el editor «Issabel
+Foundation» en la lista de módulos (crédito del autor original), el lote de parqueo «Default Lot»
+(clave interna), la espera de la primera descarga de GeoIP (hasta 4 horas) y la gráfica de correo
+vacía sin tráfico SMTP.
+
+## 4. Páginas del menú
+
+Recorrido automático de la interfaz web de la beta.1 (solo navegación), el 2026-12-11: todas las
+páginas del menú lateral y los 71 módulos de **PBX › Configuración PBX** abren sin errores de PHP ni
+de JavaScript. «abre» significa que la página carga sin errores; la prueba de sus opciones está en la
+sección 1 o en la página de la guía que la explica.
+
+| Menú | Páginas | Resultado |
+|---|---|---|
+| Sistema | Apagar, Detector de Hardware, Canal Beta, Respaldar/Restaurar, Almacenamiento | abren |
+| Sistema › Panel de control | Panel de control, Administrador de Applets | abren |
+| Sistema › Red | Parámetros de Red, Servidor DHCP, Lista de Clientes DHCP, Asignar Dirección IP a Host, Ping y Tracepath | abren |
+| Sistema › Usuarios | Usuarios, Grupos, Permisos de Grupo | abren |
+| Sistema › Preferencias | Idioma, Fecha/Hora, Temas, Moneda | abren |
+| Agenda | Calendario, Libreta de Direcciones | abren |
+| Correo Electrónico | Dominios, Cuentas, Relay, Webmail, Antispam, SMTP Remoto, Listas de Correo, Estadísticas, Vacaciones | abren |
+| PBX | Configuración PBX, Panel del Operador, Correo de Voz, Grabaciones, Conferencia, Configurador de Endpoint | abren |
+| PBX › Configuración por Lotes | Configuración por Lotes, Lote de Extensiones, Configuraciones QR | abren |
+| PBX › Herramientas | Asterisk-Cli, Editor Archivos Asterisk, Festival, Grabaciones | abren |
+| Reportes | Reporte CDR, Uso de Canales, Logs de Asterisk, Reporte Gráfico, Resumen, Llamadas Perdidas | abren |
+| Reportes › Facturación | Tarifas, Reporte de Facturación, Distribución de Destinos, Configuración de Facturación | abren |
+| Mi extensión | Ajustes | abre |
+| Seguridad | Auditoría, Claves Débiles, Configuraciones Avanzadas, Certificado HTTPS (Let's Encrypt) | abren |
+| Seguridad › Cortafuegos | Reglas del Cortafuegos, Definir Puertos, Interfaces Golpeo de Puertos, Usuarios Golpeo de Puertos, Lista Blanca, Clave de GeoIP, Mapa GeoIP | abren |
+| Seguridad › Fail2Ban | Administrador, IPs Bloqueadas | abren |
+
+El menú **Extras** ya no aparece en la beta.1. El menú lateral trae además **Historia**, que la guía
+todavía no explica.
+
+## 5. Módulos de la configuración PBX
+
+Los 71 módulos de **PBX › Configuración PBX** en la beta.1, por menú. Todos abren sin errores.
+
+| Menú | Módulos |
 |---|---|
-| Administración de Buzones de Voz (`voicemail`) | abre |
-| Administración de módulos (`modules`) | abre |
-| Administrar clases de servicio (`customcontextsadmin`) | abre |
-| Anuncios (`announcement`) | abre |
-| Aplicaciones varias (`miscapps`) | abre |
-| Archivos de registro de Asterisk (`logfiles`) | abre |
-| Balanceo de troncal (`trunkbalance`) | abre |
-| BBDD de clientes (`customerdb`) | abre |
-| Búsqueda DUNDi (`dundicheck`) | abre |
-| Superfecta CID (`superfecta`) | abre |
-| Clase de servicio (`customcontexts`) | abre |
-| Colas (`queues`) | abre |
-| Condiciones horarias (`timeconditions`) | abre |
-| Conferencias (`conferences`) | abre |
-| Config Hardware DAHDi (`dahdi`) | abre |
-| Configuración  PHPAGI (`phpagiconf`) | abre |
-| Configuración Asterisk Manager (`managersettings`) | abre |
-| Configuración avanzada (`advancedsettings`) | abre |
-| Configuración de archivos de registro (`logfiles_settings`) | abre |
-| Configuración de extensiones (`extensionsettings`) | abre |
-| Configuración de Fax (`fax`) | abre |
-| Configuración IAX (`iaxsettings`) | abre |
-| Configuración PJSIP (`pjsipsettings`) | abre |
-| Configuración SIP (`sipsettings`) | abre |
-| Conjunto de PIN (`pinsets`) | abre |
-| Control de flujo de llamadas (`daynight`) | abre |
-| Correo de Voz Masivo (`vmblast`) | abre |
-| Códigos de función (`featurecodeadmin`) | abre |
-| Destinos personalizados (`customdests`) | abre |
-| Destinos varios (`miscdests`) | abre |
-| Detección de contraseñas débiles (`weakpasswords`) | abre |
-| Devolución de llamada (`callback`) | abre |
-| DIDs de canales DAHDI (`dahdichandids`) | abre |
-| Directorio (`directory`) | abre |
-| DISA (`disa`) | abre |
-| Escribir en Queue Log (`writequeuelog`) | abre |
-| Establecer CallerID (`setcid`) | abre |
-| Estado del sistema de TlaniaPBX (`index`) | abre |
-| Extensiones (`extensions`) | abre |
-| Extensiones personalizadas (`customextens`) | abre |
-| Fuentes de CallerID (`cidlookup`) | abre |
-| Funcionalidades dinámicas (`dynamicfeatures`) | abre |
-| Grabaciones del sistema (`recordings`) | abre |
-| Grabación de LLamadas (`callrecording`) | abre |
-| Grupos de extensiones (`ringgroups`) | abre |
-| Grupos horarios (`timegroups`) | abre |
-| Idiomas (`languages`) | abre |
-| Imprimir extensiones (`printextensions`) | abre |
-| Información sobre Asterisk (`asteriskinfo`) | abre |
-| Informe PHP (`phpinfo`) | abre |
-| Intercom y Voceo (`paging`) | abre |
-| Inventory (`inventorydb`) | abre |
-| Inyección de dialplan (`dialplaninjection`) | abre |
-| IVR (`ivr`) | abre |
-| Jefe Secretaria (`bosssecretary`) | abre |
-| Lista de bloqueo (`blacklist`) | abre |
-| Líneas troncales (`trunks`) | abre |
-| Mensajes de Ruta Congestionada (`outroutemsg`) | abre |
-| Motores de texto al habla (`ttsadmin`) | abre |
-| Música en espera (`music`) | abre |
-| Parqueo (`parking`) | abre |
-| Prioridades de Cola (`queueprio`) | abre |
-| QueueMetrics (`queuemetrics`) | abre |
-| Reinicio de Teléfonos (`restart`) | abre |
-| Rutas Dinámicas (`dynroute`) | abre |
-| Rutas entrantes (`did`) | abre |
-| Rutas salientes (`routing`) | abre |
-| Sígueme (`findmefollow`) | abre |
-| Texto al habla (`tts`) | abre |
+| Administración (12) | Administración de módulos, Administrar clases de servicio, Agenda telefónica de Asterisk, Búsqueda DUNDi, Códigos de función, Destinos personalizados, Extensiones personalizadas, Fuentes de CallerID, Grabaciones del sistema, Lista de bloqueo, Reinicio de Teléfonos, Superfecta CID |
+| Aplicaciones (27) | Anuncios, Aplicaciones varias, Colas, Condiciones horarias, Conferencias, Control de flujo de llamadas, Correo de Voz Masivo, DISA, Despertador de hotel, Destinos varios, Devolución de llamada, Directorio, Escribir en Queue Log, Establecer CallerID, Extensiones, Funcionalidades dinámicas, Grabación de llamadas, Grupos de extensiones, Grupos horarios, IVR, Idiomas, Intercom y Voceo, Jefe Secretaria, Mensajes de voz sintetizada, Parqueo, Prioridades de Cola, Sígueme |
+| Conectividad (6) | Clase de servicio, Config Hardware DAHDi, DIDs de canales DAHDI, Líneas troncales, Rutas entrantes, Rutas salientes |
+| Informes (6) | Archivos de registro de Asterisk, Configuración de extensiones, Detección de contraseñas débiles, Estado del sistema de TlaniaPBX, Imprimir extensiones, Información sobre Asterisk |
+| Configuración (15) | Administración de Buzones de Voz, Configuración Asterisk Manager, Configuración IAX, Configuración PHPAGI, Configuración PJSIP, Configuración SIP, Configuración avanzada, Configuración de Fax, Configuración de archivos de registro, Conjunto de PIN, DIDs a granel, Extensiones a granel, Mensajes de Ruta Congestionada, Música en espera, QueueMetrics |
+| Otros (5) | BBDD de clientes, Balanceo de troncal, Inventario, Inyección de dialplan, Rutas Dinámicas |
+
+Ya no existen en la beta.1: **Texto al habla** y **Motores de texto al habla** (los sustituye
+**Mensajes de voz sintetizada**) e **Informe PHP**.

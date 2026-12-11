@@ -47,11 +47,6 @@ En el laboratorio se agregó un DNS secundario, se comprobó y se quitó de nuev
 2. **DNS Secundario.** El dato que se cambió en el ejemplo.
 3. **Guardar.** Aplica los cambios. Tarda unos segundos porque reinicia la conexión de red.
 
-> **Importante.** En la versión 0.1.0-alpha.4 el campo Host llega con el nombre corto y el guardado
-> siempre falla hasta que se escribe el nombre completo (falla SIS-011). Además, al guardar,
-> el nombre completo queda mal acomodado en la lista interna de nombres del equipo (falla SIS-012).
-> Las dos están corregidas, pero la corrección todavía no está en la ISO.
-
 **Paso 2.** La pantalla vuelve al modo de lectura con los valores nuevos.
 
 ![Cambios guardados](../img/pasos/red-02-guardado.png)
@@ -93,9 +88,9 @@ reciba el mismo número.
 
 ![Nueva reserva de dirección](../../manual/img/ui/sistema/27-reserva-dhcp-nueva.png)
 
-1. **Nombre de Host.** Nombre del equipo, por ejemplo `mitelefono`.
+1. **Nombre de Host.** Nombre del equipo, por ejemplo `mitelefono` (la pantalla sugiere `myhostname`).
 2. **Dirección IP.** La dirección que se le reserva.
-3. **Dirección MAC.** La MAC del equipo, con el formato `xx:xx:xx:xx:xx:xx`.
+3. **Dirección MAC.** La MAC del equipo, con el formato `xx:xx:xx:xx:xx:xx` (la pantalla muestra el ejemplo `AA:BB:CC:DD:EE:FF`).
 4. **Guardar.** Crea la reserva.
 
 ## Ping y Tracepath
@@ -116,10 +111,6 @@ respuesta; «Tracepath» muestra los saltos que da el aviso hasta llegar.
 
 1. **Destino.** Aquí, la propia máquina (los números están tapados en la imagen).
 2. **Resultados.** Respuestas, tiempos y el resumen de paquetes. Si dice que se perdió el 100 % de los paquetes, no hay conexión con ese equipo.
-
-> **Nota.** Con la alpha.4 el resultado sale en un marco blanco aunque use el tema oscuro (falla SIS-004).
-> La corrección, que la imagen ya muestra, sigue el tema claro u oscuro del sistema operativo de su
-> computadora, no el de Tlania. Los datos son correctos en los dos casos.
 
 ## Cómo comprobar que funciona
 

@@ -34,9 +34,9 @@ En el ejemplo, el flujo normal es la condición horaria «Abierto o cerrado» y 
 4. Después elija «Aviso cerrado».
 5. **Enviar.** Guarda el interruptor.
 
-> **Importante.** En esta versión la barra con **Enviar**, **Restaurar** y **Volver** puede quedar
-> bajo el borde inferior de la pantalla. Baje con la barra de desplazamiento hasta verla completa. Se
-> corrige en una compilación posterior.
+> **Importante.** En la 0.1.0-beta.1 la barra con **Enviar**, **Restaurar** y **Volver** puede quedar
+> bajo el borde inferior de la pantalla. Baje con la barra de desplazamiento hasta verla completa. La
+> corrección ya está hecha y llega con la versión siguiente.
 
 **Paso 3.** Pulse **Aplicar Cambios** en la barra superior.
 
@@ -56,9 +56,6 @@ Desde cualquier extensión marque **\*280**. Una voz confirma el cambio y cuelga
 
 1. **Código.** La pantalla recuerda qué código cambia el interruptor.
 2. **Modo actual.** Después de marcar `*280` dice **Anulado (Rojo/BLF encendido)**: las llamadas van al aviso de cerrado.
-
-> **Nota.** En la versión 0.1.0-alpha.4 la opción dice «encencido», con una errata (falla PBA-014,
-> corregida pero todavía no incluida en la ISO).
 
 ## Cómo comprobar que funciona
 

@@ -9,12 +9,13 @@ la memoria USB o la ISO, no desde el disco:
 
 ![El menú del instalador aparece otra vez (UEFI)](../img/instalacion/01-menu-arranque.png)
 
-1. **Install Tlania PBX 0.1.0 alpha.4.** No la elija: volvería a instalar y a borrar el disco. Apague el
-   equipo, retire la memoria USB o la ISO y vuelva a encenderlo.
+1. **Install Tlania PBX 0.1.0 beta.1.** No la elija: volvería a instalar y a borrar el disco. Apague el
+   equipo, retire la memoria USB o la ISO y vuelva a encenderlo. (En la imagen, de una versión
+   anterior, dice «alpha.4».)
 2. **Cuenta regresiva.** Si nadie pulsa una tecla, la instalación empieza sola a los 10 segundos y
    vuelve a hacer preguntas; mientras no confirme el borrado del disco con **Sí**, no se pierde nada.
 
-Con BIOS el menú se ve distinto (título «Tlania PBX 0.1.0 alpha.4» y la opción resaltada con una
+Con BIOS el menú se ve distinto (título «Tlania PBX 0.1.0 beta.1» y la opción resaltada con una
 barra, sin asterisco), pero las opciones y la cuenta regresiva son las mismas.
 
 | Lo que pasa | Qué revisar o hacer |

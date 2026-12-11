@@ -43,16 +43,18 @@ compruébelo en esta misma pantalla).
 > **Para que `*1` grabe**, la extensión debe tener **Grabación a Demanda** en **Habilitar** (vea
 > [Grabación de llamadas](06-grabacion-de-llamadas.md)).
 
-> **Probados en la central de prueba (alpha.4):** `*78` / `*79` (no molestar), `*72` / `*73`
-> (desvío), `##` (transferencia directa), `**` + extensión (captura: la 104 contestó con `**105` una
-> llamada que sonaba en la 105), `*98` (buzón) y `*1` (con la reparación de la falla PBA-010).
+> **Probados en la central de prueba:** con la 0.1.0-beta.1, `*78` / `*79` (no molestar), `*72` /
+> `*73` (desvío), `*98` (buzón) y `*68` (despertador). Con teléfonos reales, en la alpha.4 con sus
+> reparaciones: `##` (transferencia directa), `**` + extensión (captura: la 104 contestó con `**105`
+> una llamada que sonaba en la 105) y `*1` (grabación).
 
 > **¿Qué es…?** **Capturar** una llamada es contestar desde su teléfono una llamada que está
 > sonando en el teléfono de un compañero, sin levantarse de su lugar.
 
 ## Paso a paso: programar un despertador (`*68`)
 
-> **Nota.** El despertador no se probó en la central de laboratorio.
+> **Probado.** En la central de laboratorio (0.1.0-beta.1), `*68` guió por voz, programó la llamada
+> y la central llamó a la extensión a la hora pedida.
 
 También puede programarlo desde la web: vea [Despertador de hotel](16-despertador-de-hotel.md).
 

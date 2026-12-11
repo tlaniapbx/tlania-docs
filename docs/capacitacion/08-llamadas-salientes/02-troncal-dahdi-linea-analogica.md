@@ -77,8 +77,8 @@ Baje hasta **Patrones de marcación a usar en esta Ruta**.
 ![Ruta creada](../img/pasos/ruta-sal-05-aplicado.png)
 
 1. **Celulares_y_nacionales.** La ruta ya está en la lista, después de `9_outside`, una ruta que
-   Tlania trae de fábrica: con ella, marcar `9` antes del número también saca la llamada por la
-   primera troncal.
+   Tlania trae de fábrica para marcar `9` antes del número. `9_outside` nace sin troncal, a
+   propósito: no saca llamadas hasta que usted le elija una troncal.
 
 ### Paso 4. Revise la troncal
 
@@ -87,8 +87,9 @@ Vuelva a abrir la troncal **Líneas analógicas**.
 ![La troncal en uso por las rutas](../img/pasos/troncal-04-aplicado.png)
 
 1. **Líneas analógicas (dahdi).** Púlsela en la lista de la derecha para abrirla.
-2. **En uso por 2 rutas.** Arriba del formulario aparece qué rutas usan la troncal: la que acaba de
-   crear y `9_outside`, que Tlania le asigna sola a la primera troncal que se crea.
+2. **En uso por 1 ruta.** Arriba del formulario aparece qué rutas usan la troncal: la que acaba de
+   crear. (La imagen, de una versión anterior, dice «En uso por 2 rutas» porque entonces Tlania
+   también le asignaba `9_outside`; ya no lo hace.)
 
 ## Cómo comprobar que funciona
 
@@ -100,10 +101,9 @@ número marcado y canal `DAHDI/…`.
 > lado: el reporte marca la llamada como **contestada** apenas termina de marcar, aunque nadie
 > conteste.
 
-> **Importante.** En la 0.1.0 alpha.5 y en las anteriores, los tonos de la línea analógica son los de
-> Estados Unidos, no los de México; las instalaciones nuevas de las compilaciones siguientes ya nacen
-> con los de México (vea los [límites conocidos](../../manual/15-limites-conocidos.md)). Las llamadas
-> funcionan; si su central es antigua, pida al técnico que los cambie como explica
+> **Nota.** Una instalación nueva ya nace con los tonos de la línea analógica de México. Solo una
+> central instalada con la 0.1.0-alpha.5 o anterior puede traer los de Estados Unidos; en ese caso
+> pida al técnico que los cambie como explica
 > [Tarjetas analógicas](../09-linea-analogica/01-tarjetas-analogicas-dahdi.md#tonos-de-méxico).
 
 ## Las opciones de la pantalla

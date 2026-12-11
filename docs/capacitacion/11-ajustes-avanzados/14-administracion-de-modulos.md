@@ -21,7 +21,8 @@ La página muestra:
   con el sistema, no desde esta página.
 - El botón **Cargar módulos**.
 - La lista de módulos por menú (**Administración**, etc.) con las columnas **Módulo**, **Versión**,
-  **Editor** y su estado (**Habilitado**).
+  **Editor** y su estado (**Habilitado**). La columna **Editor** dice «Issabel Foundation» en la
+  mayoría de los módulos: es el crédito del autor original, que Tlania conserva a propósito.
 - Abajo a la derecha, los botones **Restaurar** y **Procesar**.
 
 > **Importante.** No deshabilite ni desinstale módulos: otras pantallas dependen de ellos y la central

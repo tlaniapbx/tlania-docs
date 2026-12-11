@@ -18,8 +18,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 > migra con una importación (`tlania-export` y `tlania-import`, vea la
 > [migración desde Issabel](../../manual/07-migracion-desde-issabel.md)); uno de otro sistema (Issabel 4,
 > Elastix, FreePBX) aparece como «Respaldo no compatible». El respaldo incluye las funciones y los
-> procedimientos propios de la base de datos. El botón **Subir** puede verse cortado en el borde de la
-> pantalla; sigue funcionando. Se corrige en una compilación posterior.
+> procedimientos propios de la base de datos.
 
 ## Cómo se ve al terminar
 

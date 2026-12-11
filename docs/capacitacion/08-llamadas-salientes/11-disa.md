@@ -33,7 +33,7 @@ Entre a **Aplicaciones › DISA** y pulse **Añadir**.
 ### Paso 2. Llegar al DISA desde una extensión (para probarlo)
 
 Para probar el DISA sin una línea externa, dele un código en **Aplicaciones › Aplicaciones
-Misceláneas** y pulse **Añadir**.
+varias** y pulse **Añadir**.
 
 ![Aplicación que lleva al DISA](../img/pasos/disa-02-aplicacion.png)
 

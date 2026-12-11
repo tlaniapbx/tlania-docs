@@ -10,10 +10,10 @@ marcación; la oficina, en el día a día, no la necesita.
 
 **Dónde está.** PBX › Herramientas › Festival.
 
-> **Importante.** La ISO de Tlania 0.1.0-alpha.5 **no instala** el programa Festival, y las pantallas
-> [Texto a voz](08-texto-a-voz.md) y [Motores de texto a voz](09-motores-de-texto-a-voz.md) tampoco
-> vienen. Para mensajes nuevos grabe su voz en **Grabaciones del sistema**. Esta página sirve para saber
-> qué ve y qué tiene que hacer el técnico si quiere usar Festival.
+> **Importante.** La ISO de Tlania 0.1.0-beta.1 **no instala** el programa Festival. Para mensajes
+> hablados no lo necesita: use [Texto a voz: mensajes de voz sintetizada](08-texto-a-voz.md), que
+> viene instalado y trae voces en español de México. Esta página sirve para saber qué ve y qué tiene
+> que hacer el técnico si aun así quiere usar Festival.
 
 ## Lo que se ve sin Festival
 
@@ -46,7 +46,8 @@ marcación; la oficina, en el día a día, no la necesita.
 
 ## Para el técnico
 
-- Instale el programa con `sudo apt install festival` y recargue la página.
+- Instale el programa con `sudo apt install festival` y recargue la página. El repositorio de la ISO
+  no lo trae: hace falta tener configurados los repositorios de Debian.
 - Al encenderlo, Tlania arranca el servicio `festival.service`, que solo atiende a la propia central,
   con su archivo `/etc/tlania/festival/tlania.scm`. Compruébelo con `systemctl is-active festival`.
 - La aplicación `Festival()` de Asterisk no se carga hasta que exista `/etc/asterisk/festival.conf`;
@@ -57,4 +58,4 @@ marcación; la oficina, en el día a día, no la necesita.
 
 ---
 
-[← Anterior](09-motores-de-texto-a-voz.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](11-aplicaciones-varias.md)
+[← Anterior](08-texto-a-voz.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](11-aplicaciones-varias.md)

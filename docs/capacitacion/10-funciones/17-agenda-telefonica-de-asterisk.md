@@ -30,7 +30,7 @@ cualquier teléfono puede marcar. Ejemplo: guardar a «Proveedor de papelería»
 ## Paso a paso: importar varios contactos
 
 1. Prepare un archivo CSV con una línea por contacto, el nombre entre comillas y los campos separados por
-   punto y coma: `"Nombre";Número;CódigoRápido` (por ejemplo `"Juan Pérez";5551234;55`).
+   punto y coma: `"Nombre";Número;CódigoRápido` (por ejemplo `"Juan Pérez";5512345678;55`).
 2. En **Importar desde CSV**, pulse **Escoja un archivo…**, elíjalo y pulse **Enviar**.
 3. Pulse **Aplicar Cambios**.
 
@@ -44,6 +44,7 @@ número guardado.
 | Lo que pasa | Qué revisar |
 |---|---|
 | La pantalla pide un número válido o un código válido | El número y el código de marcación rápida solo llevan dígitos; el código puede quedar vacío. |
+| El código rápido no llama al contacto o abre otra función | El número guardado sale por una ruta saliente: debe tener el formato que esa ruta espera (por ejemplo, 10 dígitos). No guarde números que empiecen con un código de la central, como `555` (escucha de llamadas), `666` (fax) o `411` (directorio): la central los toma como ese código. |
 | Una línea del CSV no se importa | Debe tener los tres campos separados por `;` y el número y el código solo con dígitos. |
 
 ## Para el técnico

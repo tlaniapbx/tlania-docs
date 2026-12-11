@@ -23,9 +23,6 @@ usó el teléfono de ventas la semana pasada?».
    recibió y las que hizo. Si no hay llamadas en el periodo dice «No hay datos para presentar».
    Debajo hay un enlace **PDF** para descargarla.
 
-> **Nota.** Las fechas salen con el mes en inglés (*Dec*; falla REP-005) y, con llamadas, el pastel
-> ocupa todo el ancho y queda más alto que la pantalla (falla REP-006). Los datos son correctos.
-
 ## Cómo comprobar que funciona
 
 Escriba una extensión que haya hecho llamadas, elija un periodo que las incluya y pulse **Mostrar**:
@@ -36,7 +33,6 @@ debe aparecer el pastel con el título «Número de llamadas extensión» y su n
 | Lo que pasa | Qué revisar |
 |---|---|
 | «No hay datos para presentar» | Amplíe las fechas y revise que el valor esté bien escrito. |
-| La gráfica es enorme | Es la falla REP-006; baje la página para verla completa. |
 
 ---
 

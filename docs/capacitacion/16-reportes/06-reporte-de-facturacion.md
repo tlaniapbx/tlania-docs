@@ -14,16 +14,12 @@ página lo avisa.
 
 ![Reporte de facturación](../../manual/img/ui/reportes/09-reporte-de-facturacion.png)
 
-1. **Filtro por fecha y destino.** Se abre con la flechita de al lado de **Mostrar Filtro** (falla REP-001).
+1. **Filtro por fecha y destino.** Se abre con **Mostrar Filtro** o con la flechita de al lado.
 2. **Descarga el reporte.** Guarda el reporte en un archivo.
 3. **Filtro en uso.** El periodo que está viendo.
 4. **Total del costo.** La suma del costo de las llamadas del periodo (resumen de gastos).
 
 Cuando hay datos, la tabla muestra fecha, tarifa aplicada, valor, origen, destino, duración y costo.
-
-> **Nota.** Con la alpha.4 el aviso de «sin troncales» nombra un menú que no existe (*Reportes ›
-> Tarifación › Configuración*). El menú correcto es **Reportes › Facturación › Configuración de
-> Facturación**, como ya dice el aviso de la imagen (falla REP-007, reparada para la siguiente versión).
 
 ## Si algo falla
 

@@ -15,8 +15,10 @@ Al entrar aparece el escritorio (Sistema › Panel de control): un resumen del e
    despliegan sus opciones. El antiguo apartado *Extras* ya no existe (vea [Extras](../17-extras/00-extras.md)).
 3. **Contraer menú.** Reduce la columna de la izquierda a iconos, para dejar más espacio a la pantalla;
    púlselo otra vez para volver a verla completa.
-4. **Buscar módulo.** Escriba parte del nombre de una pantalla (por ejemplo «colas») para ir
-   directo a ella. También se abre con las teclas **Ctrl + K**.
+4. **Buscar módulo.** Escriba parte del nombre de una pantalla (por ejemplo «usuarios») para ir
+   directo a ella. También se abre con las teclas **Ctrl + K**. Solo encuentra las pantallas del
+   menú de la izquierda; las que están dentro de **PBX › Configuración PBX** (Extensiones, Colas,
+   IVR…) se buscan con el cuadro **Buscar** de esa pantalla.
 5. **Menú del usuario.** Muestra quién entró; desde aquí se cambia la contraseña y se **cierra la
    sesión**.
 6. **Paneles del escritorio.** Uso del procesador, la memoria y el disco; si los servicios

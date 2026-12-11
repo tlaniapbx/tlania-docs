@@ -31,6 +31,11 @@ Si la ruta pide un PIN, la central dice «Introduzca su contraseña»: marque el
 Con línea analógica, cada puerto de la tarjeta debe tener su cable conectado. Un puerto sin línea
 aparece con **Red Alarm** (alarma roja) y la central lo salta.
 
+Abra **PBX › Configuración PBX › Conectividad › Config Hardware DAHDi**. Primero aparece la pregunta «¿Desea
+habilitar las escrituras de configuración?»: pulse siempre **Deshabilitar** (vea
+[Tarjetas analógicas](../09-linea-analogica/01-tarjetas-analogicas-dahdi.md)). Después se ven los
+puertos.
+
 ![Puertos de la tarjeta](../img/pasos/dahdi-02-hardware.png)
 
 1. **Puertos FXO.** Uno por línea. El que tiene la línea conectada no muestra alarma.
