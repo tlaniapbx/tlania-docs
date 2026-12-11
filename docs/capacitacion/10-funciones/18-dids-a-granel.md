@@ -21,6 +21,9 @@ cálculo guardada como texto). Ejemplo: la empresa contrata 20 números nuevos y
 4. Pulse **Seleccione un archivo CSV…**, elíjalo y pulse **Subir**.
 5. La pantalla muestra la acción realizada en cada fila. Revise que ninguna diga error y pulse
    **Aplicar Cambios**.
+   En la 0.1.0-beta.1 el botón **Aplicar Cambios** no aparece en la página de resultados: abra
+   **Rutas entrantes** y ahí aparece. La corrección llega con la versión
+   siguiente.
 
 ![DIDs a granel: exportar, subir archivo y columnas del CSV](../../manual/img/ui/pbx-a-l/41-bulkdids.png)
 

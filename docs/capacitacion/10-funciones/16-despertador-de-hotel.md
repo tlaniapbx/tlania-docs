@@ -24,9 +24,8 @@ cualquier teléfono con el código `*68` (vea [Códigos de función](01-codigos-
 
 ![Despertador de hotel: formulario para añadir una llamada](../../manual/img/ui/pbx-a-l/43-hotelwakeup.png)
 
-Si falta algún dato o la hora ya pasó, la pantalla avisa «Cannot schedule the call, either due to
-insufficient data or the scheduled time was in the past» (no se puede programar la llamada por datos
-insuficientes o porque la hora ya pasó). Para cancelar una llamada, ábrala desde la lista de la derecha y
+Si falta algún dato o la hora ya pasó, la pantalla avisa «No se puede programar la llamada, ya sea
+porque no hay datos suficientes o porque la hora programada ya pasó». Para cancelar una llamada, ábrala desde la lista de la derecha y
 elimínela.
 
 ## Paso a paso: programarla desde el teléfono
