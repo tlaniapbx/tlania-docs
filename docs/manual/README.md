@@ -1,18 +1,17 @@
-# Manual de Tlania 0.1.0-alpha.4
+# Manual de Tlania 0.1.0-beta.1
 
 Tlania es una central telefónica IP (PBX) de software libre, en español, con Asterisk 24 LTS sobre
 Debian 13 "trixie" amd64. Este manual explica cómo instalarla, ponerla en marcha, traer los datos
 de un Issabel y mantenerla al día.
 
-> **Versión alfa.** Tlania 0.1.0-alpha.4 (paquetes `0.1.0~alpha4`) es una prueba de concepto, no apta
-> para producción. Se publica solo en el canal de pruebas (`tlania-13-testing`). Úsela en laboratorio o en equipos de
-> prueba; los comentarios y reportes de errores son bienvenidos.
+> **Versión beta.** Tlania 0.1.0-beta.1 (paquetes `0.1.0~beta1`) es una versión preliminar, no apta
+> para producción: las funciones de la versión 0.1.0 ya están definidas, pero sigue en pruebas y
+> corrección de errores. Se publica solo en el canal de pruebas (`tlania-13-testing`). Úsela en
+> laboratorio o en equipos de prueba; los comentarios y reportes de errores son bienvenidos.
 
-> **Sobre la versión.** Este manual describe la 0.1.0-alpha.4. La última ISO publicada en GitHub es
-> la 0.1.0-alpha.3; la [guía de capacitación](../capacitacion/README.md) y las imágenes de la interfaz
-> web se tomaron de una compilación de prueba de la 0.1.0-alpha.4. La próxima versión se planea como
-> **0.1.0-beta.1** y se publicará cuando terminen las correcciones; las beta y las candidatas (rc),
-> como las alfa, solo se publican en el canal de pruebas.
+> **Sobre la versión.** Este manual describe la 0.1.0-beta.1. La [guía de capacitación](../capacitacion/README.md)
+> y las imágenes de la interfaz web se tomaron de compilaciones de prueba anteriores a la beta. Las
+> beta y las candidatas (rc), como las alfa, solo se publican en el canal de pruebas.
 
 Tlania se distribuye con paquetes de Debian 13; Tlania no es Debian ni está respaldada por el
 proyecto Debian.
@@ -48,7 +47,7 @@ posterior.
 | 12 | [Troncales](12-troncales.md) | Troncal PJSIP con una pasarela FXO |
 | 13 | [WebRTC](13-webrtc.md) | Teléfonos en el navegador |
 | 14 | [Actualizaciones con `apt`](14-actualizaciones.md) | Canales, firma y política de actualización |
-| 15 | [Límites conocidos](15-limites-conocidos.md) | Qué no incluye o no se ha probado en esta alfa |
+| 15 | [Límites conocidos](15-limites-conocidos.md) | Qué no incluye o no se ha probado en esta versión |
 | 16 | [Mantenimiento del sistema](16-mantenimiento.md) | Tareas programadas, rotación de registros, Apache y PHP-FPM |
 | 17 | [Troncal IAX2 por un Issabel](17-troncal-iax2-issabel.md) | Salir a la calle por las troncales de una central Issabel |
 
@@ -102,6 +101,7 @@ bash tools/manual-pdf/build.sh --check
 La primera vez necesita red para instalar sus dependencias de Python en un entorno propio.
 
 Más documentos, en el repositorio tlania-distro:
+[notas de la versión 0.1.0 beta.1](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/release/notes-0.1.0-beta.1.md),
 [notas de la versión 0.1.0 alfa](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/release/notes-0.1.0-alpha.md),
 [política de actualizaciones](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/release/updates.md) y
 [licencias y marcas](https://github.com/tlaniapbx/tlania-distro/blob/main/LEGAL.md).
