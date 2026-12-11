@@ -7,7 +7,7 @@
     1366,
     900
   ],
-  "redactions": 2,
+  "redactions": 1,
   "boxes": [
     {
       "number": 1,
@@ -22,5 +22,5 @@
     }
   ],
   "url": "/index.php?menu=pbxadmin",
-  "frame_goto": "/admin/config.php?display=extensions&extdisplay=101"
+  "frame_goto": "/admin/config.php?display=extensions"
 }

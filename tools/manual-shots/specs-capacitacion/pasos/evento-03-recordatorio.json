@@ -1,0 +1,28 @@
+{
+ "id": "evento-03-recordatorio",
+ "area": "pasos",
+ "title": "evento-03-recordatorio",
+ "url": "/index.php?menu=calendar",
+ "actions": [
+  {"wait_ms": 1500},
+  {"click": "text=Crear Nuevo Evento"},
+  {"wait_ms": 1200},
+  {"fill": ["#event", "Reunión de ventas"]},
+  {"set": ["input[name=date]", "2026-12-21 10:00"]},
+  {"set": ["input[name=to]", "2026-12-21 11:00"]},
+  {"click": "text=Configure llamadas de recordatorio"},
+  {"wait_ms": 800},
+  {"fill": ["#call_to", "7201"]},
+  {"select": ["#ReminderTime", "30"]},
+  {"fill": ["#tts", "Recuerde la reunión de ventas a las diez."]},
+  {"scroll_to": "#tts"},
+  {"wait_ms": 500}
+ ],
+ "badge": "left",
+ "boxes": [
+  {"selector": "#call_to", "label": "Llamar a"},
+  {"selector": "#ReminderTime", "label": "Cuánto antes"},
+  {"selector": "#tts", "label": "Texto del recordatorio"},
+  {"selector": "button:has-text('Guardar')", "label": "Guarda el evento"}
+ ]
+}

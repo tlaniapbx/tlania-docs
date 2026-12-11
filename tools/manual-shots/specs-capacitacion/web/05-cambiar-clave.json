@@ -1,0 +1,39 @@
+{
+ "id": "05-cambiar-clave",
+ "area": "web",
+ "title": "Cambiar clave de Tlania",
+ "url": "/index.php?menu=sysdash",
+ "wait": {
+  "selector": "li.tl-user"
+ },
+ "actions": [
+  {
+   "click": "li.tl-user"
+  },
+  {
+   "click": "a.setadminpassword"
+  },
+  {
+   "wait_ms": 4000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#curr_pass",
+   "label": "Clave Actual"
+  },
+  {
+   "selector": "#curr_pass_new",
+   "label": "Nueva Clave"
+  },
+  {
+   "selector": "#curr_pass_renew",
+   "label": "Confirme la nueva clave"
+  },
+  {
+   "selector": "text=Actualizar",
+   "label": "Actualizar"
+  }
+ ],
+ "badge": "left"
+}

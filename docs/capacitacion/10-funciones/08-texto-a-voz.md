@@ -41,17 +41,16 @@ con la voz elegida.
 
 ## Las opciones de la pantalla
 
-![Texto a voz, parte 1](../img/pbx/tts-01.png)
+![Mensajes de voz sintetizada, parte 1](../img/pbx/tts-01.png)
 
 1. **Descripción.** El nombre de este mensaje. También es el nombre de su grabación del sistema.
 2. **Motor.** El motor de voz que genera el audio: **Piper** (en la central) o **ElevenLabs (en la
    nube)**.
-3. **Texto.** Lo que se dirá. Escríbalo como lo diría en voz alta, con frases cortas. Los saltos de
+3. **Voz.** Las voces instaladas en la central para el motor elegido (con Piper, las dos voces en
+   español de México).
+4. **Texto.** Lo que se dirá. Escríbalo como lo diría en voz alta, con frases cortas. Los saltos de
    línea y los espacios repetidos se unen en un solo espacio.
-4. **Destino después de la reproducción.** A dónde sigue la llamada después del mensaje.
-
-La imagen es de una versión anterior de esta pantalla. La pantalla actual tiene además el campo
-**Voz**, entre **Motor** y **Texto**: las voces instaladas en la central para el motor elegido.
+5. **Destino después de la reproducción.** A dónde sigue la llamada después del mensaje.
 
 ## Estado del motor
 

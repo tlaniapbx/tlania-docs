@@ -14,8 +14,17 @@ del usuario).
 
 1. **Menú del usuario.** Púlselo para abrir sus opciones.
 2. **Cambiar clave de Tlania.** Cambia la contraseña del usuario con el que entró. Abre una ventana
-   que pide la **Clave Actual**, la **Nueva Clave** y **Confirme la nueva clave**.
+   que pide la **Clave Actual**, la **Nueva Clave** y **Confirme la nueva clave** (vea abajo).
 3. **Cerrar Sesión.** Sale de Tlania y vuelve a la pantalla de inicio de sesión.
+
+## La ventana «Cambiar clave de Tlania»
+
+![Ventana Cambiar clave de Tlania](../img/web/05-cambiar-clave.png)
+
+1. **Clave Actual.** La contraseña con la que entró.
+2. **Nueva Clave.** La contraseña que quiere usar desde ahora.
+3. **Confirme la nueva clave.** Escriba otra vez la nueva contraseña, igual.
+4. **Actualizar.** Guarda el cambio.
 
 > **Importante.** Si la clave actual no es correcta, aparece el aviso «No es posible cambiar su
 > contraseña de Tlania. El usuario no existe o la contraseña es incorrecta».

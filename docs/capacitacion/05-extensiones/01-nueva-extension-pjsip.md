@@ -63,8 +63,10 @@ opción **Enviar mensajes del buzón de voz adjuntos en el email**.
 
 ![Extensión creada](../img/pasos/ext-101-06-aplicado.png)
 
-1. **101: Recepción.** El botón **Aplicar Cambios** desapareció: la central ya usa la extensión.
-   Púlsela en la lista para volver a abrirla y cambiar algo.
+1. **101: Recepción.** La extensión ya aparece en la lista de la derecha y el botón **Aplicar Cambios**
+   desapareció: la central ya la usa. Tras **Enviar**, la pantalla vuelve a pedir el tipo de
+   dispositivo, como en el paso 1; es normal. Pulse la extensión en la lista para abrirla y cambiar
+   algo.
 
 ## Cómo comprobar que funciona
 
