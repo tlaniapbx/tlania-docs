@@ -31,6 +31,12 @@ Baje hasta **Opciones salientes**.
 
 1. **Líneas DAHDI.** Elija **Grupo 0 Ascendente** (`g0`): todas las líneas de la tarjeta, probadas
    en orden. Las que no tienen línea conectada se saltan solas.
+
+   > **Importante.** Cada grupo o canal solo puede darse a una troncal DAHDI. Si otra troncal DAHDI
+   > ya usa el grupo 0, **Grupo 0 Ascendente** no aparece en la lista (la primera opción será
+   > **Grupo 0 Descendente**, que prueba las líneas al revés). En ese caso no deje marcada la opción
+   > que viene por omisión: elija un **Canal analógico** suelto que esté libre, o abra la troncal
+   > que ya usa el grupo y cambie ahí sus líneas.
 2. **Enviar.** Guarda la troncal. Si dejó vacío el **CallerID Saliente**, el navegador pregunta «Es
    muy recomendable que defina un CallerID saliente en todo troncal… ¿Desea continuar?». En una
    línea analógica pulse **Aceptar**: la compañía muestra el número de la línea de todos modos.
@@ -95,7 +101,9 @@ Vuelva a abrir la troncal **Líneas analógicas**.
 
 Desde una extensión, marque un celular de 10 dígitos. Debe oír que suena y la otra persona debe ver
 la llamada. Después, en **Reportes › Reporte CDR** aparece la llamada con destino al
-número marcado y canal `DAHDI/…`.
+número marcado. El canal `DAHDI/…` aparece cuando la llamada sale de una extensión; si la
+llamada se generó de otra forma (por ejemplo, desde la consola del técnico), el reporte puede
+mostrar solo la parte interna de la llamada y dejar vacío el canal destino.
 
 > **Importante.** En una línea analógica la central no sabe cuándo levantan el teléfono del otro
 > lado: el reporte marca la llamada como **contestada** apenas termina de marcar, aunque nadie
@@ -134,7 +142,8 @@ número marcado y canal `DAHDI/…`.
     perder dígitos. En la mayoría de los casos se deja en blanco.
 11. **Líneas DAHDI.** Qué líneas de la tarjeta usa esta troncal: un grupo o un canal (una línea
     suelta) configurados en el módulo de tarjetas. Elija **Grupo 0 Ascendente** (g0) para usar
-    todas las líneas del grupo cero. Las opciones «Round Robin» reparten las llamadas entre las
+    todas las líneas del grupo cero; esa opción no aparece si otra troncal DAHDI ya usa el grupo
+    (cada grupo o canal se da a una sola troncal). Las opciones «Round Robin» reparten las llamadas entre las
     líneas por turnos.
 
 ---

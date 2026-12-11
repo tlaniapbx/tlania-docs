@@ -29,8 +29,10 @@ tarjeta) y que habilitar la escritura reemplazaría esa configuración. Tiene do
 > configuración y las líneas o los teléfonos analógicos pueden dejar de funcionar. Es un límite
 > conocido del sistema. La ventana vuelve a aparecer cada vez que entra; es normal.
 
-Después de pulsar **Deshabilitar** ve las tablas de hardware detectado: las tarjetas, sus puertos FXO
-y FXS y su estado. Un puerto sin línea conectada se ve con alarma roja.
+Después de pulsar **Deshabilitar** ve la tabla **Hardware análogo**: los puertos FXO y FXS de la
+tarjeta que la central detectó. Un puerto sin línea conectada se ve con alarma roja. A la derecha hay
+un panel **Configuraciones** con ajustes de la tarjeta (global, sistema, módulos y otros); es para el
+técnico y no hace falta tocarlo.
 
 ## Paso a paso: comprobar que la tarjeta fue reconocida
 
@@ -46,7 +48,7 @@ Entre a **PBX › Configuración PBX › Conectividad › Config Hardware DAHDi*
 
 ![Hardware análogo detectado](../img/pasos/dahdi-02-hardware.png)
 
-1. **Puertos FXO**: los puertos donde se conectan las líneas de la compañía telefónica. En la central de prueba la tarjeta tiene cuatro (1, 2, 3 y 4); la línea está en el puerto 3. Si esta fila dice `--`, la central no vio puertos FXO.
+1. **Puertos FXO**: los puertos donde se conectan las líneas de la compañía telefónica. En la central de prueba la tarjeta tiene cuatro (1, 2, 3 y 4); la línea está en el puerto 3. Si esta fila dice `--`, la central no vio puertos FXO. Junto a ella está el enlace **Modificar**, que abre la señalización de los puertos; solo cambie algo si el técnico se lo indica.
 2. **Recargar módulo Dahdi en Asterisk**: vuelve a leer la tarjeta sin reiniciar la central. Úselo solo si un técnico se lo indica.
 3. **DAHDI Version**: la versión del controlador y el cancelador de eco que usa la tarjeta. Si este recuadro no aparece, el controlador no está cargado.
 

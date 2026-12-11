@@ -5,9 +5,9 @@
   "image": "pasos/dahdi-02-hardware.png",
   "size": [
     1366,
-    984
+    900
   ],
-  "redactions": 2,
+  "redactions": 0,
   "boxes": [
     {
       "number": 1,
@@ -15,9 +15,9 @@
       "label": "Puertos FXO",
       "box": [
         308,
-        474,
-        453,
-        28
+        351,
+        454,
+        27
       ]
     },
     {
@@ -26,9 +26,9 @@
       "label": "Recargar módulo Dahdi en Asterisk",
       "box": [
         290,
-        570,
+        445,
         207,
-        26
+        27
       ]
     },
     {
@@ -37,9 +37,9 @@
       "label": "DAHDI Version",
       "box": [
         290,
-        617,
+        495,
         490,
-        56
+        52
       ]
     }
   ],
