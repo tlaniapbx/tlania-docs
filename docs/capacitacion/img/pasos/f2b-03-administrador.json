@@ -27,7 +27,7 @@
       "box": [
         281,
         289,
-        123,
+        107,
         52
       ]
     },
@@ -36,9 +36,9 @@
       "selector": "#JColResizer0 tbody tr:first-child td:nth-child(2)",
       "label": "Nro Intentos Fallidos",
       "box": [
-        404,
+        388,
         289,
-        229,
+        232,
         52
       ]
     },
@@ -47,9 +47,9 @@
       "selector": "#JColResizer0 tbody tr:first-child td:nth-child(3)",
       "label": "Tiempo de Bloqueo (horas)",
       "box": [
-        633,
+        620,
         289,
-        265,
+        270,
         52
       ]
     },
@@ -58,9 +58,9 @@
       "selector": "#JColResizer0 tbody tr:first-child td:nth-child(4)",
       "label": "Lista Blanca",
       "box": [
-        897,
+        889,
         289,
-        250,
+        254,
         52
       ]
     },
@@ -69,9 +69,9 @@
       "selector": "#JColResizer0 tbody tr:first-child td:nth-child(5)",
       "label": "Activada",
       "box": [
-        1147,
+        1144,
         289,
-        134,
+        120,
         52
       ]
     },
@@ -80,7 +80,7 @@
       "selector": "a[href*='action=view&id=1']",
       "label": "Ver",
       "box": [
-        1301,
+        1284,
         306,
         23,
         17
