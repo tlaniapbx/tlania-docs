@@ -62,6 +62,11 @@ está detrás del router de la oficina y las llamadas se oyen de un solo lado. S
 
 > **Importante.** Un cambio equivocado en esta pantalla puede hacer que ningún teléfono se conecte.
 
+> **Importante.** En la 0.1.0-beta.1 **no pulse Enviar en esta pantalla**: el guardado falla, la
+> página queda en blanco y se pierden los ajustes que ya tenía (por ejemplo, el idioma y las redes
+> locales). Úsela solo para consultar. La corrección ya está hecha y llega con la versión siguiente;
+> si necesita un cambio antes, pídaselo al técnico.
+
 ---
 
 [← Anterior](01-configuracion-avanzada.md) · [Inicio](../README.md) · [El PBX: ajustes avanzados](00-ajustes-avanzados.md) · [Siguiente →](03-configuracion-sip.md)

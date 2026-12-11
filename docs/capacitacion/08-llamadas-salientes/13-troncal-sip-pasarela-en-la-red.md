@@ -284,7 +284,7 @@ los dos sentidos, sin cortes.
   ya tenía la pasarela.
 - **Coincidencia (permitir)** genera la sección `identify` de la troncal. Para revisarla:
   `asterisk -rx "pjsip show identify trunk2"` debe mostrar la dirección IP de la pasarela. Si dice
-  «No objects found», la central no tiene la corrección de la falla PBZ-024.
+  «No objects found», revise que **Coincidencia (permitir)** tenga la dirección de la pasarela.
 - La ruta saliente usa la misma troncal `trunk2`: la central llama a la dirección desde la que se
   registró la pasarela. Así se hizo la llamada real de prueba (2026-12-05, ruta `Por_pasarela`,
   canal `PJSIP/trunk2`). Si la pasarela no está registrada, la troncal no puede marcar; el manual

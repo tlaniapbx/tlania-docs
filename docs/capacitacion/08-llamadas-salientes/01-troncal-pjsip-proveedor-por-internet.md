@@ -107,9 +107,8 @@ Entre a **PBX › Herramientas › Asterisk-Cli**.
 3. **Registered.** La línea de `netelip` dice **Registered** (registrada). Si dice **Rejected** o
    **Unregistered**, revise el usuario, la contraseña y el servidor del paso 3.
 
-> **Importante.** En la versión 0.1.0 alpha.5, la página **Información sobre Asterisk › Registros**
-> corta la tabla y no deja ver la columna del estado: use **Asterisk-Cli** como se muestra arriba. Desde
-> la versión siguiente la tabla se desplaza hacia la derecha dentro de su recuadro (falla PBA-049).
+> **Consejo.** El estado también se ve en **Información sobre Asterisk › Registros**. Si la tabla no
+> cabe, desplácela hacia la derecha dentro de su recuadro para ver la columna del estado.
 
 ## Paso a paso: la ruta «Por_netelip»
 
@@ -141,8 +140,11 @@ Entre a **Conectividad › Rutas salientes** y pulse **Añadir**.
 
 1. **Por_netelip.** La ruta ya está en la lista.
 
-> **Consejo.** Si la troncal del proveedor es la primera que crea, Tlania también la asigna a la
-> ruta de fábrica `9_outside`: marcar `9` antes del número saca la llamada por ella.
+> **¿Qué es `9_outside`?** Una ruta que Tlania trae de fábrica para marcar `9` antes del número. Nace
+> **sin troncal**, a propósito: así ninguna troncal nueva queda conectada a ella sin que usted lo
+> decida. Mientras no tenga troncal, una llamada que empiece con `9` no sale y se oye el aviso de que
+> todas las líneas están ocupadas. Si quiere usarla, ábrala y elija la troncal en **Secuencia de
+> troncal**.
 
 ## Cómo comprobar que funciona
 

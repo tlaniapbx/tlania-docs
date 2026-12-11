@@ -33,9 +33,9 @@ Deje con «-» los días del mes y los meses: así el horario vale todo el año.
 
 Pulse **Enviar** y después **Aplicar Cambios**.
 
-> **Importante.** En esta versión la barra con **Enviar**, **Restaurar** y **Volver** puede quedar
-> bajo el borde inferior de la pantalla. Baje con la barra de desplazamiento hasta verla completa. Se
-> corrige en una compilación posterior.
+> **Importante.** En la 0.1.0-beta.1 la barra con **Enviar**, **Restaurar** y **Volver** puede quedar
+> bajo el borde inferior de la pantalla. Baje con la barra de desplazamiento hasta verla completa. La
+> corrección ya está hecha y llega con la versión siguiente.
 
 ![Grupo horario creado](../img/pasos/horario-04-aplicado.png)
 

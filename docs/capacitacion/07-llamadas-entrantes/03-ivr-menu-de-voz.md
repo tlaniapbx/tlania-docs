@@ -127,9 +127,9 @@ Llame a la ruta entrante que manda al menú. En el laboratorio se comprobó con 
 
 1. **Entradas del IVR.** Cada fila es una opción del menú. En «dígitos presionados» escriba la tecla
    (por ejemplo `1`). En la lista elija el destino de esa tecla. El interruptor **Retorno** hace que la
-   opción vuelva al menú padre, si se llegó desde otro menú. El campo «palabra hablada» solo aparece si
-   la central tiene reconocimiento de voz: permite que el cliente diga una palabra en lugar de pulsar
-   la tecla. El botón rojo borra la fila.
+   opción vuelva al menú padre, si se llegó desde otro menú. El campo «palabra hablada» (columna «Hablado»)
+   siempre se ve, pero solo sirve si la central tiene reconocimiento de voz; si no, déjelo vacío.
+   Permite que el cliente diga una palabra en lugar de pulsar la tecla. El botón rojo borra la fila.
 
 ---
 

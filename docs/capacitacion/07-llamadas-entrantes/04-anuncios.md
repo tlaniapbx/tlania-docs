@@ -57,14 +57,6 @@ Antes, suba el aviso en [Grabaciones del sistema](05-grabaciones-del-sistema.md)
    sin necesidad de grabarlo. Use esto o una grabación.
 9. **Destino tras la reproducción.** A dónde va la llamada cuando termina el mensaje.
 
-> **Importante.** En esta versión, al crear un anuncio nuevo el **Idioma** de la sección **Texto a
-> Voz** propone inglés (`en-US`), aunque la central está en español. Si deja ese valor, la voz
-> automática lee su texto con pronunciación en inglés. Antes de pulsar **Enviar**, abra la lista
-> **Idioma** y elija el español (`es-ES`). Al editar un anuncio que ya existe se conserva el idioma
-> que guardó.
->
-> Ya se corrigió para la siguiente versión (falla PBA-009 del registro de fallas).
-
 ---
 
 [← Anterior](03-ivr-menu-de-voz.md) · [Inicio](../README.md) · [El PBX: llamadas que entran](00-llamadas-entrantes.md) · [Siguiente →](05-grabaciones-del-sistema.md)
