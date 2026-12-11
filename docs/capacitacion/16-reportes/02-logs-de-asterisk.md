@@ -12,14 +12,14 @@ técnico puede pedirle que revise o copie las líneas de ese día.
 
 ![Registro de Asterisk](../../manual/img/ui/reportes/04-logs-de-asterisk.png)
 
-1. **Filtro por fecha y texto.** Se abre con la flechita de al lado (falla REP-001). Ahí elige el día del
+1. **Filtro por fecha y texto.** Se abre con **Mostrar Filtro** o con la flechita de al lado. Ahí elige el día del
    registro (la lista ofrece los días disponibles) y puede escribir un texto a buscar.
 2. **Filtro en uso.** Indica qué fecha está viendo.
 3. **Líneas del registro de Asterisk.** Cada línea trae fecha, nivel (por ejemplo **VERBOSE** para
    información o **WARNING** para avisos) y el mensaje. Normalmente solo se leen.
 
-> **Nota.** En la prueba, buscar un texto no redujo las líneas: el registro siguió completo. Para
-> localizar algo, use la búsqueda del navegador (Ctrl + F).
+> **Consejo.** Al buscar un texto (por ejemplo, el número de una extensión) quedan solo las líneas
+> que lo contienen, y arriba se lee «Filtro aplicado: Cadena de búsqueda = …».
 
 ## Cómo comprobar que funciona
 
@@ -29,7 +29,7 @@ Elija el día de hoy: deben verse líneas recientes, con la hora de las últimas
 
 | Lo que pasa | Qué revisar |
 |---|---|
-| El panel de filtro no abre | Use la flechita de al lado de **Mostrar Filtro**. |
+| El panel de filtro no abre | Pulse **Mostrar Filtro** o la flechita de al lado. |
 | No hay líneas de ese día | Elija otro día de la lista. |
 
 ---

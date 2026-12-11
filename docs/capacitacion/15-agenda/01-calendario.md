@@ -24,11 +24,6 @@ avisarle con una llamada a su teléfono o por correo a los invitados.
 5. **Cuadrícula del mes.** Cada cuadro es un día. Un evento aparece en su día con la hora y el nombre; un
    clic sobre él lo abre para cambiarlo.
 
-> **Nota.** Con la alpha.4 los meses, los días y los botones del calendario salen en inglés
-> (*December*, *MON*, *today*, *month*, *week*, *day*), y el aviso al eliminar también (falla AGE-001,
-> ya reparada para la siguiente versión). Funciona igual: **today** es hoy, **month** mes, **week**
-> semana y **day** día. Las imágenes de «Cómo comprobar que funciona» ya muestran la versión en español.
-
 ### Paso 2. Llenar el evento
 
 Pulse **Crear Nuevo Evento** y llene el cuadro.
@@ -42,6 +37,12 @@ Pulse **Crear Nuevo Evento** y llene el cuadro.
 5. **Color.** El color con que se dibuja en el calendario; sirve para distinguir tipos de cita.
 6. **Configure llamadas de recordatorio.** Despliega las opciones para que la central llame a su extensión como
    recordatorio. Necesita una extensión asociada a su usuario.
+
+   > **Importante.** En la 0.1.0-beta.1 el recordatorio por llamada no se puede guardar: al pulsar
+   > **Guardar** aparece «No se pudo crear el evento: No se pudo programar el recordatorio - La
+   > conversión de texto a voz no está disponible…» y el evento no se crea. Cree el evento sin
+   > recordatorio por llamada. La versión siguiente usa la voz de
+   > [Mensajes de voz sintetizada](../10-funciones/08-texto-a-voz.md) para el recordatorio.
 7. **Notificar a Invitados por Correo Electrónico.** Despliega las opciones para avisar por correo a los
    invitados. Normalmente se deja como está si el evento es solo suyo.
 8. **Guarda el evento.** Pulse **Guardar**: el evento se dibuja en su día.
@@ -72,9 +73,9 @@ cuadrícula, en su día, con la hora y el nombre. Así se hizo en la central de 
 
 | Lo que pasa | Qué revisar |
 |---|---|
-| Todo sale en inglés | Es la falla AGE-001; el calendario funciona igual. |
 | No hay recordatorio por llamada | Su usuario debe tener una extensión asociada. |
-| No encuentro un evento | Cambie a la vista **month** y vaya al mes correcto con el calendario pequeño. |
+| «La conversión de texto a voz no está disponible» al guardar | Es la falla de la 0.1.0-beta.1 descrita en el paso 2: guarde el evento sin recordatorio por llamada. |
+| No encuentro un evento | Cambie a la vista **Mes** y vaya al mes correcto con el calendario pequeño. |
 
 ---
 

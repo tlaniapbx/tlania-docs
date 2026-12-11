@@ -23,9 +23,9 @@ cuya contraseña es fácil de adivinar (por ejemplo, igual al número de la exte
 > **Nota.** Cada visita a una página genera un renglón, así que el registro crece rápido. Las
 > direcciones IP de las imágenes están tapadas.
 
-> **Nota.** En esta versión la tabla de la auditoría puede salir más ancha que la tarjeta. Use la
-> barra de desplazamiento horizontal; los datos son correctos. Se corrige en una compilación
-> posterior.
+> **Nota.** En la 0.1.0-beta.1 la tabla de la auditoría puede salir más ancha que la tarjeta y cortar
+> la columna del mensaje. Use la barra de desplazamiento horizontal; los datos son correctos. La
+> corrección llega con la versión siguiente.
 
 ## Claves débiles
 

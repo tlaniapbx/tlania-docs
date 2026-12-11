@@ -14,11 +14,11 @@ más llamadas o más dinero. Por ejemplo: descubrir que la mayor parte del gasto
 1. **Fecha de inicio.** Primer día del periodo.
 2. **Fecha de fin.** Último día del periodo.
 3. **Criterio de distribución.** Por duración, por número de llamadas o por costo.
-4. **Mostrar la distribución.** Pulse **Mostrar**: el resultado aparece debajo del filtro.
+4. **Mostrar la distribución.** Pulse **Filtrar**: el resultado aparece debajo del filtro.
 
 ## Cómo comprobar que funciona
 
-Elija un periodo con llamadas y un criterio, y pulse **Mostrar**. Si no hay datos, amplíe las fechas.
+Elija un periodo con llamadas y un criterio, y pulse **Filtrar**. Si no hay datos, amplíe las fechas.
 
 ---
 

@@ -12,7 +12,7 @@ tiempo hablaron en total. Por ejemplo: saber qué extensiones casi no se usan an
 ![Resumen por extensión con el filtro abierto](../../manual/img/ui/reportes/06-resumen-filtro.png)
 
 1. **Flecha que abre el filtro.** Abre y cierra el filtro. El botón **Mostrar Filtro** de su izquierda
-   debería hacer lo mismo, pero en esta versión no responde (falla REP-001).
+   hace lo mismo.
 2. **Fecha de inicio.** Primer día del periodo.
 3. **Fecha de fin.** Último día del periodo.
 4. **Filtrar por.** **Extensión** o **Usuario**.
@@ -24,10 +24,8 @@ tiempo hablaron en total. Por ejemplo: saber qué extensiones casi no se usan an
 Cada fila es una extensión, con su nombre de usuario, el número de llamadas entrantes y salientes, el
 tiempo total de cada tipo y un enlace de detalles. Solo salen las extensiones que existen en la central.
 
-> **Nota.** El panel del filtro se ve casi transparente sobre la tabla (falla REP-004) y las fechas
-> salen con el mes en inglés (falla REP-005). Funcionan igual. Con el tema actual, además, la tabla
-> puede salir más ancha que la tarjeta: use el desplazamiento horizontal. Se corrige en una
-> compilación posterior.
+> **Nota.** En la 0.1.0-beta.1 la tabla puede salir más ancha que la tarjeta y cortar la última
+> columna: use el desplazamiento horizontal. Los datos son correctos.
 
 ## Cómo comprobar que funciona
 

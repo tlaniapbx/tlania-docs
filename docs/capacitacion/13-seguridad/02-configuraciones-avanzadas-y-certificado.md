@@ -35,7 +35,8 @@ La pantalla ofrece dos caminos:
 
 - **Pedirlo directamente.** Sirve si la central se puede alcanzar desde internet por los puertos 80 y
   443. Entre a la interfaz con un nombre de dominio que apunte a la central, escriba el **Dominio** y
-  su **Email** y pulse **Instalar**. Para renovarlo, pulse **Renovar**; para ensayar sin emitir un
+  su **Email** y pulse **Instalar**. Cuando ya hay un certificado emitido aparece además **Renovar**,
+  para renovarlo; para ensayar sin emitir un
   certificado real, marque **Certificado de Pruebas**.
 - **Validar por DNS.** Más abajo está el asistente **Configurar la validación del certificado por DNS
   (DNS-01 con acme-dns)**. Sirve aunque la central no sea accesible desde internet y aunque usted

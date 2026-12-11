@@ -22,10 +22,6 @@ de la calle, y las llamadas en curso se cortan.
 
 > **Importante.** Elija **Reiniciar** salvo que de verdad necesite apagar el equipo.
 
-> **Nota.** Con la alpha.4 las opciones salen con casillas diminutas y el botón *Proceder...*
-> aparece encima de ellas (falla SIS-005, reparada para la siguiente versión; las imágenes ya muestran
-> la pantalla corregida). Elija la opción con cuidado antes de pulsar el botón.
-
 ## Paso a paso: reiniciar la central
 
 **Paso 1.** Marque la opción y pulse **Proceder...**

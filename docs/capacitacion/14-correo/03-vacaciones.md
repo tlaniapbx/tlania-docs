@@ -20,8 +20,12 @@ SPDX-License-Identifier: GPL-3.0-or-later
 6. **Asunto.** El asunto del correo de respuesta.
 7. **Mensaje.** Lo que dice la respuesta.
 
-> **Nota.** Con la alpha.4, el enlace para escoger otra cuenta se ve con el texto recortado (falla
-> COR-002, reparada para la siguiente versión; la imagen ya lo muestra completo), pero funciona.
+Al elegir una cuenta que ya tiene la respuesta activa, el botón cambia a **Desactivar mensaje de
+vacaciones**: púlselo cuando la persona regrese.
+
+> **Nota.** Si el mensaje usa la fecha de regreso, en la 0.1.0-beta.1 sale con el mes en inglés (por
+> ejemplo, «11 Dec 2026»). Si le molesta, escriba la fecha a mano en el **Mensaje**. La versión
+> siguiente la escribe en español.
 
 ---
 

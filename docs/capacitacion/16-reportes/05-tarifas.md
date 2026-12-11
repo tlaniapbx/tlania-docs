@@ -21,11 +21,9 @@ Con ellas, el reporte de facturación calcula el costo de las llamadas.
 4. **Abre la tarifa.** El enlace **Ver** permite editarla o eliminarla.
 
 > **Importante.** Para crear una tarifa hace falta al menos una troncal habilitada para facturación
-> (se habilita en [Configuración](08-configuracion-de-facturacion.md)). Sin ella, la lista de troncales
-> queda vacía y al guardar sale «La troncal no está habilitada para tarifación» (falla REP-008).
-
-> **Nota.** Con el tema actual la tabla de tarifas puede salir más ancha que la tarjeta; use el
-> desplazamiento horizontal. Se corrige en una compilación posterior.
+> (se habilita en [Configuración](08-configuracion-de-facturacion.md)). Sin ella, al abrir el
+> formulario sale el aviso «No hay troncales habilitadas para tarifación, por eso la lista Línea
+> Troncal está vacía. Habilite primero una troncal en Configuración de Facturación.»
 
 ## Cómo comprobar que funciona
 

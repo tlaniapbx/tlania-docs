@@ -15,9 +15,6 @@ versión. La página solo muestra un aviso.
 
 1. **Aviso.** Dice que la función no está disponible.
 
-> **Nota.** Con la alpha.4 el aviso menciona otro sistema operativo (falla COR-001, ya corregida para
-> la siguiente versión).
-
 ## Estadísticas
 
 **Dónde está.** Correo Electrónico › Estadísticas.
@@ -30,10 +27,12 @@ versión. La página solo muestra un aviso.
 La página tiene además una tercera gráfica, **Correo entrante por Hora**, con cuántos correos llegaron
 cada hora.
 
-> **Nota.** Las gráficas necesitan historial. Mientras no lo hay, cada una explica cuándo aparecerán
-> los datos, como en la imagen: la de hora necesita dos horas ya contadas (unas 3 horas); la de día se actualiza cada 6 horas y necesita dos actualizaciones
-> (unas 13 horas); la de mes, los días 1 y 16 de cada mes. Con la alpha.4 solo decían «Nada que
-> mostrar todavía» (COR-004).
+> **Nota.** Las gráficas necesitan historial. Mientras no lo hay, las de día y mes explican cuándo
+> aparecerán los datos: la de día se actualiza cada 6 horas y necesita dos actualizaciones (unas 13
+> horas); la de mes, los días 1 y 16 de cada mes. La de hora no muestra aviso: se dibuja vacía hasta
+> que la central reciba correo por SMTP (de otros servidores o de sus propias cuentas); sin correo
+> entrante sigue vacía aunque pasen horas. En la 0.1.0-beta.1 su eje marca el día en inglés (por
+> ejemplo, «Fri»).
 
 ---
 

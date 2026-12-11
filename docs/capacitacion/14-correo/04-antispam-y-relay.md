@@ -12,14 +12,18 @@ otras empresas a través de la central.
 ## Antispam
 
 Arriba hay un interruptor para encenderlo y un nivel del 1 al 10: con el nivel 1 se atrapa más spam,
-pero también se marca por error más correo bueno; con el 10 se atrapa menos spam y se equivoca menos. Si no está seguro, deje el nivel que trae.
+pero también se marca por error más correo bueno; con el 10 se atrapa menos spam y se equivoca menos. Si no está seguro, deje el nivel que trae (de fábrica, el 1).
 
 ![Antispam](../../manual/img/ui/correo/08-antispam.png)
 
 1. **Guardar.** Aplica los cambios.
 2. **Qué hacer con el spam.** *Marcar asunto* le agrega un texto al asunto; *Capturar spam* lo
    aparta.
-La imagen se tomó con *Capturar spam*, por eso solo lleva los recuadros 1 y 2. Con *Marcar asunto* aparece además el campo **Texto del asunto**, que no se ve en la imagen: escriba, por ejemplo, `[SPAM]`. Es obligatorio si eligió marcar el asunto; si eligió capturar el spam, el campo se oculta y no se usa.
+La imagen se tomó con *Capturar spam*, por eso solo lleva los recuadros 1 y 2. Con *Marcar asunto* aparece además el campo **Texto del asunto**, que no se ve en la imagen: escriba, por ejemplo, `[SPAM]`. Es obligatorio si eligió marcar el asunto; si eligió capturar el spam, el campo se oculta y no se usa. Con *Capturar spam* aparece otra lista, **Eliminar el spam anterior a**, para borrar solo el spam guardado con más de una semana, dos semanas o un mes.
+
+> **Nota.** En la 0.1.0-beta.1, para apagar el antispam con *Marcar asunto* elegido, el **Texto del
+> asunto** también debe estar lleno: deje el que tenga y pulse **Guardar**. La versión siguiente ya no
+> lo pide al apagarlo.
 
 ## Relay
 

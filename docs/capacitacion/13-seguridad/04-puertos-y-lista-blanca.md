@@ -52,8 +52,7 @@ cortafuegos nunca bloquea.
 > cortafuegos no lo bloquee a usted.
 
 > **Nota.** Al eliminar un puerto, la central pide confirmación con el aviso «¿Está seguro de que
-> desea eliminar los puertos seleccionados?» (en la alpha.4 salía en inglés: falla SEG-004, ya
-> reparada).
+> desea eliminar los puertos seleccionados?».
 
 ---
 

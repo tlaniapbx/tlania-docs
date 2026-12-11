@@ -52,9 +52,8 @@ control) y las categorías del menú; se reduce a iconos con **Contraer menú**.
 El texto de la ayuda de cada pantalla está en español. Úsela cuando tenga duda de un campo: explica
 la pantalla desde la que pulsó **Ayuda**.
 
-> **Nota.** En esta versión el índice de la ayuda aún muestra algunos nombres en inglés (por ejemplo
-> «Dashboard», que es **Panel de control**; falla SIS-026) y algunas ilustraciones son del tema
-> anterior. Se corrige en una compilación posterior.
+> **Nota.** Algunas ilustraciones de la ayuda todavía son del tema anterior (fondo oscuro). El texto
+> sí corresponde a la pantalla actual.
 
 ## Cómo comprobar que funciona
 

@@ -48,8 +48,7 @@ Cada span tiene un enlace *Configuración de Span* con sus parámetros.
 
 > **Nota.** No lista los discos internos. En un equipo sin unidades externas la tabla sale vacía con
 > «No hay unidades externas conectadas. Aquí solo se listan unidades USB y microSD.», como en la
-> imagen. Con la alpha.4 dice «Ningún registro coincide con el criterio de filtrado seleccionado»; no
-> es un error (falla SIS-008).
+> imagen.
 > Formatear borra todo lo que tenga la unidad.
 
 ## Canal Beta
@@ -58,7 +57,7 @@ Cada span tiene un enlace *Configuración de Span* con sus parámetros.
 
 ![Canal Beta](../../manual/img/ui/sistema/05-canal-beta.png)
 
-1. **Activar canal beta.** Interruptor ON/OFF. Activado, el sistema también ofrece actualizaciones de prueba, que pueden tener errores.
+1. **Activar canal beta.** Interruptor **sí**/**no**. En una central nueva puede venir activado. Activado, el sistema también ofrece actualizaciones de prueba, que pueden tener errores.
 
 > **Importante.** No lo active en una central de producción. El interruptor no se cambió en la prueba
 > de laboratorio porque modifica las fuentes de actualización.

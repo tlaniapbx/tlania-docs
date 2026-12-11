@@ -36,14 +36,20 @@ tráfico se acepta, cuál se descarta y desde dónde. Las reglas se leen de arri
 1. **Sentido del tráfico: entrada, salida o a través.**
 2. **Interfaz de entrada.** La conexión de red por la que llega el tráfico.
 3. **Dirección de origen.** Desde dónde viene el tráfico.
-4. **Máscara de origen.** Para un solo equipo se usa `32`; `0.0.0.0` con máscara `0` significa cualquier dirección.
+4. **Máscara de origen.** La casilla después de la «/» de la dirección de origen; viene vacía. Para un solo equipo se usa `32`; `0.0.0.0` con máscara `0` significa cualquier dirección.
 5. **Protocolo: todos, TCP, UDP, ICMP, IP, estado o GeoIP.** Según el protocolo aparecen más campos, como los puertos.
-6. **Acción: aceptar, descartar o rechazar.**
+6. **Objetivo: aceptar, descartar o rechazar.** Lo que se hace con el tráfico que cumple la regla.
 7. **Guarda la regla.**
 8. **Cierra el formulario sin guardar.**
 
 Una regla nueva se coloca antes de la regla final que descarta el resto, para que tenga efecto. Para
 limitarla a un puerto, defínalo antes en [Puertos y lista blanca](04-puertos-y-lista-blanca.md).
+
+> **Importante.** En la 0.1.0-beta.1, al elegir el protocolo **TCP**, los campos **Puerto
+> Origen** y **Puerto Destino** aparecen con «HTTP» en lugar de «CUALQUIERA». Ponga **Puerto Origen**
+> en «CUALQUIERA» (casi nunca se limita el puerto de origen) y elija el **Puerto Destino** que
+> necesita antes de **Guardar**; si deja «HTTP», la regla no coincide con el tráfico real. La versión
+> siguiente ya propone «CUALQUIERA».
 
 > **Importante.** **Guardar** solo anota la regla en la lista. La regla nueva o modificada, el cambio
 > de orden, el interruptor de una regla y el borrado tienen efecto en el cortafuegos hasta que usted

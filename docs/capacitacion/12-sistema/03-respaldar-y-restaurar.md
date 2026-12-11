@@ -21,11 +21,7 @@ cambios de troncales o de rutas.
 4. **Subir.** Sube a la central un respaldo guardado en su computadora, para poder restaurarlo. Acepta cualquier archivo cuyo nombre termine en `.tar` o `.TAR`, aunque haya cambiado de nombre; la central lo guarda como `tlaniabackup-<fecha>-up.tar`.
 5. **Lista de respaldos.** Nombre, fecha y acciones de cada archivo: descargar y restaurar. La casilla de la izquierda junto con **Eliminar** borra los respaldos marcados, sea cual sea su nombre.
 
-> **Nota.** Con la alpha.4 el botón se llama *Upload* y puede verse encimado con el de respaldo
-> automático (falla SIS-003, reparada para la siguiente versión). También hay un botón *Respaldo FTP* para enviar los respaldos a otro servidor.
-
-> **Nota.** Con el tema actual el botón **Subir** puede verse cortado en el borde de la barra de
-> controles. Funciona igual: pulse la parte visible. Se corrige en una compilación posterior.
+> **Nota.** También hay un botón **Respaldo FTP** para enviar los respaldos a otro servidor.
 
 ## Paso a paso: crear un respaldo
 
@@ -46,9 +42,7 @@ está en el paso 3: pulse **Procesar** una sola vez.
 4. **Cancelar.** Vuelve a la lista sin crear nada.
 
 > **Nota.** Si pulsa **Procesar** sin marcar nada aparece el aviso «Seleccione una opción para
-> respaldar» y no se crea ningún archivo: marque al menos un componente. Con la alpha.4 la lista ofrece además componentes de
-> productos que Tlania no incluye, como SugarCRM o VtigerCRM (falla SIS-007, reparada para la
-> siguiente versión; las imágenes ya no los muestran); ignórelos.
+> respaldar» y no se crea ningún archivo: marque al menos un componente.
 
 ### Paso 3. Marcar todo y procesar
 
@@ -62,7 +56,7 @@ está en el paso 3: pulse **Procesar** una sola vez.
 
 ![Respaldo completado](../img/pasos/resp-02-completado.png)
 
-1. **Respaldo completado!** El mensaje dice el nombre del archivo nuevo, con la forma
+1. **¡Respaldo completado!** El mensaje dice el nombre del archivo nuevo, con la forma
    `tlaniabackup-AAAAMMDDhhmmss-xx.tar` (en las capturas, la fecha aparece tapada con `#`).
 
 ### Paso 5. Descargar la copia
@@ -92,7 +86,7 @@ esta versión.
 ### Paso 1. Elegir el respaldo
 
 En la lista, pulse **Restaurar** en la fila del respaldo elegido. Si el archivo está en su
-computadora, súbalo antes con **Subir** (**Upload** en la alpha.4).
+computadora, súbalo antes con **Subir**.
 
 La fila del respaldo muestra una de tres cosas:
 
@@ -122,7 +116,7 @@ Si al elegir el respaldo la central avisa que las versiones a restaurar son dist
 
 ![Restauración completada](../img/pasos/resp-06-restaurado.png)
 
-1. **Proceso de restauración completado!** La central ya tiene la configuración del respaldo. En la
+1. **¡Proceso de restauración completado!** La central ya tiene la configuración del respaldo. En la
    central de prueba tardó un poco más de un minuto. Si aparece «No se pudo restaurar desde el archivo
    de respaldo», el mensaje trae el detalle: cópielo y envíelo a soporte.
 

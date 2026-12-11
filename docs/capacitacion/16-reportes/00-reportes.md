@@ -9,8 +9,8 @@ El menú **Reportes** responde a preguntas como «¿quién llamó ayer?», «¿s
 en inglés: el registro de cada llamada) que la central guarda sola. Sin llamadas, las tablas salen
 vacías y las gráficas sin datos.
 
-Casi todos se consultan con un **filtro**: se eligen las fechas y, a veces, un texto. Si el botón
-**Mostrar Filtro** no responde, use la flechita que está a su lado (falla REP-001).
+Casi todos se consultan con un **filtro**: se eligen las fechas y, a veces, un texto. El filtro se
+abre con el botón **Mostrar Filtro** o con la flechita que está a su lado.
 
 ## Reportes de uso diario
 
