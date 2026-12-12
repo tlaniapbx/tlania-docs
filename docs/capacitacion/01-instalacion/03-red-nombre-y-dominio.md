@@ -6,7 +6,16 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 ## Paso 5. La red se configura sola
 
-<!-- CAPTURA PENDIENTE: ventana «Configurando la red con DHCPv6» de la instalación beta.1 (D2) -->
+Antes de pedir la dirección, el instalador prueba unos segundos la autoconfiguración de IPv6 (la
+versión nueva de las direcciones de red). No hay que hacer nada.
+
+![Intentando autoconfiguración IPv6](../img/instalacion/05a-autoconfiguracion-ipv6.png)
+
+1. **Ventana «Intentando autoconfiguración IPv6...».** Si la red no ofrece IPv6, pasa sola a la
+   siguiente ventana.
+2. **Barra de avance.** Sube sola; no pulse **<Cancelar>**.
+
+<!-- CAPTURA PENDIENTE: ventana «Configurando la red con DHCPv6» (solo sale en algunas redes; no apareció en la red de laboratorio) -->
 
 ![Configuración automática de la red](../img/instalacion/05-red-automatica.png)
 

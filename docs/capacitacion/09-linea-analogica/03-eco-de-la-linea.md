@@ -35,17 +35,23 @@ la hora de la llamada y el número marcado.
 ## Para el técnico
 
 Cada puerto usa el cancelador de eco `oslec` (líneas `echocanceller=oslec,N` en
-`/etc/dahdi/system.conf`). Para medir la línea y ajustar la tarjeta se usa `fxotune`:
+`/etc/dahdi/system.conf`). Para medir la línea y ajustar la tarjeta se usa `fxotune`. Mientras
+Asterisk tiene la tarjeta en uso, `fxotune` responde «DADHI_SPECIFY ioctl failed: Device or resource
+busy» y no mide nada. Hay que liberar los puertos primero:
 
 1. Revise que nadie esté usando la línea: `asterisk -rx "core show channels"`.
-2. Detenga Asterisk: `systemctl stop asterisk`. Mientras tanto no hay llamadas.
+2. Libere la tarjeta. Lo más corto es descargar solo el módulo DAHDI de Asterisk, que deja funcionando
+   las extensiones y las demás troncales: `asterisk -rx "module unload chan_dahdi.so"`. (También sirve
+   detener Asterisk con `systemctl stop asterisk`, pero entonces no hay ninguna llamada mientras tanto.)
 3. Ejecute `fxotune -i 4`. La herramienta toma cada línea, marca un `4` para quitar el tono de marcar
-   (no llama a nadie) y prueba combinaciones. Con cuatro puertos tardó unos 10 minutos.
-4. Arranque Asterisk: `systemctl start asterisk`.
+   (no llama a nadie) y prueba combinaciones. Para medir un solo puerto agregue `-b 3 -e 3` (puerto
+   inicial y final): el puerto 3 tardó unos 50 segundos; con cuatro puertos tardó unos 10 minutos.
+4. Devuelva la tarjeta a Asterisk: `asterisk -rx "module load chan_dahdi.so"` (o
+   `systemctl start asterisk`) y compruebe con `asterisk -rx "dahdi show channels"`.
 
-El resultado queda en `/etc/fxotune.conf`, una línea por puerto. Las herramientas de DAHDI lo aplican
-solas cada vez que arranca el equipo. Si todos los valores salen en cero, la tarjeta ya estaba en su
-mejor ajuste.
+El resultado queda en `/etc/fxotune.conf`, una línea por puerto medido. Las herramientas de DAHDI lo
+aplican solas cada vez que arranca el equipo. Si todos los valores salen en cero (por ejemplo
+`3=0,0,0,0,0,0,0,0,0`), la tarjeta ya estaba en su mejor ajuste.
 
 ---
 

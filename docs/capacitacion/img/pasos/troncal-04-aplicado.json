@@ -7,7 +7,7 @@
     1366,
     900
   ],
-  "redactions": 5,
+  "redactions": 4,
   "boxes": [
     {
       "number": 1,
@@ -15,7 +15,7 @@
       "label": "Líneas analógicas (dahdi)",
       "box": [
         1066,
-        324,
+        351,
         258,
         25
       ]
@@ -23,11 +23,11 @@
     {
       "number": 2,
       "selector": "text=/En uso por/",
-      "label": "En uso por 2 rutas",
+      "label": "En uso por 1 ruta",
       "box": [
         297,
         289,
-        127,
+        120,
         21
       ]
     }

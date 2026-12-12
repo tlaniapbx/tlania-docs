@@ -72,7 +72,12 @@ ejemplo, «llámame a las 4:30 para la junta»).
 > **Importante.** El despertador solo llega a tiempo si la fecha y la hora del servidor son correctas
 > (vea [Preferencias](../12-sistema/07-preferencias.md)).
 
-<!-- CAPTURA PENDIENTE: prueba de *68 en la VM (pantalla del teléfono o reporte de llamadas con la llamada del despertador) (S4) -->
+Después de marcar `*68`, la llamada aparece en **Reportes › Reporte CDR**:
+
+![La llamada a *68 en el reporte de llamadas](../img/pasos/codigos-68-cdr.png)
+
+1. **Llamada a \*68.** La extensión que programó el despertador y el código marcado, con el estado
+   **CONTESTADO** (la central contestó y le guió por voz).
 
 ## Paso a paso: cambiar o apagar un código
 

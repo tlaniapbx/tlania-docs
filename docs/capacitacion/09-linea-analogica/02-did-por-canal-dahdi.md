@@ -35,6 +35,10 @@ ventas a la recepcionista de ventas y la línea de cobranza a otra persona.
 > **Consejo.** Use como DID el número de teléfono de esa línea. Así es fácil saber cuál es cuál en las
 > rutas entrantes.
 
+> **Nota.** En la central de prueba, una llamada que entró por la línea del canal 3 llegó a la ruta
+> entrante de ese DID y siguió su destino (una extensión). En las líneas analógicas la compañía no
+> siempre envía el número de quien llama: el reporte de llamadas puede mostrarlo vacío.
+
 Después de guardar, recuerde pulsar **Aplicar Cambios** en la barra superior.
 
 ---

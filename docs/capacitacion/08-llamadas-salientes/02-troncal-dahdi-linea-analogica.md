@@ -94,8 +94,8 @@ Vuelva a abrir la troncal **Líneas analógicas**.
 
 1. **Líneas analógicas (dahdi).** Púlsela en la lista de la derecha para abrirla.
 2. **En uso por 1 ruta.** Arriba del formulario aparece qué rutas usan la troncal: la que acaba de
-   crear. (La imagen, de una versión anterior, dice «En uso por 2 rutas» porque entonces Tlania
-   también le asignaba `9_outside`; ya no lo hace.)
+   crear. `9_outside` no aparece porque Tlania ya no se la asigna.
+   (En la imagen, la troncal se llama «RD-Líneas analógicas» porque se tomó en la central de prueba.)
 
 ## Cómo comprobar que funciona
 

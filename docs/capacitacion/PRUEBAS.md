@@ -81,8 +81,8 @@ real» indica, cuando la beta.1 no se pudo probar, cuándo pasó la prueba en un
 | 23 | Lista de bloqueo | con nota | El número entra en la lista; la llamada con ese número no se pudo simular |
 | 24 | Conjunto de PIN para llamadas salientes | con nota | Se crea y se asigna a la ruta; marcar el PIN necesita teléfono |
 | 25 | Sígueme | funciona | |
-| 26 | Eco de la línea analógica (`fxotune`) | no probado | VM con la tarjeta ocupada |
-| 27 | Panel del operador | con nota | Contadores vacíos y «s» al abrirlo con una llamada en curso (reparados) |
+| 26 | Eco de la línea analógica (`fxotune`) | funciona | Canal 3 en unos 50 segundos: los valores de fábrica ya eran los mejores. Con Asterisk usando la tarjeta, `fxotune` dice «Device or resource busy» |
+| 27 | Panel del operador | funciona | Contadores y llamada en curso correctos (reparados; imagen retomada) |
 | 28 | Agenda y calendario | con nota | Eventos y contactos sí; el recordatorio por llamada falla y la libreta pierde el apellido tras un error (reparados) |
 | 29 | Servidor de correo: cuentas y correo web | funciona | La cuota es obligatoria al crear la cuenta |
 | 30 | Respaldo y restauración | funciona | La extensión borrada volvió al restaurar |

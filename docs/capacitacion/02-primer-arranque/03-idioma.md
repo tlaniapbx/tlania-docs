@@ -18,7 +18,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
 Después aparece unos segundos la ventana «Status» con «Restarting amportal...»: la central se
 reinicia con el idioma elegido. No pulse nada.
 
-<!-- CAPTURA PENDIENTE: ventana «Status» — «Restarting amportal...» (D11) -->
+![Reiniciando la central](../img/primer-arranque/08b-reiniciando-amportal.png)
+
+1. **Ventana «Status».** Dice «Restarting amportal...». Dura unos segundos; no pulse nada.
 
 ## Paso 9. La central está lista
 
