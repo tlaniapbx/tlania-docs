@@ -15,8 +15,8 @@ ps -eZ | grep -E "apache2|php-fpm|mariadbd|master|cyrmaster|asterisk"   # todos 
 journalctl -k -b | grep -i "apparmor.*DENIED"          # (sin salida)
 ```
 
-En una central instalada desde la ISO (validación de la próxima 0.1.0-beta.2, todavía sin
-publicar, 2026-12-05) `aa-status` mostró 108 perfiles cargados y 9 en modo enforce, todos de Debian (`man`, `chronyd`, `kea-dhcp4`,
+En una central instalada desde la ISO (validación previa a la 0.1.0-beta.2,
+2026-12-05) `aa-status` mostró 108 perfiles cargados y 9 en modo enforce, todos de Debian (`man`, `chronyd`, `kea-dhcp4`,
 `kea-lfc`, `lsb_release`, `nvidia_modprobe` y sus subperfiles); el único proceso confinado fue
 `chronyd` (2 procesos). Ningún servicio de la central quedó confinado y no hubo ninguna línea
 `DENIED`. El número exacto de perfiles puede cambiar con los paquetes de Debian instalados.
