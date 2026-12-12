@@ -1,0 +1,47 @@
+{
+  "id": "correo-estadisticas",
+  "area": "pasos",
+  "title": "correo-estadisticas",
+  "image": "pasos/correo-estadisticas.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "canvas >> nth=0",
+      "label": "Correo entrante por hora",
+      "box": [
+        517,
+        202,
+        580,
+        210
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "text=/Aún no hay datos.*6 horas/",
+      "label": "Correo entrante por día",
+      "box": [
+        517,
+        453,
+        580,
+        42
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "text=/Aún no hay datos.*días 1 y 16/",
+      "label": "Correo entrante por mes",
+      "box": [
+        517,
+        536,
+        580,
+        42
+      ]
+    }
+  ],
+  "url": "/index.php?menu=email_stats"
+}

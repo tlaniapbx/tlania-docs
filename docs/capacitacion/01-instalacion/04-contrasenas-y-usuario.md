@@ -38,8 +38,6 @@ central (**admin**) se crea después, en el [primer arranque](../02-primer-arran
 
 ## Paso 11. Nombre de usuario
 
-<!-- CAPTURA PENDIENTE: campo «Nombre de usuario para la cuenta» con el nombre propuesto por el instalador (D3) -->
-
 ![Nombre de usuario](../img/instalacion/11-nombre-usuario.png)
 
 1. **Ventana del nombre de usuario.** El nombre corto con el que esa persona entra al equipo.

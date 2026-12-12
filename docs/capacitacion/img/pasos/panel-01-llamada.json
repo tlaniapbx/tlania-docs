@@ -7,7 +7,7 @@
     1366,
     900
   ],
-  "redactions": 3,
+  "redactions": 2,
   "boxes": [
     {
       "number": 1,
@@ -36,10 +36,10 @@
       "selector": ".monitor >> nth=0",
       "label": "Llamada activa",
       "box": [
-        888,
+        375,
         392,
-        73,
-        14
+        79,
+        15
       ]
     }
   ],

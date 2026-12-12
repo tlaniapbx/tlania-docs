@@ -44,7 +44,12 @@ Antes de esta ventana pasan otras ventanas «Status» de unos segundos, por ejem
 MariaDB was successfully changed!» (la contraseña quedó guardada) y un aviso que empieza con «Applying MariaDB
 script…» (se está preparando la base de datos). Tampoco hay que pulsar nada.
 
-<!-- CAPTURA PENDIENTE: ventanas «Status» «The password for MariaDB was successfully changed!» y «Applying MariaDB script …» (D9) -->
+![Contraseña de MariaDB cambiada](../img/primer-arranque/03b-mariadb-cambiada.png)
+
+1. **Ventana «Status».** Dice «The password for MariaDB was successfully changed!»: la contraseña
+   quedó guardada. No pulse nada.
+
+<!-- CAPTURA PENDIENTE: ventana «Status» «Applying MariaDB script …» (dura un par de segundos) -->
 
 ## Paso 5. Contraseña del administrador web (admin)
 
@@ -62,7 +67,12 @@ Si la contraseña es fácil de adivinar (una palabra común o una secuencia como
 ventana «Warning» con el texto «Password Check: … Continue anyway?». Elija **No** para escribir otra
 contraseña (lo recomendado) o **Sí** para quedarse con la que escribió.
 
-<!-- CAPTURA PENDIENTE: ventana «Warning» — «Password Check: … Continue anyway?» (contraseña débil) -->
+![Aviso de contraseña débil](../img/primer-arranque/05b-aviso-clave-debil.png)
+
+1. **Ventana «Warning».** Dice «Password Check» y el motivo por el que la contraseña es débil, y
+   pregunta «Continue anyway?» (¿continuar de todos modos?). **No** vuelve a pedir la contraseña;
+   **Sí** se queda con la que escribió. El motivo sale tal como lo da el sistema: puede verse con
+   letras mal acentuadas.
 
 ## Paso 6. Repetir la contraseña de admin
 

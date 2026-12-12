@@ -8,7 +8,11 @@ Después de la contraseña del usuario puede aparecer unos segundos la ventana �
 con el texto «Obteniendo la hora de un servidor de hora en red...» y el botón **<Cancelar>**. El
 instalador toma la hora de un servidor de la red; no pulse nada.
 
-<!-- CAPTURA PENDIENTE: ventana «Configurando el reloj» — «Obteniendo la hora de un servidor de hora en red...» (D4) -->
+![Configurando el reloj](../img/instalacion/13b-configurando-reloj.png)
+
+1. **Ventana «Configurando el reloj».** El instalador toma la hora de un servidor de la red.
+2. **Texto «Obteniendo la hora de un servidor de hora en red...».** Dura unos segundos; no pulse
+   **<Cancelar>**.
 
 ## Paso 14. Zona horaria
 

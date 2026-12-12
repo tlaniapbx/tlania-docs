@@ -1,0 +1,25 @@
+{
+  "id": "codigos-68-cdr",
+  "area": "pasos",
+  "title": "codigos-68-cdr",
+  "image": "pasos/codigos-68-cdr.png",
+  "size": [
+    1366,
+    1096
+  ],
+  "redactions": 1,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "table tbody tr:has(td:has-text('*68')) >> nth=0",
+      "label": "Llamada a *68",
+      "box": [
+        280,
+        557,
+        1054,
+        75
+      ]
+    }
+  ],
+  "url": "/index.php?menu=cdrreport"
+}

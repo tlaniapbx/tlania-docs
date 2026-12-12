@@ -20,7 +20,10 @@ Al terminar el sistema base aparece unos segundos la ventana «Configurando apt�
 «Ejecutando tlania-pool...». Prepara la lista de programas de Tlania que trae la ISO. No pulse
 **<Cancelar>**.
 
-<!-- CAPTURA PENDIENTE: ventana «Configurando apt» — «Ejecutando tlania-pool...» (D6) -->
+![Configurando apt](../img/instalacion/19b-configurando-apt.png)
+
+1. **Ventana «Configurando apt».** Prepara la lista de programas de Tlania que trae la ISO.
+2. **Texto «Ejecutando tlania-pool...».** Dura pocos segundos; no pulse **<Cancelar>**.
 
 ## Paso 20. Programas de Tlania
 

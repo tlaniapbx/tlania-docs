@@ -19,8 +19,6 @@ Abra **PBX › Panel del Operador** y busque la extensión.
 
 1. **Extensiones en línea.** Los teléfonos que la central ve conectados.
 2. **Extensiones fuera de línea.** Si su extensión está aquí, la central no la ve: siga con el paso 2.
-   En la 0.1.0-beta.1 estos dos botones salen sin número: guíese por el color de la extensión en la
-   lista (verde, conectada; rojo, no conectada).
 3. **Llamada activa.** Si el teléfono aparece en línea y aun así no suena, revise que nadie haya activado «No molestar» (`*78`) o un desvío (`*72`): márquelos en ese teléfono para quitarlos (`*79` y `*73`).
 
 ## Paso 2. Revisar los datos de la cuenta en el teléfono
