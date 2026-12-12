@@ -1,15 +1,15 @@
-# Manual de Tlania 0.1.0-beta.1
+# Manual de Tlania 0.1.0-beta.2
 
 Tlania es una central telefónica IP (PBX) de software libre, en español, con Asterisk 24 LTS sobre
 Debian 13 "trixie" amd64. Este manual explica cómo instalarla, ponerla en marcha, traer los datos
 de un Issabel y mantenerla al día.
 
-> **Versión beta.** Tlania 0.1.0-beta.1 (paquetes `0.1.0~beta1`) es una versión preliminar, no apta
+> **Versión beta.** Tlania 0.1.0-beta.2 (paquetes `0.1.0~beta2`) es una versión preliminar, no apta
 > para producción: las funciones de la versión 0.1.0 ya están definidas, pero sigue en pruebas y
 > corrección de errores. Se publica solo en el canal de pruebas (`tlania-13-testing`). Úsela en
 > laboratorio o en equipos de prueba; los comentarios y reportes de errores son bienvenidos.
 
-> **Sobre la versión.** Este manual describe la 0.1.0-beta.1. La [guía de capacitación](../capacitacion/README.md)
+> **Sobre la versión.** Este manual describe la 0.1.0-beta.2. La [guía de capacitación](../capacitacion/README.md)
 > y las imágenes de la interfaz web se tomaron de compilaciones de prueba anteriores a la beta. Las
 > beta y las candidatas (rc), como las alfa, solo se publican en el canal de pruebas.
 
@@ -101,7 +101,7 @@ bash tools/manual-pdf/build.sh --check
 La primera vez necesita red para instalar sus dependencias de Python en un entorno propio.
 
 Más documentos, en el repositorio tlania-distro:
-[notas de la versión 0.1.0 beta.1](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/release/notes-0.1.0-beta.1.md),
+[notas de la versión 0.1.0 beta.2](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/release/notes-0.1.0-beta.2.md),
 [notas de la versión 0.1.0 alfa](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/release/notes-0.1.0-alpha.md),
 [política de actualizaciones](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/release/updates.md) y
 [licencias y marcas](https://github.com/tlaniapbx/tlania-distro/blob/main/LEGAL.md).
