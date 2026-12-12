@@ -15,7 +15,7 @@ no use la imagen.
 
 > **Nota.** La 0.1.0-alpha.3 es la única ISO publicada en GitHub; la versión actual, 0.1.0-alpha.4, se
 > probó con una compilación de prueba (la guía de capacitación también). La próxima versión se planea
-> como 0.1.0-beta.1: cuando se publique, sus archivos reemplazan a los de esta lista.
+> como 0.1.0-beta.2: cuando se publique, sus archivos reemplazan a los de esta lista.
 
 ## La clave de Tlania
 
