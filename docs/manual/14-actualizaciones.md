@@ -50,7 +50,7 @@ El origen de Tlania está en `/etc/apt/sources.list.d/tlania.sources` (formato d
 
 | Suite | Estado | Contenido |
 |---|---|---|
-| `tlania-13-testing` | habilitada | Tlania 0.1.0 alpha y sus actualizaciones; también recibirá las beta y las candidatas (rc), como la próxima 0.1.0-beta.2 |
+| `tlania-13-testing` | habilitada | Tlania 0.1.0 alpha y beta (hoy, la 0.1.0-beta.2) y sus actualizaciones; también recibirá las candidatas (rc) |
 | `tlania-13` | `Enabled: no` | Vacía hasta la primera versión estable; las beta y las candidatas no llegan a este canal |
 | `tlania-13-testing` (`deb-src`) | `Enabled: no` | Paquetes fuente |
 
