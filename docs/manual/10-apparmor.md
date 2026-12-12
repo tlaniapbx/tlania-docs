@@ -1,7 +1,7 @@
 # AppArmor
 
 Tlania deja AppArmor tal como lo distribuye Debian 13: habilitado, con los perfiles de serie, y
-**sin ningún perfil propio** en esta alfa. Ningún servicio de la central (Apache, PHP-FPM,
+**sin ningún perfil propio** en esta beta. Ningún servicio de la central (Apache, PHP-FPM,
 MariaDB, Postfix, Cyrus, Asterisk) queda confinado, así que AppArmor no debería bloquear nada de
 Tlania. Algunos programas de Debian sí tienen su perfil en modo enforce (por ejemplo `chronyd`, el
 servicio de hora). No lo desactive: no hace falta.
@@ -24,7 +24,7 @@ publicar, 2026-12-05) `aa-status` mostró 108 perfiles cargados y 9 en modo enfo
 ## Si aparece una denegación
 
 Una línea `apparmor="DENIED"` en el journal del kernel que nombre un programa de Tlania es un
-error de esta alfa. Infórmelo en el gestor de incidencias de
+error de esta beta. Infórmelo en el gestor de incidencias de
 [tlania-distro](https://github.com/tlaniapbx/tlania-distro/issues) con:
 
 - la línea completa del journal (`journalctl -k -b | grep -i "apparmor.*DENIED"`);
