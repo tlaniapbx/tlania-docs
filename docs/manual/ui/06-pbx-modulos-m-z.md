@@ -151,8 +151,8 @@ El módulo `phpinfo` se retiró de Tlania por seguridad: mostraba las rutas y la
 ([tlaniaPBX #46](https://github.com/tlaniapbx/tlaniaPBX/pull/46)). Ya no se instala ni aparece en **Informes**.
 Para saber qué versión hay instalada use *Versión* en el menú de información de la cabecera
 ([Sistema](01-sistema.md#menú-de-información)) y, para el estado de Asterisk,
-[Información sobre Asterisk](05-pbx-modulos-a-l.md#información-sobre-asterisk). Una central actualizada desde la
-0.1.0-alpha.4 puede conservar una copia del módulo sin acceso; se desinstala en **Administración de módulos**.
+[Información sobre Asterisk](05-pbx-modulos-a-l.md#información-sobre-asterisk). Una central actualizada desde una
+versión alfa puede conservar una copia del módulo sin acceso; se desinstala en **Administración de módulos**.
 
 ## Conjunto de PIN
 

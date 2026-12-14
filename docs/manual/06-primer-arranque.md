@@ -18,7 +18,7 @@ hay contraseñas predeterminadas: hasta completar este paso nadie puede entrar a
    El primer arranque no sigue hasta que responda: mientras tanto `systemctl is-system-running` dice `starting`
    (la interfaz web ya funciona, pero los módulos no se terminan de cargar). Con `Enter` sigue en unos 30 segundos.
 4. La consola muestra el nombre y la versión del producto (por ejemplo,
-   `Tlania PBX 0.1.0 alpha.4 (basada en Issabel) - tlania`), la dirección de la interfaz web
+   `Tlania PBX 0.1.0 beta.2 (basada en Issabel) - tlania`), la dirección de la interfaz web
    (`Interfaz web: https://<servidor>/`) y el indicador `tlania login:`.
 5. En un navegador, abra esa dirección y entre con el usuario `admin` y la contraseña que acaba de
    escribir. Acepte el certificado: es autofirmado y se genera en cada equipo (abajo).
@@ -268,5 +268,5 @@ fail2ban-client get sshd ignoreip          # debe incluir su red local (vea Fail
 |---|---|
 | Los diálogos no aparecen y el login web no funciona | Revise `journalctl -u tlania-firstboot`. El siguiente arranque reintenta solo el paso que falló |
 | La instalación de módulos de la PBX falló tres veces | Ya no se reintenta al arrancar; el motivo está en el journal y en `/var/log/install_tlaniaPBX.log`. Corrija la causa y borre el contador `/var/lib/tlania-firstboot/installamp-attempts` |
-| Tras un corte durante la instalación de la PBX, el siguiente intento falla una vez | Problema conocido de esta alfa: el reintento siguiente termina bien. Ver [Límites conocidos](15-limites-conocidos.md) |
+| Tras un corte durante la instalación de la PBX, el siguiente intento falla una vez | Problema conocido de esta versión: el reintento siguiente termina bien. Ver [Límites conocidos](15-limites-conocidos.md) |
 | No se reinicia Asterisk o no recarga Apache | El aviso queda en el journal y en `/var/log/install_tlaniaPBX.log` con el nombre de la unidad |

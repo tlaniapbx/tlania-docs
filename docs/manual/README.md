@@ -11,7 +11,7 @@ de un Issabel y mantenerla al día.
 
 > **Sobre la versión.** Este manual describe la 0.1.0-beta.2. La [guía de capacitación](../capacitacion/README.md)
 > y las imágenes de la interfaz web se tomaron de compilaciones de prueba anteriores a la beta. Las
-> beta y las candidatas (rc), como las alfa, solo se publican en el canal de pruebas.
+> beta y las candidatas (rc) solo se publican en el canal de pruebas.
 
 Tlania se distribuye con paquetes de Debian 13; Tlania no es Debian ni está respaldada por el
 proyecto Debian.
@@ -97,7 +97,7 @@ La primera vez necesita red para instalar sus dependencias de Python en un entor
 
 Más documentos, en el repositorio tlania-distro:
 [notas de la versión 0.1.0 beta.2](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/release/notes-0.1.0-beta.2.md),
-[notas de la versión 0.1.0 alfa](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/release/notes-0.1.0-alpha.md),
+[notas de la versión 0.1.0 alpha.3](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/release/notes-0.1.0-alpha.md) (versión anterior),
 [política de actualizaciones](https://github.com/tlaniapbx/tlania-distro/blob/main/docs/release/updates.md) y
 [licencias y marcas](https://github.com/tlaniapbx/tlania-distro/blob/main/LEGAL.md).
 

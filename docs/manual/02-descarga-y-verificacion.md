@@ -1,21 +1,21 @@
 # Descarga y verificación de la ISO
 
-Antes de grabar la ISO, compruebe dos cosas: que la lista de sumas la firmó Tlania (firma OpenPGP
-con la clave de Tlania) y que la imagen está completa (suma SHA-256). Si alguna de las dos falla,
-no use la imagen.
+Antes de grabar la ISO, compruebe que la imagen está completa (suma SHA-256) y, en las versiones
+oficiales, que la lista de sumas la firmó Tlania (firma OpenPGP con la clave de Tlania). Si alguna
+comprobación falla, no use la imagen.
 
 ## Ruta rápida
 
-1. Descargue tres archivos de `https://github.com/tlaniapbx/tlania-distro/releases/tag/v0.1.0-alpha.3`: la ISO
-   `tlania-0.1.0-alpha.3-amd64.iso` (unos 1,5 GB), `SHA256SUMS` y `SHA256SUMS.asc`.
-2. Descargue la clave pública `tlania-archive-keyring.pgp` de
-   `https://tlaniapbx.github.io/tlania-repo/tlania-archive-keyring.pgp`.
-3. Compruebe la huella de la clave, la firma y la suma (abajo).
-4. Grabe la ISO en una memoria USB o conéctela a la máquina virtual.
+1. Descargue dos archivos de `https://github.com/tlaniapbx/tlania-distro/releases/tag/v0.1.0-beta.2-lab`: la ISO
+   `tlania-0.1.0-beta.2-lab-only-amd64.iso` y `SHA256SUMS`.
+2. Compruebe la suma (abajo).
+3. Grabe la ISO en una memoria USB o conéctela a la máquina virtual.
 
-> **Nota.** La 0.1.0-alpha.3 es la única ISO publicada en GitHub; la versión actual, 0.1.0-alpha.4, se
-> probó con una compilación de prueba (la guía de capacitación también). La próxima versión se planea
-> como 0.1.0-beta.2: cuando se publique, sus archivos reemplazan a los de esta lista.
+> **Nota.** La ISO publicada de la 0.1.0-beta.2 es una compilación de laboratorio: se construyó con la
+> clave de laboratorio, no con la clave oficial de Tlania, y su publicación (etiqueta
+> `v0.1.0-beta.2-lab`) no incluye `SHA256SUMS.asc`. Úsela solo para pruebas. La versión oficial
+> firmada usará la etiqueta `v0.1.0-beta.2`, con `SHA256SUMS.asc`, y se verifica con la clave y los
+> pasos de las secciones siguientes.
 
 ## La clave de Tlania
 
@@ -35,12 +35,20 @@ Compare la huella por un canal distinto del sitio de descarga: aparece también 
 
 ## Verificación
 
-En un Debian 13 (o cualquier Linux con GnuPG), en el directorio de la descarga:
+En un Debian 13 (o cualquier Linux), en el directorio de la descarga, la suma de la ISO publicada:
+
+```sh
+sha256sum -c SHA256SUMS                                                  # tlania-0.1.0-beta.2-lab-only-amd64.iso: OK
+```
+
+Con una versión oficial firmada, que además publica `SHA256SUMS.asc`, y la clave pública
+`tlania-archive-keyring.pgp` de `https://tlaniapbx.github.io/tlania-repo/tlania-archive-keyring.pgp`,
+compruebe también la huella y la firma (con GnuPG):
 
 ```sh
 gpg --show-keys tlania-archive-keyring.pgp                              # A6D248297AB2E6CEE70A5C5E755FC7779BC99E1A
 gpgv --keyring ./tlania-archive-keyring.pgp SHA256SUMS.asc SHA256SUMS   # Good signature
-sha256sum -c SHA256SUMS                                                  # tlania-0.1.0-alpha.3-amd64.iso: OK
+sha256sum -c SHA256SUMS                                                  # tlania-0.1.0-beta.2-amd64.iso: OK
 ```
 
 - Con el sistema en español, `gpgv` escribe `Firma correcta` y `sha256sum` escribe

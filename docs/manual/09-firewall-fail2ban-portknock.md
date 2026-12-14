@@ -76,7 +76,7 @@ en los conjuntos `f2b_v4` y `f2b_v6` de la tabla `inet tlania`.
   > red y no encuentra redes privadas; desde [tlania-firstboot #18](https://github.com/tlaniapbx/tlania-firstboot/pull/18) el primer arranque (`start_fail2ban`) ejecuta
   > `fb_client localnets` antes de arrancar Fail2Ban (con un límite de 60 s y un mensaje en el registro
   > del sistema si falla). Compruébelo
-  > con `grep ignoreip /etc/fail2ban/jail.d/tlania.conf`. Una ISO anterior (como la alpha.4) no lo hace:
+  > con `grep ignoreip /etc/fail2ban/jail.d/tlania.conf`. Una ISO anterior a esa corrección no lo hace:
   > ejecute `fb_client localnets` a mano como `root`.
 
 - La interfaz web cambia las jaulas solo a través de un ayudante que valida los valores; el

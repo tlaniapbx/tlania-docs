@@ -60,7 +60,7 @@ del número al que van a llamar (o cree una con ese **Número DID**) y cambie su
 Desde una extensión, marque `3472`. La central pide la contraseña: marque el PIN y la tecla `#`.
 Escuchará «gracias» y tono; marque el número (por ejemplo, otra extensión) y la tecla `#`.
 
-> **Cómo comprobar que funciona.** En la central de prueba (versión 0.1.0 alpha.5):
+> **Cómo comprobar que funciona.** En una central de prueba:
 >
 > - Con el PIN correcto, la central dio tono y la llamada a otra extensión sonó.
 > - Con un PIN equivocado, la central dijo «contraseña incorrecta», pidió el PIN de nuevo y, tras

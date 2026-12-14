@@ -1,16 +1,16 @@
 # Instalación desde la ISO
 
-La ISO instala Tlania 0.1.0-alpha.4 completa **sin conexión a Internet**: el sistema base de
+La ISO instala Tlania 0.1.0-beta.2 completa **sin conexión a Internet**: el sistema base de
 Debian 13, Asterisk 24, PHP 8.4, MariaDB 11.8 y todos los módulos de Tlania viajan en el propio disco.
 El instalador es el de Debian (debian-installer), con los valores de Tlania ya propuestos.
 
-> **Atención:** la instalación borra el disco que elija. Tlania 0.1.0-alpha.4 es una prueba de
-> concepto, no apta para producción.
+> **Atención:** la instalación borra el disco que elija. Tlania 0.1.0-beta.2 es una versión
+> preliminar (beta), no apta para producción.
 
 ## Ruta rápida
 
 1. Arranque el equipo desde la ISO (UEFI o BIOS, con o sin Secure Boot).
-2. En el menú de arranque pulse `Enter` sobre **Install Tlania PBX 0.1.0 alpha.4** (la entrada
+2. En el menú de arranque pulse `Enter` sobre **Install Tlania PBX 0.1.0 beta.2** (la entrada
    predeterminada; arranca sola a los 10 segundos).
 3. Responda las preguntas del instalador (abajo): idioma, teclado, nombre del equipo, contraseñas,
    zona horaria y disco.
@@ -20,12 +20,12 @@ El instalador es el de Debian (debian-installer), con los valores de Tlania ya p
 ## Menú de arranque
 
 Las dos formas de arranque ofrecen las mismas tres entradas, con el nombre y la versión de la ISO
-(aquí, Tlania PBX 0.1.0 alpha.4):
+(aquí, Tlania PBX 0.1.0 beta.2):
 
 | Entrada | Uso |
 |---|---|
-| **Install Tlania PBX 0.1.0 alpha.4** | Predeterminada. Instalador en modo texto |
-| **Install Tlania PBX 0.1.0 alpha.4 (graphical)** | El mismo instalador en modo gráfico |
+| **Install Tlania PBX 0.1.0 beta.2** | Predeterminada. Instalador en modo texto |
+| **Install Tlania PBX 0.1.0 beta.2 (graphical)** | El mismo instalador en modo gráfico |
 | **Rescue** | Modo de rescate del instalador de Debian, para reparar un sistema ya instalado |
 
 El aspecto del menú cambia según cómo arranque el equipo:
@@ -33,7 +33,7 @@ El aspecto del menú cambia según cómo arranque el equipo:
 | | BIOS (o CSM) | UEFI |
 |---|---|---|
 | Programa del menú | isolinux, sobre el fondo de Debian 13 | GRUB |
-| Título | **Tlania PBX 0.1.0 alpha.4**, centrado sobre las entradas | **GNU GRUB version 2.12-…** (la versión de GRUB de Debian) |
+| Título | **Tlania PBX 0.1.0 beta.2**, centrado sobre las entradas | **GNU GRUB version 2.12-…** (la versión de GRUB de Debian) |
 | Entrada elegida | Resaltada con una barra, sin marca | Marcada con un asterisco (`*`) |
 | Cuenta regresiva | «Automatic boot in 10 seconds...» | «The highlighted entry will be executed automatically in 10s.» |
 | Teclas | Flechas e `Intro`; `I`, `G` y `R` eligen cada entrada | Flechas e `Intro`; `I`, `G` y `R` eligen cada entrada |
@@ -62,12 +62,12 @@ en este orden (instalación atendida en consola, UEFI, sin red y con un solo dis
 
 Los paquetes no se eligen: el instalador instala el sistema estándar de Debian, el servidor SSH y
 los metapaquetes `tlania` y `tlania-dahdi` (controladores DAHDI, vea
-[Límites conocidos](15-limites-conocidos.md#dahdi-en-010-alpha)) desde el propio disco. No se pregunta por un espejo de red. Antes de
+[Límites conocidos](15-limites-conocidos.md#dahdi-en-010-beta2)) desde el propio disco. No se pregunta por un espejo de red. Antes de
 instalarlos aplica las actualizaciones de seguridad de Debian que trae el disco (`safe-upgrade`),
 así que el sistema queda al nivel de los paquetes de la ISO aunque no tenga red.
 
 La ISO no lleva Tlania Meet: el paquete `tlania-extras` se dejó fuera del disco porque Meet se
-retiró del proyecto ([Límites conocidos](15-limites-conocidos.md#componentes-fuera-de-tlania-010-alpha)).
+retiró del proyecto ([Límites conocidos](15-limites-conocidos.md#componentes-fuera-de-tlania-010-beta2)).
 
 Los paquetes de Debian del disco corresponden a una fecha fija del archivo de Debian
 (snapshot.debian.org); la fecha figura en la línea `# debian:` de `packages.tsv`, en la raíz de la
@@ -100,7 +100,7 @@ administración.
 > (`ignoreip`) de los jails de Fail2Ban solo con `127.0.0.1 ::1`, porque el instalador no tiene red
 > cuando las calcula. Desde [tlania-firstboot #18](https://github.com/tlaniapbx/tlania-firstboot/pull/18)
 > el primer arranque agrega las redes privadas de las interfaces (también para `sshd`). Compruébelo con
-> `fail2ban-client get sshd ignoreip`. Una ISO anterior (como la alpha.4) no lo hace: ejecute como `root`
+> `fail2ban-client get sshd ignoreip`. Una ISO anterior a esa corrección no lo hace: ejecute como `root`
 > `/usr/share/tlania/privileged/fb_client localnets` con la red ya configurada.
 
 ## Instalación desatendida

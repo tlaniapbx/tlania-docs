@@ -9,8 +9,7 @@ analógicas o cualquier otra troncal). Las dos centrales se conectan con una tro
 llamadas a la calle que se marcan en Tlania salen por las troncales del Issabel. Sirve para
 migrar poco a poco de Issabel a Tlania o para probar Tlania sin contratar otra línea.
 
-Todo se configura desde la interfaz web de las dos centrales. Probado con Tlania 0.1.0-alpha.6
-(ISO de prueba) e Issabel 5 (issabelPBX 2.12, Asterisk 18) en la misma red, el 2026-12-09.
+Todo se configura desde la interfaz web de las dos centrales. Probado con una compilación de prueba de Tlania 0.1.0 e Issabel 5 (issabelPBX 2.12, Asterisk 18) en la misma red, el 2026-12-09.
 
 Valores de ejemplo (reemplácelos por los suyos):
 

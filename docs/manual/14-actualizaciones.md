@@ -48,7 +48,7 @@ El origen de Tlania está en `/etc/apt/sources.list.d/tlania.sources` (formato d
 
 | Suite | Estado | Contenido |
 |---|---|---|
-| `tlania-13-testing` | habilitada | Tlania 0.1.0 alpha y beta (hoy, la 0.1.0-beta.2) y sus actualizaciones; también recibirá las candidatas (rc) |
+| `tlania-13-testing` | habilitada | Tlania 0.1.0 beta (hoy, la 0.1.0-beta.2) y sus actualizaciones; también recibirá las candidatas (rc) |
 | `tlania-13` | `Enabled: no` | Vacía hasta la primera versión estable; las beta y las candidatas no llegan a este canal |
 | `tlania-13-testing` (`deb-src`) | `Enabled: no` | Paquetes fuente |
 
@@ -57,8 +57,10 @@ El origen de Tlania está en `/etc/apt/sources.list.d/tlania.sources` (formato d
 - Cambiar de canal es cambiar `Enabled:` en la estrofa correspondiente, a mano o desde
   **Sistema → Canal Beta** (*System → Beta Channel*), que activa o desactiva la suite
   `tlania-13-testing`. Una actualización de `tlania-release` conserva sus cambios en ese archivo.
-- No se promete una ruta de actualización entre compilaciones alpha más allá de `apt full-upgrade`;
-  una compilación alpha puede exigir reinstalar.
+- Mientras Tlania esté en beta, no se promete una ruta de actualización entre compilaciones más allá
+  de `apt full-upgrade`; una compilación beta puede exigir reinstalar. Desde una alfa, la 0.1.0-beta.2
+  se instala como actualización con `sudo apt update && sudo apt full-upgrade`, pero ese paso no se ha
+  probado en un equipo físico.
 
 ## Firma del repositorio
 
