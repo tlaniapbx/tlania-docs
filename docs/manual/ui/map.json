@@ -624,12 +624,12 @@
        "check": []
       },
       {
-       "menu": "festival",
-       "name": "Festival",
-       "href": "index.php?menu=festival",
+       "menu": "text_to_speech",
+       "name": "Texto a voz",
+       "href": "index.php?menu=text_to_speech",
        "owner": "tlania-pbx",
-       "description": "Configura la síntesis de voz Festival para mensajes hablados.",
-       "heading": "Festival",
+       "description": "Crea mensajes hablados a partir de un texto, con Piper o, de forma opcional, ElevenLabs.",
+       "heading": "Texto a voz",
        "forms": 1,
        "tables": 0,
        "ms": 948,

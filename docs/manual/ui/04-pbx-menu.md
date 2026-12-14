@@ -125,25 +125,19 @@ Lista los archivos de configuración de Asterisk y permite abrirlos, editarlos y
 2. **Nuevo archivo.** Crea un archivo de configuración nuevo.
 3. **Lista de archivos.** Nombre y tamaño de cada archivo de /etc/asterisk. Un clic abre el archivo.
 
-## Festival
+## Texto a voz
 
-Activa o desactiva el servidor de síntesis de voz Festival, que convierte texto en audio para los módulos de texto a
-voz. El paquete `festival` no viene en la ISO: solo se sugiere. Mientras no esté instalado, la página muestra el aviso
-de la figura y no ofrece nada más.
+Abre **Mensajes de voz sintetizada** (módulo `ttsprompts`, paquete `tlaniapbx-module-ttsprompts`), la misma página de
+**Configuración PBX › Aplicaciones**: convierte un texto en un mensaje hablado una sola vez, al guardarlo, y lo registra
+como grabación del sistema. El motor por omisión es **Piper**, que funciona dentro de la central con la voz
+`es_MX-ald-medium`. **ElevenLabs** es opcional y solo funciona con la clave de API del propio usuario; en los
+**Ajustes de ElevenLabs** la clave es un campo de contraseña que nunca se vuelve a mostrar, la voz predeterminada viene
+en blanco (en blanco se usa Piper) y el modelo se elige de una lista. Si ElevenLabs falla, se usa Piper.
 
-![Festival: elementos marcados](../img/ui/pbx-menu/11-festival.png)
+![Texto a voz](../img/ui/pbx-menu/11-texto-a-voz.png)
 
-1. **Título de la página.** Festival.
-2. **Aviso.** Indica que hay que instalar el paquete festival para usar texto a voz.
-
-**Con Festival instalado.** Después de instalar el paquete con `apt install festival`, la página muestra el campo
-**Estado** para activarlo o desactivarlo y el botón **Guardar**. Al activarlo, Tlania habilita e inicia el servicio
-`festival.service`, que viene con `tlania-pbx`, se instala deshabilitado y no hace nada mientras falte
-`/usr/bin/festival`. El servicio corre como usuario `asterisk`, solo acepta conexiones del propio servidor y usa su
-archivo de inicio, `/etc/tlania/festival/tlania.scm`; los archivos de configuración del paquete `festival` no se tocan.
-Desactivarlo detiene el servicio y lo deshabilita.
-
-<!-- CAPTURA PENDIENTE: Festival instalado, con el campo Estado activado (S4) -->
+La guía de capacitación explica el paso a paso
+([Texto a voz](../../capacitacion/10-funciones/08-texto-a-voz.md)).
 
 ## Grabaciones del sistema
 

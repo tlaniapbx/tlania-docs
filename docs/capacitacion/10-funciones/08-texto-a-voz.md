@@ -12,12 +12,19 @@ La central convierte el texto en voz **una sola vez, al guardarlo**, y lo guarda
 del sistema. Durante las llamadas solo reproduce ese audio: no necesita internet ni hace esperar a
 quien llama.
 
-**Dónde está.** PBX › Configuración PBX › Aplicaciones › Mensajes de voz sintetizada. Viene instalado
-de fábrica.
+**Dónde está.** PBX › Herramientas › Texto a voz, que abre la pantalla **Mensajes de voz
+sintetizada**. También está en PBX › Configuración PBX › Aplicaciones › Mensajes de voz sintetizada.
+Viene instalado de fábrica.
+
+![PBX › Herramientas › Texto a voz](../img/pasos/texto-a-voz-00-menu.png)
+
+En el menú de la izquierda, abra **PBX › Herramientas** y pulse **Texto a voz**. A la derecha se abre
+el formulario del mensaje; al pie, el recuadro **Estado del motor**.
 
 > **¿Qué es…?** El **motor de voz** es el programa que pone la voz al texto. Tlania trae **Piper**,
 > que funciona dentro de la central, con una voz en español de México
-> (`es_MX-ald-medium`). De forma opcional se puede usar **ElevenLabs**, un servicio en la nube.
+> (`es_MX-ald-medium`), que es el motor por omisión. De forma opcional se puede usar **ElevenLabs**,
+> un servicio en la nube que solo funciona con la clave de API de su propia cuenta.
 
 ## Paso a paso: crear un mensaje hablado
 
@@ -46,8 +53,8 @@ con la voz elegida.
 1. **Descripción.** El nombre de este mensaje. También es el nombre de su grabación del sistema.
 2. **Motor.** El motor de voz que genera el audio: **Piper** (en la central) o **ElevenLabs (en la
    nube)**.
-3. **Voz.** Las voces instaladas en la central para el motor elegido (con Piper, la voz en español de
-   México `es_MX-ald-medium`).
+3. **Voz.** Las voces instaladas en la central para el motor elegido (con Piper, la única voz es la de
+   español de México `es_MX-ald-medium`).
 4. **Texto.** Lo que se dirá. Escríbalo como lo diría en voz alta, con frases cortas. Los saltos de
    línea y los espacios repetidos se unen en un solo espacio.
 5. **Destino después de la reproducción.** A dónde sigue la llamada después del mensaje.
@@ -65,9 +72,23 @@ ElevenLabs da voces más naturales, pero es un servicio externo de pago:
 
 - El texto de cada mensaje sale de la central hacia los servidores de ElevenLabs, solo cuando usted
   guarda un mensaje con ese motor. Las llamadas nunca usan internet.
-- Necesita una cuenta y su **Clave de API**, que se guarda en los ajustes de ElevenLabs de esta
-  pantalla. El plan gratuito no permite uso comercial: la central de una empresa necesita un plan de
-  pago.
+- Solo funciona con la **Clave de API** de su propia cuenta de ElevenLabs: Tlania no trae ninguna. El
+  plan gratuito no permite uso comercial: la central de una empresa necesita un plan de pago.
+
+Los ajustes se abren con el enlace **Ajustes de ElevenLabs**, en el recuadro **Estado del motor** o
+junto al motor cuando elige ElevenLabs.
+
+![Ajustes de ElevenLabs](../img/pasos/texto-a-voz-01-ajustes-elevenlabs.png)
+
+- **Clave de API.** La clave de su cuenta. Es un campo de contraseña: la central la guarda en un
+  archivo que solo ella puede leer y nunca la vuelve a mostrar. Déjelo vacío para conservar la clave
+  guardada, o escriba otra para cambiarla; **Eliminar la clave guardada** la borra.
+- **Voz predeterminada.** El identificador de una voz de su cuenta. Viene en blanco: mientras esté en
+  blanco, ElevenLabs no se usa y los mensajes se generan con Piper.
+- **Modelo.** Lista desplegable con los modelos de ElevenLabs; el de fábrica es `eleven_v4`.
+- **Guardar ajustes** guarda los cambios y **Probar conexión** comprueba la clave con ElevenLabs.
+
+Si ElevenLabs falla (por ejemplo, la clave ya no es válida o no hay internet), la central usa Piper.
 
 Si no tiene cuenta, use **Piper**: no necesita nada más.
 
@@ -95,4 +116,4 @@ Si no tiene cuenta, use **Piper**: no necesita nada más.
 
 ---
 
-[← Anterior](07-fax.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](10-festival.md)
+[← Anterior](07-fax.md) · [Inicio](../README.md) · [El PBX: funciones para el día a día](00-funciones.md) · [Siguiente →](11-aplicaciones-varias.md)

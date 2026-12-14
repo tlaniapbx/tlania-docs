@@ -1,0 +1,12 @@
+{
+ "id": "11-texto-a-voz",
+ "area": "pbx-menu",
+ "title": "Texto a voz",
+ "url": "/index.php?menu=text_to_speech",
+ "menu": "PBX > Texto a voz",
+ "wait": {
+  "selector": "body"
+ },
+ "boxes": [],
+ "masks": []
+}

@@ -109,7 +109,7 @@ Página de la categoría: `index.php?menu=pbxadmin`
 | Herramientas | `index.php?menu=tools` | tlania-pbx | Acceso al grupo de herramientas de administración de Asterisk. |  |
 | Asterisk-Cli | `index.php?menu=asterisk_cli` | tlania-pbx | Consola de comandos de Asterisk dentro de la web. |  |
 | Editor Archivos Asterisk | `index.php?menu=file_editor` | tlania-pbx | Edita los archivos de configuración de Asterisk desde la web. |  |
-| Festival | `index.php?menu=festival` | tlania-pbx | Configura la síntesis de voz Festival para mensajes hablados. |  |
+| Texto a voz | `index.php?menu=text_to_speech` | tlania-pbx | Crea mensajes hablados a partir de un texto, con Piper o, de forma opcional, ElevenLabs. |  |
 | Grabaciones | `index.php?menu=recordings` | tlania-pbx | Administra las grabaciones de sistema (avisos y mensajes) en formato de audio. |  |
 
 ## Reportes
