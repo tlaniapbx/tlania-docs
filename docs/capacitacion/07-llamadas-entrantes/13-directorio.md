@@ -36,8 +36,8 @@ Para usarlo, en el [IVR](03-ivr-menu-de-voz.md) añada una opción (por ejemplo 
 ## Cómo comprobar que funciona
 
 Llame al menú y marque `9`. La central pide las primeras letras del nombre: marque `7` `6` `7`
-(«SOP», de «Soporte»). Le dice el nombre que encontró; marque `1` para aceptarlo. En el laboratorio
-la llamada pasó a la 203 (Soporte sucursal).
+(«SOP», de «Soporte»). Le dice el nombre que encontró; marque `1` para aceptarlo. La llamada
+pasa a la 203 (Soporte sucursal).
 
 ## Las opciones de la pantalla
 

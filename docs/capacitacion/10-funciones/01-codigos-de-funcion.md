@@ -53,8 +53,8 @@ compruébelo en esta misma pantalla).
 
 ## Paso a paso: programar un despertador (`*68`)
 
-> **Probado.** En la central de laboratorio (0.1.0-beta.1), `*68` guió por voz, programó la llamada
-> y la central llamó a la extensión a la hora pedida.
+> **Nota.** `*68` guía por voz, programa la llamada
+> y la central llama a la extensión a la hora pedida.
 
 También puede programarlo desde la web: vea [Despertador de hotel](16-despertador-de-hotel.md).
 

@@ -23,7 +23,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 ## Cómo comprobar que funciona
 
-Llame de una extensión a otra: debe sonar y oírse en los dos sentidos. Pida a alguien que llame al número de la oficina: debe sonar la 101. En el laboratorio, la 103 llamó a la 104 y la 104 recibió el audio completo.
+Llame de una extensión a otra: debe sonar y oírse en los dos sentidos. Pida a alguien que llame al número de la oficina: debe sonar la 101. Por ejemplo, si la 103 llama a la 104, la 104 recibe el audio completo.
 
 ---
 

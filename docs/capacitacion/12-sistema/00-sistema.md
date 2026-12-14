@@ -9,8 +9,8 @@ los respaldos, la red, las personas que entran a la web y las preferencias de ca
 el menú que se usa menos a diario, pero el que más cuidado pide: varias de sus pantallas, mal usadas,
 dejan la central sin red o apagada.
 
-> **Importante.** Apagar la central, cambiar la fecha o la zona y activar el servidor DHCP **no se
-> ejecutaron** en la central de laboratorio. Haga siempre un respaldo antes de restaurar, cambiar la
+> **Importante.** Apagar la central, cambiar la fecha o la zona y activar el servidor DHCP
+> **afectan a toda la central**. Haga siempre un respaldo antes de restaurar, cambiar la
 > red, reiniciar o apagar.
 
 ## En esta parte

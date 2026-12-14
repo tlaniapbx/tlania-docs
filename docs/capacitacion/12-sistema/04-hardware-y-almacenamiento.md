@@ -59,8 +59,7 @@ Cada span tiene un enlace *Configuración de Span* con sus parámetros.
 
 1. **Activar canal beta.** Interruptor **sí**/**no**. En una central nueva puede venir activado. Activado, el sistema también ofrece actualizaciones de prueba, que pueden tener errores.
 
-> **Importante.** No lo active en una central de producción. El interruptor no se cambió en la prueba
-> de laboratorio porque modifica las fuentes de actualización.
+> **Importante.** No lo active en una central de producción. El interruptor modifica las fuentes de actualización.
 
 ## Cómo comprobar que funciona
 

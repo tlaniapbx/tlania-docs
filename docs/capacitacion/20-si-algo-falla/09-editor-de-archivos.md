@@ -30,7 +30,7 @@ PBX no tienen, por ejemplo un plan de marcación propio en `extensions_custom.co
 
 ![Archivo guardado](../img/pasos/editor-02-archivo.png)
 
-1. **Contenido.** El texto del archivo. En el laboratorio se escribió solo un comentario (las líneas que
+1. **Contenido.** El texto del archivo. Para probar, escriba solo un comentario (las líneas que
    empiezan con `;` no hacen nada).
 2. **Guardar.** Guarda el archivo en la central.
 3. **Mensaje.** «Los cambios han sido guardados en el archivo».

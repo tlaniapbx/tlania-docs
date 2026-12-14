@@ -61,15 +61,15 @@ Desde cualquier extensión marque **\*280**. Una voz confirma el cambio y cuelga
 
 Marque `*280` y abra la pantalla: **Modo actual** debe decir «Anulado». Llame desde fuera: debe oír el
 aviso de cerrado aunque sea horario de oficina. Marque `*280` otra vez y repita: la llamada vuelve a
-seguir el horario. En el laboratorio, con el modo normal la llamada pasó por la condición horaria, y
-con el modo anulado fue directo al aviso.
+seguir el horario. Con el modo normal la llamada pasa por la condición horaria, y
+con el modo anulado va directo al aviso.
 
-También se probó en el laboratorio:
+Además:
 
 - **Con contraseña.** Al marcar `*280` el teléfono pide la contraseña y se termina con `#`. Con una
-  contraseña equivocada el interruptor no cambió; con la correcta sí.
-- **`*28` cambia todos a la vez.** Marcar `*28` pasó «Cierre manual» a anulado, y marcarlo otra vez lo
-  regresó a normal. Si tiene varios interruptores, `*28` los cambia todos.
+  contraseña equivocada el interruptor no cambia; con la correcta sí.
+- **`*28` cambia todos a la vez.** Marcar `*28` pasa «Cierre manual» a anulado, y marcarlo otra vez lo
+  regresa a normal. Si tiene varios interruptores, `*28` los cambia todos.
 
 ## Las opciones de la pantalla
 

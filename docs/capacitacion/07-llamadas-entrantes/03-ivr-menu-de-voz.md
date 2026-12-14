@@ -72,13 +72,13 @@ Pulse **Enviar**. Después abra «Menú principal», añada la opción que lleva
 
 ## Cómo comprobar que funciona
 
-Llame a la ruta entrante que manda al menú. En el laboratorio se comprobó con llamadas de prueba:
+Llame a la ruta entrante que manda al menú. Con el ejemplo de esta página:
 
-- Al marcar `1` sonó la 202; al marcar `2`, la 203; al marcar `0`, las tres del grupo «Sonar todos».
-- Al marcar `3` se oyó el mensaje del «Menú ventas»; ahí `1` llevó a la 202 y `9` regresó al
+- Al marcar `1` suena la 202; al marcar `2`, la 203; al marcar `0`, las tres del grupo «Sonar todos».
+- Al marcar `3` se oye el mensaje del «Menú ventas»; ahí `1` lleva a la 202 y `9` regresa al
   «Menú principal».
-- Al marcar una opción que no existe (`7`), el menú pidió otra opción; al cuarto `7` (el primero y 3
-  reintentos) la llamada pasó al grupo «Sonar todos». Sin marcar nada pasó lo mismo al agotar los
+- Al marcar una opción que no existe (`7`), el menú pide otra opción; al cuarto `7` (el primero y 3
+  reintentos) la llamada pasa al grupo «Sonar todos». Sin marcar nada pasa lo mismo al agotar los
   reintentos por tiempo excedido.
 - Con **Marcado Directo** en «Deshabilitado», marcar una extensión (`203`) no funciona; con
   «Habilitado», sí.

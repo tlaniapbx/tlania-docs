@@ -18,13 +18,13 @@ Esta versión **solo migra desde Issabel 5**, de dos maneras que terminan en el 
 Issabel 4, Elastix, FreePBX y otros sistemas no tienen soporte. Un respaldo de Issabel 5 no se
 **restaura**: se importa.
 
-> **Ensayado en laboratorio, no en producción.** El procedimiento se ensayó con un sistema Tlania de
-> desarrollo, con los respaldos de un Issabel 5 de laboratorio con PHP 8 y con el respaldo real de un
+> **Ensayado en un entorno de pruebas, no en producción.** El procedimiento se ensayó con un sistema Tlania de
+> desarrollo, con los respaldos de un Issabel 5 de prueba con PHP 8 y con el respaldo real de un
 > Issabel 5 sobre Rocky Linux 8. El primer ensayo de ese sistema real se detuvo en varios pasos (corregidos en tlania-framework
 > [#52](https://github.com/tlaniapbx/tlania-framework/pull/52)). Con `main` de tlania-framework
 > ([#56](https://github.com/tlaniapbx/tlania-framework/pull/56)) y de tlania-system
-> ([#44](https://github.com/tlaniapbx/tlania-system/pull/44)), fusionadas el 2026-12-06, la importación
-> de ese respaldo (657 MB) desde la web terminó en la máquina virtual de laboratorio (alpha.5 con esos
+> ([#44](https://github.com/tlaniapbx/tlania-system/pull/44)), la importación
+> de ese respaldo (657 MB) desde la web terminó en una máquina virtual de pruebas (alpha.5 con esos
 > cambios): 79 extensiones, troncales, 8 buzones, música en espera y 750 316 registros de llamadas, los
 > mismos del origen. Llega a los paquetes en la próxima compilación; con una instalación anterior la
 > fila del respaldo no ofrece **Importar** y la importación por consola puede detenerse como en el
@@ -65,8 +65,8 @@ Por consola, con `tlania-export`:
 | Origen | Estado |
 |---|---|
 | Tlania de desarrollo (anterior a Debian 13) | Ensayado de extremo a extremo (exportación, importación, comprobaciones) |
-| Issabel 5 de laboratorio con PHP 8 | Ensayado a partir de sus respaldos (bases de datos, SQLite y `/etc/asterisk`); `tlania-export` no se ejecutó en ese sistema |
-| Issabel 5 sobre Rocky Linux 8 | `tlania-export` probado en contenedores y en un Issabel 5 real. Su respaldo web (`issabelbackup-*.tar`, issabelpbx 2.12) se importó de extremo a extremo desde la web en la máquina virtual de laboratorio con `main` (próxima compilación); vea el aviso al inicio de la página |
+| Issabel 5 de prueba con PHP 8 | Ensayado a partir de sus respaldos (bases de datos, SQLite y `/etc/asterisk`); `tlania-export` no se ejecutó en ese sistema |
+| Issabel 5 sobre Rocky Linux 8 | `tlania-export` probado en contenedores y en un Issabel 5 real. Su respaldo web (`issabelbackup-*.tar`, issabelpbx 2.12) se importó de extremo a extremo desde la web en una máquina virtual con `main` (próxima compilación); vea el aviso al inicio de la página |
 | Issabel 4 sobre CentOS 7 | Sin soporte en esta versión: `tlania-import` rechaza la exportación (vea [Análisis por elemento](#análisis-por-elemento)) |
 | Elastix, FreePBX u otros sistemas | Sin soporte: `tlania-export` se niega si no encuentra `/etc/issabel.conf` ni `/etc/tlania.conf` |
 
@@ -312,7 +312,7 @@ not-installed` y `WARNING <código> <elemento> <texto>`; el informe agrega líne
 Medidos en el ensayo de migración (equipos virtuales, datos de prueba pequeños); los tiempos
 crecen con el tamaño de los buzones, las grabaciones y los CDR.
 
-| Paso | Tlania de desarrollo (máquina virtual, disco mecánico) | El mismo, contenedor (SSD) | Respaldos de Issabel 5 de laboratorio (máquina virtual) |
+| Paso | Tlania de desarrollo (máquina virtual, disco mecánico) | El mismo, contenedor (SSD) | Respaldos de Issabel 5 de prueba (máquina virtual) |
 |---|---|---|---|
 | Instalación de Tlania + primer arranque | — | ~11 min | — |
 | `tlania-export` | 27 s, 70 926 975 bytes (71 MB) | 31 s, 71 MB | 104 s con el auxiliar del ensayo, 3,2 MB |
@@ -333,7 +333,7 @@ crecen con el tamaño de los buzones, las grabaciones y los CDR.
 | Juego de caracteres | Las tablas `latin1` o `utf8mb3` del origen siguen así; no se convierten (se listan en el informe) | Ninguna en esta versión |
 | `chan_sip`, `Macro()`, dialplan propio | Se informan, no se convierten | Recrear como PJSIP; revisar el dialplan propio |
 | API REST (`/pbxapi`) | La API acepta la contraseña web de `admin` importada, además de `amiadminpwd` (vea [API REST](#api-rest-pbxapi-tras-importar)) | Nada que hacer; si `admin` tiene doble factor, la API pide el campo `code` |
-| Issabel 5 | Importado desde la web en la máquina virtual de laboratorio con `main` (aviso al inicio de la página). Sin confirmar: spool de Cyrus 2.4, iptables y astdb Berkeley | Pruebe primero en un equipo aparte |
+| Issabel 5 | Importado desde la web en una máquina virtual con `main` (aviso al inicio de la página). Sin confirmar: spool de Cyrus 2.4, iptables y astdb Berkeley | Pruebe primero en un equipo aparte |
 | Troncales importadas | Llegan activas, como en el origen | Deshabilítelas hasta conectar la central al proveedor correcto |
 | Módulos que Tlania no trae (por ejemplo, `tts`) | Pueden quedar como «módulo roto» | Ninguna; no afectan al resto |
 | Firewall de serie (firewalld, iptables) | Solo se informa | Recrear las reglas en el firewall de Tlania |
@@ -420,7 +420,7 @@ Qué hay que saber:
 | `chan_sip` | El análisis avisa de los dispositivos y troncales `tech=sip` («convert them: sip2pjsip»): no tienen endpoint en Asterisk 24 hasta convertirlos a PJSIP |
 | Módulos ausentes | Un módulo que el origen tenía y Tlania no trae (por ejemplo, `tts`) puede aparecer como «módulo roto» en Administración de módulos |
 | Deshacer | `tlania-import --rollback` como `root`, en la consola (vea [Si falla o quiere volver atrás](#si-falla-o-quiere-volver-atrás)) |
-| Tiempos medidos | Respaldo real de 657 MB en la máquina virtual de laboratorio: análisis de 3,5 a 4 minutos (208 y 240 s), importación de 38 a 43 minutos (2300 y 2570 s) (la mayor parte, 750 316 registros de llamadas y la comprobación final) |
+| Tiempos medidos | Respaldo real de 657 MB en una máquina virtual: análisis de 3,5 a 4 minutos (208 y 240 s), importación de 38 a 43 minutos (2300 y 2570 s) (la mayor parte, 750 316 registros de llamadas y la comprobación final) |
 
 Los botones *Migrar desde Issabel 4*, *Migrar desde Elastix* y *Migrar desde FreePBX* y sus auxiliares ya no existen.
 
@@ -442,7 +442,7 @@ Los botones *Migrar desde Issabel 4*, *Migrar desde Elastix* y *Migrar desde Fre
 | Sesiones que no pasan | `docs/migration/state-inventory.md` §14 |
 | `chan_sip` deshabilitado en Asterisk 24 | [Troncales](12-troncales.md#equivalencias-chan_sip--pjsip) |
 | `nft list table inet tlania` | [Primer arranque](06-primer-arranque.md#comprobaciones) |
-| Importar desde la web | tlania-framework [#56](https://github.com/tlaniapbx/tlania-framework/pull/56) (`IssabelBackup.class.php`, `tlania-import --help`) y tlania-system [#44](https://github.com/tlaniapbx/tlania-system/pull/44) (`modules/backup_restore`, ayuda del módulo, ayudante `tlaniaimport`); ensayo en la máquina virtual de laboratorio del 2026-12-06 |
+| Importar desde la web | tlania-framework [#56](https://github.com/tlaniapbx/tlania-framework/pull/56) (`IssabelBackup.class.php`, `tlania-import --help`) y tlania-system [#44](https://github.com/tlaniapbx/tlania-system/pull/44) (`modules/backup_restore`, ayuda del módulo, ayudante `tlaniaimport`) |
 | Botones de migración de Respaldar/Restaurar | tlania-system `modules/backup_restore/index.php` (columna de acción) |
 
 Órdenes del ensayo: `tlania-export --output DIR --dry-run`, `tlania-export --output DIR`,
@@ -455,5 +455,5 @@ vienen de `--help` y de las pruebas de las herramientas.
 
 | Marcador | Lo completa |
 |---|---|
-| Ensayo con un Issabel 5 real (fuente (c)) | hecho: el primer ensayo falló; la importación de su respaldo web desde la web terminó con `main` en la máquina virtual de laboratorio (2026-12-06). Falta repetirlo con la compilación que trae las correcciones |
+| Ensayo con un Issabel 5 real (fuente (c)) | hecho: el primer ensayo falló; la importación de su respaldo web desde la web terminó con `main` en una máquina virtual. Falta repetirlo con la compilación que trae las correcciones |
 | Cada orden de esta página ejecutada tal como está escrita | una verificación posterior de la página completa, aún pendiente |

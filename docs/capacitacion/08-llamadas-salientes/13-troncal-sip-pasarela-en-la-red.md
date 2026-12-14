@@ -209,7 +209,7 @@ mismas que trae la pasarela. Lo que hay que corregir es la cadencia:
 > 10 milisegundos**, no en milisegundos. `c=500/500` no es medio segundo: son 5 segundos sonando y
 > 5 en silencio, y la pasarela nunca reconoce el tono.
 
-Valores que funcionaron en el laboratorio (conserve las frecuencias y los volúmenes que ya tiene;
+Valores que funcionan (conserve las frecuencias y los volúmenes que ya tiene;
 solo cambie la parte `c=`):
 
 | Campo | Cadencia | Qué significa |

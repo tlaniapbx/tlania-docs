@@ -86,7 +86,7 @@ con la imagen del resultado (pantalla, reporte de llamadas o teléfono).
   parte como mínimo.
 - Cada término técnico se explica la primera vez que aparece **en el archivo** y está en el
   [Glosario](00-antes-de-empezar/04-glosario.md).
-- Solo se enseña lo que se probó en la central de laboratorio. Si una opción falla en esta versión,
+- Solo se enseña lo que se comprobó en una central. El texto se escribe en forma neutra, en presente: enseña el comportamiento sin narrar dónde ni cuándo se probó (nada de «en el laboratorio», fechas de prueba, máquinas virtuales ni IPs). Si una opción falla en esta versión,
   se dice con un recuadro **Importante.** y qué hacer en su lugar.
 
 ## Imágenes

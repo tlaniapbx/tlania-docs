@@ -47,8 +47,8 @@ por los teléfonos de la bodega. Cuelgue para terminar.
 ## Cómo comprobar que funciona
 
 Pida a alguien que se quede junto a un teléfono del grupo. Marque el número del grupo y hable: el
-teléfono debe contestar solo y su voz debe oírse por el altavoz. En el laboratorio la extensión 105
-voceó al grupo 450 y la 103 contestó sola y recibió el audio completo de la 105 durante toda la
+teléfono debe contestar solo y su voz debe oírse por el altavoz. Por ejemplo, si la extensión 105
+vocea al grupo 450, la 103 contesta sola y recibe el audio completo de la 105 durante toda la
 llamada.
 
 ## Las opciones de la pantalla

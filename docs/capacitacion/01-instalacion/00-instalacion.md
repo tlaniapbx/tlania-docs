@@ -6,8 +6,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 Este capítulo muestra la instalación completa de Tlania desde la imagen ISO, pantalla por pantalla.
 Cuente con entre 15 y 40 minutos: el tiempo depende sobre todo de la velocidad del disco y del
-procesador y, en una máquina virtual, de qué tan ocupado esté el servidor que la aloja. En el
-laboratorio, una máquina virtual de 4 núcleos y 8 GB tardó 28 minutos con el servidor cargado de
+procesador y, en una máquina virtual, de qué tan ocupado esté el servidor que la aloja. Como
+referencia, una máquina virtual de 4 núcleos y 8 GB tarda unos 28 minutos con el servidor cargado de
 otras tareas. Tiene 22 pasos y **no necesita Internet**: todo lo
 necesario viene en la ISO.
 

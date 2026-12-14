@@ -31,7 +31,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 ## Cómo comprobar que funciona
 
-Llame fuera del horario: debe oír el aviso de cerrado. En el laboratorio, a las 23:45 la llamada fue al aviso y después al buzón 300.
+Llame fuera del horario: debe oír el aviso de cerrado. Por ejemplo, a las 23:45 la llamada va al aviso y después al buzón 300.
 
 ---
 

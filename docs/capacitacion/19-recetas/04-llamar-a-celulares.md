@@ -22,7 +22,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 ## Cómo comprobar que funciona
 
-Marque su propio celular desde una extensión: debe sonar. En el laboratorio, una llamada de la 103 a un celular salió por el puerto 3 de la tarjeta y sonó en el teléfono de destino.
+Marque su propio celular desde una extensión: debe sonar. Por ejemplo, una llamada de la 103 a un celular sale por el puerto 3 de la tarjeta y suena en el teléfono de destino.
 
 ---
 
