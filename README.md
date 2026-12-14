@@ -16,6 +16,8 @@ basado en Issabel 5 para Debian 13.
 
 Sitio del proyecto: [tlaniapbx.com](https://www.tlaniapbx.com) · guías en PDF: [tlaniapbx.com/capacitacion](https://www.tlaniapbx.com/capacitacion/) · videos de capacitación: [YouTube @TlaniaPBX](https://www.youtube.com/@TlaniaPBX).
 
+⭐ Si Tlania le es útil, [dele una estrella en GitHub](https://github.com/tlaniapbx/tlania-distro): ayuda a que más personas encuentren el proyecto.
+
 <p align="center">
   <img src="docs/images/greca_escalonada_piramide.png" alt="" width="820">
 </p>
