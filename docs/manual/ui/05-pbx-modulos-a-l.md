@@ -667,7 +667,7 @@ Resumen por extensión del estado de Sígueme, no molestar, llamada en espera y 
 
 1. **Título de la página.** Configuración de extensiones de TlaniaPBX. La tabla aparece al crear extensiones.
 
-> Con la central recién instalada, sin extensiones, esta página dice «Todavía no hay extensiones.» (corrige PBA-002). La figura siguiente muestra la tabla con una extensión creada.
+> Con la central recién instalada, sin extensiones, esta página dice «Todavía no hay extensiones.». La figura siguiente muestra la tabla con una extensión creada.
 
 ![Configuración de extensiones con datos: elementos marcados](../img/ui/pbx-a-l/38-extensionsettings-con-extensiones.png)
 

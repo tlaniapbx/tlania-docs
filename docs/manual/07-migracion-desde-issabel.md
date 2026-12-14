@@ -20,8 +20,7 @@ Issabel 4, Elastix, FreePBX y otros sistemas no tienen soporte. Un respaldo de I
 
 > **Ensayado en laboratorio, no en producción.** El procedimiento se ensayó con un sistema Tlania de
 > desarrollo, con los respaldos de un Issabel 5 de laboratorio con PHP 8 y con el respaldo real de un
-> Issabel 5 sobre Rocky Linux 8. El primer ensayo de ese sistema real se detuvo en varios pasos (fallas
-> F-027 a F-033 y SIS-037, corregidas en tlania-framework
+> Issabel 5 sobre Rocky Linux 8. El primer ensayo de ese sistema real se detuvo en varios pasos (corregidos en tlania-framework
 > [#52](https://github.com/tlaniapbx/tlania-framework/pull/52)). Con `main` de tlania-framework
 > ([#56](https://github.com/tlaniapbx/tlania-framework/pull/56)) y de tlania-system
 > ([#44](https://github.com/tlaniapbx/tlania-system/pull/44)), fusionadas el 2026-12-06, la importación
@@ -444,7 +443,7 @@ Los botones *Migrar desde Issabel 4*, *Migrar desde Elastix* y *Migrar desde Fre
 | `chan_sip` deshabilitado en Asterisk 24 | [Troncales](12-troncales.md#equivalencias-chan_sip--pjsip) |
 | `nft list table inet tlania` | [Primer arranque](06-primer-arranque.md#comprobaciones) |
 | Importar desde la web | tlania-framework [#56](https://github.com/tlaniapbx/tlania-framework/pull/56) (`IssabelBackup.class.php`, `tlania-import --help`) y tlania-system [#44](https://github.com/tlaniapbx/tlania-system/pull/44) (`modules/backup_restore`, ayuda del módulo, ayudante `tlaniaimport`); ensayo en la máquina virtual de laboratorio del 2026-12-06 |
-| Botones de migración de Respaldar/Restaurar | tlania-system `modules/backup_restore/index.php` (columna de acción); fallas SIS-034 y SIS-035 del [registro](ui/FALLAS.md) |
+| Botones de migración de Respaldar/Restaurar | tlania-system `modules/backup_restore/index.php` (columna de acción) |
 
 Órdenes del ensayo: `tlania-export --output DIR --dry-run`, `tlania-export --output DIR`,
 `sha256sum -c` en los dos lados, `tlania-import --dry-run`, `tlania-import` y

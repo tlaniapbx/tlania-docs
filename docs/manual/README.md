@@ -64,9 +64,7 @@ imagen por pantalla, que empieza en la instalación y explica cada opción de la
 
 Recorrido por cada pantalla de la interfaz web, con una imagen por pantalla. En las imágenes, los
 cuadros rojos numerados señalan los controles; la lista numerada de debajo explica qué hace cada
-uno, con el mismo número. Se hizo probando cada función en una central de laboratorio con la ISO de
-esta versión; lo que falló o no se pudo probar está dicho en cada página y reunido en el registro de
-fallas.
+uno, con el mismo número.
 
 | Página | Qué cubre |
 |---|---|
@@ -81,12 +79,9 @@ fallas.
 | [Correo Electrónico](ui/09-correo.md) | Dominios, cuentas, relay, webmail, antispam, SMTP remoto, listas de correo, estadísticas y vacaciones |
 | [Seguridad](ui/10-seguridad.md) | Auditoría, cortafuegos, puertos, lista blanca, port knocking, GeoIP y Fail2Ban |
 
-Anexos de la prueba:
+Anexo:
 
 - [Mapa de la interfaz web](ui/map.md): todos los menús y páginas, con su ruta y el repositorio dueño del código.
-- [Registro de fallas](ui/FALLAS.md): cada falla con sus pasos, la causa, el estado y lo que queda para la próxima ISO.
-- [Ramas de reparación](ui/REPARACIONES.md): las correcciones hechas durante la prueba y cómo fusionarlas.
-- [Informe de la prueba](ui/INFORME-PRUEBAS.md): alcance, cifras y lo que no se pudo probar.
 
 ## Este manual en PDF
 

@@ -98,7 +98,7 @@ Medido en QEMU (2 vCPU, 4 GB, disco de 20 GB, sin red): la instalación desatend
 Al reiniciar, el [primer arranque](06-primer-arranque.md) pide en la consola las contraseñas de
 administración.
 
-> **Nota (regresión de SEG-005, reparada).** Una instalación desde la ISO dejaba las listas blancas
+> **Nota (regresión reparada).** Una instalación desde la ISO dejaba las listas blancas
 > (`ignoreip`) de los jails de Fail2Ban solo con `127.0.0.1 ::1`, porque el instalador no tiene red
 > cuando las calcula. Desde [tlania-firstboot #18](https://github.com/tlaniapbx/tlania-firstboot/pull/18)
 > el primer arranque agrega las redes privadas de las interfaces (también para `sshd`). Compruébelo con

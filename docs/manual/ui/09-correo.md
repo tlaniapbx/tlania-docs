@@ -77,7 +77,7 @@ Se escribe una red por línea, con su máscara (`127.0.0.1/32` es solo la propia
 
 Menú *Correo Electrónico > Webmail*. Correo web **Roundcube** dentro de la propia interfaz de Tlania.
 
-Se entra con la dirección completa de la cuenta y su contraseña. Sobre el formulario, un aviso lo recuerda: «Inicie sesión con su cuenta de correo (por ejemplo, usuario@dominio). No es el usuario de la consola de Tlania.» (el aviso y los colores de Tlania en Roundcube vienen en los paquetes más recientes; véase COR-005 en el [registro de fallas](FALLAS.md)). Ya dentro se ven la bandeja de entrada, *Redactar*, *Contactos*, *Configuración* y el *Modo oscuro*. En la prueba, el mensaje enviado desde la central apareció en la *Entrada* de la cuenta de ejemplo.
+Se entra con la dirección completa de la cuenta y su contraseña. Sobre el formulario, un aviso lo recuerda: «Inicie sesión con su cuenta de correo (por ejemplo, usuario@dominio). No es el usuario de la consola de Tlania.» (el aviso y los colores de Tlania en Roundcube vienen en los paquetes más recientes). Ya dentro se ven la bandeja de entrada, *Redactar*, *Contactos*, *Configuración* y el *Modo oscuro*. En la prueba, el mensaje enviado desde la central apareció en la *Entrada* de la cuenta de ejemplo.
 
 ![Webmail: pantalla de entrada.](../img/ui/correo/07-webmail.png)
 
@@ -115,7 +115,7 @@ El interruptor de **estado** está en *No* de fábrica. Guardar sin llenar el do
 
 Menú *Correo Electrónico > Listas de Correo*. Listas de distribución. **En esta versión no están disponibles**: Mailman no viene empaquetado.
 
-La página solo muestra el aviso y una tabla vacía; no se puede crear ni cambiar ninguna lista. El texto del aviso nombraba un sistema operativo que Tlania no usa (falla COR-001, ya corregida para la siguiente versión).
+La página solo muestra el aviso y una tabla vacía; no se puede crear ni cambiar ninguna lista. El texto del aviso nombraba un sistema operativo que Tlania no usa.
 
 ![Listas de correo: función no disponible.](../img/ui/correo/10-listas-de-correo.png)
 

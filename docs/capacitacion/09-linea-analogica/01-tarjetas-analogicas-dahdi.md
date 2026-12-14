@@ -78,7 +78,7 @@ comprobó con la 0.1.0-beta.1. Una central que se actualiza conserva la zona que
 > Unidos (zona `us`), aunque esté en México. Las llamadas funcionan, pero los tonos que
 > genera la tarjeta no son los que se oyen en México. Esta pantalla no lo cambia, porque aquí siempre
 > se pulsa **Deshabilitar**: pida al técnico que haga el cambio de abajo una sola vez, después de
-> instalar (falla PBA-007).
+> instalar.
 
 Para cambiar la zona de tonos, a `mx` en una central antigua o a `us` u otro país en una nueva, el
 técnico edita `/etc/dahdi/system.conf`, pone la misma zona en las líneas `loadzone` y `defaultzone`

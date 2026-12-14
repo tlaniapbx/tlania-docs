@@ -114,7 +114,7 @@ falló (nunca vuelve a pedir contraseñas ya fijadas).
   [Firewall](09-firewall-fail2ban-portknock.md).
 - **Fail2Ban:** se inicia el servicio, pero en esta versión no se agregan las redes locales a las
   listas blancas (`ignoreip`) de los jails; tras instalar desde la ISO quedan `127.0.0.1 ::1`
-  (falla conocida, regresión de SEG-005 del [registro de fallas](ui/FALLAS.md)). Con la red ya
+  (falla conocida). Con la red ya
   configurada, ejecute como `root` `/usr/share/tlania/privileged/fb_client localnets`, que agrega
   las redes privadas de las interfaces a los jails con la lista de fábrica (también `sshd`) y
   recarga Fail2Ban.

@@ -6,9 +6,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 Esta página explica cada pantalla del menú **Sistema** de la interfaz web de Tlania, con una imagen por pantalla. Los
 recuadros rojos numerados de cada imagen corresponden a la lista numerada que la sigue. Las direcciones, las
-direcciones MAC y los números largos de las imágenes están tapados a propósito. El resultado de la prueba de cada
-función está en [`pruebas/sistema.md`](pruebas/sistema.md) y los problemas encontrados en
-[`fallas/sistema.md`](fallas/sistema.md).
+direcciones MAC y los números largos de las imágenes están tapados a propósito.
 
 Las pruebas se hicieron el 2026-12-02 sobre la ISO de la alpha.3 con DAHDI, instalada en una máquina virtual, con el
 usuario `admin` y con un usuario de prueba para lo que cambia ajustes personales. Las imágenes se volvieron a tomar el
@@ -62,7 +60,7 @@ navegación («Inicio / …») y el título de la pantalla, con los botones **Ay
 1. **Índice de la ayuda.** Árbol con las categorías del menú.
 2. **Texto de ayuda.** Explica la pantalla desde la que se abrió el botón *Ayuda*.
 
-La ayuda se abre en una ventana aparte. La ayuda de todos los módulos está en español y sus imágenes son capturas de Tlania (corrige la falla SIS-009). La captura de esta página puede ser anterior a ese cambio. El índice de la ayuda nombra la entrada «Panel de control», igual que el menú (corrige la falla SIS-026).
+La ayuda se abre en una ventana aparte. La ayuda de todos los módulos está en español y sus imágenes son capturas de Tlania. La captura de esta página puede ser anterior a ese cambio. El índice de la ayuda nombra la entrada «Panel de control», igual que el menú.
 
 ## Panel de control
 
@@ -152,7 +150,7 @@ sistemas no tienen soporte en esta versión.
 5. **Lista de respaldos.** Nombre (un clic lo descarga), fecha y un botón de acción por archivo: *Restaurar* en los
    respaldos de Tlania; la casilla de la izquierda con **Eliminar** borra los marcados.
 
-> **Nota (fallas SIS-034 y SIS-035, reparadas).** La fila de cada respaldo depende de su origen: *Restaurar* en un respaldo de Tlania; en uno de Issabel 5, un aviso para usar `tlania-export` y `tlania-import`, sin botón; en uno de otro sistema (Issabel 4, Elastix, FreePBX), «Respaldo no compatible». Ya no hay botones *Migrar desde…* ([tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41), comprobado en la VM 110).
+> **Nota.** La fila de cada respaldo depende de su origen: *Restaurar* en un respaldo de Tlania; en uno de Issabel 5, un aviso para usar `tlania-export` y `tlania-import`, sin botón; en uno de otro sistema (Issabel 4, Elastix, FreePBX), «Respaldo no compatible». Ya no hay botones *Migrar desde…* ([tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41), comprobado en la VM 110).
 
 ![Componentes del respaldo](../img/ui/sistema/23-respaldo-componentes.png)
 
@@ -161,9 +159,9 @@ sistemas no tienen soporte en esta versión.
 3. **Procesar.** Crea el respaldo con lo marcado. Con el mensaje «¡Respaldo completado!» aparece el nombre del archivo, `tlaniabackup-AAAAMMDDhhmmss-xx.tar`.
 4. **Cancelar.** Vuelve a la lista sin crear nada.
 
-Si se procesa sin marcar ningún componente aparece el aviso «Seleccione una opción para respaldar» y no se crea ningún archivo (corrige la falla SIS-006).
+Si se procesa sin marcar ningún componente aparece el aviso «Seleccione una opción para respaldar» y no se crea ningún archivo.
 
-> **Nota (falla SIS-038, reparada).** El respaldo incluye las funciones y los procedimientos almacenados de las bases de datos (por ejemplo `FIRST_DAY` de `asteriskcdrdb`) y al restaurar se recrean junto con las vistas que dependen de ellos ([tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41); en la VM 110 se restauraron 21 rutinas y 54 vistas).
+> **Nota.** El respaldo incluye las funciones y los procedimientos almacenados de las bases de datos (por ejemplo `FIRST_DAY` de `asteriskcdrdb`) y al restaurar se recrean junto con las vistas que dependen de ellos ([tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41); en la VM 110 se restauraron 21 rutinas y 54 vistas).
 
 ## Almacenamiento
 

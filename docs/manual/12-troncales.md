@@ -57,7 +57,7 @@ PJSIP Trunk*):
 `From: <sip:unknown@...>` (el número de quien llama), no con `trunk2`. Sin Match, PJSIP no las
 asocia a la troncal y responde `401 Unauthorized` sin fin.
 
-El campo `identify` que genera Match requiere la corrección de la falla PBZ-024 (tlaniaPBX #56);
+El campo `identify` que genera Match requiere la corrección de tlaniaPBX #56;
 compruébelo con `pjsip show identify trunk2` ([sección 5](#5-verificar)).
 
 ## 2. Llamadas salientes

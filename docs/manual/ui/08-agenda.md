@@ -11,7 +11,7 @@ El menú **Agenda** tiene dos páginas: el **Calendario** de eventos del usuario
 
 Menú *Agenda > Calendario*. Calendario mensual donde se crean, editan y eliminan eventos. Cada evento puede tener un recordatorio por llamada y una notificación por correo a los invitados. El calendario completo se puede descargar en formato iCal para llevarlo a otras aplicaciones.
 
-El calendario muestra los meses, los días y los botones en español (*Diciembre 2026*, *LUN*, *Hoy*, *Mes*, *Semana*, *Día*); en la versión 0.1.0-alpha.4 salían en inglés (falla AGE-001, reparada). Un evento aparece en su día con la hora y el nombre.
+El calendario muestra los meses, los días y los botones en español (*Diciembre 2026*, *LUN*, *Hoy*, *Mes*, *Semana*, *Día*); en la versión 0.1.0-alpha.4 salían en inglés. Un evento aparece en su día con la hora y el nombre.
 
 ![Calendario del usuario.](../img/ui/agenda/01-calendario.png)
 
@@ -21,7 +21,7 @@ El calendario muestra los meses, los días y los botones en español (*Diciembre
 4. **Vista.** *Mes*, *Semana* y *Día*; la vista de día muestra el día completo.
 5. **Cuadrícula del mes.** Cada celda es un día. Un clic en un evento lo abre para editarlo.
 
-El cuadro es el mismo para crear y para editar. Al abrir un evento existente aparece además el botón **Eliminar**, que pide confirmación en español: «¿Seguro que desea eliminar este evento?» (en la versión 0.1.0-alpha.4 salía en inglés, falla AGE-001, reparada).
+El cuadro es el mismo para crear y para editar. Al abrir un evento existente aparece además el botón **Eliminar**, que pide confirmación en español: «¿Seguro que desea eliminar este evento?» (en la versión 0.1.0-alpha.4 salía en inglés).
 
 ![Cuadro «Nuevo Evento».](../img/ui/agenda/02-nuevo-evento.png)
 
@@ -43,7 +43,7 @@ La figura muestra el directorio **externo** con un contacto de ejemplo. Elegir *
 ![Libreta de direcciones (directorio externo).](../img/ui/agenda/03-libreta-de-direcciones.png)
 
 1. **Nuevo Contacto.** Abre el formulario de la figura siguiente.
-2. **Mostrar Filtro.** Abre el filtro: *Directorio Telefónico* (*Interno* o *Externo*), *Nombre* o *Extensión* como campo, y el texto a buscar. La flechita de al lado hace lo mismo (corrige la falla REP-001). Al marcar la casilla de una fila aparece el botón rojo **Eliminar**.
+2. **Mostrar Filtro.** Abre el filtro: *Directorio Telefónico* (*Interno* o *Externo*), *Nombre* o *Extensión* como campo, y el texto a buscar. La flechita de al lado hace lo mismo. Al marcar la casilla de una fila aparece el botón rojo **Eliminar**.
 3. **Contactos.** Foto, nombre, teléfono de trabajo, correo electrónico, *Llamar* (icono verde), *Transferir* y tipo de contacto. El nombre abre la ficha del contacto, con los botones *Editar* y *Cancelar*.
 
 Además de los campos marcados el formulario tiene teléfono celular y de casa, dos faxes, provincia, ciudad, dirección, empresa, contacto en la empresa, cargo, notas, fotografía y si el contacto es privado o público.

@@ -72,7 +72,7 @@ en los conjuntos `f2b_v4` y `f2b_v6` de la tabla `inet tlania`.
   se conservan, y no agrega direcciones públicas ni IPv6. Si deja una lista exactamente en
   `127.0.0.1 ::1`, la siguiente actualización vuelve a agregar la red local.
 
-  > **Nota (regresión de SEG-005, reparada).** En una instalación desde la ISO el `postinst` corre sin
+  > **Nota (regresión reparada).** En una instalación desde la ISO el `postinst` corre sin
   > red y no encuentra redes privadas; desde [tlania-firstboot #18](https://github.com/tlaniapbx/tlania-firstboot/pull/18) el primer arranque (`start_fail2ban`) ejecuta
   > `fb_client localnets` antes de arrancar Fail2Ban (con un límite de 60 s y un mensaje en el registro
   > del sistema si falla). En la VM 110 quedaron 15 de 15 líneas `ignoreip` con la red local. Compruébelo

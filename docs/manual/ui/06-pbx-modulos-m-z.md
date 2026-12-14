@@ -24,8 +24,6 @@ Cuando se guarda un cambio aparece el botón **Aplicar Cambios** en la barra sup
 6. **Enviar.** Guarda el formulario. Los cambios quedan pendientes hasta pulsar **Aplicar Cambios** en la barra superior.
 7. **Restaurar.** Devuelve los campos a los valores con los que se abrió la página.
 
-**Prueba.** Se abrió y se guardó sin cambios: funciona (no deja errores).
-
 ## Aplicaciones varias
 
 *Módulo `miscapps`, código de `tlaniaPBX/miscapps`.* Aplicaciones varias: un código de función que lleva a un destino.
@@ -42,8 +40,6 @@ Cuando se guarda un cambio aparece el botón **Aplicar Cambios** en la barra sup
 
 El destino es obligatorio: sin él la página avisa «Por favor, seleccione un "Destino"» (con comillas).
 
-**Prueba.** Se probó el ciclo completo con un elemento de prueba: crear, verlo en la lista de la derecha, abrirlo y borrarlo (el borrado pide confirmar con **Sí**). Resultado: funciona.
-
 ## Destinos varios
 
 *Módulo `miscdests`, código de `tlaniaPBX/miscdests`.* Destinos varios: un número que se puede usar como destino.
@@ -57,8 +53,6 @@ El destino es obligatorio: sin él la página avisa «Por favor, seleccione un "
 5. **Añadir.** Abre el formulario para crear un elemento nuevo.
 6. **Buscar.** Filtra la lista de la derecha mientras se escribe.
 
-**Prueba.** Se probó el ciclo completo con un elemento de prueba: crear, verlo en la lista de la derecha, abrirlo, editarlo y borrarlo (el borrado pide confirmar con **Sí**). Resultado: funciona.
-
 ## Administración de módulos
 
 *Módulo `modules`, código de `tlaniaPBX/framework`.* Administración de módulos: instala, actualiza, habilita y desinstala módulos de la PBX.
@@ -70,9 +64,7 @@ El destino es obligatorio: sin él la página avisa «Por favor, seleccione un "
 
 En Tlania los módulos se actualizan con `apt`: la página lo indica y no ofrece descargar módulos de internet.
 
-**Prueba.** Solo se abrió y se revisó el listado. No se instaló ni se quitó ningún módulo.
-
-**Falla registrada:** PBZ-003 (mensaje en inglés dentro de una interfaz en español). Está reparada: el aviso «La actualización de módulos en línea está desactivada: los módulos se actualizan con apt.» sale en español.
+La página avisa «La actualización de módulos en línea está desactivada: los módulos se actualizan con apt.».
 
 ## Google Voice (Motif)
 
@@ -96,7 +88,7 @@ de datos, pero no generan ninguna troncal. Motif no se instala por omisión: la 
 4. **Añadir.** Abre el formulario para crear un elemento nuevo.
 5. **Buscar.** Filtra la lista de la derecha mientras se escribe.
 
-**Prueba.** Se probó el ciclo completo con un elemento de prueba: crear, verlo en la lista de la derecha, abrirlo y borrarlo (el borrado pide confirmar con **Sí**). Resultado: funciona. El filtro de búsqueda de la derecha oculta y vuelve a mostrar las categorías.
+El filtro de búsqueda de la derecha oculta y vuelve a mostrar las categorías.
 
 ## Mensajes de Ruta Congestionada
 
@@ -110,8 +102,6 @@ de datos, pero no generan ninguna troncal. Motif no se instala por omisión: la 
 4. **Enviar.** Guarda el formulario. Los cambios quedan pendientes hasta pulsar **Aplicar Cambios** en la barra superior.
 5. **Restaurar.** Devuelve los campos a los valores con los que se abrió la página.
 
-**Prueba.** Se abrió y se guardó sin cambios: funciona.
-
 ## Intercom y Voceo
 
 *Módulo `paging`, código de `tlaniaPBX/paging`.* Intercom y voceo: llamadas a grupos de teléfonos por altavoz.
@@ -124,8 +114,6 @@ de datos, pero no generan ninguna troncal. Motif no se instala por omisión: la 
 4. **Restaurar.** Devuelve los campos a los valores con los que se abrió la página.
 5. **Añadir.** Abre el formulario para crear un elemento nuevo.
 6. **Buscar.** Filtra la lista de la derecha mientras se escribe.
-
-**Prueba.** Se probó el ciclo completo con un elemento de prueba: crear, verlo en la lista de la derecha, abrirlo y borrarlo (el borrado pide confirmar con **Sí**). Resultado: funciona. El filtro de búsqueda funciona.
 
 ## Parqueo
 
@@ -143,8 +131,6 @@ de datos, pero no generan ninguna troncal. Motif no se instala por omisión: la 
 8. **Añadir.** Abre el formulario para crear un elemento nuevo.
 9. **Buscar.** Filtra la lista de la derecha mientras se escribe.
 
-**Prueba.** Se probó el ciclo completo con un elemento de prueba: crear, verlo en la lista de la derecha, abrirlo y borrarlo (el borrado pide confirmar con **Sí**). Resultado: funciona. El filtro de búsqueda funciona.
-
 ## Configuración PHPAGI
 
 *Módulo `phpagiconf`, código de `tlaniaPBX/phpagiconf`.* Configuración de PHPAGI para los scripts AGI.
@@ -159,12 +145,12 @@ de datos, pero no generan ninguna troncal. Motif no se instala por omisión: la 
 6. **Enviar.** Guarda el formulario. Los cambios quedan pendientes hasta pulsar **Aplicar Cambios** en la barra superior.
 7. **Restaurar.** Devuelve los campos a los valores con los que se abrió la página.
 
-**Prueba.** Se abrió y se guardó sin cambios: funciona. Los valores de ejemplo de la captura (correo y nombre del servidor) son los de fábrica.
+Los valores de la captura (correo y nombre del servidor) son los de fábrica.
 
 ## Informe PHP (retirado)
 
-El módulo `phpinfo` se retiró de Tlania por seguridad: mostraba las rutas y las variables internas del servidor (falla
-PBZ-018; [tlaniaPBX #46](https://github.com/tlaniapbx/tlaniaPBX/pull/46)). Ya no se instala ni aparece en **Informes**.
+El módulo `phpinfo` se retiró de Tlania por seguridad: mostraba las rutas y las variables internas del servidor
+([tlaniaPBX #46](https://github.com/tlaniapbx/tlaniaPBX/pull/46)). Ya no se instala ni aparece en **Informes**.
 Para saber qué versión hay instalada use *Versión* en el menú de información de la cabecera
 ([Sistema](01-sistema.md#menú-de-información)) y, para el estado de Asterisk,
 [Información sobre Asterisk](05-pbx-modulos-a-l.md#información-sobre-asterisk). Una central actualizada desde la
@@ -183,8 +169,6 @@ Para saber qué versión hay instalada use *Versión* en el menú de informació
 5. **Añadir.** Abre el formulario para crear un elemento nuevo.
 6. **Buscar.** Filtra la lista de la derecha mientras se escribe.
 
-**Prueba.** Se probó el ciclo completo con un elemento de prueba: crear, verlo en la lista de la derecha, abrirlo, editarlo y borrarlo (el borrado pide confirmar con **Sí**). Resultado: funciona.
-
 ## Configuración PJSIP
 
 *Módulo `pjsipsettings`, código de `tlaniaPBX/sipsettings`.* Configuración global de PJSIP: transportes, NAT y códecs.
@@ -198,8 +182,6 @@ Para saber qué versión hay instalada use *Versión* en el menú de informació
 5. **Enviar.** Guarda el formulario. Los cambios quedan pendientes hasta pulsar **Aplicar Cambios** en la barra superior.
 6. **Restaurar.** Devuelve los campos a los valores con los que se abrió la página.
 
-**Prueba.** Se abrió y se guardó sin cambios: funciona. Las direcciones que muestra la pantalla se ocultan en la figura.
-
 ## Imprimir extensiones
 
 *Módulo `printextensions`, código de `tlaniaPBX/printextensions`.* Imprime la distribución de extensiones de la central.
@@ -209,7 +191,7 @@ Para saber qué versión hay instalada use *Versión* en el menú de informació
 1. **Buscar.** Filtra la lista de la derecha mientras se escribe.
 2. **Versión para imprimir.** Elemento de la página.
 
-**Prueba.** Solo lectura: se abre y muestra la distribución de extensiones, lotes de parqueo y códigos de función.
+Es una página de solo lectura: muestra la distribución de extensiones, lotes de parqueo y códigos de función.
 
 ## QueueMetrics
 
@@ -220,8 +202,6 @@ Para saber qué versión hay instalada use *Versión* en el menú de informació
 1. **Registrar selecciones de IVR.** Cuando se marca, las selecciones de IVR serán informadas por QueueMetrics
 2. **Enviar.** Guarda el formulario. Los cambios quedan pendientes hasta pulsar **Aplicar Cambios** en la barra superior.
 3. **Restaurar.** Devuelve los campos a los valores con los que se abrió la página.
-
-**Prueba.** Se abrió y se guardó sin cambios: funciona.
 
 ## Prioridades de Cola
 
@@ -235,8 +215,6 @@ Para saber qué versión hay instalada use *Versión* en el menú de informació
 4. **Restaurar.** Devuelve los campos a los valores con los que se abrió la página.
 5. **Añadir.** Abre el formulario para crear un elemento nuevo.
 6. **Buscar.** Filtra la lista de la derecha mientras se escribe.
-
-**Prueba.** Se probó el ciclo completo con un elemento de prueba: crear, verlo en la lista de la derecha, abrirlo y borrarlo (el borrado pide confirmar con **Sí**). Resultado: funciona.
 
 ## Colas
 
@@ -256,8 +234,6 @@ Para saber qué versión hay instalada use *Versión* en el menú de informació
 
 El número de la cola y el nombre son obligatorios. Los agentes entran con `número*` y salen con `número**`.
 
-**Prueba.** Se probó el ciclo completo con un elemento de prueba: crear, verlo en la lista de la derecha, abrirlo y borrarlo (el borrado pide confirmar con **Sí**). Resultado: funciona.
-
 ## Grabaciones del sistema
 
 *Módulo `recordings`, código de `tlaniaPBX/recordings`.* Grabaciones del sistema: sube o graba mensajes propios para avisos y menús.
@@ -271,9 +247,7 @@ El número de la cola y el nombre son obligatorios. Los agentes entran con `núm
 
 Tiene tres pestañas: grabar desde el navegador (necesita micrófono), grabar desde el teléfono y subir un archivo.
 
-**Prueba.** Se abrió y se vieron las tres pestañas. La pestaña de subida tiene el campo «Asigne un nombre a esta grabación» (reparación de PBZ-005); no se repitió la subida completa de un archivo.
-
-**Falla registrada:** PBZ-005 (el campo del nombre faltaba en la pestaña de subida). Reparada.
+La pestaña de subida tiene el campo «Asigne un nombre a esta grabación».
 
 ## Reinicio de Teléfonos
 
@@ -286,9 +260,7 @@ Tiene tres pestañas: grabar desde el navegador (necesita micrófono), grabar de
 
 Envía una notificación SIP a los teléfonos elegidos; con el aviso de que cada fabricante la trata a su manera.
 
-**Prueba.** Se abrió. No se pulsó **Reiniciar Teléfonos** porque la central de pruebas no tiene teléfonos.
-
-**Falla registrada:** PBZ-004 (pantalla de carga larga).
+La página puede mostrar una pantalla de carga durante varios segundos.
 
 ## Grupos de extensiones
 
@@ -308,8 +280,6 @@ Envía una notificación SIP a los teléfonos elegidos; con el aviso de que cada
 
 Si el número ya lo usa otro elemento, la página avisa «Esa extensión no está disponible». El destino es obligatorio.
 
-**Prueba.** Se probó el ciclo completo con un elemento de prueba: crear, verlo en la lista de la derecha, abrirlo y borrarlo (el borrado pide confirmar con **Sí**). Resultado: funciona.
-
 ## Rutas salientes
 
 *Módulo `routing`, código de `tlaniaPBX/core`.* Rutas salientes: qué patrones de marcado salen por qué troncal y con qué prefijos.
@@ -328,8 +298,6 @@ Si el número ya lo usa otro elemento, la página avisa «Esa extensión no est�
 
 Una ruta saliente necesita al menos una troncal; los patrones de marcado se agregan con **+ Agregar Más**.
 
-**Prueba.** Se probó el ciclo completo con un elemento de prueba: crear, verlo en la lista de la derecha, abrirlo y borrarlo (el borrado pide confirmar con **Sí**). Resultado: funciona. Para la prueba se usó una troncal PJSIP temporal.
-
 ## Establecer CallerID
 
 *Módulo `setcid`, código de `tlaniaPBX/setcid`.* Establece o cambia el CallerID de una llamada en un punto de la ruta.
@@ -344,8 +312,6 @@ Una ruta saliente necesita al menos una troncal; los patrones de marcado se agre
 6. **Restaurar.** Devuelve los campos a los valores con los que se abrió la página.
 7. **Añadir.** Abre el formulario para crear un elemento nuevo.
 8. **Buscar.** Filtra la lista de la derecha mientras se escribe.
-
-**Prueba.** Se probó el ciclo completo con un elemento de prueba: crear, verlo en la lista de la derecha, abrirlo y borrarlo (el borrado pide confirmar con **Sí**). Resultado: funciona.
 
 ## Configuración SIP
 
@@ -363,9 +329,9 @@ chan_sip, no pregunta nada: guarda los puertos en los ajustes de la PBX y la rec
 [Configuración PJSIP](#configuración-pjsip) y quiera regresar a los de fábrica. Se ejecuta como `root` y lee la
 contraseña de root de MariaDB de `/etc/tlania.conf`.
 
-**Prueba.** Se abrió: muestra el aviso y el enlace. No tiene formulario.
+La página muestra el aviso y el enlace; no tiene formulario.
 
-**Falla registrada:** PBZ-004 (pantalla de carga larga).
+La página puede mostrar una pantalla de carga durante varios segundos.
 
 ## Superfecta CID
 
@@ -383,8 +349,6 @@ contraseña de root de MariaDB de `/etc/tlania.conf`.
 8. **Añadir.** Abre el formulario para crear un elemento nuevo.
 9. **Buscar.** Filtra la lista de la derecha mientras se escribe.
 
-**Prueba.** Se probó el ciclo completo con un elemento de prueba: crear, verlo en la lista de la derecha, abrirlo y borrarlo (el borrado pide confirmar con **Sí**). Resultado: funciona.
-
 ## Condiciones horarias
 
 *Módulo `timeconditions`, código de `tlaniaPBX/timeconditions`.* Condiciones horarias: dirigen la llamada según la hora, el día o la fecha.
@@ -400,8 +364,6 @@ contraseña de root de MariaDB de `/etc/tlania.conf`.
 
 Necesita un grupo horario ya creado y dos destinos: si la hora coincide y si no coincide.
 
-**Prueba.** Se probó el ciclo completo con un elemento de prueba: crear, verlo en la lista de la derecha, abrirlo y borrarlo (el borrado pide confirmar con **Sí**). Resultado: funciona. Se creó antes un grupo horario temporal.
-
 ## Grupos horarios
 
 *Módulo `timegroups`, código de `tlaniaPBX/timeconditions`.* Grupos horarios reutilizables por las condiciones horarias.
@@ -413,8 +375,6 @@ Necesita un grupo horario ya creado y dos destinos: si la hora coincide y si no 
 3. **Restaurar.** Devuelve los campos a los valores con los que se abrió la página.
 4. **Añadir.** Abre el formulario para crear un elemento nuevo.
 5. **Buscar.** Filtra la lista de la derecha mientras se escribe.
-
-**Prueba.** Se probó el ciclo completo con un elemento de prueba: crear, verlo en la lista de la derecha, abrirlo y borrarlo (el borrado pide confirmar con **Sí**). Resultado: funciona.
 
 ## Balanceo de troncal
 
@@ -434,8 +394,6 @@ Necesita un grupo horario ya creado y dos destinos: si la hora coincide y si no 
 
 Necesita una troncal ya creada como destino.
 
-**Prueba.** Se probó el ciclo completo con un elemento de prueba: crear, verlo en la lista de la derecha, abrirlo y borrarlo (el borrado pide confirmar con **Sí**). Resultado: funciona. Se usó una troncal PJSIP temporal.
-
 ## Líneas troncales
 
 *Módulo `trunks`, código de `tlaniaPBX/core`.* Líneas troncales hacia proveedores y otras centrales (PJSIP, IAX, DAHDI, personalizadas).
@@ -447,9 +405,7 @@ Necesita una troncal ya creada como destino.
 3. **Añadir línea troncal DAHDI.** Elemento de la página.
 4. **Añadir línea troncal IAX2.** Elemento de la página.
 
-Para una troncal PJSIP hay que rellenar el nombre de la troncal y también el campo del nombre interno; si queda vacío, la página avisa «Escriba el nombre de la troncal en la sección Configuración PJSIP (es el nombre interno PJSIP de la troncal)», que dice qué campo falta (reparación de PBZ-007). Al guardar recomienda definir un CallerID saliente.
-
-**Prueba.** Se creó una troncal PJSIP (sin servidor, sin registro), se vio en la lista y se borró: funciona. Las pruebas no registran ninguna troncal con un proveedor real.
+Para una troncal PJSIP hay que rellenar el nombre de la troncal y también el campo del nombre interno; si queda vacío, la página avisa «Escriba el nombre de la troncal en la sección Configuración PJSIP (es el nombre interno PJSIP de la troncal)», que dice qué campo falta. Al guardar recomienda definir un CallerID saliente.
 
 ## Texto al habla
 
@@ -465,13 +421,11 @@ Para una troncal PJSIP hay que rellenar el nombre de la troncal y también el ca
 6. **Añadir.** Abre el formulario para crear un elemento nuevo.
 7. **Buscar.** Filtra la lista de la derecha mientras se escribe.
 
-**Prueba.** Se probó el ciclo completo con un elemento de prueba: crear, verlo en la lista de la derecha, abrirlo y borrarlo (el borrado pide confirmar con **Sí**). Resultado: funciona.
-
 ## Motores de texto al habla
 
 *Módulo `ttsadmin`, código de `tlaniaPBX/tts`.* Motores de texto a voz y sus claves.
 
-> **Paquete opcional.** Los módulos `tts` (Texto al habla y su administración) y `digium_phones` ya no vienen en el paquete `tlaniapbx`: son los paquetes opcionales `tlaniapbx-module-tts` y `tlaniapbx-module-digium-phones` ([tlaniaPBX #45](https://github.com/tlaniapbx/tlaniaPBX/pull/45)), porque su licencia (GPL-2.0-only) no se puede combinar con el resto. La ISO no los incluye ([tlania-distro #49](https://github.com/tlaniapbx/tlania-distro/pull/49)); el repositorio de paquetes sí los publica. Para usarlos: `sudo apt install tlaniapbx-module-tts`. Una central que ya tenía `tts` conserva el módulo al actualizar. **Deuda técnica:** el módulo se va a sustituir en una versión posterior ([F-038](FALLAS.md#f-038--baja--abierta)).
+> **Paquete opcional.** Los módulos `tts` (Texto al habla y su administración) y `digium_phones` ya no vienen en el paquete `tlaniapbx`: son los paquetes opcionales `tlaniapbx-module-tts` y `tlaniapbx-module-digium-phones` ([tlaniaPBX #45](https://github.com/tlaniapbx/tlaniaPBX/pull/45)), porque su licencia (GPL-2.0-only) no se puede combinar con el resto. La ISO no los incluye ([tlania-distro #49](https://github.com/tlaniapbx/tlania-distro/pull/49)); el repositorio de paquetes sí los publica. Para usarlos: `sudo apt install tlaniapbx-module-tts`. Una central que ya tenía `tts` conserva el módulo al actualizar. El módulo se va a sustituir en una versión posterior.
 
 ![Motores de texto al habla](../img/ui/pbx-m-z/29-ttsadmin.png)
 
@@ -481,8 +435,6 @@ Para una troncal PJSIP hay que rellenar el nombre de la troncal y también el ca
 4. **Restaurar.** Devuelve los campos a los valores con los que se abrió la página.
 5. **Añadir.** Abre el formulario para crear un elemento nuevo.
 6. **Buscar.** Filtra la lista de la derecha mientras se escribe.
-
-**Prueba.** Se probó el ciclo completo con un elemento de prueba: crear, verlo en la lista de la derecha, abrirlo y borrarlo (el borrado pide confirmar con **Sí**). Resultado: funciona.
 
 ## Correo de Voz Masivo
 
@@ -502,8 +454,6 @@ Para una troncal PJSIP hay que rellenar el nombre de la troncal y también el ca
 
 Para guardar un grupo hay que elegir al menos un buzón: sin ellos la página avisa «Por favor elija al menos una extensión».
 
-**Prueba.** Se abrió y se comprobó la validación. No se pudo probar el ciclo completo porque la central de pruebas no tiene extensiones con buzón.
-
 ## Administración de Buzones de Voz
 
 *Módulo `voicemail`, código de `tlaniaPBX/voicemail`.* Administración global del correo de voz: zonas horarias, límites y correo de aviso.
@@ -522,8 +472,6 @@ Para guardar un grupo hay que elegir al menos un buzón: sin ellos la página av
 
 Las casillas **Eliminar** borran mensajes y saludos de todos los buzones al guardar: no las marque si no quiere borrarlos.
 
-**Prueba.** Solo se abrió y se revisó. No se guardó para no tocar buzones.
-
 ## Detección de contraseñas débiles
 
 *Módulo `weakpasswords`, código de `tlaniaPBX/weakpasswords`.* Detecta extensiones con contraseñas débiles.
@@ -534,9 +482,9 @@ Las casillas **Eliminar** borran mensajes y saludos de todos los buzones al guar
 
 Revisa las extensiones y señala las que usan contraseñas débiles.
 
-**Prueba.** Se abrió: tarda unos segundos en mostrar el resultado y muestra «No se detectaron contraseñas débiles».
+La página tarda unos segundos en mostrar el resultado; si no hay contraseñas débiles, muestra «No se detectaron contraseñas débiles».
 
-**Falla registrada:** PBZ-004 (pantalla de carga larga).
+La página puede mostrar una pantalla de carga durante varios segundos.
 
 ## Escribir en Queue Log
 
@@ -554,17 +502,3 @@ Revisa las extensiones y señala las que usan contraseñas débiles.
 8. **Añadir.** Abre el formulario para crear un elemento nuevo.
 9. **Buscar.** Filtra la lista de la derecha mientras se escribe.
 
-**Prueba.** Se probó el ciclo completo con un elemento de prueba: crear, verlo en la lista de la derecha, abrirlo y borrarlo (el borrado pide confirmar con **Sí**). Resultado: funciona.
-
-## Problemas conocidos de esta sección
-
-- **PBZ-001.** El panel de la derecha tapaba parte del formulario en pantallas de 1366 píxeles. Reparada.
-- **PBZ-002.** Las páginas pedían iconos y fuentes a internet (Font Awesome y Google Fonts). Reparada: se sirven desde la propia central.
-- **PBZ-003.** Un mensaje de Administración de módulos aparecía en inglés. Reparada.
-- **PBZ-004.** Algunas páginas muestran una pantalla de carga de varios segundos. Abierta, sin causa confirmada.
-- **PBZ-005.** Faltaba el campo del nombre en la pestaña de subida de grabaciones. Reparada.
-- **PBZ-006.** Erratas en algunos textos de ayuda. Reparada (quedan dos erratas del catálogo, PBZ-030).
-- **PBZ-007.** El aviso de nombre de troncal no decía qué campo falta. Reparada.
-- **PBZ-030.** Erratas en la ayuda de Servidor PHPAGI y PIN Sets. Abierta.
-
-El detalle, con la causa y la reparación propuesta, está en `ui/fallas/pbx-m-z.md`; los resultados de las pruebas, en `ui/pruebas/pbx-m-z.md`.
