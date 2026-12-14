@@ -15,8 +15,6 @@ versión nueva de las direcciones de red). No hay que hacer nada.
    siguiente ventana.
 2. **Barra de avance.** Sube sola; no pulse **<Cancelar>**.
 
-<!-- CAPTURA PENDIENTE: ventana «Configurando la red con DHCPv6» (solo sale en algunas redes; no apareció en la red de laboratorio) -->
-
 ![Configuración automática de la red](../img/instalacion/05-red-automatica.png)
 
 1. **Ventana «Configurando la red con DHCP».** Si el equipo está conectado a la red con un cable, el

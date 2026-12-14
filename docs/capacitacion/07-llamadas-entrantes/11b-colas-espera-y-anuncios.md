@@ -32,7 +32,7 @@ agentes»).
 **Cómo comprobar que funciona.** Con la 105 sonando sin contestar (Tiempo de espera de agente:
 15 segundos), la 101 llamó al `413`:
 
-| Modo | Lo que pasó en la prueba |
+| Modo | Lo que pasa |
 |---|---|
 | **Estricto** | A los 10 segundos la 101 salió de la fila y oyó el anuncio «Cola sin agentes». |
 | **Tolerante** | La 101 salió a los 15 segundos, cuando la 105 dejó de sonar, y oyó el mismo anuncio. |
@@ -41,8 +41,6 @@ agentes»).
 
 1. **Llamantes máximos.** Cuántos clientes pueden esperar a la vez. Con 1, el segundo cliente no
    entra a la fila y va directo al destino en caso de fallo.
-
-<!-- PENDIENTE (subagente A): resultado de P2.6 c) -->
 
 ## Paso a paso: si no hay nadie para atender
 
@@ -54,8 +52,6 @@ En la cola «Turno» 412 (solo agentes dinámicos, que entran y salen).
    puedan atender.
 2. **Salir si la cola está vacía.** Si se saca de la fila al cliente que ya espera cuando ya no queda
    nadie que pueda atender.
-
-<!-- PENDIENTE (subagente A): resultado de P2.5 -->
 
 ## Paso a paso: cuánto suena cada agente
 
@@ -84,15 +80,11 @@ En la cola «Soporte» 400.
    derecha, cuándo se reproduce: **Siempre**, **Cuando no hay agentes libres** o **Cuando no hay
    agentes listos**.
 
-<!-- PENDIENTE (subagente A): resultado de P2.9 a), c), d) -->
-
 ![Anuncios de posición](../img/pasos/cola-26-posicion.png)
 
 1. **Frecuencia.** Cada cuántos segundos se le dice al cliente su lugar y el tiempo estimado.
 2. **Anunciar posición.** **Sí** para decirle qué lugar ocupa en la fila.
 3. **Anunciar tiempo de espera estimado.** **Sí**, **No** o **Sólo una vez**.
-
-<!-- PENDIENTE (subagente A): resultado de P2.9 b) -->
 
 ## Paso a paso: lo que oye el agente
 
@@ -101,8 +93,6 @@ En la cola «Soporte» 400.
 1. **Anuncio de agente.** La grabación que oye el agente antes de hablar con el cliente, por ejemplo
    «aviso-agente» («llamada de la cola de soporte»).
 2. **Reportar Tiempo de Espera.** Con **Si**, la central le dice al agente cuánto esperó el cliente.
-
-<!-- PENDIENTE (subagente A): resultado de P2.9 a), b) -->
 
 ## Paso a paso: grabar las llamadas de la cola
 
@@ -149,7 +139,12 @@ muestra en la pantalla.
 
 ## Si algo falla
 
-<!-- PENDIENTE (subagente A): tabla «Si algo falla» -->
+| Lo que pasa | Qué revisar |
+|---|---|
+| Un cliente no entra a la fila y va directo al destino en caso de fallo | **Llamantes máximos**: con 1, solo espera un cliente a la vez. |
+| El cliente pasa al destino en caso de fallo en cuanto un agente no contesta | **Reintentar**: con **No reintentar** no se vuelve a llamar a los agentes. |
+| El cliente marca una opción del menú de salida y no sale de la fila | Mientras espera, el menú solo acepta opciones de **una tecla**. |
+| El agente no sabe de qué cola viene la llamada | Escriba un **Prefijo del nombre del CID** en la cola. |
 
 ---
 

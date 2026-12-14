@@ -18,9 +18,8 @@ Casi todo lo de esta guía está dentro del menú **PBX**.
    - **Configurador de Endpoint** y **Configuración por Lotes**: dar de alta muchos teléfonos o
      extensiones a la vez (para el técnico).
    - **Herramientas**: consola de Asterisk, editor de archivos y grabaciones del sistema
-     (para el técnico). **Festival**, el programa de texto a voz, aparece en el menú pero no viene
-     instalado ([Festival](../10-funciones/10-festival.md)). Para mensajes hablados use **Mensajes de
-     voz sintetizada**, que sí viene ([Texto a voz](../10-funciones/08-texto-a-voz.md)).
+     (para el técnico), y **Texto a voz**, que abre **Mensajes de voz sintetizada** para crear
+     mensajes hablados a partir de un texto ([Texto a voz](../10-funciones/08-texto-a-voz.md)).
 
 ---
 

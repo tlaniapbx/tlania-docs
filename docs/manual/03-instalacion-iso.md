@@ -38,8 +38,6 @@ El aspecto del menú cambia según cómo arranque el equipo:
 | Cuenta regresiva | «Automatic boot in 10 seconds...» | «The highlighted entry will be executed automatically in 10s.» |
 | Teclas | Flechas e `Intro`; `I`, `G` y `R` eligen cada entrada | Flechas e `Intro`; `I`, `G` y `R` eligen cada entrada |
 
-<!-- CAPTURA PENDIENTE: menú BIOS (S4) -->
-
 **Secure Boot:** la cadena de arranque (shim, GRUB y núcleo) es la de Debian, firmada por Debian y
 sin modificar, así que la ISO y el sistema instalado arrancan con Secure Boot activo.
 
@@ -98,7 +96,7 @@ Medido en QEMU (2 vCPU, 4 GB, disco de 20 GB, sin red): la instalación desatend
 Al reiniciar, el [primer arranque](06-primer-arranque.md) pide en la consola las contraseñas de
 administración.
 
-> **Nota (regresión de SEG-005, reparada).** Una instalación desde la ISO dejaba las listas blancas
+> **Nota (regresión reparada).** Una instalación desde la ISO dejaba las listas blancas
 > (`ignoreip`) de los jails de Fail2Ban solo con `127.0.0.1 ::1`, porque el instalador no tiene red
 > cuando las calcula. Desde [tlania-firstboot #18](https://github.com/tlaniapbx/tlania-firstboot/pull/18)
 > el primer arranque agrega las redes privadas de las interfaces (también para `sshd`). Compruébelo con

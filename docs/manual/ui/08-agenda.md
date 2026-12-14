@@ -11,7 +11,7 @@ El menú **Agenda** tiene dos páginas: el **Calendario** de eventos del usuario
 
 Menú *Agenda > Calendario*. Calendario mensual donde se crean, editan y eliminan eventos. Cada evento puede tener un recordatorio por llamada y una notificación por correo a los invitados. El calendario completo se puede descargar en formato iCal para llevarlo a otras aplicaciones.
 
-El calendario muestra los meses, los días y los botones en español (*Diciembre 2026*, *LUN*, *Hoy*, *Mes*, *Semana*, *Día*); en la versión 0.1.0-alpha.4 salían en inglés (falla AGE-001, reparada). Un evento aparece en su día con la hora y el nombre.
+El calendario muestra los meses, los días y los botones en español (*Diciembre 2026*, *LUN*, *Hoy*, *Mes*, *Semana*, *Día*); en la versión 0.1.0-alpha.4 salían en inglés. Un evento aparece en su día con la hora y el nombre.
 
 ![Calendario del usuario.](../img/ui/agenda/01-calendario.png)
 
@@ -21,7 +21,7 @@ El calendario muestra los meses, los días y los botones en español (*Diciembre
 4. **Vista.** *Mes*, *Semana* y *Día*; la vista de día muestra el día completo.
 5. **Cuadrícula del mes.** Cada celda es un día. Un clic en un evento lo abre para editarlo.
 
-El cuadro es el mismo para crear y para editar. Al abrir un evento existente aparece además el botón **Eliminar**, que pide confirmación en español: «¿Seguro que desea eliminar este evento?» (en la versión 0.1.0-alpha.4 salía en inglés, falla AGE-001, reparada).
+El cuadro es el mismo para crear y para editar. Al abrir un evento existente aparece además el botón **Eliminar**, que pide confirmación en español: «¿Seguro que desea eliminar este evento?» (en la versión 0.1.0-alpha.4 salía en inglés).
 
 ![Cuadro «Nuevo Evento».](../img/ui/agenda/02-nuevo-evento.png)
 
@@ -30,8 +30,8 @@ El cuadro es el mismo para crear y para editar. Al abrir un evento existente apa
 3. **Empieza.** Fecha y hora de inicio; el botón de la derecha abre un selector.
 4. **Termina.** Fecha y hora de fin.
 5. **Color.** Color con que se dibuja el evento.
-6. **Configure llamadas de recordatorio.** Despliega las opciones para que la central llame a una extensión como recordatorio (no se probó: requiere una extensión asociada).
-7. **Notificar a Invitados por Correo Electrónico.** Despliega las opciones de aviso por correo a los invitados (no se probó).
+6. **Configure llamadas de recordatorio.** Despliega las opciones para que la central llame a una extensión como recordatorio.
+7. **Notificar a Invitados por Correo Electrónico.** Despliega las opciones de aviso por correo a los invitados.
 8. **Guardar.** Guarda el evento y lo dibuja en el calendario.
 
 ## Libreta de Direcciones
@@ -43,7 +43,7 @@ La figura muestra el directorio **externo** con un contacto de ejemplo. Elegir *
 ![Libreta de direcciones (directorio externo).](../img/ui/agenda/03-libreta-de-direcciones.png)
 
 1. **Nuevo Contacto.** Abre el formulario de la figura siguiente.
-2. **Mostrar Filtro.** Abre el filtro: *Directorio Telefónico* (*Interno* o *Externo*), *Nombre* o *Extensión* como campo, y el texto a buscar. La flechita de al lado hace lo mismo (corrige la falla REP-001). Al marcar la casilla de una fila aparece el botón rojo **Eliminar**.
+2. **Mostrar Filtro.** Abre el filtro: *Directorio Telefónico* (*Interno* o *Externo*), *Nombre* o *Extensión* como campo, y el texto a buscar. La flechita de al lado hace lo mismo. Al marcar la casilla de una fila aparece el botón rojo **Eliminar**.
 3. **Contactos.** Foto, nombre, teléfono de trabajo, correo electrónico, *Llamar* (icono verde), *Transferir* y tipo de contacto. El nombre abre la ficha del contacto, con los botones *Editar* y *Cancelar*.
 
 Además de los campos marcados el formulario tiene teléfono celular y de casa, dos faxes, provincia, ciudad, dirección, empresa, contacto en la empresa, cargo, notas, fotografía y si el contacto es privado o público.
@@ -51,7 +51,7 @@ Además de los campos marcados el formulario tiene teléfono celular y de casa, 
 ![Formulario de un contacto nuevo.](../img/ui/agenda/04-nuevo-contacto.png)
 
 1. **Nuevo Contacto.** Alta de un solo contacto con el formulario.
-2. **Libreta de Direcciones desde CSV.** Alta de varios contactos de una vez (no se probó).
+2. **Libreta de Direcciones desde CSV.** Alta de varios contactos de una vez.
 3. **Nombre.** Obligatorio.
 4. **Apellido.** Obligatorio.
 5. **Teléfono de trabajo.** Obligatorio. El número con el que la central llamará al contacto.

@@ -161,7 +161,6 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Grabación de llamadas](10-funciones/06-grabacion-de-llamadas.md)
 - [Fax](10-funciones/07-fax.md)
 - [Texto a voz: mensajes de voz sintetizada](10-funciones/08-texto-a-voz.md)
-- [Festival](10-funciones/10-festival.md)
 - [Aplicaciones varias](10-funciones/11-aplicaciones-varias.md)
 - [Destinos varios](10-funciones/12-destinos-varios.md)
 - [Destinos personalizados](10-funciones/13-destinos-personalizados.md)

@@ -7,7 +7,7 @@
 
 Se ejecuta mediante tools/manual-pdf/build.sh, que prepara el venv con versiones fijadas. Páginas: las
 enlazadas desde el README.md de la carpeta del manual, en ese orden; después, las páginas numeradas de ui/
-que no estén en esa lista, y al final ui/FALLAS.md si existe. El propio README.md es el primer capítulo
+que no estén en esa lista. El propio README.md es el primer capítulo
 ("Presentación").
 """
 import argparse
@@ -94,7 +94,7 @@ def discover(manual: Path) -> list[Path]:
 
     for m in LINK_RE.finditer(readme.read_text(encoding="utf-8")):
         target = (manual / m.group(1)).resolve()
-        if target.name in ("TRACE.md", "README.md"):
+        if target.name == "README.md":
             continue
         if manual.resolve() in target.parents:
             add(target)
@@ -102,7 +102,6 @@ def discover(manual: Path) -> list[Path]:
     if ui.is_dir():
         for p in sorted(ui.glob("[0-9][0-9]-*.md")):
             add(p)
-        add(ui / "FALLAS.md")
     return pages
 
 

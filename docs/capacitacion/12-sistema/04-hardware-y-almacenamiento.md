@@ -27,7 +27,7 @@ compañía telefónica), todos «Detectado por Asterisk».
 Cada span tiene un enlace *Configuración de Span* con sus parámetros.
 
 > **Nota.** En esta versión el título «Estado de puertos» y el último elemento de la leyenda pueden
-> salir cortados (falla SIS-002). Las correcciones de colores del tema oscuro (falla SIS-001) entran
+> salir cortados. Las correcciones de colores del tema oscuro entran
 > en la siguiente imagen de instalación.
 
 ![Opciones avanzadas del detector de hardware](../../manual/img/ui/sistema/29-hardware-avanzado.png)

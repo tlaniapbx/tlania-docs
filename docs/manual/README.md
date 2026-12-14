@@ -64,16 +64,14 @@ imagen por pantalla, que empieza en la instalación y explica cada opción de la
 
 Recorrido por cada pantalla de la interfaz web, con una imagen por pantalla. En las imágenes, los
 cuadros rojos numerados señalan los controles; la lista numerada de debajo explica qué hace cada
-uno, con el mismo número. Se hizo probando cada función en una central de laboratorio con la ISO de
-esta versión; lo que falló o no se pudo probar está dicho en cada página y reunido en el registro de
-fallas.
+uno, con el mismo número.
 
 | Página | Qué cubre |
 |---|---|
 | [Menú Sistema](ui/01-sistema.md) | La cabecera común, Panel de control, applets, apagar, detector de hardware, respaldos, almacenamiento, red (parámetros, DHCP y ping), usuarios, grupos, permisos, idioma, fecha y hora, temas y moneda |
 | [Mi extensión](ui/02-mi-extension.md) | Ajustes personales de la extensión de quien entró |
 | [Extras](ui/03-extras.md) | Meet no se incluye en esta versión |
-| [Menú PBX](ui/04-pbx-menu.md) | Configuración PBX, panel del operador, correo de voz, grabaciones, conferencia, configurador de endpoint, lotes y QR, y las herramientas (CLI de Asterisk, editor de archivos, Festival) |
+| [Menú PBX](ui/04-pbx-menu.md) | Configuración PBX, panel del operador, correo de voz, grabaciones, conferencia, configurador de endpoint, lotes y QR, y las herramientas (CLI de Asterisk, editor de archivos, texto a voz) |
 | [Módulos de la PBX, de la A a la L](ui/05-pbx-modulos-a-l.md) | Extensiones, IVR, rutas entrantes, conferencias, DAHDI y los demás módulos de la a a la l |
 | [Módulos de la PBX, de la M a la Z](ui/06-pbx-modulos-m-z.md) | Colas, troncales, rutas salientes, buzones de voz y los demás módulos de la m a la z |
 | [Reportes](ui/07-reportes.md) | Reporte CDR, uso de canales, logs de Asterisk, reporte gráfico, resumen, llamadas perdidas y facturación |
@@ -81,12 +79,9 @@ fallas.
 | [Correo Electrónico](ui/09-correo.md) | Dominios, cuentas, relay, webmail, antispam, SMTP remoto, listas de correo, estadísticas y vacaciones |
 | [Seguridad](ui/10-seguridad.md) | Auditoría, cortafuegos, puertos, lista blanca, port knocking, GeoIP y Fail2Ban |
 
-Anexos de la prueba:
+Anexo:
 
 - [Mapa de la interfaz web](ui/map.md): todos los menús y páginas, con su ruta y el repositorio dueño del código.
-- [Registro de fallas](ui/FALLAS.md): cada falla con sus pasos, la causa, el estado y lo que queda para la próxima ISO.
-- [Ramas de reparación](ui/REPARACIONES.md): las correcciones hechas durante la prueba y cómo fusionarlas.
-- [Informe de la prueba](ui/INFORME-PRUEBAS.md): alcance, cifras y lo que no se pudo probar.
 
 ## Este manual en PDF
 

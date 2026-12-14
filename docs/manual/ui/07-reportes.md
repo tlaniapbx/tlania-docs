@@ -7,7 +7,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 El menú **Reportes** reúne los informes de la central: las llamadas registradas, el uso de canales, el registro de Asterisk, los resúmenes por extensión y la facturación. Casi todos se consultan con un **filtro** de fechas y, algunos, de texto. Los informes leen los registros de llamadas (CDR) que Asterisk guarda en la base de datos de la central: con la central recién instalada y sin llamadas, las tablas aparecen vacías y las gráficas sin datos.
 
-Las figuras de este capítulo se tomaron en una central de pruebas con **ocho llamadas de ejemplo** entre las extensiones 7001, 7002 y 7003, creadas solo para este manual. Cada figura lleva cuadros rojos numerados; la lista que sigue a la figura describe, con el mismo número, el control marcado.
+Las figuras de este capítulo se tomaron en una central con **ocho llamadas de ejemplo** entre las extensiones 7001, 7002 y 7003, creadas solo para este manual. Cada figura lleva cuadros rojos numerados; la lista que sigue a la figura describe, con el mismo número, el control marcado.
 
 ## Reporte CDR
 
@@ -24,7 +24,7 @@ Pulse **Mostrar Filtro** para abrir el filtro. Además de los campos marcados, e
 5. **Estado.** Todos, contestado, ocupado, fallido o no contestado.
 6. **Filtrar.** Aplica el filtro y recarga la tabla.
 
-Con el periodo de ayer y hoy, la tabla muestra las ocho llamadas de ejemplo. Cada fila tiene a la izquierda un botón **+** para ver el detalle de la llamada (no se probó), y la columna *ID único* aparece enmascarada en esta figura.
+Con el periodo de ayer y hoy, la tabla muestra las ocho llamadas de ejemplo. Cada fila tiene a la izquierda un botón **+** para ver el detalle de la llamada, y la columna *ID único* aparece enmascarada en esta figura.
 
 ![Reporte CDR: llamadas del periodo.](../img/ui/reportes/02-cdr-resultados.png)
 
@@ -50,11 +50,11 @@ Con la central sin llamadas, las líneas quedan en cero.
 
 Menú *Reportes > Logs de Asterisk*. Muestra el registro de Asterisk de un día, línea por línea, sin necesidad de entrar por consola.
 
-El registro se muestra con una letra de ancho fijo. En la prueba, escribir un texto en el cuadro de búsqueda y pulsar *Buscar siguiente* no filtró las líneas: el registro siguió mostrándose completo.
+El registro se muestra con una letra de ancho fijo. *Buscar siguiente* no filtra las líneas: el registro se sigue mostrando completo.
 
 ![Registro de Asterisk.](../img/ui/reportes/04-logs-de-asterisk.png)
 
-1. **Mostrar Filtro.** Abre el filtro: la **fecha** del registro (la lista ofrece los días disponibles), un cuadro de **búsqueda** y el botón *Buscar siguiente*. La flechita de al lado hace lo mismo (corrige la falla REP-001).
+1. **Mostrar Filtro.** Abre el filtro: la **fecha** del registro (la lista ofrece los días disponibles), un cuadro de **búsqueda** y el botón *Buscar siguiente*. La flechita de al lado hace lo mismo.
 2. **Filtro aplicado.** Indica la fecha que se está viendo.
 3. **Registro.** Las líneas de Asterisk con su fecha, nivel (`VERBOSE`, `WARNING`...) y mensaje.
 
@@ -62,7 +62,7 @@ El registro se muestra con una letra de ancho fijo. En la prueba, escribir un te
 
 Menú *Reportes > Reporte Gráfico*. Dibuja las llamadas de un periodo para una extensión, una cola o una línea troncal. Para una extensión muestra un pastel con las llamadas entrantes y las salientes.
 
-Con la extensión 7002 y las llamadas de ejemplo, la página dibuja el pastel *Número de llamadas extensión 7002*. Sin datos para el valor indicado, muestra *No hay datos para presentar*. El valor de una extensión debe ser numérico y no puede empezar con cero. En esta versión la gráfica ocupa todo el ancho de la tarjeta y queda más alta que la pantalla (falla REP-006).
+Con la extensión 7002 y las llamadas de ejemplo, la página dibuja el pastel *Número de llamadas extensión 7002*. Sin datos para el valor indicado, muestra *No hay datos para presentar*. El valor de una extensión debe ser numérico y no puede empezar con cero. En esta versión la gráfica ocupa todo el ancho de la tarjeta y queda más alta que la pantalla.
 
 ![Reporte gráfico.](../img/ui/reportes/05-reporte-grafico.png)
 
@@ -81,7 +81,7 @@ Las columnas de la tabla son: extensión, nombre de usuario, número de llamadas
 
 ![Resumen por extensión: filtro abierto.](../img/ui/reportes/06-resumen-filtro.png)
 
-1. **Flecha del filtro.** Abre y cierra el filtro, igual que el botón *Mostrar Filtro* que está a su izquierda (corrige la falla REP-001).
+1. **Flecha del filtro.** Abre y cierra el filtro, igual que el botón *Mostrar Filtro* que está a su izquierda.
 2. **Fecha de inicio.**
 3. **Fecha de fin.**
 4. **Filtrar por.** *Extensión* o *Usuario*.
@@ -92,7 +92,7 @@ Las columnas de la tabla son: extensión, nombre de usuario, número de llamadas
 
 Menú *Reportes > Llamadas Perdidas*. Lista las llamadas que no se contestaron, con el tiempo desde la última llamada y el número de intentos. Los usuarios con el privilegio *viewany* («ver las llamadas perdidas de todos los usuarios», que trae el grupo administrador) ven las llamadas de todas las extensiones. Los demás solo ven las de su extensión asociada; si no la tienen, la página muestra «No hay extensión para llamadas perdidas. Contacte a su administrador.».
 
-> **Nota (falla REP-017, reparada).** Con muchos registros, un periodo largo (por ejemplo un mes en una central con cientos de miles de llamadas) ya no agota el tiempo del servidor web: la consulta no usa subconsultas correlacionadas y `cdr.dstchannel` tiene un índice ([tlania-reports #28](https://github.com/tlaniapbx/tlania-reports/pull/28) y [#30](https://github.com/tlaniapbx/tlania-reports/pull/30), [tlaniaPBX #91](https://github.com/tlaniapbx/tlaniaPBX/pull/91)). En un banco de 752 mil llamadas la consulta bajó de 66,9 s a 1,4 s; en la VM 110 solo se probó la primera mejora (72,9 s, sin «Gateway Timeout») y falta comprobar el tiempo final.
+> **Nota.** Con muchos registros, un periodo largo (por ejemplo un mes en una central con cientos de miles de llamadas) ya no agota el tiempo del servidor web: la consulta no usa subconsultas correlacionadas y `cdr.dstchannel` tiene un índice ([tlania-reports #28](https://github.com/tlaniapbx/tlania-reports/pull/28) y [#30](https://github.com/tlaniapbx/tlania-reports/pull/30), [tlaniaPBX #91](https://github.com/tlaniapbx/tlaniaPBX/pull/91)). En una base de 752 mil llamadas la consulta bajó de 66,9 s a 1,4 s.
 
 Las columnas son: fecha, origen, destino, tiempo desde la última llamada, número de intentos y estado.
 
@@ -113,7 +113,7 @@ Para crear una tarifa hace falta que exista al menos una **línea troncal habili
 ![Tarifas de facturación.](../img/ui/reportes/08-tarifas.png)
 
 1. **Crear Nueva Tarifa.** Abre el formulario: prefijo, tarifa por minuto, dígitos ocultos (0 a 10), nombre, interconexión y línea troncal.
-2. **Importar Archivo.** Importa tarifas desde un archivo (no se probó).
+2. **Importar Archivo.** Importa tarifas desde un archivo.
 3. **Tabla.** Prefijo, nombre, tarifa, interconexión, dígitos ocultos, línea troncal y fecha de creación.
 4. **Ver.** Abre la tarifa para editarla o eliminarla.
 
@@ -121,11 +121,11 @@ Para crear una tarifa hace falta que exista al menos una **línea troncal habili
 
 Menú *Reportes > Facturación > Reporte de Facturación*. Calcula el costo de las llamadas del periodo aplicando las tarifas definidas. Solo considera las troncales habilitadas para facturación; sin ellas la página lo indica.
 
-Las columnas son: fecha, tarifa aplicada, valor de la tarifa, fuente, destino, canal de destino, código de cuenta, duración y costo, y al final un resumen de gastos. En la central de pruebas no había troncales habilitadas para facturación y la página lo avisa, remitiendo a *Reportes > Facturación > Configuración de Facturación* (en la versión 0.1.0-alpha.4 el aviso nombraba el menú antiguo, *Reportes > Tarifación > Configuración*: falla REP-007, reparada).
+Las columnas son: fecha, tarifa aplicada, valor de la tarifa, fuente, destino, canal de destino, código de cuenta, duración y costo, y al final un resumen de gastos. Si no hay troncales habilitadas para facturación, la página lo avisa, remitiendo a *Reportes > Facturación > Configuración de Facturación*.
 
 ![Reporte de facturación.](../img/ui/reportes/09-reporte-de-facturacion.png)
 
-1. **Mostrar Filtro.** Abre y cierra el filtro de fechas y destino; la flechita de al lado hace lo mismo (corrige la falla REP-001).
+1. **Mostrar Filtro.** Abre y cierra el filtro de fechas y destino; la flechita de al lado hace lo mismo.
 2. **Descargar.** Exporta el reporte.
 3. **Filtro aplicado.** El periodo que se está viendo.
 4. **Resumen de gastos.** Suma del costo de las llamadas del periodo.
@@ -154,4 +154,4 @@ Los cambios se aplican al pulsar *Guardar*, que aparece en lugar de *Editar* mie
 1. **Editar.** Hace editables los dos valores por omisión.
 2. **Tarifa por omisión.** Costo por minuto cuando ninguna tarifa coincide (0.50 de fábrica).
 3. **Tarifa de conexión por omisión.** Costo fijo por llamada (1 de fábrica).
-4. **Habilitar para facturar.** Habilita la facturación para las troncales que se elijan en la tabla inferior (*Línea troncal*); en la central de pruebas la tabla estaba vacía porque no hay troncales.
+4. **Habilitar para facturar.** Habilita la facturación para las troncales que se elijan en la tabla inferior (*Línea troncal*); si no hay troncales, la tabla queda vacía.

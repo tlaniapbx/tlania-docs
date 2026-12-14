@@ -27,9 +27,8 @@ bash tools/manual-pdf/build.sh --manual-dir docs/capacitacion --out docs/capacit
 ## Qué páginas entran y en qué orden
 
 1. `README.md` del manual, como capítulo "Presentación".
-2. Las páginas enlazadas desde `README.md`, en el orden del índice (`TRACE.md` queda fuera).
+2. Las páginas enlazadas desde `README.md`, en el orden del índice.
 3. Las páginas numeradas de `ui/` (`ui/NN-*.md`) que el índice no mencione, en orden de nombre.
-4. `ui/FALLAS.md`, si existe, como último capítulo.
 
 Cada capítulo toma su título del primer encabezado `#`. Los enlaces entre páginas pasan a enlaces internos
 del PDF; los enlaces a rutas del repositorio fuera del manual pasan a texto. Las imágenes

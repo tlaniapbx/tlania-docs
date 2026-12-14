@@ -35,7 +35,7 @@ Otras tareas las crea la interfaz web cuando usted activa la opción:
 
 | Archivo | Lo crea | Qué hace |
 |---|---|---|
-| `/etc/cron.d/tlania-automatic-backup` | **Sistema → Respaldar/Restaurar → Establecer Respaldo Automático** | Respaldo diario, semanal o mensual a las 23:59 ([Respaldo](08-respaldo-restauracion.md#tareas-programadas)). Incluye las funciones y los procedimientos almacenados de MariaDB (falla SIS-038, reparada) |
+| `/etc/cron.d/tlania-automatic-backup` | **Sistema → Respaldar/Restaurar → Establecer Respaldo Automático** | Respaldo diario, semanal o mensual a las 23:59 ([Respaldo](08-respaldo-restauracion.md#tareas-programadas)). Incluye las funciones y los procedimientos almacenados de MariaDB |
 | `/etc/cron.daily/rm_backups` | **Borrar backups más antiguos que** (misma página) | Borra los respaldos de más de N días |
 | `/etc/cron.daily/rm_recordings`, `/etc/cron.daily/rm_faxes` | `/usr/share/tlania/privileged/create_rm_crons` | Borran grabaciones o faxes de más de N días ([Respaldo](08-respaldo-restauracion.md#tareas-programadas)) |
 | `/etc/cron.d/vacations` | **Correo Electrónico → Vacaciones** | Cada día a las 00:59 activa y termina las respuestas de vacaciones según sus fechas |
@@ -44,8 +44,7 @@ Otras tareas las crea la interfaz web cuando usted activa la opción:
 > **Nota.** El `cron` de Debian no ejecuta los archivos de `/etc/cron.d` con un punto en el
 > nombre; por eso los paquetes de Tlania instalan `tlania`, `tlania-portknock` y
 > `tlania-checkspamfolder` sin punto. Con `tlania-email-admin` anterior a 5.0.0.41 el antispam
-> escribía `checkSpamFolder.cron` y el borrado de spam nunca corría (falla COR-008 del
-> [registro de fallas](ui/FALLAS.md)); al actualizar el paquete, el archivo anterior se renombra
+> escribía `checkSpamFolder.cron` y el borrado de spam nunca corría; al actualizar el paquete, el archivo anterior se renombra
 > solo.
 
 Dos temporizadores de systemd completan la lista:
@@ -99,8 +98,6 @@ archivos propios, sin editar los de Debian:
 | `/etc/php/8.4/fpm/pool.d/zz-tlania-www-off.conf` | Apaga en la práctica el grupo `www` de Debian: no inicia procesos y su socket solo lo abre `root` |
 | `/etc/php/8.4/mods-available/tlania.ini` | Ajustes de PHP para FPM y la terminal (`90-tlania.ini`): subidas y memoria de hasta 1024 MB y sesiones en `/var/lib/php/session-asterisk` |
 
-<!-- CAPTURA PENDIENTE: terminal con systemctl status apache2 php8.4-fpm y la lista de /etc/apache2/conf-enabled de la central (S4) -->
-
 Comprobar:
 
 ```sh
@@ -116,7 +113,7 @@ no existe: `systemctl restart php8.4-fpm`. Una página que tarda más de 300 seg
 `504`; por eso la restauración de respaldos corre aparte ([Respaldo](08-respaldo-restauracion.md#el-motor-de-respaldo-backupengine)).
 **Reportes → Llamadas perdidas** con un mes de llamadas (cientos de miles) llegaba a pasar de 300
 segundos y terminaba en «Gateway Timeout» (`504`); la consulta se reescribió y `cdr.dstchannel` tiene
-ahora un índice (falla REP-017, reparada; véase [Reportes](ui/07-reportes.md)).
+ahora un índice (véase [Reportes](ui/07-reportes.md)).
 
 Después de cambiar algo de esta configuración:
 

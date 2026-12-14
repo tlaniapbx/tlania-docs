@@ -67,7 +67,7 @@ En **Administrador**, pulse **Ver** en la fila de la jaula y luego **Modificar**
 1. **Nro Intentos Fallidos.** Un número de 1 a 1000.
 2. **Tiempo de Bloqueo (horas).** Un número de 1 a 8760 (un año).
 3. **Lista Blanca.** Escriba las direcciones o redes separadas por espacios o comas, por ejemplo
-   `127.0.0.1 ::1 192.168.100.0/24 203.0.113.7`. Conserve las que ya están: lo que borre deja de
+   `127.0.0.1 ::1 192.0.2.0/24 203.0.113.7`. Conserve las que ya están: lo que borre deja de
    estar protegido. Puede dejarla vacía.
 4. **Guardar.** Aplica los cambios de inmediato y vuelve a la lista con el mensaje «Modificado
    correctamente».
@@ -86,7 +86,7 @@ Las direcciones de la **Lista Blanca** nunca se bloquean, aunque se equivoquen d
 
 - **La red local se agrega sola.** Cada vez que la red de la central se enciende (al arrancar, al
   conectar el cable o al recibir dirección), la central agrega sus redes locales (las redes privadas
-  de sus tarjetas de red, por ejemplo `192.168.100.0/24`) a la lista blanca de cada jaula que
+  de sus tarjetas de red) a la lista blanca de cada jaula que
   conserva la lista de fábrica (`127.0.0.1 ::1`). Así un equipo de su oficina que se equivoca de
   contraseña no queda bloqueado, aunque la central se haya instalado sin red.
 - **Las listas que usted cambió se conservan.** Si una jaula tiene una lista distinta de la de

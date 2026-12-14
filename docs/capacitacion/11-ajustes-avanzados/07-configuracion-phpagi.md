@@ -19,8 +19,9 @@ toman decisiones durante una llamada. Solo para el técnico; normalmente no se t
 3. **Correo de errores a.** Correo al que se envían los errores.
 4. **Nombre del servidor.** Nombre de esta central.
 5. **Directorio temporal.** Carpeta donde se guardan archivos temporales. Normalmente se deja como está.
-6. **Ruta a text2wave.** Ubicación del programa que convierte texto en voz (Festival). Normalmente se
-   deja como está.
+6. **Ruta a text2wave.** Campo heredado de un programa de texto a voz que Tlania ya no usa; las
+   versiones recientes ya no lo muestran. Déjelo como está. Para mensajes hablados vea
+   [Texto a voz](../10-funciones/08-texto-a-voz.md).
 7. **Servidor.** Servidor de la puerta de control (Asterisk Manager) al que se conecta PHPAGI.
 8. **Puerto.** Puerto para conectarse a la puerta de control.
 9. **Usuario.** Usuario para conectarse a la puerta de control.

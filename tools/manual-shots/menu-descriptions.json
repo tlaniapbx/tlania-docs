@@ -45,7 +45,7 @@
  "tools": "Acceso al grupo de herramientas de administración de Asterisk.",
  "asterisk_cli": "Consola de comandos de Asterisk dentro de la web.",
  "file_editor": "Edita los archivos de configuración de Asterisk desde la web.",
- "festival": "Configura la síntesis de voz Festival para mensajes hablados.",
+ "text_to_speech": "Crea mensajes hablados a partir de un texto, con Piper o, de forma opcional, ElevenLabs.",
  "recordings": "Administra las grabaciones de sistema (avisos y mensajes) en formato de audio.",
  "cdrreport": "Reporte de registros de llamadas (CDR) con filtros por fecha, origen, destino y duración.",
  "channelusage": "Uso de canales por troncal y por período.",

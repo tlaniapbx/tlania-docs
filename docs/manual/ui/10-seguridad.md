@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 Este capítulo describe el menú **Seguridad** de la interfaz web: la auditoría de accesos, las revisiones de contraseñas, el certificado HTTPS, el cortafuegos con su golpeo de puertos y GeoIP, y Fail2Ban. En cada figura, los recuadros rojos numerados señalan los controles que explica la lista que está debajo; los números coinciden.
 
-> Todas las pruebas de este capítulo se hicieron en una central de laboratorio. Las direcciones IP de las figuras están enmascaradas.
+> Las direcciones IP de las figuras están enmascaradas.
 
 ## Auditoría
 
@@ -79,8 +79,6 @@ se haya pedido un certificado desde esta página o no esté instalado el paquete
 `tlania-security`), la tarea no hace nada. Si la renovación falla, la central sigue usando el certificado anterior hasta
 que venza; el motivo aparece al ejecutar como root la misma tarea, `/etc/cron.daily/renewssl`, sin redirigir su salida
 de error.
-
-<!-- CAPTURA PENDIENTE: Certificado HTTPS entrando por un nombre de dominio, con el formulario de correo y dominio (S4) -->
 
 ## Reglas del cortafuegos
 
@@ -258,8 +256,6 @@ clave de MaxMind guardada, usa GeoLite2 de MaxMind; si no la hay, o si la descar
 gratuita sin clave «IP to Country Lite» de DB-IP (licencia CC BY 4.0). La central necesita salida a internet para
 descargarlos; si falla, el motivo queda en `journalctl -u tlania-geoip-update.service` y como notificación de Tlania.
 
-<!-- CAPTURA PENDIENTE: Clave de GeoIP con el menú renombrado (S4) -->
-
 ## Mapa de GeoIP
 
 Menú: **Seguridad ▸ Cortafuegos ▸ Mapa GeoIP**
@@ -278,7 +274,7 @@ En una central nueva con salida a internet, los datos llegan solos unos minutos 
 1. **Mapa.** Con los datos de países ya descargados, el mapa mundial aparece con sus fronteras; se puede acercar y alejar con los botones de la esquina.
 2. **Leyenda.** «Atacantes bloqueados por Fail2ban»: los países de donde vienen los bloqueos se marcan con ese color.
 
-> **Nota.** En la versión 0.1.0-alpha.4, sin la clave de GeoIP, la página mostraba un panel vacío, sin mapa ni mensaje (falla SEG-006, reparada).
+> **Nota.** En la versión 0.1.0-alpha.4, sin la clave de GeoIP, la página mostraba un panel vacío, sin mapa ni mensaje.
 
 ## Administrador de Fail2Ban
 
@@ -294,7 +290,7 @@ Fail2Ban bloquea durante un tiempo las direcciones que fallan demasiadas veces a
 
 El botón (1) apaga o enciende Fail2Ban. La tabla (2) agrupa las jaulas en asterisk, sshd, postfix, apache y cyrus; cada fila muestra sus jaulas (por ejemplo `apache-auth` o `postfix-sasl`). Con (3) abre el detalle de una jaula.
 
-> **Nota (falla SEG-005, reparada).** La lista blanca de fábrica contiene `127.0.0.1` y `::1`. Las redes privadas a las
+> **Nota.** La lista blanca de fábrica contiene `127.0.0.1` y `::1`. Las redes privadas a las
 > que está conectado el servidor se agregan al instalar o actualizar el paquete `tlania-security` y, en una central
 > instalada desde la ISO, en el primer arranque ([tlania-firstboot #18](https://github.com/tlaniapbx/tlania-firstboot/pull/18)). Si administra la central desde fuera de esas redes, agregue
 > su dirección a la lista blanca de cada jaula desde *Modificar*, para no bloquearse al equivocar la contraseña.
@@ -331,7 +327,3 @@ Direcciones que Fail2Ban tiene bloqueadas en este momento.
 Marque las direcciones que quiera liberar y pulse (1); la página pide confirmación. La tabla (2) muestra la jaula, la dirección y el país.
 
 > **Nota.** Si se bloquea a sí mismo, otro administrador (o la consola del servidor) puede liberarlo desde aquí.
-
-## Cómo se probó
-
-El resultado de cada función probada, página por página, está en [pruebas/seguridad.md](pruebas/seguridad.md). Lo que falló, con su causa y su estado de reparación, está en [fallas/seguridad.md](fallas/seguridad.md).

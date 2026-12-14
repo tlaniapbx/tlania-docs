@@ -76,8 +76,6 @@ de Asterisk (AMI), la del usuario de base de datos de la PBX y la del administra
 quedan en `/etc/tlania.conf` (solo `root`, modo `0600`). Úselo solo con el primer arranque
 terminado.
 
-<!-- CAPTURA PENDIENTE: diálogo de change-passwords en la consola, con los campos vacíos (S4) -->
-
 `tlania-admin-passwords` es la herramienta que hace el trabajo (`man tlania-admin-passwords`):
 
 | Opción | Qué hace |
@@ -114,7 +112,7 @@ falló (nunca vuelve a pedir contraseñas ya fijadas).
   [Firewall](09-firewall-fail2ban-portknock.md).
 - **Fail2Ban:** se inicia el servicio, pero en esta versión no se agregan las redes locales a las
   listas blancas (`ignoreip`) de los jails; tras instalar desde la ISO quedan `127.0.0.1 ::1`
-  (falla conocida, regresión de SEG-005 del [registro de fallas](ui/FALLAS.md)). Con la red ya
+  (falla conocida). Con la red ya
   configurada, ejecute como `root` `/usr/share/tlania/privileged/fb_client localnets`, que agrega
   las redes privadas de las interfaces a los jails con la lista de fábrica (también `sshd`) y
   recarga Fail2Ban.
@@ -214,8 +212,6 @@ se aplique.
   2 no se eligió idioma; 3 no se pudo guardar la selección o falló la recarga.
 - No cambia el idioma de las extensiones que tienen uno propio (campo *Language Code*).
 
-<!-- CAPTURA PENDIENTE: menú de idioma de tlania-change-language sin argumento, en la consola (S4) -->
-
 Comprobación:
 
 ```sh
@@ -252,8 +248,6 @@ cambia en **Sistema → Red → Parámetros de Red** ([menú Sistema](ui/01-sist
 El resumen que sigue trae: carga del sistema y tiempo encendido, versión de Asterisk y llamadas
 activas (o `OFFLINE` si Asterisk no responde), memoria, uso del disco `/`, uso de swap, sesiones
 abiertas y número de procesos.
-
-<!-- CAPTURA PENDIENTE: consola tras iniciar sesión como root, con el banner de motd.sh y el resumen del equipo (S4) -->
 
 ## Comprobaciones
 

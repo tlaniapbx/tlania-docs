@@ -20,11 +20,11 @@ basado en Issabel 5 para Debian 13.
 
 | Ruta | Contenido |
 | --- | --- |
-| `docs/manual/` | Manual de instalación y uso, con la interfaz web ilustrada (`docs/manual/ui/`), el registro de fallas (`FALLAS.md`), las ramas que las reparan (`REPARACIONES.md`) y el PDF del manual |
+| `docs/manual/` | Manual de instalación y uso, con la interfaz web ilustrada (`docs/manual/ui/`) y el PDF del manual |
 | `docs/capacitacion/` | Guía de capacitación paso a paso, con imágenes, y su PDF |
-| `tools/manual-shots/` | Herramienta que toma y anota las capturas de pantalla y genera los registros de fallas |
+| `tools/manual-shots/` | Herramienta que toma y anota las capturas de pantalla |
 | `tools/manual-pdf/` | Herramienta que construye los PDF del manual y de la guía |
-| `tests/docs/`, `tests/manual-pdf/` | Pruebas de las páginas, los registros y las herramientas |
+| `tests/docs/`, `tests/manual-pdf/` | Pruebas de las páginas y las herramientas |
 
 Estos archivos vivían antes en [`tlania-distro`](https://github.com/tlaniapbx/tlania-distro), en las
 mismas rutas; el historial de cada archivo se conserva aquí.
@@ -38,14 +38,9 @@ bash .github/ci/docs-tests.sh --install  # instala antes las herramientas (Debia
 
 El workflow `docs` ejecuta lo mismo en Debian 13 y revisa todo el historial con gitleaks.
 
-## Sobre este repositorio
+## Errores
 
-Este repositorio contiene la documentación de usuario de Tlania PBX: el manual de instalación y uso
-(`docs/manual/`), la guía de capacitación (`docs/capacitacion/`) y las herramientas que toman las
-capturas y construyen los PDF (`tools/`). No produce ningún paquete Debian.
-
-Sus pruebas están en `tests/` y se ejecutan con `.github/ci/docs-tests.sh`, como se indica en la sección
-anterior. Si encuentra un error en el manual o en la guía, repórtelo en los
+Si encuentra un error en el manual o en la guía, repórtelo en los
 [Issues](https://github.com/tlaniapbx/tlania-docs/issues) del repositorio.
 
 ## Licencia

@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-# CI de tlania-docs: pruebas de la guía, el manual, los registros de fallas y las herramientas
+# CI de tlania-docs: pruebas de la guía, el manual y las herramientas
 # (.github/ci/docs-tests.sh) y gitleaks sobre todo el historial. Sin secretos, solo lectura.
 name: docs
 
