@@ -14,6 +14,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 Documentación de usuario de [Tlania PBX](https://github.com/tlaniapbx), el sistema de comunicaciones
 basado en Issabel 5 para Debian 13.
 
+Sitio del proyecto: [tlaniapbx.com](https://www.tlaniapbx.com) · guías en PDF: [tlaniapbx.com/capacitacion](https://www.tlaniapbx.com/capacitacion/) · videos de capacitación: [YouTube @TlaniaPBX](https://www.youtube.com/@TlaniaPBX).
+
 <p align="center">
   <img src="docs/images/greca_escalonada_piramide.png" alt="" width="820">
 </p>
