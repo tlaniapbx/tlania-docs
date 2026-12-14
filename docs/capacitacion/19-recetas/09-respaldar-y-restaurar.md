@@ -28,7 +28,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 ## Cómo comprobar que funciona
 
-Después de restaurar, revise que lo que cambió desde el respaldo volvió a su estado anterior. En el laboratorio se borró una ruta saliente, se restauró y la ruta regresó.
+Después de restaurar, revise que lo que cambió desde el respaldo volvió a su estado anterior. Por ejemplo, si borra una ruta saliente y restaura, la ruta regresa.
 
 ---
 

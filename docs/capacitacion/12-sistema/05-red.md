@@ -37,7 +37,7 @@ Abajo hay un quinto campo, **Dispositivo de puerta de enlace**: la conexión de 
 
 ### Paso a paso: cambiar un dato de red
 
-En el laboratorio se agregó un DNS secundario, se comprobó y se quitó de nuevo.
+Por ejemplo, puede agregar un DNS secundario, comprobarlo y quitarlo de nuevo.
 
 **Paso 1.** Pulse **Editar Parámetros de Red**, cambie el dato y pulse **Guardar**.
 
@@ -67,7 +67,7 @@ normalmente se dejan vacíos.
 4. **Activar DHCP.** Inicia el servidor DHCP.
 
 > **Importante.** No active el servicio en una red que ya tiene otro servidor DHCP (casi siempre el
-> router): habría conflictos y equipos sin red. En el laboratorio solo se comprobó la validación.
+> router): habría conflictos y equipos sin red.
 
 ## Lista de Clientes DHCP
 

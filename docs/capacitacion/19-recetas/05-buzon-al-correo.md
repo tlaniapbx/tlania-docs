@@ -25,7 +25,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 Desde otra extensión marque `*` y el número del buzón (por ejemplo `*300`) o llame a la extensión y deje que pase al buzón; deje un mensaje y revise el Webmail: debe llegar en menos de un minuto.
 
-> **Probado.** En el laboratorio (0.1.0-beta.1), el mensaje del buzón llegó a la cuenta de recepción
+> **Nota.** El mensaje del buzón llega a la cuenta de recepción
 > con el aviso en español y el audio adjunto.
 
 ---

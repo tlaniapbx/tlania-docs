@@ -4,7 +4,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 -->
 # Recetas: tareas completas
 
-Cada receta junta, en orden, las páginas de la guía que resuelven una tarea completa de una oficina. Todas se probaron en la central de laboratorio con la oficina de ejemplo. Antes de empezar, llene la [hoja de planificación](../00-antes-de-empezar/03-hoja-de-planificacion.md).
+Cada receta junta, en orden, las páginas de la guía que resuelven una tarea completa de una oficina. Todas usan la oficina de ejemplo. Antes de empezar, llene la [hoja de planificación](../00-antes-de-empezar/03-hoja-de-planificacion.md).
 
 ## En esta parte
 

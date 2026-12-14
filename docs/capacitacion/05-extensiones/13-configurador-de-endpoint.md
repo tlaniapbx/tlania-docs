@@ -18,7 +18,7 @@ y los teléfonos deben estar conectados a la misma red que la central. La pantal
 > **Importante.** **Buscar** recorre toda la red de la oficina y el botón de configurar cambia la
 > configuración de los teléfonos elegidos: si se equivoca de teléfono o de extensión, ese teléfono deja
 > de funcionar hasta que se corrija. Hágalo fuera del horario de trabajo y con la lista de teléfonos a
-> la mano. En el laboratorio de esta guía no se buscó ni se configuró ningún teléfono: las imágenes
+> la mano. Las imágenes de esta guía
 > muestran la pantalla antes de usarla.
 
 ![Configurador de Endpoint](../img/pasos/endpoint-01-pantalla.png)

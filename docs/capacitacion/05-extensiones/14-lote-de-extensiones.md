@@ -30,7 +30,7 @@ plantilla.
 **Paso 1.** Prepare el archivo. La primera línea lleva el nombre de las columnas; las cuatro
 obligatorias son **Display Name** (nombre), **User Extension** (número), **Secret** (contraseña del
 teléfono: al menos 6 caracteres, con mayúsculas, minúsculas y números) y **Tech** (`pjsip` o `iax2`).
-Este es el archivo que se cargó en el laboratorio:
+Ejemplo de archivo:
 
 ```text
 Display Name,User Extension,Secret,Tech

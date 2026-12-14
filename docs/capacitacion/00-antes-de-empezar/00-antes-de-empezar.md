@@ -35,7 +35,7 @@ Los recuadros con título aclaran algo:
 Al final de cada página hay enlaces para ir a la página **anterior**, a la **siguiente**, al índice
 de la parte y al **inicio** de la guía.
 
-Las imágenes se tomaron en una central de laboratorio recién instalada con esta versión. En su
+Las imágenes corresponden a una central recién instalada con esta versión. En su
 central los nombres y números que usted haya creado serán otros.
 
 ## En esta parte

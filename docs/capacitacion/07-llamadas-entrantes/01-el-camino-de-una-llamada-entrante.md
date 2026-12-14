@@ -62,12 +62,12 @@ El corazón del ejemplo es la condición horaria, que reparte las llamadas segú
 
 ## Cómo comprobar que funciona
 
-En el laboratorio de esta guía se probó así, con dos softphones:
+Así se comporta la central:
 
-- **Fuera de horario** (23:45): la llamada entró por la ruta, la condición la mandó al «Aviso
-  cerrado», sonó el aviso completo (14 segundos) y después el buzón 300 grabó el mensaje. En
-  **Reportes › Reporte CDR** quedó como contestada hacia `vms300`.
-- **Menú de voz:** al marcar `1` durante el menú, sonó y contestó la extensión 103 (Ventas).
+- **Fuera de horario:** la llamada entra por la ruta, la condición la manda al «Aviso
+  cerrado», suena el aviso completo y después el buzón 300 graba el mensaje. En
+  **Reportes › Reporte CDR** queda como contestada hacia `vms300`.
+- **Menú de voz:** al marcar `1` durante el menú, suena la extensión 103 (Ventas).
 
 Si al llamar desde un celular no pasa esto, vea [Si algo falla](../20-si-algo-falla/00-si-algo-falla.md).
 

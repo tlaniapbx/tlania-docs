@@ -24,7 +24,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 ## Cómo comprobar que funciona
 
-Haga una llamada de prueba, marque `*1` y hable unos segundos: la grabación debe aparecer en la lista. En el laboratorio, `*1` en una llamada de la 103 a la 104 dejó un archivo que se escuchó y se descargó.
+Haga una llamada de prueba, marque `*1` y hable unos segundos: la grabación debe aparecer en la lista. Por ejemplo, `*1` en una llamada de la 103 a la 104 deja un archivo que puede escuchar y descargar.
 
 ---
 

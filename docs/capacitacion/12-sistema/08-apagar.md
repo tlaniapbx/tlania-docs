@@ -46,7 +46,7 @@ después, el equipo se apaga por completo. Para encenderlo hay que pulsar su bot
 
 Tras **Reiniciar**, espere unos minutos y vuelva a entrar a la web; después haga una llamada de prueba
 entre dos extensiones.
-En el laboratorio la central volvió en menos de dos minutos, con los teléfonos registrados de nuevo y
+La central vuelve en menos de dos minutos, con los teléfonos registrados de nuevo y
 la tarjeta de la línea analógica funcionando.
 
 ---

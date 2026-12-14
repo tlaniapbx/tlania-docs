@@ -60,9 +60,9 @@ llamadas quedan en **Reportes › Reporte CDR**; escriba «Sonar todos» en **Bu
 
 ### Cómo suena cada estrategia
 
-En el laboratorio se hicieron llamadas al grupo con cada estrategia, con **Tiempo Timbre** en 6
-segundos, sin que nadie contestara, y se anotó en qué orden sonaron los teléfonos. Después se repitió
-con la 202 ocupada en otra llamada. Así se comportan:
+Con **Tiempo Timbre** en 6
+segundos y sin que nadie conteste, los teléfonos suenan en el orden de la tabla; la segunda
+columna muestra el caso con la 202 ocupada en otra llamada. Así se comporta cada estrategia:
 
 | Estrategia | Con todos libres | Con la 202 (la primera de la lista) ocupada |
 |---|---|---|

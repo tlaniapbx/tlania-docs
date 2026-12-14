@@ -24,7 +24,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 ## Cómo comprobar que funciona
 
-Marque `*43` (prueba de eco): debe oír su propia voz. En el laboratorio, la 101 se conectó con Linphone y la 102 desde el navegador, y las dos hablaron con otras extensiones.
+Marque `*43` (prueba de eco): debe oír su propia voz. Puede conectar, por ejemplo, la 101 con Linphone y la 102 desde el navegador, y las dos hablan con otras extensiones.
 
 ---
 

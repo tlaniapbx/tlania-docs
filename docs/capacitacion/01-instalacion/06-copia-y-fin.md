@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 Después de la última confirmación del disco, el instalador trabaja solo. No pulse nada ni apague el
 equipo hasta que aparezca la pantalla «Terminar la instalación». Toda la instalación tarda entre 15 y
-40 minutos, según la velocidad del disco y del procesador (en el laboratorio, 28 minutos en una
+40 minutos, según la velocidad del disco y del procesador (por ejemplo, 28 minutos en una
 máquina virtual de 4 núcleos y 8 GB con el servidor cargado). Lo más largo es el paso 20.
 
 ## Paso 19. Sistema base
@@ -33,7 +33,7 @@ Al terminar el sistema base aparece unos segundos la ventana «Configurando apt�
    administración, el correo y los demás programas de Tlania. Es la parte más larga.
 2. **Barra de avance.** Cerca del 94 % configura el soporte para tarjetas analógicas; abajo se lee
    «Configurando dahdi-dkms (amd64)». Ahí prepara los controladores de la tarjeta para este equipo y puede quedarse
-   varios minutos (en el laboratorio, unos 6) en el mismo programa: es normal.
+   varios minutos (unos 6 en una máquina virtual) en el mismo programa: es normal.
 
 ## Paso 21. Cargador de arranque
 

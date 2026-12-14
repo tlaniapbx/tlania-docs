@@ -64,8 +64,7 @@ Si la extensión suena y se oye la música, la central, la extensión y el audio
 ## Cómo comprobar que funciona
 
 `asterisk -rx "pjsip show contacts"` debe listar cada teléfono como `Avail`, y
-`asterisk -rx "dahdi show status"` debe mostrar la tarjeta en `OK`. Todos estos comandos se probaron en la central
-de laboratorio con Tlania 0.1.0-beta.1.
+`asterisk -rx "dahdi show status"` debe mostrar la tarjeta en `OK`.
 
 ---
 

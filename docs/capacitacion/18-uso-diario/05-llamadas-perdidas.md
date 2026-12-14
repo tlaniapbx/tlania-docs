@@ -27,8 +27,8 @@ Contacte a su administrador.».
 > [Permisos de grupo](../12-sistema/06-usuarios-y-grupos.md).
 
 > **Nota.** Con muchas llamadas en el rango (un mes en una central con cientos de miles de registros)
-> el reporte ya no termina en «Gateway Timeout»: en una prueba de laboratorio con 752 mil llamadas la
-> consulta tardó 1,4 segundos. Si aun así tarda, consulte rangos más cortos.
+> el reporte ya no termina en «Gateway Timeout»: con 752 mil llamadas la
+> consulta tarda alrededor de 1,4 segundos. Si aun así tarda, consulte rangos más cortos.
 
 ---
 

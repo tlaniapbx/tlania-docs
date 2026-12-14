@@ -58,13 +58,13 @@ en lugar de «Abierto o cerrado».
 
 ## Cómo comprobar que funciona
 
-En el laboratorio se probaron los tres casos con llamadas a la ruta entrante:
+Al llamar a la ruta entrante, los tres casos se comportan así:
 
-- **Fuera de horario:** un domingo en la noche, la llamada oyó «Aviso cerrado».
-- **En horario de oficina:** se cambió por un momento el grupo «Horario de oficina» a todos los días,
-  de 0:00 a 23:59, y la llamada llegó al IVR «Menú principal».
-- **En día festivo:** con el horario todavía abierto, se puso la fecha de hoy en «Días festivos» y la
-  llamada oyó «Aviso cerrado». Con el 25 de diciembre de nuevo, la llamada volvió al IVR.
+- **Fuera de horario:** por ejemplo, un domingo en la noche, la llamada oye «Aviso cerrado».
+- **En horario de oficina:** si el grupo «Horario de oficina» cubre todos los días,
+  de 0:00 a 23:59, la llamada llega al IVR «Menú principal».
+- **En día festivo:** aunque el horario esté abierto, si la fecha de hoy está en «Días festivos» la
+  llamada oye «Aviso cerrado». Con el 25 de diciembre de nuevo, la llamada vuelve al IVR.
 
 Para probarlo usted sin esperar a la noche, cambie por un momento las horas del grupo horario, llame y
 déjelas como estaban.

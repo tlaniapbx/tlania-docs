@@ -16,7 +16,7 @@ prueba de concepto, no apta para producción.
 
 Las pruebas de instalación cuyos resultados se dan aquí se hicieron en máquinas virtuales QEMU/KVM
 con 2 vCPU, 4 GB de memoria y un disco virtual de 20 GB. La versión candidata que se publica se
-probó además en las máquinas virtuales del laboratorio, incluida una fila en un procesador físico
+probó además en otras máquinas virtuales, incluida una fila en un procesador físico
 x86-64-v2 (ver [CPU](#cpu) y
 [Límites conocidos](15-limites-conocidos.md#validación-de-esta-versión)). Medido en QEMU:
 
@@ -44,7 +44,7 @@ Medido en QEMU, con BIOS, UEFI y UEFI con Secure Boot:
 | `host` (la CPU del equipo de pruebas) | — | la instalación y todas las pruebas pasan |
 
 Las filas `qemu64` y `Nehalem` emulan el nivel de CPU. En un procesador físico x86-64-v2 (máquinas
-virtuales del laboratorio con el tipo de CPU `host`, con BIOS y con UEFI), la instalación desde la
+virtuales con el tipo de CPU `host`, con BIOS y con UEFI), la instalación desde la
 ISO de la versión candidata, las comprobaciones del sistema, las páginas web y la batería de
 pruebas pasaron.
 

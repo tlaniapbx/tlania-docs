@@ -44,8 +44,7 @@ la ruta entrante que la va a usar y vuelva a pulsar **Enviar** y **Aplicar Cambi
 
 ## Cómo comprobar que funciona
 
-Llame a la cola o a la ruta que usa la categoría y espere: debe escuchar su audio. En el laboratorio
-se hizo una llamada a la extensión 103 que reproducía la categoría `promociones`, y el teléfono recibió
+Llame a la cola o a la ruta que usa la categoría y espere: debe escuchar su audio. El teléfono recibe
 el audio subido, completo y en orden.
 
 ## Las opciones de la pantalla

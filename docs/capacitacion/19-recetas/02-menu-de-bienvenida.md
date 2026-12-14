@@ -25,7 +25,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 ## Cómo comprobar que funciona
 
-Llame al número de la oficina y marque 1: debe sonar ventas. Repita con 2. En el laboratorio, al marcar 1 sonó y contestó la 103.
+Llame al número de la oficina y marque 1: debe sonar ventas. Repita con 2. Al marcar 1 suena la 103.
 
 ---
 

@@ -12,8 +12,7 @@ troncal, las llamadas a celulares salen por Internet.
 
 ## Paso a paso: conectar un proveedor por Internet (ejemplo con netelip)
 
-Este ejemplo usa una **Línea SIP** de netelip, un proveedor por Internet que se probó en la central
-de laboratorio. Con otro proveedor los pasos son los mismos; cambian los datos.
+Este ejemplo usa una **Línea SIP** de netelip, un proveedor por Internet. Con otro proveedor los pasos son los mismos; cambian los datos.
 
 **Antes de empezar.** Tenga a mano lo que le entregó el proveedor. En el panel de netelip están en
 el **Configurador de Dispositivos** de la Línea SIP:
@@ -168,8 +167,8 @@ Entre a **Conectividad › Rutas salientes** y pulse **Añadir**.
   en **SIP Trunking**, netelip lo manda a la dirección IP pública de la oficina y el router tiene
   que pasar esas llamadas a la central.
 
-> **Importante.** Cada llamada de salida usa minutos o saldo del proveedor. En el laboratorio la
-> cuenta tiene una bolsa de minutos solo para celulares de México; las llamadas de entrada no se
+> **Importante.** Cada llamada de salida usa minutos o saldo del proveedor. Algunas cuentas
+> tienen una bolsa de minutos solo para celulares de México; las llamadas de entrada no se
 > descuentan.
 
 ## Las opciones de la pantalla

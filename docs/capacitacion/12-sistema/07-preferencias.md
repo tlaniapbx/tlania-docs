@@ -31,7 +31,7 @@ La central usa su fecha y hora para los reportes y para los horarios de las llam
 4. **Aplicar cambios.** Cambia la fecha, la hora y la zona de todo el servidor.
 
 > **Importante.** Cambiar la fecha o la zona afecta a todo el sistema, también a los reportes y a los
-> horarios. Esta pantalla **no se aplicó en la prueba de laboratorio**. Corrija la hora solo si está
+> horarios. Corrija la hora solo si está
 > claramente mal y revise después los horarios de llamadas entrantes.
 
 ## Temas
