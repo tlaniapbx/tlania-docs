@@ -1,8 +1,8 @@
 # Requisitos y hardware
 
-Tlania 0.1.0-alpha.4 se instala en equipos x86-64 de 64 bits (amd64), físicos o virtuales, con
+Tlania 0.1.0-beta.2 se instala en equipos x86-64 de 64 bits (amd64), físicos o virtuales, con
 arranque UEFI (con o sin Secure Boot) o BIOS. La ISO instala sin conexión a Internet. Es una
-prueba de concepto, no apta para producción.
+versión preliminar (beta), no apta para producción.
 
 ## Resumen
 
@@ -70,4 +70,4 @@ Para conectar líneas analógicas use una pasarela SIP (por ejemplo una Grandstr
 [Troncales](12-troncales.md)). El soporte de tarjetas de telefonía con DAHDI es experimental: una
 tarjeta analógica (Digium TDM410) se detecta y se configura, pero no se ha probado ninguna llamada
 ni ninguna tarjeta digital (E1/T1); ver
-[Límites conocidos](15-limites-conocidos.md#dahdi-en-010-alpha).
+[Límites conocidos](15-limites-conocidos.md#dahdi-en-010-beta2).

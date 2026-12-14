@@ -24,9 +24,9 @@ Issabel 4, Elastix, FreePBX y otros sistemas no tienen soporte. Un respaldo de I
 > [#52](https://github.com/tlaniapbx/tlania-framework/pull/52)). Con `main` de tlania-framework
 > ([#56](https://github.com/tlaniapbx/tlania-framework/pull/56)) y de tlania-system
 > ([#44](https://github.com/tlaniapbx/tlania-system/pull/44)), la importación
-> de ese respaldo (657 MB) desde la web terminó en una máquina virtual de pruebas (alpha.5 con esos
+> de ese respaldo (657 MB) desde la web terminó en una máquina virtual de pruebas (con esos
 > cambios): 79 extensiones, troncales, 8 buzones, música en espera y 750 316 registros de llamadas, los
-> mismos del origen. Llega a los paquetes en la próxima compilación; con una instalación anterior la
+> mismos del origen. Esos cambios vienen en la 0.1.0-beta.2; con una instalación anterior la
 > fila del respaldo no ofrece **Importar** y la importación por consola puede detenerse como en el
 > primer ensayo (por ejemplo, «packages has a duplicate name: "kernel"»). Haga primero una prueba
 > completa en un equipo aparte y, si un paso falla, vuelva al estado anterior con

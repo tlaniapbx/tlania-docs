@@ -40,7 +40,7 @@ pide un certificado de Let's Encrypt para un dominio. Hay dos formas de validarl
   certificado.
 
 Detalles en [Seguridad](ui/10-seguridad.md#certificado-https-lets-encrypt). Esta página no se ha
-probado de punta a punta en esta alfa ([Límites conocidos](15-limites-conocidos.md#sin-probar)).
+probado de punta a punta en esta versión ([Límites conocidos](15-limites-conocidos.md#sin-probar)).
 
 ## Comprobar
 

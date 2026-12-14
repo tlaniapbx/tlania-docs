@@ -44,7 +44,7 @@ compruébelo en esta misma pantalla).
 > [Grabación de llamadas](06-grabacion-de-llamadas.md)).
 
 > **Probados en la central de prueba:** con la 0.1.0-beta.1, `*78` / `*79` (no molestar), `*72` /
-> `*73` (desvío), `*98` (buzón) y `*68` (despertador). Con teléfonos reales, en la alpha.4 con sus
+> `*73` (desvío), `*98` (buzón) y `*68` (despertador). Con teléfonos reales, en una compilación de prueba con sus
 > reparaciones: `##` (transferencia directa), `**` + extensión (captura: la 104 contestó con `**105`
 > una llamada que sonaba en la 105) y `*1` (grabación).
 

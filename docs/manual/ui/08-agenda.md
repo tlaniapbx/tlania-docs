@@ -11,7 +11,7 @@ El menú **Agenda** tiene dos páginas: el **Calendario** de eventos del usuario
 
 Menú *Agenda > Calendario*. Calendario mensual donde se crean, editan y eliminan eventos. Cada evento puede tener un recordatorio por llamada y una notificación por correo a los invitados. El calendario completo se puede descargar en formato iCal para llevarlo a otras aplicaciones.
 
-El calendario muestra los meses, los días y los botones en español (*Diciembre 2026*, *LUN*, *Hoy*, *Mes*, *Semana*, *Día*); en la versión 0.1.0-alpha.4 salían en inglés. Un evento aparece en su día con la hora y el nombre.
+El calendario muestra los meses, los días y los botones en español (*Diciembre 2026*, *LUN*, *Hoy*, *Mes*, *Semana*, *Día*). Un evento aparece en su día con la hora y el nombre.
 
 ![Calendario del usuario.](../img/ui/agenda/01-calendario.png)
 
@@ -21,7 +21,7 @@ El calendario muestra los meses, los días y los botones en español (*Diciembre
 4. **Vista.** *Mes*, *Semana* y *Día*; la vista de día muestra el día completo.
 5. **Cuadrícula del mes.** Cada celda es un día. Un clic en un evento lo abre para editarlo.
 
-El cuadro es el mismo para crear y para editar. Al abrir un evento existente aparece además el botón **Eliminar**, que pide confirmación en español: «¿Seguro que desea eliminar este evento?» (en la versión 0.1.0-alpha.4 salía en inglés).
+El cuadro es el mismo para crear y para editar. Al abrir un evento existente aparece además el botón **Eliminar**, que pide confirmación en español: «¿Seguro que desea eliminar este evento?».
 
 ![Cuadro «Nuevo Evento».](../img/ui/agenda/02-nuevo-evento.png)
 
