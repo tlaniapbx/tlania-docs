@@ -38,8 +38,6 @@ El aspecto del menú cambia según cómo arranque el equipo:
 | Cuenta regresiva | «Automatic boot in 10 seconds...» | «The highlighted entry will be executed automatically in 10s.» |
 | Teclas | Flechas e `Intro`; `I`, `G` y `R` eligen cada entrada | Flechas e `Intro`; `I`, `G` y `R` eligen cada entrada |
 
-<!-- CAPTURA PENDIENTE: menú BIOS (S4) -->
-
 **Secure Boot:** la cadena de arranque (shim, GRUB y núcleo) es la de Debian, firmada por Debian y
 sin modificar, así que la ISO y el sistema instalado arrancan con Secure Boot activo.
 

@@ -8,10 +8,7 @@ Esta página explica cada pantalla del menú **Sistema** de la interfaz web de T
 recuadros rojos numerados de cada imagen corresponden a la lista numerada que la sigue. Las direcciones, las
 direcciones MAC y los números largos de las imágenes están tapados a propósito.
 
-Las pruebas se hicieron el 2026-12-02 sobre la ISO de la alpha.3 con DAHDI, instalada en una máquina virtual, con el
-usuario `admin` y con un usuario de prueba para lo que cambia ajustes personales. Las imágenes se volvieron a tomar el
-2026-12-06 con el tema `tlania`, en una central de laboratorio con los datos de la oficina de ejemplo. Donde una pantalla se ve mejor que en la ISO de
-la alpha.3 es porque la imagen incluye una corrección que entra en la ISO siguiente; la lista de fallas lo indica.
+Las imágenes se tomaron con el tema `tlania`, en una central con los datos de la oficina de ejemplo.
 
 ## La cabecera y el menú lateral, comunes a todas las pantallas
 
@@ -98,8 +95,6 @@ Apaga o reinicia el servidor de forma controlada desde la web.
 2. **Reiniciar.** Reinicia el servidor.
 3. **Proceder...** Ejecuta la opción elegida después de pedir confirmación.
 
-Esta pantalla no se ejecutó en la prueba para no detener el servidor de laboratorio.
-
 ## Detector de Hardware
 
 Lista las tarjetas de telefonía que reconoce el sistema. Debajo de los controles hay una leyenda con los cuatro estados de un puerto (detectado y fuera de servicio, detectado y en servicio, no detectado y vacío) y un panel por cada *span*; en la imagen aparece el de la tarjeta Wildcard TDM410P con sus cuatro puertos FXO «Detectado por Asterisk».
@@ -122,8 +117,6 @@ Cada span tiene un enlace *Configuración de Span* con sus parámetros.
 ![Canal Beta](../img/ui/sistema/05-canal-beta.png)
 
 1. **Activar canal beta.** Interruptor Sí/No. Activado, el sistema también ofrece actualizaciones de prueba. No lo active en un servidor de producción.
-
-El interruptor no se cambió en la prueba porque modifica las fuentes de actualización.
 
 ## Actualizaciones
 
@@ -150,7 +143,7 @@ sistemas no tienen soporte en esta versión.
 5. **Lista de respaldos.** Nombre (un clic lo descarga), fecha y un botón de acción por archivo: *Restaurar* en los
    respaldos de Tlania; la casilla de la izquierda con **Eliminar** borra los marcados.
 
-> **Nota.** La fila de cada respaldo depende de su origen: *Restaurar* en un respaldo de Tlania; en uno de Issabel 5, un aviso para usar `tlania-export` y `tlania-import`, sin botón; en uno de otro sistema (Issabel 4, Elastix, FreePBX), «Respaldo no compatible». Ya no hay botones *Migrar desde…* ([tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41), comprobado en la VM 110).
+> **Nota.** La fila de cada respaldo depende de su origen: *Restaurar* en un respaldo de Tlania; en uno de Issabel 5, un aviso para usar `tlania-export` y `tlania-import`, sin botón; en uno de otro sistema (Issabel 4, Elastix, FreePBX), «Respaldo no compatible». Ya no hay botones *Migrar desde…* ([tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41)).
 
 ![Componentes del respaldo](../img/ui/sistema/23-respaldo-componentes.png)
 
@@ -161,7 +154,7 @@ sistemas no tienen soporte en esta versión.
 
 Si se procesa sin marcar ningún componente aparece el aviso «Seleccione una opción para respaldar» y no se crea ningún archivo.
 
-> **Nota.** El respaldo incluye las funciones y los procedimientos almacenados de las bases de datos (por ejemplo `FIRST_DAY` de `asteriskcdrdb`) y al restaurar se recrean junto con las vistas que dependen de ellos ([tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41); en la VM 110 se restauraron 21 rutinas y 54 vistas).
+> **Nota.** El respaldo incluye las funciones y los procedimientos almacenados de las bases de datos (por ejemplo `FIRST_DAY` de `asteriskcdrdb`) y al restaurar se recrean junto con las vistas que dependen de ellos ([tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41)).
 
 ## Almacenamiento
 
@@ -185,8 +178,6 @@ grabado mientras la unidad estuvo montada queda en la unidad.
 llama al auxiliar `/usr/share/tlania/privileged/storage`. Si algo falla, el error aparece en la página; el detalle está
 en `journalctl -u storage.service`.
 
-<!-- CAPTURA PENDIENTE: Almacenamiento con una unidad USB conectada, antes y después de montarla (S4) -->
-
 ## Red
 
 ### Parámetros de Red
@@ -196,7 +187,7 @@ en `journalctl -u storage.service`.
 1. **Editar Parámetros de Red.** Aplica los valores escritos en los campos de arriba: nombre del equipo, DNS primario y secundario y puerta de enlace.
 2. **Interfaces.** Dispositivo, tipo (DHCP o estática), dirección IP, máscara, MAC, información del hardware y estado de cada interfaz.
 
-Cambiar la dirección, la puerta de enlace o el DNS puede cortar el acceso a la interfaz; esta pantalla se probó solo en modo lectura.
+Cambiar la dirección, la puerta de enlace o el DNS puede cortar el acceso a la interfaz.
 
 ![Campos de los parámetros de red](../img/ui/sistema/30-red-editar.png)
 
@@ -217,7 +208,7 @@ Configura el servidor DHCP interno para entregar direcciones a teléfonos y equi
 3. **Guardar/Actualizar.** Valida y guarda la configuración; si falta algo muestra el error («Formato incorrecto», «Valor fuera del rango (1-50000)»).
 4. **Activar DHCP.** Inicia el servidor DHCP.
 
-No active el servicio en una red que ya tiene otro servidor DHCP: habría conflictos. En la prueba se comprobaron la validación, el guardado, el arranque y la detención del servicio con un rango aislado.
+No active el servicio en una red que ya tiene otro servidor DHCP: habría conflictos.
 
 **Cómo funciona.** El servidor DHCP de Tlania es Kea DHCPv4 (paquete `kea-dhcp4-server`). La página escribe su
 configuración en `/etc/kea/kea-dhcp4.tlania`; el archivo de fábrica de Kea, `/etc/kea/kea-dhcp4.conf`, no se modifica.
@@ -335,7 +326,7 @@ Define a qué menús y pantallas puede entrar cada grupo.
 3. **Nueva Zona Horaria.** Zona horaria del servidor.
 4. **Aplicar cambios.** Cambia la fecha, la hora y la zona del servidor.
 
-Arriba se ve la fecha y la hora actuales del servidor. No se aplicaron cambios en la prueba: afectan a todo el sistema.
+Arriba se ve la fecha y la hora actuales del servidor. Los cambios afectan a todo el sistema.
 
 ### Temas
 
@@ -351,5 +342,5 @@ Arriba se ve la fecha y la hora actuales del servidor. No se aplicaron cambios e
 1. **Moneda.** Símbolo de moneda que usan los reportes de facturación.
 2. **Guardar.** Guarda la moneda para todo el sistema.
 
-El valor es global; no se cambió en la prueba.
+El valor es global.
 

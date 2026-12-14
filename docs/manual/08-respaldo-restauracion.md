@@ -89,9 +89,7 @@ El mismo motor sirve desde la terminal, como `root`:
 - Los respaldos de las bases de datos **incluyen funciones y procedimientos almacenados**
   (`mysqldump --routines`; desde [tlania-system #41](https://github.com/tlaniapbx/tlania-system/pull/41)) y la restauración los recrea con las
   vistas que dependen de ellos; si una vista no se puede crear, la restauración sigue y avisa con su
-  nombre. En la VM 110 una restauración recreó 21 rutinas y 54 vistas.
-
-<!-- CAPTURA PENDIENTE: Sistema → Respaldar/Restaurar durante una restauración, con la salida de backupengine en la página (S4) -->
+  nombre.
 
 ## Tareas programadas
 

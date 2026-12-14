@@ -38,15 +38,15 @@ Hay que elegir primero el dominio en la lista.
 
 1. **Dominio.** Elige el dominio cuyas cuentas se muestran.
 2. **Crear una nueva cuenta.** Abre el formulario de la figura siguiente.
-3. **Exportar Cuentas.** Descarga la lista de cuentas del dominio (no se probó).
-4. **Tabla.** Nombre de la cuenta, espacio usado frente a la cuota (por ejemplo *0 KB / 10240 KB*) y el enlace *Reconstruir* del buzón (no se probó).
+3. **Exportar Cuentas.** Descarga la lista de cuentas del dominio.
+4. **Tabla.** Nombre de la cuenta, espacio usado frente a la cuota (por ejemplo *0 KB / 10240 KB*) y el enlace *Reconstruir* del buzón.
 
 Al guardar aparece *Cambios aplicados con éxito*. Un mensaje enviado a la nueva dirección llegó al buzón en pocos segundos.
 
 ![Crear una cuenta.](../img/ui/correo/04-nueva-cuenta.png)
 
 1. **Cuenta.** Alta de una sola cuenta con el formulario.
-2. **Subir Archivo.** Alta de varias cuentas desde un archivo (no se probó).
+2. **Subir Archivo.** Alta de varias cuentas desde un archivo.
 3. **Dirección de correo electrónico.** Escriba la parte antes de la arroba; el dominio (por ejemplo `@empresa.example`) aparece al lado y se agrega solo. Al abrir una cuenta existente esta etiqueta pasa a *Nombre de la cuenta*.
 4. **Cuota (KB).** Espacio máximo del buzón.
 5. **Contraseña.** Con la que la persona entra al correo web o configura su programa de correo.
@@ -60,7 +60,7 @@ Al abrir una cuenta se ve su nombre (que no se puede cambiar), la cuota y las co
 1. **Editar.** Permite cambiar la cuota y la contraseña.
 2. **Eliminar.** Borra la cuenta y su buzón.
 3. **Cancelar.** Vuelve a la lista sin cambios.
-4. **Cuota (KB).** Nuevo límite de espacio. En la prueba, cambiar de 10240 a 20480 se reflejó en la lista.
+4. **Cuota (KB).** Nuevo límite de espacio.
 
 ## Relay
 
@@ -77,7 +77,7 @@ Se escribe una red por línea, con su máscara (`127.0.0.1/32` es solo la propia
 
 Menú *Correo Electrónico > Webmail*. Correo web **Roundcube** dentro de la propia interfaz de Tlania.
 
-Se entra con la dirección completa de la cuenta y su contraseña. Sobre el formulario, un aviso lo recuerda: «Inicie sesión con su cuenta de correo (por ejemplo, usuario@dominio). No es el usuario de la consola de Tlania.» (el aviso y los colores de Tlania en Roundcube vienen en los paquetes más recientes). Ya dentro se ven la bandeja de entrada, *Redactar*, *Contactos*, *Configuración* y el *Modo oscuro*. En la prueba, el mensaje enviado desde la central apareció en la *Entrada* de la cuenta de ejemplo.
+Se entra con la dirección completa de la cuenta y su contraseña. Sobre el formulario, un aviso lo recuerda: «Inicie sesión con su cuenta de correo (por ejemplo, usuario@dominio). No es el usuario de la consola de Tlania.» (el aviso y los colores de Tlania en Roundcube vienen en los paquetes más recientes). Ya dentro se ven la bandeja de entrada, *Redactar*, *Contactos*, *Configuración* y el *Modo oscuro*.
 
 ![Webmail: pantalla de entrada.](../img/ui/correo/07-webmail.png)
 
@@ -100,7 +100,7 @@ La imagen se tomó con la política *Capturar Spam*, por eso solo lleva los recu
 
 Menú *Correo Electrónico > SMTP Remoto*. Envía todo el correo saliente a través de otro servidor (un *relay* externo), por ejemplo el de su proveedor de internet o un servicio de correo.
 
-El interruptor de **estado** está en *No* de fábrica. Guardar sin llenar el dominio muestra *Los siguientes campos contienen errores: Dominio*. Esta función **no se probó con un servidor real** para no cambiar la ruta de salida del correo de la central de pruebas.
+El interruptor de **estado** está en *No* de fábrica. Guardar sin llenar el dominio muestra *Los siguientes campos contienen errores: Dominio*.
 
 ![SMTP remoto.](../img/ui/correo/09-smtp-remoto.png)
 

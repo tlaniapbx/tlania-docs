@@ -185,8 +185,7 @@ cerrar el canal sola en segundos:
 asterisk -rx "core show channels"    # PJSIP/trunk2-… desaparece tras colgar del lado externo
 ```
 
-Resultado en el laboratorio (2026-12-04): al colgar la otra persona, el canal se cerró solo unos
-11 s después de contestar; la prueba de eco se oyó clara en ambos sentidos, sin cortes.
+Con estos valores, al colgar la otra persona el canal se cierra solo unos segundos después.
 
 ## Equivalencias chan_sip → PJSIP
 

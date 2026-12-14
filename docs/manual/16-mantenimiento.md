@@ -98,8 +98,6 @@ archivos propios, sin editar los de Debian:
 | `/etc/php/8.4/fpm/pool.d/zz-tlania-www-off.conf` | Apaga en la práctica el grupo `www` de Debian: no inicia procesos y su socket solo lo abre `root` |
 | `/etc/php/8.4/mods-available/tlania.ini` | Ajustes de PHP para FPM y la terminal (`90-tlania.ini`): subidas y memoria de hasta 1024 MB y sesiones en `/var/lib/php/session-asterisk` |
 
-<!-- CAPTURA PENDIENTE: terminal con systemctl status apache2 php8.4-fpm y la lista de /etc/apache2/conf-enabled de la central (S4) -->
-
 Comprobar:
 
 ```sh

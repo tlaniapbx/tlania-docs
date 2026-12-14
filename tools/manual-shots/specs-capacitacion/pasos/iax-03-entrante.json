@@ -36,7 +36,7 @@
   {
    "fill": [
     "textarea[name=peerdetails]",
-    "host=192.168.100.183\nusername=desde205\nsecret=contrasena-larga-compartida\ntype=peer\nqualify=yes"
+    "host=192.0.2.10\nusername=desde205\nsecret=contrasena-larga-compartida\ntype=peer\nqualify=yes"
    ]
   },
   {

@@ -30,8 +30,8 @@ El cuadro es el mismo para crear y para editar. Al abrir un evento existente apa
 3. **Empieza.** Fecha y hora de inicio; el botón de la derecha abre un selector.
 4. **Termina.** Fecha y hora de fin.
 5. **Color.** Color con que se dibuja el evento.
-6. **Configure llamadas de recordatorio.** Despliega las opciones para que la central llame a una extensión como recordatorio (no se probó: requiere una extensión asociada).
-7. **Notificar a Invitados por Correo Electrónico.** Despliega las opciones de aviso por correo a los invitados (no se probó).
+6. **Configure llamadas de recordatorio.** Despliega las opciones para que la central llame a una extensión como recordatorio.
+7. **Notificar a Invitados por Correo Electrónico.** Despliega las opciones de aviso por correo a los invitados.
 8. **Guardar.** Guarda el evento y lo dibuja en el calendario.
 
 ## Libreta de Direcciones
@@ -51,7 +51,7 @@ Además de los campos marcados el formulario tiene teléfono celular y de casa, 
 ![Formulario de un contacto nuevo.](../img/ui/agenda/04-nuevo-contacto.png)
 
 1. **Nuevo Contacto.** Alta de un solo contacto con el formulario.
-2. **Libreta de Direcciones desde CSV.** Alta de varios contactos de una vez (no se probó).
+2. **Libreta de Direcciones desde CSV.** Alta de varios contactos de una vez.
 3. **Nombre.** Obligatorio.
 4. **Apellido.** Obligatorio.
 5. **Teléfono de trabajo.** Obligatorio. El número con el que la central llamará al contacto.

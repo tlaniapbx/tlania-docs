@@ -49,8 +49,6 @@ script…» (se está preparando la base de datos). Tampoco hay que pulsar nada.
 1. **Ventana «Status».** Dice «The password for MariaDB was successfully changed!»: la contraseña
    quedó guardada. No pulse nada.
 
-<!-- CAPTURA PENDIENTE: ventana «Status» «Applying MariaDB script …» (dura un par de segundos) -->
-
 ## Paso 5. Contraseña del administrador web (admin)
 
 Esta es la contraseña más importante para el día a día: con ella entra a la **interfaz web** de

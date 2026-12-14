@@ -526,8 +526,6 @@ código. Cuando una llamada llega a una extensión con **código de cuenta** y s
 sígueme o la opción de salida del buzón, el registro de la llamada saliente (CDR) lleva el código de cuenta de esa extensión, para que
 el costo se asigne a quien la desvió.
 
-<!-- CAPTURA PENDIENTE: Códigos de función con los grupos Desvío de llamada, No molestar y Dictado (S4) -->
-
 ## Despertador de hotel
 
 *Módulo `hotelwakeup`.* Programa una llamada a una hora fija, como despertador o recordatorio. Se usa desde el teléfono:
@@ -548,8 +546,6 @@ Aplicaciones › Despertador de hotel**; también permite programar una llamada 
 destino y la fecha y hora. Para que nadie use la función, ponga el código **Despertador de hotel** en **Inactivo** en [Códigos de función](#códigos-de-función).
 
 ![Despertador de hotel: formulario para añadir una llamada de despertador](../img/ui/pbx-a-l/43-hotelwakeup.png)
-
-<!-- CAPTURA PENDIENTE: prueba de *68 desde un teléfono (S4) -->
 
 ## DIDs a granel
 

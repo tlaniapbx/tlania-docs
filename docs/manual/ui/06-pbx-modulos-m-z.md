@@ -74,8 +74,6 @@ aviso «Esta función requiere chan_motif y res_xmpp, que se eliminaron en Aster
 plan de marcado de Motif.» y no ofrece formulario. Las cuentas guardadas en una central migrada se conservan en la base
 de datos, pero no generan ninguna troncal. Motif no se instala por omisión: la entrada de este módulo solo aparece si se instala aparte. Para conectar la central a un proveedor use [Líneas troncales](#líneas-troncales).
 
-<!-- CAPTURA PENDIENTE: Google Voice (Motif) con el aviso de Asterisk 21+; comprobar en la VM en qué grupo del menú aparece (S4) -->
-
 ## Música en espera
 
 *Módulo `music`, código de `tlaniaPBX/music`.* Categorías de música en espera y sus archivos.

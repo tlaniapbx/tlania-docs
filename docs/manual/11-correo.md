@@ -98,5 +98,5 @@ limitan el uso comercial: revise sus condiciones antes de encenderlas.
 Para enviar correo a otros dominios, configure un relay de salida (el servidor SMTP de su
 proveedor) en **Correo Electrónico → SMTP Remoto** (*Remote SMTP*).
 
-> El envío hacia Internet **no se ha probado** (falta un relay de salida en el laboratorio). Ver
+> El envío hacia Internet **no se ha probado**. Ver
 > [Límites conocidos](15-limites-conocidos.md).

@@ -77,8 +77,6 @@ teléfonos marcados) y `tlania-endpointconfig --clearconfig` (borrar sus archivo
 indica el archivo donde se escribe el avance que la página muestra. Lo normal es usarlo desde la página; desde la
 consola solo sirve para diagnosticar, como administrador del sistema.
 
-<!-- CAPTURA PENDIENTE: Configurador de Endpoint con un teléfono descubierto y el avance de la configuración (S4) -->
-
 ## Lote de Extensiones
 
 Da de alta o modifica muchas extensiones a la vez desde un archivo CSV. El botón **Descargar las extensiones actuales en

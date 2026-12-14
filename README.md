@@ -38,14 +38,9 @@ bash .github/ci/docs-tests.sh --install  # instala antes las herramientas (Debia
 
 El workflow `docs` ejecuta lo mismo en Debian 13 y revisa todo el historial con gitleaks.
 
-## Sobre este repositorio
+## Errores
 
-Este repositorio contiene la documentación de usuario de Tlania PBX: el manual de instalación y uso
-(`docs/manual/`), la guía de capacitación (`docs/capacitacion/`) y las herramientas que toman las
-capturas y construyen los PDF (`tools/`). No produce ningún paquete Debian.
-
-Sus pruebas están en `tests/` y se ejecutan con `.github/ci/docs-tests.sh`, como se indica en la sección
-anterior. Si encuentra un error en el manual o en la guía, repórtelo en los
+Si encuentra un error en el manual o en la guía, repórtelo en los
 [Issues](https://github.com/tlaniapbx/tlania-docs/issues) del repositorio.
 
 ## Licencia

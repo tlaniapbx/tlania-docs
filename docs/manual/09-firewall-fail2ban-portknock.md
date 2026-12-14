@@ -75,7 +75,7 @@ en los conjuntos `f2b_v4` y `f2b_v6` de la tabla `inet tlania`.
   > **Nota (regresión reparada).** En una instalación desde la ISO el `postinst` corre sin
   > red y no encuentra redes privadas; desde [tlania-firstboot #18](https://github.com/tlaniapbx/tlania-firstboot/pull/18) el primer arranque (`start_fail2ban`) ejecuta
   > `fb_client localnets` antes de arrancar Fail2Ban (con un límite de 60 s y un mensaje en el registro
-  > del sistema si falla). En la VM 110 quedaron 15 de 15 líneas `ignoreip` con la red local. Compruébelo
+  > del sistema si falla). Compruébelo
   > con `grep ignoreip /etc/fail2ban/jail.d/tlania.conf`. Una ISO anterior (como la alpha.4) no lo hace:
   > ejecute `fb_client localnets` a mano como `root`.
 
@@ -147,8 +147,6 @@ portknock-client -serverIP <servidor> -serverPort <puerto> -user <usuario> -pass
   Internet) pase la dirección pública con `-ip`; si no coincide, la central rechaza el golpe.
 - El ejemplo recibe la contraseña en la línea de comandos, donde otros usuarios de esa computadora
   pueden verla (`ps`): úselo solo en un equipo personal o adáptelo.
-
-<!-- CAPTURA PENDIENTE: terminal con el cliente de ejemplo enviando un golpe y la interfaz web abriendo después (S4) -->
 
 ## GeoIP
 
@@ -224,4 +222,3 @@ bloqueada a una RBL con `/usr/libexec/packetbl-rbl-report`. Está apagada mientr
 en `/etc/fail2ban/action.d/tlaniarbl.conf`; solo usa `https` y nunca informa direcciones privadas,
 locales ni de CGNAT.
 
-<!-- CAPTURA PENDIENTE: salida de nft list chain inet tlania packetbl y de systemctl status packetbl en la central (S4) -->

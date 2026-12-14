@@ -31,8 +31,6 @@ La interfaz web no instala actualizaciones: no tiene menú **Actualizaciones**, 
 actualizaciones). Lo único que la interfaz cambia de las actualizaciones es el canal, en
 **Sistema → Canal Beta** (abajo). Todo lo demás se hace con `apt` en la terminal.
 
-<!-- CAPTURA PENDIENTE: menú Sistema desplegado, sin entrada de Actualizaciones, con Canal Beta (S4) -->
-
 Los archivos que aplican esta política los instala `tlania-release` como archivos propios
 (`/etc/apt/apt.conf.d/52tlania-unattended-upgrades`, `/etc/needrestart/conf.d/50-tlania.conf`,
 `/etc/apt/preferences.d/tlania`); ningún archivo de configuración de otro paquete se edita.

@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 Este capítulo describe el menú **Seguridad** de la interfaz web: la auditoría de accesos, las revisiones de contraseñas, el certificado HTTPS, el cortafuegos con su golpeo de puertos y GeoIP, y Fail2Ban. En cada figura, los recuadros rojos numerados señalan los controles que explica la lista que está debajo; los números coinciden.
 
-> Todas las pruebas de este capítulo se hicieron en una central de laboratorio. Las direcciones IP de las figuras están enmascaradas.
+> Las direcciones IP de las figuras están enmascaradas.
 
 ## Auditoría
 
@@ -79,8 +79,6 @@ se haya pedido un certificado desde esta página o no esté instalado el paquete
 `tlania-security`), la tarea no hace nada. Si la renovación falla, la central sigue usando el certificado anterior hasta
 que venza; el motivo aparece al ejecutar como root la misma tarea, `/etc/cron.daily/renewssl`, sin redirigir su salida
 de error.
-
-<!-- CAPTURA PENDIENTE: Certificado HTTPS entrando por un nombre de dominio, con el formulario de correo y dominio (S4) -->
 
 ## Reglas del cortafuegos
 
@@ -257,8 +255,6 @@ guardar nada para que GeoIP funcione.
 clave de MaxMind guardada, usa GeoLite2 de MaxMind; si no la hay, o si la descarga de MaxMind falla, usa la base
 gratuita sin clave «IP to Country Lite» de DB-IP (licencia CC BY 4.0). La central necesita salida a internet para
 descargarlos; si falla, el motivo queda en `journalctl -u tlania-geoip-update.service` y como notificación de Tlania.
-
-<!-- CAPTURA PENDIENTE: Clave de GeoIP con el menú renombrado (S4) -->
 
 ## Mapa de GeoIP
 

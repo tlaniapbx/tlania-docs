@@ -22,7 +22,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 ## Cómo comprobar que funciona
 
-Llame a la cola mientras el agente está en otra llamada: debe oír la música. En el laboratorio, la cola 400 llamó a la 104 y contestó; aparte, una categoría de música subida se oyó completa en una llamada de prueba.
+Llame a la cola mientras el agente está en otra llamada: debe oír la música. Cuando el agente queda libre, la cola 400 llama a la 104 y, al contestar, la música se detiene.
 
 ---
 
