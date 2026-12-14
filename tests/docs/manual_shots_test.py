@@ -383,7 +383,7 @@ class CaptureTests(unittest.TestCase):
     def test_redaction_rewrites_the_page_before_the_picture(self):
         import capture
         self.assertTrue(hasattr(capture, "REDACT_JS"))
-        # IPv4 (F-037: octetos de 0 a 255, véase RedactTests), MAC y contraseñas
+        # IPv4 (octetos de 0 a 255, véase RedactTests), MAC y contraseñas
         for needle in ("password", "IPV4", "25[0-5]", "[0-9a-f]{2}"):
             self.assertIn(needle, capture.REDACT_JS)
 
@@ -505,7 +505,7 @@ FIXTURE_VERSIONS = """<!doctype html><html><head><meta charset="utf-8"><title>Ve
 
 @unittest.skipUnless(HAVE_BROWSER, "Playwright o Chromium no disponible: se omiten las pruebas de captura")
 class RedactTests(unittest.TestCase):
-    """F-037: REDACT_JS tapa las direcciones IPv4 y conserva las versiones de cuatro números (2.12.0.51)."""
+    """REDACT_JS tapa las direcciones IPv4 y conserva las versiones de cuatro números (2.12.0.51)."""
 
     @classmethod
     def setUpClass(cls):
