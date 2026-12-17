@@ -1,0 +1,69 @@
+{
+ "id": "cc-cons-07-completar",
+ "area": "callcenter",
+ "title": "Consola de Agente: transferencia asistida contestada",
+ "url": "/index.php?menu=agent_console",
+ "wait": {
+  "selector": "#submit_agent_login"
+ },
+ "actions": [
+  {
+   "select": [
+    "#input_agent_user",
+    "Agent/8001"
+   ]
+  },
+  {
+   "select": [
+    "#input_extension",
+    "103"
+   ]
+  },
+  {
+   "fill": [
+    "#input_agent_password",
+    "1234"
+   ]
+  },
+  {
+   "click": "#submit_agent_login"
+  },
+  {
+   "wait_ms": 12000
+  },
+  {
+   "wait_ms": 6000
+  },
+  {
+   "click": "#btn_transfer"
+  },
+  {
+   "wait_ms": 800
+  },
+  {
+   "click": "label[for=transfer_type_attended]"
+  },
+  {
+   "fill": [
+    "#transfer_extension",
+    "104"
+   ]
+  },
+  {
+   "click": ".ui-dialog:visible .ui-dialog-buttonpane button >> nth=0"
+  },
+  {
+   "wait_ms": 5000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#issabel-callcenter-estado-agente",
+   "label": "Estado"
+  },
+  {
+   "selector": "#btn_hangup",
+   "label": "Completar transferencia"
+  }
+ ]
+}

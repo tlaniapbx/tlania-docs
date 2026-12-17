@@ -26,7 +26,7 @@ llamadas de la campaña **Atención a clientes**.
 1. **Número de agente.** Elija su agente, por ejemplo **Agent/8001 - Ventas turno mañana**.
 2. **Extensión.** La extensión del teléfono que usará, por ejemplo **PJSIP/103**.
 3. **Contraseña.** La contraseña del agente.
-4. **Inicio de sesión de callback.** Déjela sin marcar para un agente como el 8001.
+4. **Inicio de sesión de callback.** Déjela sin marcar para un agente como el 8001 (vea el paso 5).
 5. **Ingresar.** Inicia la sesión.
 
 Al pulsar **Ingresar**, **la central llama a su extensión**. Conteste el teléfono y **no cuelgue**:
@@ -82,10 +82,59 @@ Durante una llamada, pulse **Transferir**.
 ![Consola de Agente: transferir](../img/callcenter/cc-cons-05-transferir.png)
 
 1. **Transferencia a ciegas.** Pasa la llamada a otra extensión sin hablar antes con ella.
-2. **Transferencia asistida.** Otra forma de transferir.
+2. **Transferencia asistida.** Primero habla usted con la otra extensión y después le pasa la llamada
+   (vea abajo).
 3. **Transferir a agente.** Cambia la casilla por la lista de agentes.
 4. **Extensión.** El número de la extensión, por ejemplo **104**. Solo acepta números de extensión.
-5. **Transferir.** Pasa la llamada; la consola queda libre para la siguiente.
+5. **Transferir.** Con **Transferencia a ciegas**, pasa la llamada y la consola queda libre para la
+   siguiente.
+
+**Transferencia asistida.** Al pulsar **Transferir**, el cliente oye música y la central marca a la
+extensión. Mientras suena, **Colgar** cambia a **Cancelar transferencia**:
+
+![Consola de Agente: transferencia asistida sonando](../img/callcenter/cc-cons-06-cancelar.png)
+
+1. **Estado.** Usted sigue «Conectado a la llamada»; **Poner en espera** y **Transferir** quedan grises.
+2. **Cancelar transferencia.** Deja de marcar y lo regresa con el cliente; el botón vuelve a decir
+   **Colgar**.
+
+Cuando la otra persona contesta, hable con ella; el botón cambia a **Completar transferencia**:
+
+![Consola de Agente: transferencia asistida contestada](../img/callcenter/cc-cons-07-completar.png)
+
+1. **Estado.** La llamada con el cliente sigue en espera.
+2. **Completar transferencia.** Une al cliente con la otra extensión; la consola queda libre para
+   la siguiente llamada.
+
+## Paso 5. Iniciar sesión como extensión callback
+
+Una extensión callback (vea [Extensiones Callback](04-extensiones-callback.md)) atiende con su
+propio teléfono: la central no la llama al iniciar sesión, sino que la agrega a la cola y le pasa
+las llamadas como a cualquier extensión.
+
+Antes, en la cola del Call Center, escriba la extensión en **Miembros Dinámicos** con la letra **P**
+delante (PJSIP). Vaya a PBX › Configuración PBX › Colas y abra la cola, por ejemplo **500: Ventas**:
+
+![Cola del Call Center: miembro dinámico](../img/callcenter/cc-cons-08-cola.png)
+
+1. **Miembros Dinámicos.** Escriba `P103,0`: la letra **P**, la extensión y, después de la coma, la
+   penalidad. Pulse **Enviar** y **Aplicar Cambios**. Sin la **P**, la 103 solo entra a la cola con
+   `*45` desde el teléfono, no desde la consola (vea
+   [Colas: reparto y agentes](../07-llamadas-entrantes/11a-colas-reparto-y-agentes.md)). Luego, en
+   Call Center › Configuración, pulse **Detener** e **Iniciar** para que el marcador lea el cambio.
+
+Después, en la Consola de Agente:
+
+![Consola de Agente: inicio de sesión de callback](../img/callcenter/cc-cons-09-callback.png)
+
+1. **Inicio de sesión de callback.** Márquela: el formulario cambia a los datos de la extensión.
+2. **Extensión de callback.** Elija la extensión, por ejemplo **PJSIP/103 - Ventas**.
+3. **Contraseña.** La contraseña de la extensión callback.
+4. **Ingresar.** La consola se abre y la extensión entra a la cola. Al pulsar **Terminar
+   sesión**, sale de la cola.
+
+Una extensión no puede usarse a la vez como extensión de un agente (paso 1) y como extensión
+callback: aparece «La extensión ya está siendo usada por otro agente».
 
 ## Cómo comprobar que funciona
 
@@ -102,6 +151,8 @@ Durante una llamada, pulse **Transferir**.
 | Llega la llamada pero sin campaña, guion ni formulario | La campaña está inactiva o fuera de su horario. |
 | «Error al guardar los datos del formulario … Date format not acceptable» | Escriba la fecha como `aaaa-mm-dd`, por ejemplo `2026-12-20`, o use el calendario. |
 | «La extensión a transferir es incorrecta o falta» | Escriba solo el número de la extensión. |
+| «La extensión no es miembro dinámico de ninguna cola» | En la cola, escriba la extensión en **Miembros Dinámicos** con la **P** delante, por ejemplo `P103,0`, y detenga e inicie el marcador (paso 5). |
+| «La extensión ya está siendo usada por otro agente» | Esa extensión tiene abierta otra sesión; ciérrela con **Terminar sesión**. |
 | No llegan llamadas | Revise que el botón diga **Iniciar pausa** (no está en pausa) y que el agente esté en la cola. |
 
 ## Para el técnico
@@ -113,6 +164,12 @@ Durante una llamada, pulse **Transferir**.
   cliente) y las respuestas del formulario en `form_data_recolected_entry`.
 - La consola se conecta al marcador con el usuario ECCP `agentconsole`, que se crea solo al iniciar
   sesión.
+- Los miembros dinámicos de cada cola se guardan en la base de Asterisk
+  (`asterisk -rx "database show QPENALTY"`); el Call Center solo reconoce las claves con prefijo
+  (`P103` para PJSIP, `S103` para SIP, `X103` para IAX2). Tras cambiar la lista, pulse **Detener** e
+  **Iniciar** en Call Center › Configuración para que el marcador la lea.
+- En la transferencia asistida, el teléfono del agente pasa al contexto `atxfer-consult` y el cliente
+  a `atxfer-hold` (música); se ven con `asterisk -rx "core show channels"`.
 
 ---
 

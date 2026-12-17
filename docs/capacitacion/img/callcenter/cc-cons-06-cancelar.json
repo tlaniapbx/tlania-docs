@@ -1,0 +1,36 @@
+{
+  "id": "cc-cons-06-cancelar",
+  "area": "callcenter",
+  "title": "Consola de Agente: transferencia asistida sonando",
+  "image": "callcenter/cc-cons-06-cancelar.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 3,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#issabel-callcenter-estado-agente",
+      "label": "Estado",
+      "box": [
+        280,
+        219,
+        1054,
+        35
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#btn_hangup",
+      "label": "Cancelar transferencia",
+      "box": [
+        289,
+        327,
+        187,
+        30
+      ]
+    }
+  ],
+  "url": "/index.php?menu=agent_console"
+}

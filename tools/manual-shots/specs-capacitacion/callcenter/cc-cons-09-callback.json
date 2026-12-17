@@ -1,0 +1,47 @@
+{
+ "id": "cc-cons-09-callback",
+ "area": "callcenter",
+ "title": "Consola de Agente: inicio de sesión de callback",
+ "url": "/index.php?menu=agent_console",
+ "wait": {
+  "selector": "#submit_agent_login"
+ },
+ "actions": [
+  {
+   "click": "#input_callback"
+  },
+  {
+   "wait_ms": 500
+  },
+  {
+   "select": [
+    "#input_extension_callback",
+    "PJSIP/103"
+   ]
+  },
+  {
+   "fill": [
+    "#input_password_callback",
+    "1234"
+   ]
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#input_callback",
+   "label": "Inicio de sesión de callback"
+  },
+  {
+   "selector": "#input_extension_callback",
+   "label": "Extensión de callback"
+  },
+  {
+   "selector": "#input_password_callback",
+   "label": "Contraseña"
+  },
+  {
+   "selector": "#submit_agent_login",
+   "label": "Ingresar"
+  }
+ ]
+}
