@@ -30,6 +30,9 @@ El Call Center es un paquete adicional (`tlania-callcenter`). Cuando está insta
 > los números de las campañas, reparte las llamadas a los agentes y da servicio a la Consola de Agente.
 > Si el marcador está detenido, nada de esto funciona.
 
+**Para imprimir.** Esta parte también está en seis guías PDF, una por tema, con sus videos: vea
+[Guías del Centro de llamadas](../guias/README.md).
+
 ## En esta parte
 
 1. [Configuración del Call Center](01-configuracion.md)
@@ -58,16 +61,6 @@ El Call Center es un paquete adicional (`tlania-callcenter`). Cuando está insta
 - **Reportes**: lo que pasó con las llamadas, los agentes y las campañas, para filtrar y descargar.
 - **Monitoreo en vivo**: qué hace cada agente y cuántas llamadas esperan en cada cola, al momento.
 - **Si algo falla**: los problemas más comunes y dónde mirar, empezando por el marcador.
-
-**Para imprimir.** Esta parte también está en seis guías PDF, una por tema:
-
-- [N1 · Qué es el Call Center y cómo se prepara](../guias/N1-centro-de-llamadas.pdf).
-- [N2 · Agentes, pausas y formularios](../guias/N2-agentes-pausas-formularios.pdf).
-- [N3 · Campañas entrantes y salientes](../guias/N3-campanas-entrantes-y-salientes.pdf).
-- [N4 · La consola del agente](../guias/N4-consola-del-agente.pdf).
-- [N5 · Reportes, monitoreo y fallas](../guias/N5-reportes-y-monitoreo.pdf).
-- [K10 · Receta: centro de atención](../guias/K10-receta-centro-de-atencion.pdf): todo junto, de
-  principio a fin.
 
 ---
 
