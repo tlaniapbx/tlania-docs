@@ -1,0 +1,15 @@
+{
+ "id": "cc-agentes-03-reparar",
+ "area": "callcenter",
+ "title": "Agentes: agente por reparar",
+ "url": "/index.php?menu=agents",
+ "wait": {
+  "selector": "a.reparar_db"
+ },
+ "boxes": [
+  {
+   "selector": "tr:has(input[value='8001']) td:nth-child(2)",
+   "label": "Inconsistencia y enlace Reparar"
+  }
+ ]
+}

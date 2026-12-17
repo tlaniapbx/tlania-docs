@@ -1,0 +1,43 @@
+{
+ "id": "cc-agentes-01-lista",
+ "area": "callcenter",
+ "title": "Agentes: lista",
+ "url": "/index.php?menu=agents",
+ "wait": {
+  "selector": "input[name=agent_number]"
+ },
+ "boxes": [
+  {
+   "selector": "a[href*=new_agent]",
+   "label": "Nuevo agente"
+  },
+  {
+   "selector": "[name=delete]",
+   "label": "Eliminar"
+  },
+  {
+   "selector": "[name=disconnect]",
+   "label": "Desconectar"
+  },
+  {
+   "selector": "button:has-text('Mostrar Filtro')",
+   "label": "Mostrar Filtro"
+  },
+  {
+   "selector": "input[name=agent_number][value='8001']",
+   "label": "Selección del agente"
+  },
+  {
+   "selector": "tr:has(input[value='8001']) img[src*=visto]",
+   "label": "Configuración en orden"
+  },
+  {
+   "selector": "tr:has(input[value='8001']) td:nth-child(5)",
+   "label": "Estado"
+  },
+  {
+   "selector": "tr:has(input[value='8001']) a[href*=edit_agent]",
+   "label": "[Editar]"
+  }
+ ]
+}

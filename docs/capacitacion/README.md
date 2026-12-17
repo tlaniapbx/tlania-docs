@@ -277,3 +277,5 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 
 - [Configuración del Call Center](21-centro-de-llamadas/01-configuracion.md)
 - [Usuarios ECCP](21-centro-de-llamadas/02-usuarios-eccp.md)
+- [Agentes](21-centro-de-llamadas/03-agentes.md)
+- [Extensiones Callback](21-centro-de-llamadas/04-extensiones-callback.md)

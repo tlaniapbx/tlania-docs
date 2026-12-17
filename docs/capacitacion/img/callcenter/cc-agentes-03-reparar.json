@@ -1,0 +1,25 @@
+{
+  "id": "cc-agentes-03-reparar",
+  "area": "callcenter",
+  "title": "Agentes: agente por reparar",
+  "image": "callcenter/cc-agentes-03-reparar.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "tr:has(input[value='8001']) td:nth-child(2)",
+      "label": "Inconsistencia y enlace Reparar",
+      "box": [
+        368,
+        335,
+        211,
+        60
+      ]
+    }
+  ],
+  "url": "/index.php?menu=agents"
+}

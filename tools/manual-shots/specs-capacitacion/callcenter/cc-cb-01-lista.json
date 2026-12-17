@@ -1,0 +1,31 @@
+{
+ "id": "cc-cb-01-lista",
+ "area": "callcenter",
+ "title": "Extensiones Callback: lista",
+ "url": "/index.php?menu=cb_extensions",
+ "wait": {
+  "selector": "input[name=agent_number]"
+ },
+ "boxes": [
+  {
+   "selector": "a[href*=new_agent]",
+   "label": "Nueva extensión de callback"
+  },
+  {
+   "selector": "[name=delete]",
+   "label": "Eliminar"
+  },
+  {
+   "selector": "[name=disconnect]",
+   "label": "Desconectar"
+  },
+  {
+   "selector": "tr:has(input[value='103']) td:nth-child(4)",
+   "label": "Estado"
+  },
+  {
+   "selector": "tr:has(input[value='103']) a[href*=edit_agent]",
+   "label": "[Editar]"
+  }
+ ]
+}

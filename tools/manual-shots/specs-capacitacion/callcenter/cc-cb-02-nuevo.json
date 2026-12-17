@@ -1,0 +1,51 @@
+{
+ "id": "cc-cb-02-nuevo",
+ "area": "callcenter",
+ "title": "Extensiones Callback: nueva",
+ "url": "/index.php?menu=cb_extensions&action=new_agent",
+ "wait": {
+  "selector": "[name=extension]"
+ },
+ "actions": [
+  {
+   "fill": [
+    "[name=description]",
+    "Soporte"
+   ]
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "[name=extension]",
+   "label": "Extensión"
+  },
+  {
+   "selector": "[name=description]",
+   "label": "Nombre"
+  },
+  {
+   "selector": "[name=password1]",
+   "label": "Contraseña"
+  },
+  {
+   "selector": "[name=password2]",
+   "label": "Repita la contraseña"
+  },
+  {
+   "selector": "[name=eccpwd1]",
+   "label": "Contraseña ECCP"
+  },
+  {
+   "selector": "[name=eccpwd2]",
+   "label": "Repita la contraseña ECCP"
+  },
+  {
+   "selector": "[name=submit_save_agent]",
+   "label": "Guardar"
+  },
+  {
+   "selector": "[name=cancel]",
+   "label": "Cancelar"
+  }
+ ]
+}

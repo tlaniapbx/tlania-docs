@@ -33,11 +33,14 @@ El Call Center es un paquete adicional (`tlania-callcenter`). Cuando está insta
 
 1. [Configuración del Call Center](01-configuracion.md)
 2. [Usuarios ECCP](02-usuarios-eccp.md)
+3. [Agentes](03-agentes.md)
+4. [Extensiones Callback](04-extensiones-callback.md)
 
 ## Resumen
 
 - **Configuración**: los ajustes del marcador y el botón para detenerlo o iniciarlo.
 - **Usuarios ECCP**: las cuentas con las que otros programas se conectan al Call Center.
+- **Agentes** y **Extensiones Callback**: quién atiende las llamadas y con qué cuenta inicia sesión.
 
 ---
 
