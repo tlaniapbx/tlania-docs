@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 **Para qué sirve.** Ajustar cómo trabaja el **marcador** (el programa que marca las campañas y reparte
 las llamadas a los agentes) y detenerlo o volver a iniciarlo. Por ejemplo, si los agentes de la
-Oficina Ejemplo se levantan a menudo sin tomar un receso, aquí se decide cuántos minutos sin actividad
+Oficina Ejemplo se levantan a menudo sin tomar una pausa, aquí se decide cuántos minutos sin actividad
 se esperan antes de cerrar su sesión.
 
 **Antes de empezar.** El paquete del Call Center instalado: el menú **Call Center** debe aparecer en la
@@ -69,7 +69,7 @@ marcar y para saber qué pasa con cada llamada.
 4. **Tiempo máximo de marcado por llamada.** En segundos. Si nadie contesta en ese tiempo, la llamada
    se cuenta como fallida. El 0 deja el tiempo normal de la central, unos 30 segundos.
 5. **Tiempo máximo de inactividad del agente.** En minutos. Si un agente pasa ese tiempo sin llamadas y
-   sin estar en receso, el marcador cierra su sesión. Se aplica desde el siguiente inicio de sesión del
+   sin estar en pausa, el marcador cierra su sesión. Se aplica desde el siguiente inicio de sesión del
    agente. Por omisión, 15.
 6. **Activar la depuración del marcador.** Escribe mensajes detallados en el registro del marcador. Solo
    sirve para que un técnico revise un problema; normalmente se deja apagada.

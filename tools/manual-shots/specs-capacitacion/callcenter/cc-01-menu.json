@@ -24,8 +24,8 @@
    "label": "Opciones de Agente"
   },
   {
-   "selector": "nav.tl-nav a:has-text('Recesos')",
-   "label": "Recesos"
+   "selector": "nav.tl-nav a[href*='menu=break_administrator']",
+   "label": "Pausas"
   },
   {
    "selector": "nav.tl-nav a:has-text('Formularios')",

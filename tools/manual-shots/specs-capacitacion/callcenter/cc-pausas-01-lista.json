@@ -1,0 +1,35 @@
+{
+ "id": "cc-pausas-01-lista",
+ "area": "callcenter",
+ "title": "Pausas: lista",
+ "url": "/index.php?menu=break_administrator",
+ "wait": {
+  "selector": "input[name=id_break]"
+ },
+ "boxes": [
+  {
+   "selector": "a[href*='action=new']",
+   "label": "Crear nueva pausa"
+  },
+  {
+   "selector": "[name=activate]",
+   "label": "Activar"
+  },
+  {
+   "selector": "[name=deactivate]",
+   "label": "Desactivar"
+  },
+  {
+   "selector": "tr:has(input[name=id_break]):has-text('Comida') input[name=id_break]",
+   "label": "Selección de la pausa"
+  },
+  {
+   "selector": "tr:has(input[name=id_break]):has-text('Comida') td:nth-child(4)",
+   "label": "Estado"
+  },
+  {
+   "selector": "tr:has(input[name=id_break]):has-text('Comida') a[href*='action=edit']",
+   "label": "[Editar pausa]"
+  }
+ ]
+}
