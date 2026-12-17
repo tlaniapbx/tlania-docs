@@ -283,3 +283,4 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Formularios](21-centro-de-llamadas/06-formularios.md)
 - [Llamadas entrantes](21-centro-de-llamadas/07-llamadas-entrantes.md)
 - [Llamadas salientes](21-centro-de-llamadas/08-llamadas-salientes.md)
+- [Consola de Agente](21-centro-de-llamadas/09-consola-de-agente.md)

@@ -1,0 +1,51 @@
+{
+ "id": "cc-cons-03-pausa",
+ "area": "callcenter",
+ "title": "Consola de Agente: pausa",
+ "url": "/index.php?menu=agent_console",
+ "wait": {
+  "selector": "#submit_agent_login"
+ },
+ "actions": [
+  {
+   "select": [
+    "#input_agent_user",
+    "Agent/8001"
+   ]
+  },
+  {
+   "select": [
+    "#input_extension",
+    "103"
+   ]
+  },
+  {
+   "fill": [
+    "#input_agent_password",
+    "1234"
+   ]
+  },
+  {
+   "click": "#submit_agent_login"
+  },
+  {
+   "wait_ms": 12000
+  },
+  {
+   "click": "#btn_togglebreak"
+  },
+  {
+   "wait_ms": 1000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#break_select",
+   "label": "Tipo de pausa"
+  },
+  {
+   "selector": ".ui-dialog:visible .ui-dialog-buttonpane button >> nth=0",
+   "label": "Aceptar"
+  }
+ ]
+}

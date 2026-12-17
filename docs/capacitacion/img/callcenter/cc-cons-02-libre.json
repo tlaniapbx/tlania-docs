@@ -1,0 +1,58 @@
+{
+  "id": "cc-cons-02-libre",
+  "area": "callcenter",
+  "title": "Consola de Agente: esperando llamada",
+  "image": "callcenter/cc-cons-02-libre.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#issabel-callcenter-estado-agente",
+      "label": "Estado",
+      "box": [
+        280,
+        219,
+        1054,
+        35
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#issabel-callcenter-shift-bar",
+      "label": "Turno",
+      "box": [
+        280,
+        262,
+        1054,
+        50
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#btn_togglebreak",
+      "label": "Iniciar pausa",
+      "box": [
+        518,
+        327,
+        118,
+        30
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "#btn_logout",
+      "label": "Terminar sesión",
+      "box": [
+        1034,
+        327,
+        141,
+        30
+      ]
+    }
+  ],
+  "url": "/index.php?menu=agent_console"
+}

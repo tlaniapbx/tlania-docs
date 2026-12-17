@@ -39,6 +39,7 @@ El Call Center es un paquete adicional (`tlania-callcenter`). Cuando está insta
 6. [Formularios](06-formularios.md)
 7. [Llamadas entrantes](07-llamadas-entrantes.md)
 8. [Llamadas salientes](08-llamadas-salientes.md)
+9. [Consola de Agente](09-consola-de-agente.md)
 
 ## Resumen
 
@@ -49,6 +50,7 @@ El Call Center es un paquete adicional (`tlania-callcenter`). Cuando está insta
 - **Formularios**: las preguntas que el agente llena durante una llamada.
 - **Llamadas entrantes**: la cola, los clientes y la campaña con que se atienden las llamadas que entran.
 - **Llamadas salientes**: la Lista de No Llamar, las URLs externas y la campaña que marca una lista de números.
+- **Consola de Agente**: la pantalla con la que el agente inicia sesión, atiende, toma pausas y transfiere.
 
 ---
 

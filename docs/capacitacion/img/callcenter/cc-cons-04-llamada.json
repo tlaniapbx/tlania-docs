@@ -1,0 +1,102 @@
+{
+  "id": "cc-cons-04-llamada",
+  "area": "callcenter",
+  "title": "Consola de Agente: llamada",
+  "image": "callcenter/cc-cons-04-llamada.png",
+  "size": [
+    1366,
+    1071
+  ],
+  "redactions": 3,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#issabel-callcenter-estado-agente",
+      "label": "Estado",
+      "box": [
+        280,
+        219,
+        1054,
+        35
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#issabel-callcenter-llamada-info",
+      "label": "Información",
+      "box": [
+        295,
+        499,
+        350,
+        204
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#issabel-callcenter-llamada-script",
+      "label": "Guion",
+      "box": [
+        295,
+        790,
+        350,
+        170
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "#issabel-callcenter-llamada-form",
+      "label": "Formulario",
+      "box": [
+        681,
+        499,
+        638,
+        460
+      ]
+    },
+    {
+      "number": 5,
+      "selector": "#btn_hangup",
+      "label": "Colgar",
+      "box": [
+        289,
+        327,
+        76,
+        30
+      ]
+    },
+    {
+      "number": 6,
+      "selector": "#btn_hold",
+      "label": "Poner en espera",
+      "box": [
+        371,
+        327,
+        141,
+        30
+      ]
+    },
+    {
+      "number": 7,
+      "selector": "#btn_transfer",
+      "label": "Transferir",
+      "box": [
+        642,
+        327,
+        99,
+        30
+      ]
+    },
+    {
+      "number": 8,
+      "selector": "#btn_guardar_formularios",
+      "label": "Guardar datos",
+      "box": [
+        899,
+        327,
+        129,
+        30
+      ]
+    }
+  ],
+  "url": "/index.php?menu=agent_console"
+}
