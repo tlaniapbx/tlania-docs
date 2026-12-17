@@ -173,4 +173,4 @@ callback: aparece «La extensión ya está siendo usada por otro agente».
 
 ---
 
-[← Anterior](08-llamadas-salientes.md) · [Inicio](../README.md) · [Centro de llamadas](00-centro-de-llamadas.md)
+[← Anterior](08-llamadas-salientes.md) · [Inicio](../README.md) · [Centro de llamadas](00-centro-de-llamadas.md) · [Siguiente →](10-reportes.md)

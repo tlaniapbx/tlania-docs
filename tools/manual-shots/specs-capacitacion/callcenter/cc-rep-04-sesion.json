@@ -1,0 +1,36 @@
+{
+ "id": "cc-rep-04-sesion",
+ "area": "callcenter",
+ "title": "Tiempo de Sesión",
+ "url": "/index.php?menu=login_logout",
+ "wait": {
+  "selector": "#idformgrid"
+ },
+ "actions": [
+  {
+   "click": "#neo-table-filter-button"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#idformgrid select[name=queue]",
+   "label": "Cola entrante"
+  },
+  {
+   "selector": "#idformgrid select[name=detailtype]",
+   "label": "Tipo"
+  },
+  {
+   "selector": "#idformgrid input[name=filter], #idformgrid input[type=submit][value=Consultar]",
+   "label": "Consultar"
+  },
+  {
+   "selector": "#idformgrid table.tlania-standard-table tbody tr:last-child",
+   "label": "Total"
+  }
+ ],
+ "full_page": true
+}

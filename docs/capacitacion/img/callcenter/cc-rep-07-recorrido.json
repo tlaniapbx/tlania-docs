@@ -1,0 +1,47 @@
+{
+  "id": "cc-rep-07-recorrido",
+  "area": "callcenter",
+  "title": "Recorrido del agente",
+  "image": "callcenter/cc-rep-07-recorrido.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 25,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#neo-table-header-filterrow select[name=agent]",
+      "label": "Agente",
+      "box": [
+        849,
+        259,
+        232,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#neo-table-header-filterrow select[name=holdincluded]",
+      "label": "Incluir espera",
+      "box": [
+        1150,
+        259,
+        65,
+        36
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#idformgrid table.tlania-standard-table thead",
+      "label": "Eventos en orden",
+      "box": [
+        281,
+        311,
+        1052,
+        44
+      ]
+    }
+  ],
+  "url": "/index.php?menu=agent_journey"
+}

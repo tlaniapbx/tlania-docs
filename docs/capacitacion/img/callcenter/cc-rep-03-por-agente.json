@@ -1,0 +1,47 @@
+{
+  "id": "cc-rep-03-por-agente",
+  "area": "callcenter",
+  "title": "Llamadas por Agente",
+  "image": "callcenter/cc-rep-03-por-agente.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(3)",
+      "label": "Tipo",
+      "box": [
+        581,
+        244,
+        87,
+        44
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#idformgrid table.tlania-standard-table tbody tr:last-child",
+      "label": "Total",
+      "box": [
+        281,
+        414,
+        1052,
+        52
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#chart-container-inbound",
+      "label": "Campañas entrantes",
+      "box": [
+        303,
+        577,
+        1008,
+        120
+      ]
+    }
+  ],
+  "url": "/index.php?menu=calls_per_agent"
+}

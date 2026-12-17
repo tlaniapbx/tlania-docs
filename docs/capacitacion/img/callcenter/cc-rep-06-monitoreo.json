@@ -1,0 +1,36 @@
+{
+  "id": "cc-rep-06-monitoreo",
+  "area": "callcenter",
+  "title": "Monitoreo de Campaña",
+  "image": "callcenter/cc-rep-06-monitoreo.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#campaignMonitoringApplication select",
+      "label": "Campaña",
+      "box": [
+        293,
+        217,
+        226,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#campaignMonitoringApplication .flex-container",
+      "label": "Datos y contadores de la campaña",
+      "box": [
+        293,
+        274,
+        1028,
+        146
+      ]
+    }
+  ],
+  "url": "/index.php?menu=campaign_monitoring"
+}

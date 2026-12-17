@@ -1,0 +1,36 @@
+{
+  "id": "cc-rep-05-pausas",
+  "area": "callcenter",
+  "title": "Reporte de Pausas",
+  "image": "callcenter/cc-rep-05-pausas.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(4)",
+      "label": "Una columna por pausa",
+      "box": [
+        946,
+        244,
+        129,
+        44
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#idformgrid table.tlania-standard-table tbody tr:last-child",
+      "label": "Total",
+      "box": [
+        281,
+        392,
+        1052,
+        52
+      ]
+    }
+  ],
+  "url": "/index.php?menu=reports_break"
+}

@@ -1,0 +1,58 @@
+{
+  "id": "cc-rep-02-descargar",
+  "area": "callcenter",
+  "title": "Detalle de Llamadas: descargar",
+  "image": "callcenter/cc-rep-02-descargar.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 29,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#export_button",
+      "label": "Descargar",
+      "box": [
+        477,
+        194,
+        116,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#subMenuExport #CSV",
+      "label": "CSV",
+      "box": [
+        484,
+        240,
+        186,
+        37
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#subMenuExport #Spread_Sheet",
+      "label": "Hoja de cálculo",
+      "box": [
+        484,
+        278,
+        186,
+        37
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "#subMenuExport #PDF",
+      "label": "PDF",
+      "box": [
+        484,
+        314,
+        186,
+        37
+      ]
+    }
+  ],
+  "url": "/index.php?menu=calls_detail"
+}

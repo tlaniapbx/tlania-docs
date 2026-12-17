@@ -284,3 +284,4 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Llamadas entrantes](21-centro-de-llamadas/07-llamadas-entrantes.md)
 - [Llamadas salientes](21-centro-de-llamadas/08-llamadas-salientes.md)
 - [Consola de Agente](21-centro-de-llamadas/09-consola-de-agente.md)
+- [Reportes del Call Center](21-centro-de-llamadas/10-reportes.md)
