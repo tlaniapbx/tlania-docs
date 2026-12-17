@@ -1,0 +1,36 @@
+{
+  "id": "cc-in-00-sin-cola",
+  "area": "callcenter",
+  "title": "Campañas Entrantes: no hay colas reservadas",
+  "image": "callcenter/cc-in-00-sin-cola.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "a[href='?menu=queues']",
+      "label": "Call Center › Llamadas Entrantes › Colas",
+      "box": [
+        753,
+        212,
+        263,
+        17
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "a[href*='display=queues']",
+      "label": "PBX › Configuración PBX › Colas",
+      "box": [
+        280,
+        212,
+        983,
+        38
+      ]
+    }
+  ],
+  "url": "/index.php?menu=campaign_in&action=new_campaign"
+}

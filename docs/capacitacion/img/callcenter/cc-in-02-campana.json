@@ -1,0 +1,157 @@
+{
+  "id": "cc-in-02-campana",
+  "area": "callcenter",
+  "title": "Campañas Entrantes: campaña",
+  "image": "callcenter/cc-in-02-campana.png",
+  "size": [
+    1366,
+    1538
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#nombre",
+      "label": "Nombre",
+      "box": [
+        515,
+        287,
+        236,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "td:has(> input[data-tlania-date]) >> nth=0",
+      "label": "Inicio",
+      "box": [
+        495,
+        336,
+        260,
+        84
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "td:has(> input[data-tlania-date]) >> nth=1",
+      "label": "Fin",
+      "box": [
+        755,
+        336,
+        573,
+        84
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "td:has(> #hora_ini_HH)",
+      "label": "Hora de inicio",
+      "box": [
+        495,
+        444,
+        833,
+        61
+      ]
+    },
+    {
+      "number": 5,
+      "selector": "td:has(> #hora_fin_HH)",
+      "label": "Hora de fin",
+      "box": [
+        495,
+        505,
+        833,
+        61
+      ]
+    },
+    {
+      "number": 6,
+      "selector": "select[name='formulario[]']",
+      "label": "Formularios disponibles",
+      "box": [
+        515,
+        613,
+        26,
+        104
+      ]
+    },
+    {
+      "number": 7,
+      "selector": "[name=agregar_formulario]",
+      "label": ">>",
+      "box": [
+        568,
+        621,
+        48,
+        36
+      ]
+    },
+    {
+      "number": 8,
+      "selector": "select[name='formularios_elegidos[]']",
+      "label": "Formularios elegidos",
+      "box": [
+        674,
+        613,
+        159,
+        104
+      ]
+    },
+    {
+      "number": 9,
+      "selector": "#external_url",
+      "label": "URL externa",
+      "box": [
+        515,
+        798,
+        161,
+        36
+      ]
+    },
+    {
+      "number": 10,
+      "selector": "#queue",
+      "label": "Cola",
+      "box": [
+        515,
+        1059,
+        121,
+        36
+      ]
+    },
+    {
+      "number": 11,
+      "selector": "#rte_script",
+      "label": "Guion",
+      "box": [
+        516,
+        1223,
+        498,
+        200
+      ]
+    },
+    {
+      "number": 12,
+      "selector": "[name=apply_changes]",
+      "label": "Aplicar cambios",
+      "box": [
+        285,
+        236,
+        142,
+        36
+      ]
+    },
+    {
+      "number": 13,
+      "selector": "[name=cancel]",
+      "label": "Cancelar",
+      "box": [
+        435,
+        236,
+        91,
+        36
+      ]
+    }
+  ],
+  "url": "/index.php?menu=campaign_in&action=edit_campaign&id_campaign=7"
+}

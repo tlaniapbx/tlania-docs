@@ -1,0 +1,11 @@
+{
+ "id": "cc-in-00-sin-cola",
+ "area": "callcenter",
+ "title": "Campañas Entrantes: no hay colas reservadas",
+ "url": "/index.php?menu=campaign_in&action=new_campaign",
+ "wait": {"selector": "a[href='?menu=queues']"},
+ "boxes": [
+  {"selector": "a[href='?menu=queues']", "label": "Call Center › Llamadas Entrantes › Colas"},
+  {"selector": "a[href*='display=queues']", "label": "PBX › Configuración PBX › Colas"}
+ ]
+}

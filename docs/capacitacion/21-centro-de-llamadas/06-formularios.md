@@ -78,4 +78,4 @@ escriba ahí no se guarda.
 
 ---
 
-[← Anterior](05-pausas.md) · [Inicio](../README.md) · [Centro de llamadas](00-centro-de-llamadas.md)
+[← Anterior](05-pausas.md) · [Inicio](../README.md) · [Centro de llamadas](00-centro-de-llamadas.md) · [Siguiente →](07-llamadas-entrantes.md)

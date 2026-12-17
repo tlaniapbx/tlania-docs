@@ -1,0 +1,69 @@
+{
+ "id": "cc-in-02-campana",
+ "area": "callcenter",
+ "title": "Campañas Entrantes: campaña",
+ "url": "/index.php?menu=campaign_in&action=edit_campaign&id_campaign=7",
+ "wait": {
+  "selector": "#nombre"
+ },
+ "full_page": true,
+ "actions": [
+  {
+   "wait_ms": 1200
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#nombre",
+   "label": "Nombre"
+  },
+  {
+   "selector": "td:has(> input[data-tlania-date]) >> nth=0",
+   "label": "Inicio"
+  },
+  {
+   "selector": "td:has(> input[data-tlania-date]) >> nth=1",
+   "label": "Fin"
+  },
+  {
+   "selector": "td:has(> #hora_ini_HH)",
+   "label": "Hora de inicio"
+  },
+  {
+   "selector": "td:has(> #hora_fin_HH)",
+   "label": "Hora de fin"
+  },
+  {
+   "selector": "select[name='formulario[]']",
+   "label": "Formularios disponibles"
+  },
+  {
+   "selector": "[name=agregar_formulario]",
+   "label": ">>"
+  },
+  {
+   "selector": "select[name='formularios_elegidos[]']",
+   "label": "Formularios elegidos"
+  },
+  {
+   "selector": "#external_url",
+   "label": "URL externa"
+  },
+  {
+   "selector": "#queue",
+   "label": "Cola"
+  },
+  {
+   "selector": "#rte_script",
+   "label": "Guion"
+  },
+  {
+   "selector": "[name=apply_changes]",
+   "label": "Aplicar cambios"
+  },
+  {
+   "selector": "[name=cancel]",
+   "label": "Cancelar"
+  }
+ ]
+}
