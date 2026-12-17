@@ -43,6 +43,7 @@ El Call Center es un paquete adicional (`tlania-callcenter`). Cuando está insta
 9. [Consola de Agente](09-consola-de-agente.md)
 10. [Reportes del Call Center](10-reportes.md)
 11. [Monitoreo en vivo](11-monitoreo.md)
+12. [Si algo falla en el Call Center](12-si-algo-falla.md)
 
 ## Resumen
 
@@ -56,6 +57,7 @@ El Call Center es un paquete adicional (`tlania-callcenter`). Cuando está insta
 - **Consola de Agente**: la pantalla con la que el agente inicia sesión, atiende, toma pausas y transfiere.
 - **Reportes**: lo que pasó con las llamadas, los agentes y las campañas, para filtrar y descargar.
 - **Monitoreo en vivo**: qué hace cada agente y cuántas llamadas esperan en cada cola, al momento.
+- **Si algo falla**: los problemas más comunes y dónde mirar, empezando por el marcador.
 
 ---
 

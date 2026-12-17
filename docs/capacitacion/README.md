@@ -287,3 +287,4 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Consola de Agente](21-centro-de-llamadas/09-consola-de-agente.md)
 - [Reportes del Call Center](21-centro-de-llamadas/10-reportes.md)
 - [Monitoreo en vivo](21-centro-de-llamadas/11-monitoreo.md)
+- [Si algo falla en el Call Center](21-centro-de-llamadas/12-si-algo-falla.md)

@@ -112,4 +112,4 @@ aparece en el panel.
 
 ---
 
-[← Anterior](10-reportes.md) · [Inicio](../README.md) · [Centro de llamadas](00-centro-de-llamadas.md)
+[← Anterior](10-reportes.md) · [Inicio](../README.md) · [Centro de llamadas](00-centro-de-llamadas.md) · [Siguiente →](12-si-algo-falla.md)
