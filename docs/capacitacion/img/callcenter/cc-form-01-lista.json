@@ -1,0 +1,91 @@
+{
+  "id": "cc-form-01-lista",
+  "area": "callcenter",
+  "title": "Diseñador de Formularios: lista",
+  "image": "callcenter/cc-form-01-lista.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "a[href*='action=add'], button:has-text('Crear nuevo formulario')",
+      "label": "Crear nuevo formulario",
+      "box": [
+        299,
+        192,
+        215,
+        40
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "[name=activate]",
+      "label": "Activar",
+      "box": [
+        522,
+        194,
+        79,
+        36
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "[name=deactivate]",
+      "label": "Desactivar",
+      "box": [
+        613,
+        194,
+        103,
+        36
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "[name=remove]",
+      "label": "Eliminar",
+      "box": [
+        728,
+        194,
+        109,
+        36
+      ]
+    },
+    {
+      "number": 5,
+      "selector": "#neo-table-filter-button",
+      "label": "Mostrar Filtro",
+      "box": [
+        849,
+        194,
+        138,
+        36
+      ]
+    },
+    {
+      "number": 6,
+      "selector": "tr:has-text('Encuesta de ventas') input[type=radio], tr:has-text('Encuesta de ventas') input[type=checkbox]",
+      "label": "Selección del formulario",
+      "box": [
+        297,
+        356,
+        16,
+        16
+      ]
+    },
+    {
+      "number": 7,
+      "selector": "tr:has-text('Encuesta de ventas') a[href*='action=edit']",
+      "label": "Editar",
+      "box": [
+        1193,
+        352,
+        39,
+        17
+      ]
+    }
+  ],
+  "url": "/index.php?menu=form_designer"
+}

@@ -36,6 +36,7 @@ El Call Center es un paquete adicional (`tlania-callcenter`). Cuando está insta
 3. [Agentes](03-agentes.md)
 4. [Extensiones Callback](04-extensiones-callback.md)
 5. [Pausas](05-pausas.md)
+6. [Formularios](06-formularios.md)
 
 ## Resumen
 
@@ -43,6 +44,7 @@ El Call Center es un paquete adicional (`tlania-callcenter`). Cuando está insta
 - **Usuarios ECCP**: las cuentas con las que otros programas se conectan al Call Center.
 - **Agentes** y **Extensiones Callback**: quién atiende las llamadas y con qué cuenta inicia sesión.
 - **Pausas**: los tipos de pausa que el agente puede tomar.
+- **Formularios**: las preguntas que el agente llena durante una llamada.
 
 ---
 

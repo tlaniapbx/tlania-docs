@@ -280,3 +280,4 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Agentes](21-centro-de-llamadas/03-agentes.md)
 - [Extensiones Callback](21-centro-de-llamadas/04-extensiones-callback.md)
 - [Pausas](21-centro-de-llamadas/05-pausas.md)
+- [Formularios](21-centro-de-llamadas/06-formularios.md)

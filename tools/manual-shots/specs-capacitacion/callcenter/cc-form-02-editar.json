@@ -1,0 +1,62 @@
+{
+ "id": "cc-form-02-editar",
+ "area": "callcenter",
+ "title": "Diseñador de Formularios: editar",
+ "url": "/index.php?menu=form_designer&action=edit&id=2",
+ "wait": {
+  "selector": "#form_nombre"
+ },
+ "actions": [
+  {
+   "wait_ms": 800
+  },
+  {
+   "click": "#tbody_fieldlist > tr:nth-child(3) td.formfield_name input"
+  },
+  {
+   "wait_ms": 400
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#form_nombre",
+   "label": "Nombre"
+  },
+  {
+   "selector": "#form_description",
+   "label": "Descripción"
+  },
+  {
+   "selector": "#tbody_fieldlist > tr:nth-child(3) td.formfield_name input",
+   "label": "Nombre del campo"
+  },
+  {
+   "selector": "#tbody_fieldlist > tr:nth-child(3) td.formfield_type select",
+   "label": "Tipo"
+  },
+  {
+   "selector": "#tbody_fieldlist > tr:nth-child(3) td.formfield_enumval",
+   "label": "Opciones de la lista"
+  },
+  {
+   "selector": "#tbody_fieldlist > tr:nth-child(3) input[name=formfield_del]",
+   "label": "Quitar campo"
+  },
+  {
+   "selector": "#tbody_fieldlist > tr:last-child td.formfield_name input",
+   "label": "Campo nuevo"
+  },
+  {
+   "selector": "#tbody_fieldlist > tr:last-child input[name=formfield_add]",
+   "label": "Agregar campo"
+  },
+  {
+   "selector": "input[name=apply_changes]",
+   "label": "Guardar"
+  },
+  {
+   "selector": "input[name=cancel]",
+   "label": "Cancelar"
+  }
+ ]
+}

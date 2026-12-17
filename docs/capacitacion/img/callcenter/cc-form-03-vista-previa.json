@@ -1,0 +1,13 @@
+{
+  "id": "cc-form-03-vista-previa",
+  "area": "callcenter",
+  "title": "Vista Previa de Formularios",
+  "image": "callcenter/cc-form-03-vista-previa.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [],
+  "url": "/index.php?menu=form_list&action=preview&id=2"
+}

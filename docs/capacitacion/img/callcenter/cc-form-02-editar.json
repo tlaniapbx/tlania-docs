@@ -1,0 +1,124 @@
+{
+  "id": "cc-form-02-editar",
+  "area": "callcenter",
+  "title": "Diseñador de Formularios: editar",
+  "image": "callcenter/cc-form-02-editar.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#form_nombre",
+      "label": "Nombre",
+      "box": [
+        438,
+        226,
+        588,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#form_description",
+      "label": "Descripción",
+      "box": [
+        438,
+        275,
+        330,
+        80
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#tbody_fieldlist > tr:nth-child(3) td.formfield_name input",
+      "label": "Nombre del campo",
+      "box": [
+        361,
+        542,
+        238,
+        36
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "#tbody_fieldlist > tr:nth-child(3) td.formfield_type select",
+      "label": "Tipo",
+      "box": [
+        619,
+        542,
+        147,
+        36
+      ]
+    },
+    {
+      "number": 5,
+      "selector": "#tbody_fieldlist > tr:nth-child(3) td.formfield_enumval",
+      "label": "Opciones de la lista",
+      "box": [
+        776,
+        534,
+        492,
+        107
+      ]
+    },
+    {
+      "number": 6,
+      "selector": "#tbody_fieldlist > tr:nth-child(3) input[name=formfield_del]",
+      "label": "Quitar campo",
+      "box": [
+        1278,
+        544,
+        29,
+        36
+      ]
+    },
+    {
+      "number": 7,
+      "selector": "#tbody_fieldlist > tr:last-child td.formfield_name input",
+      "label": "Campo nuevo",
+      "box": [
+        361,
+        763,
+        238,
+        36
+      ]
+    },
+    {
+      "number": 8,
+      "selector": "#tbody_fieldlist > tr:last-child input[name=formfield_add]",
+      "label": "Agregar campo",
+      "box": [
+        1278,
+        765,
+        31,
+        36
+      ]
+    },
+    {
+      "number": 9,
+      "selector": "input[name=apply_changes]",
+      "label": "Guardar",
+      "box": [
+        280,
+        181,
+        86,
+        36
+      ]
+    },
+    {
+      "number": 10,
+      "selector": "input[name=cancel]",
+      "label": "Cancelar",
+      "box": [
+        374,
+        181,
+        91,
+        36
+      ]
+    }
+  ],
+  "url": "/index.php?menu=form_designer&action=edit&id=2"
+}

@@ -57,4 +57,4 @@ La pausa nueva aparece en la lista con el estado **Activo**.
 
 ---
 
-[← Anterior](04-extensiones-callback.md) · [Inicio](../README.md) · [Centro de llamadas](00-centro-de-llamadas.md)
+[← Anterior](04-extensiones-callback.md) · [Inicio](../README.md) · [Centro de llamadas](00-centro-de-llamadas.md) · [Siguiente →](06-formularios.md)
