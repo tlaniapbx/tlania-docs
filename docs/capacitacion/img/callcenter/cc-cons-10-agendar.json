@@ -1,0 +1,102 @@
+{
+  "id": "cc-cons-10-agendar",
+  "area": "callcenter",
+  "title": "Consola de Agente: agendar llamada",
+  "image": "callcenter/cc-cons-10-agendar.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 2,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#schedule_new_phone",
+      "label": "Teléfono",
+      "box": [
+        631,
+        373,
+        381,
+        31
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#schedule_new_name",
+      "label": "Nombre",
+      "box": [
+        631,
+        404,
+        381,
+        31
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "label[for=schedule_type_campaign_end]",
+      "label": "Llamar al final de la campaña",
+      "box": [
+        354,
+        476,
+        246,
+        30
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "label[for=schedule_type_bydate]",
+      "label": "Agendar por fecha",
+      "box": [
+        600,
+        476,
+        169,
+        30
+      ]
+    },
+    {
+      "number": 5,
+      "selector": "#schedule_date tr:first-child",
+      "label": "Fecha de inicio y de fin",
+      "box": [
+        354,
+        511,
+        658,
+        67
+      ]
+    },
+    {
+      "number": 6,
+      "selector": "#schedule_date tr:nth-child(2)",
+      "label": "Hora de inicio y de fin",
+      "box": [
+        354,
+        578,
+        658,
+        47
+      ]
+    },
+    {
+      "number": 7,
+      "selector": "label[for=schedule_same_agent]",
+      "label": "Agendar con el mismo agente",
+      "box": [
+        354,
+        625,
+        252,
+        30
+      ]
+    },
+    {
+      "number": 8,
+      "selector": ".ui-dialog:visible .ui-dialog-buttonpane button:first-child",
+      "label": "Agendar",
+      "box": [
+        838,
+        700,
+        89,
+        30
+      ]
+    }
+  ],
+  "url": "/index.php?menu=agent_console"
+}

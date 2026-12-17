@@ -63,7 +63,7 @@ Cuando entra una llamada de la cola, su teléfono la conecta sola y la consola m
 8. **Guardar datos.** Guarda las respuestas del formulario; aparece «Los datos del formulario se
    guardaron correctamente».
 
-**Agendar llamada** solo se usa en las llamadas de campañas salientes.
+**Agendar llamada** solo se usa en las llamadas de campañas salientes (vea el paso 6).
 
 ## Paso 3. Tomar una pausa
 
@@ -136,11 +136,35 @@ Después, en la Consola de Agente:
 Una extensión no puede usarse a la vez como extensión de un agente (paso 1) y como extensión
 callback: aparece «La extensión ya está siendo usada por otro agente».
 
+## Paso 6. Agendar una llamada
+
+Durante una llamada de una campaña saliente, el agente puede pedir que se vuelva a llamar al
+cliente, por ejemplo porque le pidió que le marquen mañana entre 10:00 y 13:00. Pulse
+**Agendar llamada**:
+
+![Consola de Agente: agendar llamada](../img/callcenter/cc-cons-10-agendar.png)
+
+1. **Número de teléfono.** Ya trae el número del cliente; cámbielo si el cliente dio otro.
+2. **Nombres.** El nombre del cliente.
+3. **Llamar al final de la campaña.** El número se agrega de nuevo a la lista y el marcador lo
+   vuelve a llamar cuando le toque, con cualquier agente.
+4. **Agendar por fecha.** Muestra las fechas y horas de abajo.
+5. **Fecha de inicio** y **Fecha de fin.** Los días en que se puede llamar, por ejemplo
+   `2026-12-18`. No pueden ser anteriores a hoy.
+6. **Hora de inicio** y **Hora de fin.** El horario de esos días, por ejemplo de 10:00 a 13:00.
+7. **Agendar con el mismo agente.** Márquelo para que la llamada le llegue al mismo agente.
+8. **Agendar.** Guarda el agendamiento; **Cerrar** lo cancela.
+
+El marcador hace la llamada agendada dentro de ese horario, como cualquier otro número de la
+campaña.
+
 ## Cómo comprobar que funciona
 
 - Después de **Ingresar**, su teléfono suena; al contestar, la consola dice «No hay llamada activa».
 - Una llamada a la cola aparece en la consola con la campaña, el guion y el formulario.
 - Con **Iniciar pausa**, el botón cambia a **Terminar pausa**.
+- Después de **Agendar**, el marcador vuelve a llamar al número en el horario elegido y la llamada
+  aparece en Reportes › **Detalle de Llamadas** (vea [Reportes](10-reportes.md)).
 
 ## Si algo falla
 
@@ -168,6 +192,9 @@ callback: aparece «La extensión ya está siendo usada por otro agente».
   (`asterisk -rx "database show QPENALTY"`); el Call Center solo reconoce las claves con prefijo
   (`P103` para PJSIP, `S103` para SIP, `X103` para IAX2). Tras cambiar la lista, pulse **Detener** e
   **Iniciar** en Call Center › Configuración para que el marcador la lea.
+- Una llamada agendada es una fila nueva en `calls` de la misma campaña; con **Agendar por fecha**
+  lleva `date_init`, `date_end`, `time_init` y `time_end`, y con el mismo agente, `agent` (por
+  ejemplo `Agent/8001`).
 - En la transferencia asistida, el teléfono del agente pasa al contexto `atxfer-consult` y el cliente
   a `atxfer-hold` (música); se ven con `asterisk -rx "core show channels"`.
 

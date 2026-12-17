@@ -1,0 +1,91 @@
+{
+ "id": "cc-cons-10-agendar",
+ "area": "callcenter",
+ "title": "Consola de Agente: agendar llamada",
+ "url": "/index.php?menu=agent_console",
+ "wait": {
+  "selector": "#btn_agendar_llamada"
+ },
+ "actions": [
+  {
+   "wait_ms": 1500
+  },
+  {
+   "click": "#btn_agendar_llamada"
+  },
+  {
+   "wait_ms": 800
+  },
+  {
+   "click": "label[for=schedule_type_bydate]"
+  },
+  {
+   "wait_ms": 400
+  },
+  {
+   "set": [
+    "#schedule_date_start",
+    "2026-12-18"
+   ]
+  },
+  {
+   "set": [
+    "#schedule_date_end",
+    "2026-12-18"
+   ]
+  },
+  {
+   "select": [
+    "#schedule_time_start_hh",
+    "10"
+   ]
+  },
+  {
+   "select": [
+    "#schedule_time_end_hh",
+    "13"
+   ]
+  },
+  {
+   "click": "label[for=schedule_same_agent]"
+  },
+  {
+   "wait_ms": 400
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#schedule_new_phone",
+   "label": "Teléfono"
+  },
+  {
+   "selector": "#schedule_new_name",
+   "label": "Nombre"
+  },
+  {
+   "selector": "label[for=schedule_type_campaign_end]",
+   "label": "Llamar al final de la campaña"
+  },
+  {
+   "selector": "label[for=schedule_type_bydate]",
+   "label": "Agendar por fecha"
+  },
+  {
+   "selector": "#schedule_date tr:first-child",
+   "label": "Fecha de inicio y de fin"
+  },
+  {
+   "selector": "#schedule_date tr:nth-child(2)",
+   "label": "Hora de inicio y de fin"
+  },
+  {
+   "selector": "label[for=schedule_same_agent]",
+   "label": "Agendar con el mismo agente"
+  },
+  {
+   "selector": ".ui-dialog:visible .ui-dialog-buttonpane button:first-child",
+   "label": "Agendar"
+  }
+ ],
+ "badge": "left"
+}
