@@ -15,6 +15,7 @@ simples. Cada página explica también la palabra la primera vez que la usa.
 | **Aplicar Cambios** | El botón rojo de la configuración de la PBX que pone en marcha lo que usted guardó con **Enviar**. |
 | **Archivo CSV** | Una tabla guardada como texto, con las columnas separadas por comas. Se abre y se edita con una hoja de cálculo; sirve para cargar muchas extensiones a la vez. |
 | **Buzón de voz** | Una contestadora por extensión: guarda los mensajes cuando nadie contesta. |
+| **Campaña** | En el Call Center, una lista de números que la central marca sola (campaña saliente) o una cola cuyas llamadas se atienden con un guion y un formulario (campaña entrante). |
 | **CDR** | El registro de llamadas: quién llamó a quién, cuándo y cuánto duró. Se consulta en **Reportes**. |
 | **Central, PBX** | El sistema que reparte las llamadas de la empresa entre los teléfonos internos. |
 | **Código de función** | Un número que empieza con asterisco (por ejemplo `*97`) para usar una función desde el teléfono. |
@@ -25,6 +26,7 @@ simples. Cada página explica también la palabra la primera vez que la usa.
 | **DAHDI** | La parte de la central que maneja las tarjetas telefónicas para líneas y teléfonos analógicos. |
 | **DID** | El número de teléfono por el que entra una llamada. Sirve para decidir a dónde va según el número marcado. |
 | **Dominio** | La parte del correo que va después de la arroba, por ejemplo `oficina.example` en `recepcion@oficina.example`. |
+| **ECCP** | El protocolo con el que la Consola de Agente u otro programa se conecta al Call Center para iniciar la sesión de un agente y manejar sus llamadas. |
 | **Endpoint** | El aparato o programa que hace y recibe llamadas, normalmente un teléfono IP. |
 | **Extensión** | El número interno de un teléfono o de una persona (por ejemplo, 101). |
 | **FXO** | El puerto de la tarjeta donde se conecta una **línea** de la compañía telefónica. |
@@ -34,6 +36,7 @@ simples. Cada página explica también la palabra la primera vez que la usa.
 | **Identificador de llamante (CallerID)** | El nombre o número que ve quien recibe la llamada. |
 | **IVR** | El menú de voz: «Para ventas marque 1, para soporte marque 2». |
 | **Línea analógica** | La línea telefónica tradicional, de cable, que entrega la compañía telefónica. |
+| **Marcador** | El programa del Call Center que marca los números de las campañas y reparte las llamadas a los agentes. En inglés, *dialer*. |
 | **Música en espera** | La música que oye quien espera en una cola o en una llamada retenida. |
 | **Parqueo** | Dejar una llamada «estacionada» en un número para tomarla desde otro teléfono. |
 | **Patrón de marcación** | Una plantilla de dígitos que reconoce un tipo de número, por ejemplo «cualquier número de 10 dígitos». |

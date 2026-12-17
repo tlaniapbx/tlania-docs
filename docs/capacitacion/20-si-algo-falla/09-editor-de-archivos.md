@@ -47,4 +47,4 @@ devuelva el archivo a su contenido original, guárdelo y recargue.
 
 ---
 
-[← Anterior](08-asterisk-cli.md) · [Inicio](../README.md) · [El PBX: diagnóstico y estado](00-si-algo-falla.md)
+[← Anterior](08-asterisk-cli.md) · [Inicio](../README.md) · [El PBX: diagnóstico y estado](00-si-algo-falla.md) · [Siguiente →](../21-centro-de-llamadas/00-centro-de-llamadas.md)

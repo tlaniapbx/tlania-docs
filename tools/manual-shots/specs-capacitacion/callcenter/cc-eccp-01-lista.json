@@ -1,0 +1,27 @@
+{
+ "id": "cc-eccp-01-lista",
+ "area": "callcenter",
+ "title": "Usuarios ECCP: lista",
+ "url": "/index.php?menu=eccp_users",
+ "wait": {
+  "selector": "a[href*=edit_user]"
+ },
+ "boxes": [
+  {
+   "selector": "a[href*=new_user]",
+   "label": "Nuevo usuario ECCP"
+  },
+  {
+   "selector": "input[name=id]",
+   "label": "Selección del usuario"
+  },
+  {
+   "selector": "[name=delete]",
+   "label": "Eliminar"
+  },
+  {
+   "selector": "a[href*=edit_user]",
+   "label": "[Modificar]"
+  }
+ ]
+}

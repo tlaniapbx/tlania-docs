@@ -43,6 +43,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 | Configurar una tarea completa de principio a fin | [Recetas](19-recetas/00-recetas.md) |
 | Saber qué revisar cuando algo no funciona | [El PBX: diagnóstico y estado](20-si-algo-falla/00-si-algo-falla.md) |
 | Un teléfono no suena o no salen llamadas | [El teléfono no suena](20-si-algo-falla/04-el-telefono-no-funciona.md) · [No salen llamadas](20-si-algo-falla/05-no-salen-llamadas.md) |
+| Montar un centro de llamadas con agentes y campañas | [Centro de llamadas (Call Center)](21-centro-de-llamadas/00-centro-de-llamadas.md) |
 
 ## Contenido
 
@@ -271,3 +272,8 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Para el técnico: comandos de diagnóstico](20-si-algo-falla/07-para-el-tecnico.md)
 - [Asterisk-Cli: la consola desde el navegador](20-si-algo-falla/08-asterisk-cli.md)
 - [Editor de archivos de Asterisk](20-si-algo-falla/09-editor-de-archivos.md)
+
+### [Centro de llamadas (Call Center)](21-centro-de-llamadas/00-centro-de-llamadas.md)
+
+- [Configuración del Call Center](21-centro-de-llamadas/01-configuracion.md)
+- [Usuarios ECCP](21-centro-de-llamadas/02-usuarios-eccp.md)

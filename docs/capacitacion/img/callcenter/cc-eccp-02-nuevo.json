@@ -1,0 +1,69 @@
+{
+  "id": "cc-eccp-02-nuevo",
+  "area": "callcenter",
+  "title": "Usuarios ECCP: nuevo usuario",
+  "image": "callcenter/cc-eccp-02-nuevo.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "input[name=username]",
+      "label": "Nombre de usuario",
+      "box": [
+        813,
+        287,
+        236,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "input[name=password1]",
+      "label": "Contraseña",
+      "box": [
+        813,
+        348,
+        236,
+        36
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "input[name=password2]",
+      "label": "Repita la contraseña",
+      "box": [
+        813,
+        409,
+        236,
+        36
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "input[name=submit_save]",
+      "label": "Guardar",
+      "box": [
+        285,
+        236,
+        86,
+        36
+      ]
+    },
+    {
+      "number": 5,
+      "selector": "input[name=cancel]",
+      "label": "Cancelar",
+      "box": [
+        379,
+        236,
+        91,
+        36
+      ]
+    }
+  ],
+  "url": "/index.php?menu=eccp_users&action=new_user"
+}

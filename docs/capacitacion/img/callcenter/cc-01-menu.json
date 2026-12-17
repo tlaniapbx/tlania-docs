@@ -1,0 +1,102 @@
+{
+  "id": "cc-01-menu",
+  "area": "callcenter",
+  "title": "Menú Call Center",
+  "image": "callcenter/cc-01-menu.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 1,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "nav.tl-nav a:has-text('Consola de Agente')",
+      "label": "Consola de Agente",
+      "box": [
+        12,
+        311,
+        223,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "nav.tl-nav a:has-text('Llamadas Salientes')",
+      "label": "Llamadas Salientes",
+      "box": [
+        12,
+        348,
+        223,
+        36
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "nav.tl-nav a:has-text('Llamadas Entrantes')",
+      "label": "Llamadas Entrantes",
+      "box": [
+        12,
+        385,
+        223,
+        36
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "nav.tl-nav a:has-text('Opciones de Agente')",
+      "label": "Opciones de Agente",
+      "box": [
+        12,
+        422,
+        223,
+        36
+      ]
+    },
+    {
+      "number": 5,
+      "selector": "nav.tl-nav a:has-text('Recesos')",
+      "label": "Recesos",
+      "box": [
+        12,
+        459,
+        223,
+        36
+      ]
+    },
+    {
+      "number": 6,
+      "selector": "nav.tl-nav a:has-text('Formularios')",
+      "label": "Formularios",
+      "box": [
+        12,
+        496,
+        223,
+        36
+      ]
+    },
+    {
+      "number": 7,
+      "selector": "nav.tl-nav a:has-text('Reportes') >> nth=1",
+      "label": "Reportes",
+      "box": [
+        12,
+        533,
+        223,
+        36
+      ]
+    },
+    {
+      "number": 8,
+      "selector": "nav.tl-nav a[href*='menu=callcenter_config']",
+      "label": "Configuración",
+      "box": [
+        12,
+        570,
+        223,
+        36
+      ]
+    }
+  ],
+  "url": "/index.php?menu=callcenter_config"
+}

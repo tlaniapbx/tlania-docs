@@ -45,7 +45,7 @@ SPDX-License-Identifier = "GPL-3.0-or-later"
 # hechos con tools/manual-shots (form_tour.py, console_boxes.py), sus registros JSON y las especificaciones y
 # listas de páginas que los producen. Obra original de Tlania.
 [[annotations]]
-path = ["docs/capacitacion/img/pbx/**", "docs/capacitacion/img/web/**", "docs/capacitacion/img/primer-arranque/**", "docs/capacitacion/img/pasos/**", "tools/manual-shots/specs-capacitacion/**", "tools/manual-shots/tour/**"]
+path = ["docs/capacitacion/img/pbx/**", "docs/capacitacion/img/web/**", "docs/capacitacion/img/primer-arranque/**", "docs/capacitacion/img/pasos/**", "docs/capacitacion/img/callcenter/**", "tools/manual-shots/specs-capacitacion/**", "tools/manual-shots/tour/**"]
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>"
 SPDX-License-Identifier = "GPL-3.0-or-later"
