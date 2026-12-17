@@ -282,3 +282,4 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Pausas](21-centro-de-llamadas/05-pausas.md)
 - [Formularios](21-centro-de-llamadas/06-formularios.md)
 - [Llamadas entrantes](21-centro-de-llamadas/07-llamadas-entrantes.md)
+- [Llamadas salientes](21-centro-de-llamadas/08-llamadas-salientes.md)

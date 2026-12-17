@@ -1,0 +1,47 @@
+{
+ "id": "cc-url-02-nueva",
+ "area": "callcenter",
+ "title": "URLs externas: nueva",
+ "url": "/index.php?menu=external_url&action=new_url",
+ "wait": {
+  "selector": "#urltemplate"
+ },
+ "actions": [
+  {
+   "fill": [
+    "#urltemplate",
+    "https://crm.ejemplo.mx/cliente?telefono={__PHONE__}&agente={__AGENT_NUMBER__}"
+   ]
+  },
+  {
+   "fill": [
+    "#description",
+    "Ficha del cliente"
+   ]
+  },
+  {
+   "select": [
+    "#opentype",
+    "iframe"
+   ]
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#urltemplate",
+   "label": "Plantilla de URL"
+  },
+  {
+   "selector": "#description",
+   "label": "Descripción"
+  },
+  {
+   "selector": "#opentype",
+   "label": "Abrir URL en"
+  },
+  {
+   "selector": "[name=save]",
+   "label": "Guardar"
+  }
+ ]
+}

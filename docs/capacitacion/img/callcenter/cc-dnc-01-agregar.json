@@ -1,0 +1,58 @@
+{
+  "id": "cc-dnc-01-agregar",
+  "area": "callcenter",
+  "title": "No llamar: agregar",
+  "image": "callcenter/cc-dnc-01-agregar.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 1,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "label[for=new_accion1]",
+      "label": "Subir archivo",
+      "box": [
+        306,
+        232,
+        118,
+        30
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "label[for=new_accion2]",
+      "label": "Un número",
+      "box": [
+        423,
+        232,
+        189,
+        30
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "[name=txt_new_number]",
+      "label": "Número",
+      "box": [
+        783,
+        292,
+        191,
+        36
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "[name=apply_changes]",
+      "label": "Guardar",
+      "box": [
+        285,
+        181,
+        86,
+        36
+      ]
+    }
+  ],
+  "url": "/index.php?menu=dont_call_list&action=add"
+}

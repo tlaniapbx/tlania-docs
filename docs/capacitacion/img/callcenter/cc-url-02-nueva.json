@@ -1,0 +1,58 @@
+{
+  "id": "cc-url-02-nueva",
+  "area": "callcenter",
+  "title": "URLs externas: nueva",
+  "image": "callcenter/cc-url-02-nueva.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#urltemplate",
+      "label": "Plantilla de URL",
+      "box": [
+        548,
+        285,
+        632,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#description",
+      "label": "Descripción",
+      "box": [
+        548,
+        346,
+        491,
+        140
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#opentype",
+      "label": "Abrir URL en",
+      "box": [
+        548,
+        516,
+        322,
+        36
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "[name=save]",
+      "label": "Guardar",
+      "box": [
+        285,
+        234,
+        86,
+        36
+      ]
+    }
+  ],
+  "url": "/index.php?menu=external_url&action=new_url"
+}

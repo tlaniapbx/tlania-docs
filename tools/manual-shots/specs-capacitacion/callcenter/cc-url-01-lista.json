@@ -1,0 +1,24 @@
+{
+ "id": "cc-url-01-lista",
+ "area": "callcenter",
+ "title": "URLs externas: lista",
+ "url": "/index.php?menu=external_url",
+ "wait": {
+  "selector": "a[href*='edit_url']"
+ },
+ "actions": [],
+ "boxes": [
+  {
+   "selector": "a[href*='action=new_url']",
+   "label": "Nueva URL"
+  },
+  {
+   "selector": "td:has-text('crm.ejemplo.mx')",
+   "label": "Plantilla"
+  },
+  {
+   "selector": "a[href*='edit_url']",
+   "label": "Editar"
+  }
+ ]
+}

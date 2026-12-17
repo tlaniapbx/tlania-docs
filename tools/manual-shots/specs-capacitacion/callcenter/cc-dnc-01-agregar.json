@@ -1,0 +1,38 @@
+{
+ "id": "cc-dnc-01-agregar",
+ "area": "callcenter",
+ "title": "No llamar: agregar",
+ "url": "/index.php?menu=dont_call_list&action=add",
+ "wait": {
+  "selector": "[name=apply_changes]"
+ },
+ "actions": [
+  {
+   "click": "label[for=new_accion2]"
+  },
+  {
+   "fill": [
+    "[name=txt_new_number]",
+    "5550009004"
+   ]
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "label[for=new_accion1]",
+   "label": "Subir archivo"
+  },
+  {
+   "selector": "label[for=new_accion2]",
+   "label": "Un número"
+  },
+  {
+   "selector": "[name=txt_new_number]",
+   "label": "Número"
+  },
+  {
+   "selector": "[name=apply_changes]",
+   "label": "Guardar"
+  }
+ ]
+}

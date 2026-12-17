@@ -1,0 +1,33 @@
+{
+ "id": "cc-out-01-lista",
+ "area": "callcenter",
+ "title": "Campañas salientes: lista",
+ "url": "/index.php?menu=campaign_out&cbo_estado=all",
+ "wait": {
+  "selector": "a[href*='load_contacts']"
+ },
+ "actions": [],
+ "boxes": [
+  {
+   "selector": "a[href*='action=new_campaign']",
+   "label": "Crear"
+  },
+  {
+   "selector": "#status_campaing_sel",
+   "label": "Activar o desactivar"
+  },
+  {
+   "selector": "[name=change_status]",
+   "label": "Cambiar estado"
+  },
+  {
+   "selector": "[name=purge_pending]",
+   "label": "Purgar pendientes"
+  },
+  {
+   "selector": "a[href*='load_contacts']",
+   "label": "Cargar contactos"
+  }
+ ],
+ "full_page": true
+}

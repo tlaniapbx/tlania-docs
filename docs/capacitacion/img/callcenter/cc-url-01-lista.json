@@ -1,0 +1,47 @@
+{
+  "id": "cc-url-01-lista",
+  "area": "callcenter",
+  "title": "URLs externas: lista",
+  "image": "callcenter/cc-url-01-lista.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "a[href*='action=new_url']",
+      "label": "Nueva URL",
+      "box": [
+        299,
+        192,
+        128,
+        40
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "td:has-text('crm.ejemplo.mx')",
+      "label": "Plantilla",
+      "box": [
+        510,
+        289,
+        584,
+        62
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "a[href*='edit_url']",
+      "label": "Editar",
+      "box": [
+        1248,
+        312,
+        49,
+        17
+      ]
+    }
+  ],
+  "url": "/index.php?menu=external_url"
+}

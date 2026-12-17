@@ -1,0 +1,44 @@
+{
+ "id": "cc-dnc-02-archivo",
+ "area": "callcenter",
+ "title": "No llamar: cargar archivo",
+ "url": "/index.php?menu=dont_call_list&action=add",
+ "wait": {
+  "selector": "[name=apply_changes]"
+ },
+ "actions": [
+  {
+   "click": "label[for=new_accion1]"
+  },
+  {
+   "upload": [
+    "input[name=file_number]",
+    "no-llamar.csv"
+   ]
+  },
+  {
+   "click": "[name=apply_changes]"
+  },
+  {
+   "wait_ms": 2000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#message_error",
+   "label": "Resultado"
+  },
+  {
+   "selector": "label[for=new_accion1]",
+   "label": "Subir archivo"
+  },
+  {
+   "selector": "input[name=file_number]",
+   "label": "Archivo"
+  },
+  {
+   "selector": "[name=apply_changes]",
+   "label": "Guardar"
+  }
+ ]
+}
