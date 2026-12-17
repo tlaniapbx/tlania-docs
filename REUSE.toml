@@ -75,6 +75,15 @@ precedence = "closest"
 SPDX-FileCopyrightText = ["2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>", "NOASSERTION"]
 SPDX-License-Identifier = "GPL-3.0-or-later AND OFL-1.1 AND GPL-2.0-or-later"
 
+# docs/capacitacion/guias/*.pdf son las guías por serie (centro de llamadas: N1-N5 y K10) que construye
+# tlania-theme/herramientas/pdf-guias con las lecciones y figuras de docs/capacitacion; incrustan subconjuntos
+# de las fuentes OFL-1.1 (Inter, Space Grotesk, IBM Plex Mono) y las ilustraciones de Tania de Tlania.
+[[annotations]]
+path = "docs/capacitacion/guias/*.pdf"
+precedence = "closest"
+SPDX-FileCopyrightText = ["2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>", "NOASSERTION"]
+SPDX-License-Identifier = "GPL-3.0-or-later AND OFL-1.1 AND GPL-2.0-or-later"
+
 # --- UL-058, decisión del propietario D-B (2026-12-04): historial solo de Tlania; no existe repositorio de origen
 # con el que compararlo: son archivos creados por Tlania (empaquetado, CI y documentación). Licencia del
 # repositorio y titular de Tlania. Registro: tlania-distro docs/legal/LICENSE-POLICY.md, sección 6.
