@@ -17,6 +17,7 @@ Cada receta junta, en orden, las páginas de la guía que resuelven una tarea co
 7. [Grabar llamadas y escucharlas](07-grabar-llamadas.md)
 8. [Conectar un teléfono o softphone a una extensión](08-conectar-un-telefono.md)
 9. [Respaldar y restaurar la central](09-respaldar-y-restaurar.md)
+10. [Centro de atención: atender a los clientes y llamarlos con una campaña](10-centro-de-atencion.md)
 
 ---
 

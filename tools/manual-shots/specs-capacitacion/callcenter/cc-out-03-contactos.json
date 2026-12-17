@@ -1,0 +1,31 @@
+{
+ "id": "cc-out-03-contactos",
+ "area": "callcenter",
+ "title": "Campaña saliente: cargar contactos",
+ "url": "/index.php?menu=campaign_out&action=load_contacts&id_campaign=9",
+ "wait": {
+  "selector": "input[name=phonefile]"
+ },
+ "actions": [
+  {
+   "upload": [
+    "input[name=phonefile]",
+    "contactos-sin-salida.csv"
+   ]
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "select[name=encoding]",
+   "label": "Codificación"
+  },
+  {
+   "selector": "input[name=phonefile]",
+   "label": "Archivo de llamadas"
+  },
+  {
+   "selector": "[name=save]",
+   "label": "Guardar"
+  }
+ ]
+}

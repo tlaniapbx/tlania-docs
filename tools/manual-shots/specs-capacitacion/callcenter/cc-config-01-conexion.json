@@ -1,0 +1,36 @@
+{
+ "id": "cc-config-01-conexion",
+ "area": "callcenter",
+ "title": "Configuración: conexión y estado",
+ "url": "/index.php?menu=callcenter_config",
+ "wait": {
+  "selector": "input[name=save]"
+ },
+ "boxes": [
+  {
+   "selector": "input[name=asterisk_asthost]",
+   "label": "Servidor de Asterisk"
+  },
+  {
+   "selector": "input[name=asterisk_astuser]",
+   "label": "Usuario de Asterisk"
+  },
+  {
+   "selector": "input[name=asterisk_astpass_1]",
+   "label": "Contraseña de Asterisk"
+  },
+  {
+   "selector": "input[name=asterisk_astpass_2]",
+   "label": "Contraseña de Asterisk (confirmación)"
+  },
+  {
+   "selector": "input[name=dialer_action]",
+   "label": "Estado del marcador: Detener / Iniciar"
+  },
+  {
+   "selector": "input[name=save]",
+   "label": "Guardar"
+  }
+ ],
+ "badge": "left"
+}

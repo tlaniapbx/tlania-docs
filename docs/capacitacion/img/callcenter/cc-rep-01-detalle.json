@@ -1,0 +1,80 @@
+{
+  "id": "cc-rep-01-detalle",
+  "area": "callcenter",
+  "title": "Detalle de Llamadas: filtro",
+  "image": "callcenter/cc-rep-01-detalle.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 15,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#neo-table-filter-button",
+      "label": "Mostrar Filtro",
+      "box": [
+        299,
+        194,
+        138,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#neo-table-header-filterrow input[name=date_start] + input",
+      "label": "Fecha de inicio",
+      "box": [
+        403,
+        258,
+        140,
+        36
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#calltype",
+      "label": "Tipo",
+      "box": [
+        950,
+        258,
+        147,
+        36
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "#neo-table-header-filterrow select[name=agent]",
+      "label": "No. de agente",
+      "box": [
+        950,
+        299,
+        232,
+        36
+      ]
+    },
+    {
+      "number": 5,
+      "selector": "#neo-table-header-filterrow select[name=status]",
+      "label": "Estado",
+      "box": [
+        403,
+        372,
+        174,
+        36
+      ]
+    },
+    {
+      "number": 6,
+      "selector": ".neo-table-filter-controls",
+      "label": "Filtro aplicado",
+      "box": [
+        281,
+        457,
+        1052,
+        46
+      ]
+    }
+  ],
+  "url": "/index.php?menu=calls_detail"
+}

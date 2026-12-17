@@ -1,0 +1,39 @@
+{
+ "id": "cc-form-01-lista",
+ "area": "callcenter",
+ "title": "Diseñador de Formularios: lista",
+ "url": "/index.php?menu=form_designer",
+ "wait": {
+  "selector": "a[href*='action=edit']"
+ },
+ "boxes": [
+  {
+   "selector": "a[href*='action=add'], button:has-text('Crear nuevo formulario')",
+   "label": "Crear nuevo formulario"
+  },
+  {
+   "selector": "[name=activate]",
+   "label": "Activar"
+  },
+  {
+   "selector": "[name=deactivate]",
+   "label": "Desactivar"
+  },
+  {
+   "selector": "[name=remove]",
+   "label": "Eliminar"
+  },
+  {
+   "selector": "#neo-table-filter-button",
+   "label": "Mostrar Filtro"
+  },
+  {
+   "selector": "tr:has-text('Encuesta de ventas') input[type=radio], tr:has-text('Encuesta de ventas') input[type=checkbox]",
+   "label": "Selección del formulario"
+  },
+  {
+   "selector": "tr:has-text('Encuesta de ventas') a[href*='action=edit']",
+   "label": "Editar"
+  }
+ ]
+}

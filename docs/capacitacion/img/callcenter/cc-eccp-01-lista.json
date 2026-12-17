@@ -1,0 +1,58 @@
+{
+  "id": "cc-eccp-01-lista",
+  "area": "callcenter",
+  "title": "Usuarios ECCP: lista",
+  "image": "callcenter/cc-eccp-01-lista.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "a[href*=new_user]",
+      "label": "Nuevo usuario ECCP",
+      "box": [
+        299,
+        192,
+        196,
+        40
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "input[name=id]",
+      "label": "Selección del usuario",
+      "box": [
+        297,
+        310,
+        16,
+        16
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "[name=delete]",
+      "label": "Eliminar",
+      "box": [
+        503,
+        194,
+        109,
+        36
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "a[href*=edit_user]",
+      "label": "[Modificar]",
+      "box": [
+        942,
+        306,
+        74,
+        17
+      ]
+    }
+  ],
+  "url": "/index.php?menu=eccp_users"
+}

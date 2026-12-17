@@ -1,0 +1,41 @@
+{
+ "id": "cc-pausas-02-nueva",
+ "area": "callcenter",
+ "title": "Pausas: nueva pausa",
+ "url": "/index.php?menu=break_administrator&action=new",
+ "wait": {
+  "selector": "[name=nombre]"
+ },
+ "actions": [
+  {
+   "fill": [
+    "[name=nombre]",
+    "Capacitación"
+   ]
+  },
+  {
+   "fill": [
+    "[name=descripcion]",
+    "Curso o reunión de capacitación"
+   ]
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "[name=nombre]",
+   "label": "Nombre de la pausa"
+  },
+  {
+   "selector": "[name=descripcion]",
+   "label": "Descripción de la pausa"
+  },
+  {
+   "selector": "[name=save]",
+   "label": "Guardar"
+  },
+  {
+   "selector": "[name=cancel]",
+   "label": "Cancelar"
+  }
+ ]
+}

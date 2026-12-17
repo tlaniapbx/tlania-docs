@@ -1,0 +1,43 @@
+{
+ "id": "cc-01-menu",
+ "area": "callcenter",
+ "title": "Menú Call Center",
+ "url": "/index.php?menu=callcenter_config",
+ "wait": {
+  "selector": "nav.tl-nav"
+ },
+ "boxes": [
+  {
+   "selector": "nav.tl-nav a:has-text('Consola de Agente')",
+   "label": "Consola de Agente"
+  },
+  {
+   "selector": "nav.tl-nav a:has-text('Llamadas Salientes')",
+   "label": "Llamadas Salientes"
+  },
+  {
+   "selector": "nav.tl-nav a:has-text('Llamadas Entrantes')",
+   "label": "Llamadas Entrantes"
+  },
+  {
+   "selector": "nav.tl-nav a:has-text('Opciones de Agente')",
+   "label": "Opciones de Agente"
+  },
+  {
+   "selector": "nav.tl-nav a[href*='menu=break_administrator']",
+   "label": "Pausas"
+  },
+  {
+   "selector": "nav.tl-nav a:has-text('Formularios')",
+   "label": "Formularios"
+  },
+  {
+   "selector": "nav.tl-nav a:has-text('Reportes') >> nth=1",
+   "label": "Reportes"
+  },
+  {
+   "selector": "nav.tl-nav a[href*='menu=callcenter_config']",
+   "label": "Configuración"
+  }
+ ]
+}

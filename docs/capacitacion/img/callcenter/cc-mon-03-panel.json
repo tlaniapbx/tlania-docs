@@ -1,0 +1,58 @@
+{
+  "id": "cc-mon-03-panel",
+  "area": "callcenter",
+  "title": "Panel de Campañas Entrantes",
+  "image": "callcenter/cc-mon-03-panel.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 1,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#shiftFilterPanel",
+      "label": "Horario",
+      "box": [
+        280,
+        179,
+        1054,
+        58
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#statsTable",
+      "label": "Contadores del día",
+      "box": [
+        280,
+        249,
+        1054,
+        115
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#activeCallsContainer",
+      "label": "Llamadas activas",
+      "box": [
+        290,
+        483,
+        512,
+        240
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "#agentsContainer",
+      "label": "Agentes",
+      "box": [
+        812,
+        483,
+        512,
+        240
+      ]
+    }
+  ],
+  "url": "/index.php?menu=rep_incoming_campaigns_panel"
+}

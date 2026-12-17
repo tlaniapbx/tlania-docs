@@ -1,0 +1,80 @@
+{
+  "id": "cc-in-01-lista",
+  "area": "callcenter",
+  "title": "Campañas Entrantes: lista",
+  "image": "callcenter/cc-in-01-lista.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "button:has-text('Crear nueva campaña')",
+      "label": "Crear nueva campaña",
+      "box": [
+        299,
+        194,
+        200,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#status_campaing_sel",
+      "label": "Activar o Desactivar",
+      "box": [
+        511,
+        194,
+        116,
+        36
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "[name=change_status]",
+      "label": "Cambiar estado",
+      "box": [
+        635,
+        194,
+        139,
+        36
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "[name=delete]",
+      "label": "Eliminar",
+      "box": [
+        786,
+        194,
+        109,
+        36
+      ]
+    },
+    {
+      "number": 5,
+      "selector": "tr:has(a[href*='edit_campaign']) input[type=radio], tr:has(a[href*='edit_campaign']) input[type=checkbox]",
+      "label": "Selección de la campaña",
+      "box": [
+        297,
+        348,
+        16,
+        36
+      ]
+    },
+    {
+      "number": 6,
+      "selector": "a[href*='edit_campaign']",
+      "label": "Nombre (editar)",
+      "box": [
+        349,
+        358,
+        128,
+        17
+      ]
+    }
+  ],
+  "url": "/index.php?menu=campaign_in"
+}

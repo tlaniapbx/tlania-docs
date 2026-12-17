@@ -19,6 +19,7 @@ cambian nada, así que puede abrirlas sin miedo y no hace falta pulsar **Aplicar
 | Un teléfono no suena, no puede llamar o dice «No registrado» | [El teléfono no suena o no puede llamar](04-el-telefono-no-funciona.md) |
 | Entre extensiones sí se puede, pero no salen llamadas a celulares ni fijos | [No salen las llamadas a la calle](05-no-salen-llamadas.md) |
 | Los clientes llaman y les sale el aviso de cerrado, el buzón o nadie contesta | [Llaman de fuera y nadie contesta](06-llaman-y-nadie-contesta.md) |
+| El Call Center no marca, la Consola de Agente no deja entrar o los monitores muestran un error | [Si algo falla en el Call Center](../21-centro-de-llamadas/12-si-algo-falla.md) |
 | El técnico necesita comandos de consola | [Para el técnico: comandos de diagnóstico](07-para-el-tecnico.md) |
 
 ## En esta parte

@@ -1,0 +1,28 @@
+{
+ "id": "cc-rep-03-por-agente",
+ "area": "callcenter",
+ "title": "Llamadas por Agente",
+ "url": "/index.php?menu=calls_per_agent",
+ "wait": {
+  "selector": "#idformgrid"
+ },
+ "actions": [
+  {
+   "wait_ms": 1500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(3)",
+   "label": "Tipo"
+  },
+  {
+   "selector": "#idformgrid table.tlania-standard-table tbody tr:last-child",
+   "label": "Total"
+  },
+  {
+   "selector": "#chart-container-inbound",
+   "label": "Campañas entrantes"
+  }
+ ]
+}

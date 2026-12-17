@@ -1,0 +1,57 @@
+{
+ "id": "cc-agentes-02-nuevo",
+ "area": "callcenter",
+ "title": "Agentes: nuevo agente",
+ "url": "/index.php?menu=agents&action=new_agent",
+ "wait": {
+  "selector": "[name=extension]"
+ },
+ "actions": [
+  {
+   "fill": [
+    "[name=extension]",
+    "8002"
+   ]
+  },
+  {
+   "fill": [
+    "[name=description]",
+    "Ventas turno tarde"
+   ]
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "[name=extension]",
+   "label": "Número de agente"
+  },
+  {
+   "selector": "[name=description]",
+   "label": "Nombre"
+  },
+  {
+   "selector": "[name=password1]",
+   "label": "Contraseña"
+  },
+  {
+   "selector": "[name=password2]",
+   "label": "Repita la contraseña"
+  },
+  {
+   "selector": "[name=eccpwd1]",
+   "label": "Contraseña ECCP"
+  },
+  {
+   "selector": "[name=eccpwd2]",
+   "label": "Repita la contraseña ECCP"
+  },
+  {
+   "selector": "[name=submit_save_agent]",
+   "label": "Guardar"
+  },
+  {
+   "selector": "[name=cancel]",
+   "label": "Cancelar"
+  }
+ ]
+}

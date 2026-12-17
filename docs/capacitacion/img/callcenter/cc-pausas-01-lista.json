@@ -1,0 +1,80 @@
+{
+  "id": "cc-pausas-01-lista",
+  "area": "callcenter",
+  "title": "Pausas: lista",
+  "image": "callcenter/cc-pausas-01-lista.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "a[href*='action=new']",
+      "label": "Crear nueva pausa",
+      "box": [
+        299,
+        192,
+        183,
+        40
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "[name=activate]",
+      "label": "Activar",
+      "box": [
+        490,
+        194,
+        79,
+        36
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "[name=deactivate]",
+      "label": "Desactivar",
+      "box": [
+        581,
+        194,
+        103,
+        36
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "tr:has(input[name=id_break]):has-text('Comida') input[name=id_break]",
+      "label": "Selección de la pausa",
+      "box": [
+        297,
+        310,
+        16,
+        16
+      ]
+    },
+    {
+      "number": 5,
+      "selector": "tr:has(input[name=id_break]):has-text('Comida') td:nth-child(4)",
+      "label": "Estado",
+      "box": [
+        997,
+        289,
+        138,
+        52
+      ]
+    },
+    {
+      "number": 6,
+      "selector": "tr:has(input[name=id_break]):has-text('Comida') a[href*='action=edit']",
+      "label": "[Editar pausa]",
+      "box": [
+        1150,
+        306,
+        94,
+        17
+      ]
+    }
+  ],
+  "url": "/index.php?menu=break_administrator"
+}

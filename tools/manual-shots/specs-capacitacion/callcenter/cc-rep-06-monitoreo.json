@@ -1,0 +1,24 @@
+{
+ "id": "cc-rep-06-monitoreo",
+ "area": "callcenter",
+ "title": "Monitoreo de Campaña",
+ "url": "/index.php?menu=campaign_monitoring",
+ "wait": {
+  "selector": "#campaignMonitoringApplication table.campaign-table"
+ },
+ "actions": [
+  {
+   "wait_ms": 3000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#campaignMonitoringApplication select",
+   "label": "Campaña"
+  },
+  {
+   "selector": "#campaignMonitoringApplication .flex-container",
+   "label": "Datos y contadores de la campaña"
+  }
+ ]
+}

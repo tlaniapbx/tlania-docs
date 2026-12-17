@@ -1,0 +1,58 @@
+{
+  "id": "cc-pausas-02-nueva",
+  "area": "callcenter",
+  "title": "Pausas: nueva pausa",
+  "image": "callcenter/cc-pausas-02-nueva.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "[name=nombre]",
+      "label": "Nombre de la pausa",
+      "box": [
+        515,
+        287,
+        416,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "[name=descripcion]",
+      "label": "Descripción de la pausa",
+      "box": [
+        515,
+        348,
+        338,
+        80
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "[name=save]",
+      "label": "Guardar",
+      "box": [
+        397,
+        236,
+        86,
+        36
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "[name=cancel]",
+      "label": "Cancelar",
+      "box": [
+        285,
+        236,
+        104,
+        36
+      ]
+    }
+  ],
+  "url": "/index.php?menu=break_administrator&action=new"
+}

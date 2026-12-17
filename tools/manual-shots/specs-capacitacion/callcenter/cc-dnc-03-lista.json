@@ -1,0 +1,20 @@
+{
+ "id": "cc-dnc-03-lista",
+ "area": "callcenter",
+ "title": "No llamar: lista",
+ "url": "/index.php?menu=dont_call_list",
+ "wait": {
+  "selector": "[name=remove]"
+ },
+ "actions": [],
+ "boxes": [
+  {
+   "selector": "a[href*='action=add']",
+   "label": "Agregar"
+  },
+  {
+   "selector": "[name=remove]",
+   "label": "Eliminar"
+  }
+ ]
+}

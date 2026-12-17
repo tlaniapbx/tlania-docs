@@ -1,0 +1,48 @@
+{
+ "id": "cc-clientes-01-cargar",
+ "area": "callcenter",
+ "title": "Clientes: cargar archivo",
+ "url": "/index.php?menu=client",
+ "wait": {
+  "selector": "input[name=fileCRM]"
+ },
+ "actions": [
+  {
+   "upload": [
+    "input[name=fileCRM]",
+    "clientes-con-encabezado.csv"
+   ]
+  },
+  {
+   "dialog": "accept"
+  },
+  {
+   "click": "[name=cargar_datos]"
+  },
+  {
+   "wait_ms": 2500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#message_error",
+   "label": "Resultado"
+  },
+  {
+   "selector": "input[name=fileCRM]",
+   "label": "Archivo"
+  },
+  {
+   "selector": "[name=cargar_datos]",
+   "label": "Subir"
+  },
+  {
+   "selector": "td:text-is('\"Teléfono\",\"Cédula/RFC\",\"Nombre\",\"Apellido\"')",
+   "label": "Formato del archivo"
+  },
+  {
+   "selector": "a[href*='csvdownload']",
+   "label": "Descargar contactos"
+  }
+ ]
+}

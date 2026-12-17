@@ -1,0 +1,102 @@
+{
+  "id": "cc-agentes-01-lista",
+  "area": "callcenter",
+  "title": "Agentes: lista",
+  "image": "callcenter/cc-agentes-01-lista.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "a[href*=new_agent]",
+      "label": "Nuevo agente",
+      "box": [
+        299,
+        192,
+        149,
+        40
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "[name=delete]",
+      "label": "Eliminar",
+      "box": [
+        456,
+        194,
+        109,
+        36
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "[name=disconnect]",
+      "label": "Desconectar",
+      "box": [
+        577,
+        194,
+        117,
+        36
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "button:has-text('Mostrar Filtro')",
+      "label": "Mostrar Filtro",
+      "box": [
+        706,
+        194,
+        138,
+        36
+      ]
+    },
+    {
+      "number": 5,
+      "selector": "input[name=agent_number][value='8001']",
+      "label": "Selección del agente",
+      "box": [
+        297,
+        347,
+        16,
+        36
+      ]
+    },
+    {
+      "number": 6,
+      "selector": "tr:has(input[value='8001']) img[src*=visto]",
+      "label": "Configuración en orden",
+      "box": [
+        380,
+        358,
+        18,
+        18
+      ]
+    },
+    {
+      "number": 7,
+      "selector": "tr:has(input[value='8001']) td:nth-child(5)",
+      "label": "Estado",
+      "box": [
+        971,
+        335,
+        202,
+        60
+      ]
+    },
+    {
+      "number": 8,
+      "selector": "tr:has(input[value='8001']) a[href*=edit_agent]",
+      "label": "[Editar]",
+      "box": [
+        1188,
+        356,
+        49,
+        17
+      ]
+    }
+  ],
+  "url": "/index.php?menu=agents"
+}

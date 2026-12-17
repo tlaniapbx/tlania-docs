@@ -1,0 +1,39 @@
+{
+ "id": "cc-eccp-02-nuevo",
+ "area": "callcenter",
+ "title": "Usuarios ECCP: nuevo usuario",
+ "url": "/index.php?menu=eccp_users&action=new_user",
+ "wait": {
+  "selector": "input[name=username]"
+ },
+ "actions": [
+  {
+   "fill": [
+    "input[name=username]",
+    "crm-ventas"
+   ]
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "input[name=username]",
+   "label": "Nombre de usuario"
+  },
+  {
+   "selector": "input[name=password1]",
+   "label": "Contraseña"
+  },
+  {
+   "selector": "input[name=password2]",
+   "label": "Repita la contraseña"
+  },
+  {
+   "selector": "input[name=submit_save]",
+   "label": "Guardar"
+  },
+  {
+   "selector": "input[name=cancel]",
+   "label": "Cancelar"
+  }
+ ]
+}

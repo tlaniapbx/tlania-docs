@@ -1,0 +1,73 @@
+{
+ "id": "cc-cons-04-llamada",
+ "area": "callcenter",
+ "title": "Consola de Agente: llamada",
+ "url": "/index.php?menu=agent_console",
+ "wait": {
+  "selector": "#submit_agent_login"
+ },
+ "actions": [
+  {
+   "select": [
+    "#input_agent_user",
+    "Agent/8001"
+   ]
+  },
+  {
+   "select": [
+    "#input_extension",
+    "103"
+   ]
+  },
+  {
+   "fill": [
+    "#input_agent_password",
+    "1234"
+   ]
+  },
+  {
+   "click": "#submit_agent_login"
+  },
+  {
+   "wait_ms": 12000
+  },
+  {
+   "wait_ms": 6000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#issabel-callcenter-estado-agente",
+   "label": "Estado"
+  },
+  {
+   "selector": "#issabel-callcenter-llamada-info",
+   "label": "Información"
+  },
+  {
+   "selector": "#issabel-callcenter-llamada-script",
+   "label": "Guion"
+  },
+  {
+   "selector": "#issabel-callcenter-llamada-form",
+   "label": "Formulario"
+  },
+  {
+   "selector": "#btn_hangup",
+   "label": "Colgar"
+  },
+  {
+   "selector": "#btn_hold",
+   "label": "Poner en espera"
+  },
+  {
+   "selector": "#btn_transfer",
+   "label": "Transferir"
+  },
+  {
+   "selector": "#btn_guardar_formularios",
+   "label": "Guardar datos"
+  }
+ ],
+ "full_page": true
+}

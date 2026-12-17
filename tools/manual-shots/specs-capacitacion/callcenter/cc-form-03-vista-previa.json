@@ -1,0 +1,10 @@
+{
+ "id": "cc-form-03-vista-previa",
+ "area": "callcenter",
+ "title": "Vista Previa de Formularios",
+ "url": "/index.php?menu=form_list&action=preview&id=2",
+ "wait": {
+  "selector": "select"
+ },
+ "boxes": []
+}

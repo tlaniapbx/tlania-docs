@@ -1,0 +1,80 @@
+{
+  "id": "cc-out-02-campana",
+  "area": "callcenter",
+  "title": "Campaña saliente: editar",
+  "image": "callcenter/cc-out-02-campana.png",
+  "size": [
+    1366,
+    1856
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#nombre",
+      "label": "Nombre",
+      "box": [
+        515,
+        287,
+        236,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#trunk",
+      "label": "Troncal",
+      "box": [
+        515,
+        1059,
+        193,
+        36
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#max_canales",
+      "label": "Canales",
+      "box": [
+        515,
+        1157,
+        236,
+        36
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "#queue",
+      "label": "Cola",
+      "box": [
+        515,
+        1316,
+        137,
+        36
+      ]
+    },
+    {
+      "number": 5,
+      "selector": "#reintentos",
+      "label": "Intentos",
+      "box": [
+        515,
+        1411,
+        236,
+        36
+      ]
+    },
+    {
+      "number": 6,
+      "selector": "#formularios_elegidos\\[\\]",
+      "label": "Formulario",
+      "box": [
+        674,
+        613,
+        159,
+        104
+      ]
+    }
+  ],
+  "url": "/index.php?menu=campaign_out&cbo_estado=all"
+}

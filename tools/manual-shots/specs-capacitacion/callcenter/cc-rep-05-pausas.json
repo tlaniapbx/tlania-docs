@@ -1,0 +1,24 @@
+{
+ "id": "cc-rep-05-pausas",
+ "area": "callcenter",
+ "title": "Reporte de Pausas",
+ "url": "/index.php?menu=reports_break",
+ "wait": {
+  "selector": "#idformgrid"
+ },
+ "actions": [
+  {
+   "wait_ms": 800
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(4)",
+   "label": "Una columna por pausa"
+  },
+  {
+   "selector": "#idformgrid table.tlania-standard-table tbody tr:last-child",
+   "label": "Total"
+  }
+ ]
+}

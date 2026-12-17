@@ -1,0 +1,58 @@
+{
+  "id": "cc-dnc-02-archivo",
+  "area": "callcenter",
+  "title": "No llamar: cargar archivo",
+  "image": "callcenter/cc-dnc-02-archivo.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#message_error",
+      "label": "Resultado",
+      "box": [
+        280,
+        179,
+        1054,
+        74
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "label[for=new_accion1]",
+      "label": "Subir archivo",
+      "box": [
+        306,
+        326,
+        118,
+        30
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "input[name=file_number]",
+      "label": "Archivo",
+      "box": [
+        780,
+        396,
+        306,
+        22
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "[name=apply_changes]",
+      "label": "Guardar",
+      "box": [
+        285,
+        275,
+        86,
+        36
+      ]
+    }
+  ],
+  "url": "/index.php?menu=dont_call_list&action=add"
+}

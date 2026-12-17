@@ -1,0 +1,35 @@
+{
+ "id": "cc-colas-01-lista",
+ "area": "callcenter",
+ "title": "Colas del Call Center: lista",
+ "url": "/index.php?menu=queues",
+ "wait": {
+  "selector": "a[href*='edit_queue']"
+ },
+ "boxes": [
+  {
+   "selector": "button:has-text('Seleccionar una cola')",
+   "label": "Seleccionar una cola"
+  },
+  {
+   "selector": "#status_queue_sel",
+   "label": "Activar o Desactivar"
+  },
+  {
+   "selector": "[name=change_status]",
+   "label": "Cambiar estado"
+  },
+  {
+   "selector": "tr:has(a[href*='edit_queue']) input[type=radio], tr:has(a[href*='edit_queue']) input[type=checkbox]",
+   "label": "Selección de la cola"
+  },
+  {
+   "selector": "tr:has(a[href*='edit_queue']) td:nth-child(3)",
+   "label": "Estado"
+  },
+  {
+   "selector": "a[href*='edit_queue']",
+   "label": "[Editar]"
+  }
+ ]
+}

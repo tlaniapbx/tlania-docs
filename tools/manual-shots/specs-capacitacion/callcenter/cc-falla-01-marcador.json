@@ -1,0 +1,20 @@
+{
+ "id": "cc-falla-01-marcador",
+ "area": "callcenter",
+ "title": "Monitoreo de Agentes con el marcador detenido",
+ "url": "/index.php?menu=rep_agents_monitoring",
+ "wait": {
+  "selector": "#message_error"
+ },
+ "actions": [
+  {
+   "wait_ms": 1000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#message_error",
+   "label": "Aviso de error"
+  }
+ ]
+}

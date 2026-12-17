@@ -43,6 +43,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 | Configurar una tarea completa de principio a fin | [Recetas](19-recetas/00-recetas.md) |
 | Saber qué revisar cuando algo no funciona | [El PBX: diagnóstico y estado](20-si-algo-falla/00-si-algo-falla.md) |
 | Un teléfono no suena o no salen llamadas | [El teléfono no suena](20-si-algo-falla/04-el-telefono-no-funciona.md) · [No salen llamadas](20-si-algo-falla/05-no-salen-llamadas.md) |
+| Montar un centro de llamadas con agentes y campañas | [Centro de llamadas (Call Center)](21-centro-de-llamadas/00-centro-de-llamadas.md) |
 
 ## Contenido
 
@@ -259,6 +260,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Grabar llamadas y escucharlas](19-recetas/07-grabar-llamadas.md)
 - [Conectar un teléfono o softphone a una extensión](19-recetas/08-conectar-un-telefono.md)
 - [Respaldar y restaurar la central](19-recetas/09-respaldar-y-restaurar.md)
+- [Centro de atención: atender a los clientes y llamarlos con una campaña](19-recetas/10-centro-de-atencion.md)
 
 ### [El PBX: diagnóstico y estado](20-si-algo-falla/00-si-algo-falla.md)
 
@@ -271,3 +273,18 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Para el técnico: comandos de diagnóstico](20-si-algo-falla/07-para-el-tecnico.md)
 - [Asterisk-Cli: la consola desde el navegador](20-si-algo-falla/08-asterisk-cli.md)
 - [Editor de archivos de Asterisk](20-si-algo-falla/09-editor-de-archivos.md)
+
+### [Centro de llamadas (Call Center)](21-centro-de-llamadas/00-centro-de-llamadas.md)
+
+- [Configuración del Call Center](21-centro-de-llamadas/01-configuracion.md)
+- [Usuarios ECCP](21-centro-de-llamadas/02-usuarios-eccp.md)
+- [Agentes](21-centro-de-llamadas/03-agentes.md)
+- [Extensiones Callback](21-centro-de-llamadas/04-extensiones-callback.md)
+- [Pausas](21-centro-de-llamadas/05-pausas.md)
+- [Formularios](21-centro-de-llamadas/06-formularios.md)
+- [Llamadas entrantes](21-centro-de-llamadas/07-llamadas-entrantes.md)
+- [Llamadas salientes](21-centro-de-llamadas/08-llamadas-salientes.md)
+- [Consola de Agente](21-centro-de-llamadas/09-consola-de-agente.md)
+- [Reportes del Call Center](21-centro-de-llamadas/10-reportes.md)
+- [Monitoreo en vivo](21-centro-de-llamadas/11-monitoreo.md)
+- [Si algo falla en el Call Center](21-centro-de-llamadas/12-si-algo-falla.md)

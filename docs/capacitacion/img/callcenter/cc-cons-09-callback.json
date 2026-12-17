@@ -1,0 +1,58 @@
+{
+  "id": "cc-cons-09-callback",
+  "area": "callcenter",
+  "title": "Consola de Agente: inicio de sesión de callback",
+  "image": "callcenter/cc-cons-09-callback.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 1,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#input_callback",
+      "label": "Inicio de sesión de callback",
+      "box": [
+        779,
+        507,
+        16,
+        16
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#input_extension_callback",
+      "label": "Extensión de callback",
+      "box": [
+        779,
+        366,
+        172,
+        36
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#input_password_callback",
+      "label": "Contraseña",
+      "box": [
+        779,
+        430,
+        236,
+        36
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "#submit_agent_login",
+      "label": "Ingresar",
+      "box": [
+        761,
+        560,
+        88,
+        36
+      ]
+    }
+  ],
+  "url": "/index.php?menu=agent_console"
+}

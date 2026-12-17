@@ -1,0 +1,124 @@
+{
+  "id": "cc-config-02-marcador",
+  "area": "callcenter",
+  "title": "Configuración: parámetros del marcador",
+  "image": "callcenter/cc-config-02-marcador.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 1,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "input[name=dialer_llamada_corta]",
+      "label": "Umbral de llamada corta",
+      "box": [
+        647,
+        329,
+        236,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "input[name=dialer_tiempo_contestar]",
+      "label": "Retardo hasta la contestación",
+      "box": [
+        647,
+        386,
+        236,
+        36
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "input[name=dialer_qos]",
+      "label": "Porcentaje de servicio",
+      "box": [
+        647,
+        443,
+        236,
+        36
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "input[name=dialer_timeout_originate]",
+      "label": "Tiempo máximo de marcado por llamada",
+      "box": [
+        647,
+        500,
+        236,
+        36
+      ]
+    },
+    {
+      "number": 5,
+      "selector": "input[name=dialer_timeout_inactivity]",
+      "label": "Tiempo máximo de inactividad del agente",
+      "box": [
+        647,
+        557,
+        236,
+        36
+      ]
+    },
+    {
+      "number": 6,
+      "selector": "td:has(> input[name=chkolddialer_debug])",
+      "label": "Activar la depuración del marcador",
+      "box": [
+        647,
+        593,
+        352,
+        22
+      ]
+    },
+    {
+      "number": 7,
+      "selector": "td:has(> input[name=chkolddialer_allevents])",
+      "label": "Registrar todos los eventos de Asterisk recibidos",
+      "box": [
+        647,
+        615,
+        352,
+        22
+      ]
+    },
+    {
+      "number": 8,
+      "selector": "td:has(> input[name=chkolddialer_relatedevents])",
+      "label": "Registrar los eventos de Asterisk relacionados",
+      "box": [
+        647,
+        637,
+        352,
+        22
+      ]
+    },
+    {
+      "number": 9,
+      "selector": "td:has(> input[name=chkolddialer_overcommit])",
+      "label": "Permitir sobrecargar las llamadas salientes",
+      "box": [
+        647,
+        659,
+        352,
+        22
+      ]
+    },
+    {
+      "number": 10,
+      "selector": "td:has(> input[name=chkolddialer_predictivo])",
+      "label": "Activar el comportamiento de marcado predictivo",
+      "box": [
+        647,
+        681,
+        352,
+        22
+      ]
+    }
+  ],
+  "url": "/index.php?menu=callcenter_config"
+}

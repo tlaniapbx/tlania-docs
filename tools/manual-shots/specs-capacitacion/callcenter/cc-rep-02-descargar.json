@@ -1,0 +1,35 @@
+{
+ "id": "cc-rep-02-descargar",
+ "area": "callcenter",
+ "title": "Detalle de Llamadas: descargar",
+ "url": "/index.php?menu=calls_detail",
+ "wait": {
+  "selector": "#idformgrid"
+ },
+ "actions": [
+  {
+   "click": "#export_button"
+  },
+  {
+   "wait_ms": 500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#export_button",
+   "label": "Descargar"
+  },
+  {
+   "selector": "#subMenuExport #CSV",
+   "label": "CSV"
+  },
+  {
+   "selector": "#subMenuExport #Spread_Sheet",
+   "label": "Hoja de cálculo"
+  },
+  {
+   "selector": "#subMenuExport #PDF",
+   "label": "PDF"
+  }
+ ]
+}

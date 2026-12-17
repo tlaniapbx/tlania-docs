@@ -1,0 +1,51 @@
+{
+ "id": "cc-cons-01-entrar",
+ "area": "callcenter",
+ "title": "Consola de Agente: iniciar sesión",
+ "url": "/index.php?menu=agent_console",
+ "wait": {
+  "selector": "#submit_agent_login"
+ },
+ "actions": [
+  {
+   "select": [
+    "#input_agent_user",
+    "Agent/8001"
+   ]
+  },
+  {
+   "select": [
+    "#input_extension",
+    "103"
+   ]
+  },
+  {
+   "fill": [
+    "#input_agent_password",
+    "1234"
+   ]
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#input_agent_user",
+   "label": "Número de agente"
+  },
+  {
+   "selector": "#input_extension",
+   "label": "Extensión"
+  },
+  {
+   "selector": "#input_agent_password",
+   "label": "Contraseña"
+  },
+  {
+   "selector": "#input_callback",
+   "label": "Inicio de sesión de callback"
+  },
+  {
+   "selector": "#submit_agent_login",
+   "label": "Ingresar"
+  }
+ ]
+}

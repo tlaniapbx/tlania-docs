@@ -1,0 +1,69 @@
+{
+  "id": "cc-cons-05-transferir",
+  "area": "callcenter",
+  "title": "Consola de Agente: transferir",
+  "image": "callcenter/cc-cons-05-transferir.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 3,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "label[for=transfer_type_blind]",
+      "label": "Ciega",
+      "box": [
+        404,
+        364,
+        196,
+        30
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "label[for=transfer_type_attended]",
+      "label": "Asistida",
+      "box": [
+        600,
+        364,
+        202,
+        30
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "label[for=transfer_type_agent]",
+      "label": "A otro agente",
+      "box": [
+        404,
+        399,
+        179,
+        30
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "#transfer_extension",
+      "label": "Extensión",
+      "box": [
+        404,
+        435,
+        558,
+        31
+      ]
+    },
+    {
+      "number": 5,
+      "selector": ".ui-dialog:visible .ui-dialog-buttonpane button >> nth=0",
+      "label": "Transferir",
+      "box": [
+        778,
+        560,
+        99,
+        30
+      ]
+    }
+  ],
+  "url": "/index.php?menu=agent_console"
+}

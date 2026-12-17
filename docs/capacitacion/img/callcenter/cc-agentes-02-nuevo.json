@@ -1,0 +1,102 @@
+{
+  "id": "cc-agentes-02-nuevo",
+  "area": "callcenter",
+  "title": "Agentes: nuevo agente",
+  "image": "callcenter/cc-agentes-02-nuevo.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "[name=extension]",
+      "label": "Número de agente",
+      "box": [
+        515,
+        287,
+        236,
+        36
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "[name=description]",
+      "label": "Nombre",
+      "box": [
+        1035,
+        287,
+        236,
+        36
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "[name=password1]",
+      "label": "Contraseña",
+      "box": [
+        515,
+        348,
+        236,
+        36
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "[name=password2]",
+      "label": "Repita la contraseña",
+      "box": [
+        1035,
+        348,
+        236,
+        36
+      ]
+    },
+    {
+      "number": 5,
+      "selector": "[name=eccpwd1]",
+      "label": "Contraseña ECCP",
+      "box": [
+        515,
+        412,
+        236,
+        36
+      ]
+    },
+    {
+      "number": 6,
+      "selector": "[name=eccpwd2]",
+      "label": "Repita la contraseña ECCP",
+      "box": [
+        1035,
+        412,
+        236,
+        36
+      ]
+    },
+    {
+      "number": 7,
+      "selector": "[name=submit_save_agent]",
+      "label": "Guardar",
+      "box": [
+        285,
+        236,
+        86,
+        36
+      ]
+    },
+    {
+      "number": 8,
+      "selector": "[name=cancel]",
+      "label": "Cancelar",
+      "box": [
+        379,
+        236,
+        91,
+        36
+      ]
+    }
+  ],
+  "url": "/index.php?menu=agents&action=new_agent"
+}

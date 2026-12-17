@@ -1,0 +1,52 @@
+{
+ "id": "cc-config-02-marcador",
+ "area": "callcenter",
+ "title": "Configuración: parámetros del marcador",
+ "url": "/index.php?menu=callcenter_config",
+ "wait": {
+  "selector": "input[name=save]"
+ },
+ "boxes": [
+  {
+   "selector": "input[name=dialer_llamada_corta]",
+   "label": "Umbral de llamada corta"
+  },
+  {
+   "selector": "input[name=dialer_tiempo_contestar]",
+   "label": "Retardo hasta la contestación"
+  },
+  {
+   "selector": "input[name=dialer_qos]",
+   "label": "Porcentaje de servicio"
+  },
+  {
+   "selector": "input[name=dialer_timeout_originate]",
+   "label": "Tiempo máximo de marcado por llamada"
+  },
+  {
+   "selector": "input[name=dialer_timeout_inactivity]",
+   "label": "Tiempo máximo de inactividad del agente"
+  },
+  {
+   "selector": "td:has(> input[name=chkolddialer_debug])",
+   "label": "Activar la depuración del marcador"
+  },
+  {
+   "selector": "td:has(> input[name=chkolddialer_allevents])",
+   "label": "Registrar todos los eventos de Asterisk recibidos"
+  },
+  {
+   "selector": "td:has(> input[name=chkolddialer_relatedevents])",
+   "label": "Registrar los eventos de Asterisk relacionados"
+  },
+  {
+   "selector": "td:has(> input[name=chkolddialer_overcommit])",
+   "label": "Permitir sobrecargar las llamadas salientes"
+  },
+  {
+   "selector": "td:has(> input[name=chkolddialer_predictivo])",
+   "label": "Activar el comportamiento de marcado predictivo"
+  }
+ ],
+ "badge": "left"
+}

@@ -1,0 +1,44 @@
+{
+ "id": "cc-out-02-campana",
+ "area": "callcenter",
+ "title": "Campaña saliente: editar",
+ "url": "/index.php?menu=campaign_out&cbo_estado=all",
+ "wait": {
+  "selector": "a[href*='edit_campaign']"
+ },
+ "actions": [
+  {
+   "click": "tr:has-text('Cobranza diciembre') a[href*='edit_campaign']"
+  },
+  {
+   "wait_ms": 1500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#nombre",
+   "label": "Nombre"
+  },
+  {
+   "selector": "#trunk",
+   "label": "Troncal"
+  },
+  {
+   "selector": "#max_canales",
+   "label": "Canales"
+  },
+  {
+   "selector": "#queue",
+   "label": "Cola"
+  },
+  {
+   "selector": "#reintentos",
+   "label": "Intentos"
+  },
+  {
+   "selector": "#formularios_elegidos\\[\\]",
+   "label": "Formulario"
+  }
+ ],
+ "full_page": true
+}

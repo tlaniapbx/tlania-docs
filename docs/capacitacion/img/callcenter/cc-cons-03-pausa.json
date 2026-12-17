@@ -1,0 +1,36 @@
+{
+  "id": "cc-cons-03-pausa",
+  "area": "callcenter",
+  "title": "Consola de Agente: pausa",
+  "image": "callcenter/cc-cons-03-pausa.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#break_select",
+      "label": "Tipo de pausa",
+      "box": [
+        554,
+        433,
+        258,
+        29
+      ]
+    },
+    {
+      "number": 2,
+      "selector": ".ui-dialog:visible .ui-dialog-buttonpane button >> nth=0",
+      "label": "Aceptar",
+      "box": [
+        609,
+        482,
+        118,
+        30
+      ]
+    }
+  ],
+  "url": "/index.php?menu=agent_console"
+}

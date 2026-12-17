@@ -1,0 +1,32 @@
+{
+ "id": "cc-mon-01-agentes",
+ "area": "callcenter",
+ "title": "Monitoreo de Agentes",
+ "url": "/index.php?menu=rep_agents_monitoring",
+ "wait": {
+  "selector": "#idformgrid table.tlania-standard-table"
+ },
+ "actions": [
+  {
+   "wait_ms": 3000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#shiftFilterPanel",
+   "label": "Horario del turno"
+  },
+  {
+   "selector": "td:has(> span#queue-500-member-agent-8001-statuslabel)",
+   "label": "Estado actual"
+  },
+  {
+   "selector": "td:has(> span#queue-500-member-agent-8001-num_calls)",
+   "label": "Total de llamadas"
+  },
+  {
+   "selector": "#idformgrid table.tlania-standard-table tr:has(td:has-text('TOTAL')) > td:first-child",
+   "label": "Total de la cola"
+  }
+ ]
+}
