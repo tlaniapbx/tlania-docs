@@ -1,0 +1,32 @@
+{
+ "id": "cc-mon-02-entrantes",
+ "area": "callcenter",
+ "title": "Monitoreo Llamadas Entrantes",
+ "url": "/index.php?menu=rep_incoming_calls_monitoring",
+ "wait": {
+  "selector": "#queue-500-onqueue"
+ },
+ "actions": [
+  {
+   "wait_ms": 3000
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "td:has(> span#queue-500-onqueue)",
+   "label": "Llamadas en espera"
+  },
+  {
+   "selector": "td:has(> span#queue-500-abandoned)",
+   "label": "Abandonadas"
+  },
+  {
+   "selector": "td:has(> span#queue-500-success)",
+   "label": "Contestadas"
+  },
+  {
+   "selector": "td:has(> span#queue-500-total)",
+   "label": "Ingresadas"
+  }
+ ]
+}

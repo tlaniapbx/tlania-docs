@@ -1,0 +1,32 @@
+{
+ "id": "cc-mon-03-panel",
+ "area": "callcenter",
+ "title": "Panel de Campañas Entrantes",
+ "url": "/index.php?menu=rep_incoming_campaigns_panel",
+ "wait": {
+  "selector": "#agentsContainer"
+ },
+ "actions": [
+  {
+   "wait_ms": 3500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#shiftFilterPanel",
+   "label": "Horario"
+  },
+  {
+   "selector": "#statsTable",
+   "label": "Contadores del día"
+  },
+  {
+   "selector": "#activeCallsContainer",
+   "label": "Llamadas activas"
+  },
+  {
+   "selector": "#agentsContainer",
+   "label": "Agentes"
+  }
+ ]
+}

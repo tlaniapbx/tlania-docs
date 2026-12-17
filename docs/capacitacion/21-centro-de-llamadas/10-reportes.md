@@ -113,6 +113,8 @@ Para ver cada pausa con su hora, use **Detalle de Pausas por Agente**.
 
 **Llamadas conectadas** cuenta las llamadas que están en curso en ese momento.
 
+Para seguir a todos los agentes y colas a la vez, vea [Monitoreo en vivo](11-monitoreo.md).
+
 ## Paso 7. Ver el recorrido de un agente
 
 ![Recorrido del Agente](../img/callcenter/cc-rep-07-recorrido.png)
@@ -151,4 +153,4 @@ Para ver cada pausa con su hora, use **Detalle de Pausas por Agente**.
 
 ---
 
-[← Anterior](09-consola-de-agente.md) · [Inicio](../README.md) · [Centro de llamadas](00-centro-de-llamadas.md)
+[← Anterior](09-consola-de-agente.md) · [Inicio](../README.md) · [Centro de llamadas](00-centro-de-llamadas.md) · [Siguiente →](11-monitoreo.md)

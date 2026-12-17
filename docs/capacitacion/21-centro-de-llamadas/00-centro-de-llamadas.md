@@ -22,7 +22,8 @@ El Call Center es un paquete adicional (`tlania-callcenter`). Cuando está insta
 4. **Opciones de Agente.** Los agentes, los usuarios ECCP y las extensiones callback.
 5. **Pausas.** Los tipos de pausa que un agente puede tomar (comida, capacitación…).
 6. **Formularios.** Las preguntas que el agente llena durante una llamada.
-7. **Reportes.** Los informes de llamadas, agentes, pausas y campañas.
+7. **Reportes.** Los informes de llamadas, agentes, pausas y campañas, y las pantallas de monitoreo
+   en vivo.
 8. **Configuración.** Los ajustes del marcador y su botón para detenerlo o iniciarlo.
 
 > **¿Qué es el marcador?** El **marcador** (en inglés *dialer*) es el programa de la central que marca
@@ -41,6 +42,7 @@ El Call Center es un paquete adicional (`tlania-callcenter`). Cuando está insta
 8. [Llamadas salientes](08-llamadas-salientes.md)
 9. [Consola de Agente](09-consola-de-agente.md)
 10. [Reportes del Call Center](10-reportes.md)
+11. [Monitoreo en vivo](11-monitoreo.md)
 
 ## Resumen
 
@@ -53,6 +55,7 @@ El Call Center es un paquete adicional (`tlania-callcenter`). Cuando está insta
 - **Llamadas salientes**: la Lista de No Llamar, las URLs externas y la campaña que marca una lista de números.
 - **Consola de Agente**: la pantalla con la que el agente inicia sesión, atiende, toma pausas y transfiere.
 - **Reportes**: lo que pasó con las llamadas, los agentes y las campañas, para filtrar y descargar.
+- **Monitoreo en vivo**: qué hace cada agente y cuántas llamadas esperan en cada cola, al momento.
 
 ---
 

@@ -1,0 +1,58 @@
+{
+  "id": "cc-mon-02-entrantes",
+  "area": "callcenter",
+  "title": "Monitoreo Llamadas Entrantes",
+  "image": "callcenter/cc-mon-02-entrantes.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "td:has(> span#queue-500-onqueue)",
+      "label": "Llamadas en espera",
+      "box": [
+        372,
+        288,
+        211,
+        52
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "td:has(> span#queue-500-abandoned)",
+      "label": "Abandonadas",
+      "box": [
+        583,
+        288,
+        159,
+        52
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "td:has(> span#queue-500-success)",
+      "label": "Contestadas",
+      "box": [
+        742,
+        288,
+        153,
+        52
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "td:has(> span#queue-500-total)",
+      "label": "Ingresadas",
+      "box": [
+        1195,
+        288,
+        138,
+        52
+      ]
+    }
+  ],
+  "url": "/index.php?menu=rep_incoming_calls_monitoring"
+}
