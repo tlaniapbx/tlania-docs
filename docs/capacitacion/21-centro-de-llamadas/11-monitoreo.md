@@ -70,7 +70,7 @@ de las que el marcador perdió el rastro; normalmente es 0.
    duración promedio y máxima.
 3. **Llamadas activas.** Las llamadas que todavía no tienen agente, por ejemplo una con estado
    **En cola**. Cuando un agente contesta, la llamada pasa a su fila en **Agentes**.
-4. **Agentes.** Cada agente con la campaña, su estado (**Libre**, **Ocupado** o **No logon** si no
+4. **Agentes.** Cada agente con la campaña, su estado (**Libre**, **Ocupado** o **Sin sesión** si no
    ha iniciado sesión), el número del cliente, la troncal y la hora en que empezó.
 
 Las llamadas solo cuentan para la campaña si llegan dentro de su horario. Por ejemplo, si
@@ -79,6 +79,16 @@ aparece en el panel.
 
 **Panel de Campañas Salientes** tiene las mismas partes para las campañas salientes; ahí
 **Llamadas activas** muestra los números que el marcador está marcando.
+
+![Panel de Campañas Salientes](../img/callcenter/cc-mon-04-panel-salientes.png)
+
+1. **Horario.** Igual que en el paso 1.
+2. **Contadores del día.** Los mismos del panel de entrantes, para las campañas salientes.
+3. **Llamadas activas.** Los números que el marcador está marcando en ese momento.
+4. **Agentes.** Cada agente con la campaña saliente y su estado.
+
+El panel solo muestra las campañas salientes activas; si ninguna marcó hoy, los contadores quedan
+en 0, como en la imagen.
 
 ## Cómo comprobar
 

@@ -1,0 +1,28 @@
+{
+ "id": "cc-rep-08-por-hora",
+ "area": "callcenter",
+ "title": "Llamadas por hora",
+ "url": "/index.php?menu=calls_per_hour",
+ "wait": {
+  "selector": "#idformgrid"
+ },
+ "actions": [
+  {
+   "wait_ms": 1500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(1)",
+   "label": "Hora"
+  },
+  {
+   "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(2)",
+   "label": "Una columna por cola"
+  },
+  {
+   "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(3)",
+   "label": "Todas"
+  }
+ ]
+}

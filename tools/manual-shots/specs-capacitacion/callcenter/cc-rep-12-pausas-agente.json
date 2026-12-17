@@ -1,0 +1,28 @@
+{
+ "id": "cc-rep-12-pausas-agente",
+ "area": "callcenter",
+ "title": "Detalle de Pausas por Agente",
+ "url": "/index.php?menu=agent_break",
+ "wait": {
+  "selector": "#idformgrid"
+ },
+ "actions": [
+  {
+   "wait_ms": 1500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(3)",
+   "label": "Nombre de la pausa"
+  },
+  {
+   "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(4)",
+   "label": "Desde"
+  },
+  {
+   "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(6)",
+   "label": "Duración"
+  }
+ ]
+}

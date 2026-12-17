@@ -1,0 +1,32 @@
+{
+ "id": "cc-mon-04-panel-salientes",
+ "area": "callcenter",
+ "title": "Panel de Campañas Salientes",
+ "url": "/index.php?menu=rep_outgoing_campaigns_panel",
+ "wait": {
+  "selector": "#outgoingAgentsContainer"
+ },
+ "actions": [
+  {
+   "wait_ms": 3500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#outgoingShiftFilterPanel",
+   "label": "Horario"
+  },
+  {
+   "selector": "#outgoingStatsTable",
+   "label": "Contadores del día"
+  },
+  {
+   "selector": "#outgoingActiveCallsContainer",
+   "label": "Llamadas activas"
+  },
+  {
+   "selector": "#outgoingAgentsContainer",
+   "label": "Agentes"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "cc-rep-10-espera",
+  "area": "callcenter",
+  "title": "Tiempo de Espera",
+  "image": "callcenter/cc-rep-10-espera.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(2)",
+      "label": "Llamadas por segundos de espera",
+      "box": [
+        352,
+        244,
+        71,
+        44
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(9)",
+      "label": "Tiempo promedio de espera",
+      "box": [
+        879,
+        244,
+        269,
+        44
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(10)",
+      "label": "Espera mayor",
+      "box": [
+        1149,
+        244,
+        175,
+        44
+      ]
+    }
+  ],
+  "url": "/index.php?menu=hold_time"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "cc-rep-13-info-agentes",
+  "area": "callcenter",
+  "title": "Información de Agentes",
+  "image": "callcenter/cc-rep-13-info-agentes.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#idformgrid table.tlania-standard-table tbody tr:has-text(\"DATOS DE CONEXIÓN\")",
+      "label": "Datos de conexión",
+      "box": [
+        281,
+        340,
+        1052,
+        52
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#idformgrid table.tlania-standard-table tbody tr:has-text(\"Tiempo de conexión\")",
+      "label": "Tiempo de conexión",
+      "box": [
+        281,
+        496,
+        1052,
+        52
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#idformgrid table.tlania-standard-table tbody tr:has-text(\"LLAMADAS ENTRANTES\")",
+      "label": "Llamadas entrantes",
+      "box": [
+        281,
+        600,
+        1052,
+        52
+      ]
+    }
+  ],
+  "url": "/index.php?menu=rep_agent_information"
+}

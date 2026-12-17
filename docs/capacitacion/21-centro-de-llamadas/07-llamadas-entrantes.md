@@ -45,6 +45,34 @@ Pulse **Seleccionar una cola**. La imagen muestra la cola 500 ya reservada, abie
 3. **Guardar.** Reserva la cola y regresa a la lista.
 4. **Cancelar.** Regresa a la lista sin guardar.
 
+Tres botones de la barra del guion abren una ventana pequeña: **Insertar enlace**, **Insertar
+tabla** e **Insertar carácter especial**. Si no se abre, el navegador la bloqueó: permita las
+ventanas emergentes para la dirección de la central.
+
+![Editor de guion: insertar enlace](../img/callcenter/cc-guion-01-enlace.png)
+
+1. **Dirección.** La página que se abrirá, por ejemplo `https://www.ejemplo.com/promociones`. Para
+   un enlace de correo, empiece con `mailto:`.
+2. **Texto.** Lo que verá el agente, por ejemplo «Promociones de diciembre».
+3. **Abrir en.** **Ventana nueva** deja el guion a la vista mientras el agente consulta la página.
+4. **Insertar enlace.** Agrega el enlace al guion. Si falta la dirección o el texto, la ventana lo
+   pide.
+
+![Editor de guion: insertar tabla](../img/callcenter/cc-guion-02-tabla.png)
+
+1. **Filas.** Cuántos renglones tendrá la tabla.
+2. **Columnas.** Cuántas columnas tendrá.
+3. **Ancho.** En **por ciento** del guion o en **píxeles**.
+4. **Borde.** El grosor de las líneas, en píxeles.
+5. **Relleno.** El espacio dentro de cada celda, en píxeles; **Espaciado** es el espacio entre
+   celdas.
+6. **Insertar tabla.** Agrega la tabla vacía; después escriba en cada celda.
+
+![Editor de guion: caracteres especiales](../img/callcenter/cc-guion-03-caracteres.png)
+
+1. **Caracteres especiales.** Pulse uno para agregarlo al guion, por ejemplo **¿**, **¡** o **€**;
+   la ventana se cierra sola.
+
 ## Paso 2. Cargar los clientes (opcional)
 
 Abra Call Center › Llamadas Entrantes › Clientes. Aquí se carga la lista de clientes con un archivo
