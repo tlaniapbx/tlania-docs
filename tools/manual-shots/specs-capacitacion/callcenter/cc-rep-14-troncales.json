@@ -1,0 +1,28 @@
+{
+ "id": "cc-rep-14-troncales",
+ "area": "callcenter",
+ "title": "Troncales por hora",
+ "url": "/index.php?menu=rep_trunks_used_per_hour",
+ "wait": {
+  "selector": "#idformgrid"
+ },
+ "actions": [
+  {
+   "wait_ms": 1500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(1)",
+   "label": "Periodo de tiempo"
+  },
+  {
+   "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(2)",
+   "label": "Ingresadas"
+  },
+  {
+   "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(4)",
+   "label": "Abandonadas"
+  }
+ ]
+}

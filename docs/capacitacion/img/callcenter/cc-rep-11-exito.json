@@ -1,0 +1,47 @@
+{
+  "id": "cc-rep-11-exito",
+  "area": "callcenter",
+  "title": "Éxito de Llamadas Entrantes",
+  "image": "callcenter/cc-rep-11-exito.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(2)",
+      "label": "Exitosas",
+      "box": [
+        398,
+        244,
+        165,
+        44
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(3)",
+      "label": "Abandonadas",
+      "box": [
+        563,
+        244,
+        225,
+        44
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(4)",
+      "label": "Tiempo de espera",
+      "box": [
+        788,
+        244,
+        260,
+        44
+      ]
+    }
+  ],
+  "url": "/index.php?menu=ingoings_calls_success"
+}

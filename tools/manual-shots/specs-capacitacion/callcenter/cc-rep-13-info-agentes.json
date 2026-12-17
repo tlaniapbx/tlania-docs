@@ -1,0 +1,28 @@
+{
+ "id": "cc-rep-13-info-agentes",
+ "area": "callcenter",
+ "title": "Información de Agentes",
+ "url": "/index.php?menu=rep_agent_information",
+ "wait": {
+  "selector": "#idformgrid"
+ },
+ "actions": [
+  {
+   "wait_ms": 1500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#idformgrid table.tlania-standard-table tbody tr:has-text(\"DATOS DE CONEXIÓN\")",
+   "label": "Datos de conexión"
+  },
+  {
+   "selector": "#idformgrid table.tlania-standard-table tbody tr:has-text(\"Tiempo de conexión\")",
+   "label": "Tiempo de conexión"
+  },
+  {
+   "selector": "#idformgrid table.tlania-standard-table tbody tr:has-text(\"LLAMADAS ENTRANTES\")",
+   "label": "Llamadas entrantes"
+  }
+ ]
+}

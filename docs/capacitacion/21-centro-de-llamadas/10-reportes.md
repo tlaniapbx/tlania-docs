@@ -100,7 +100,7 @@ El archivo se llama como el reporte, con la fecha y la hora, por ejemplo
    con el tiempo que pasó cada agente en ella.
 2. **Total.** La suma de todos los agentes.
 
-Para ver cada pausa con su hora, use **Detalle de Pausas por Agente**.
+Para ver cada pausa con su hora, use **Detalle de Pausas por Agente** (paso 12).
 
 ## Paso 6. Seguir una campaña en vivo
 
@@ -109,7 +109,7 @@ Para ver cada pausa con su hora, use **Detalle de Pausas por Agente**.
 1. **Campaña.** Elija la campaña, entrante o saliente, por ejemplo **Atención a clientes**.
 2. **Datos de la campaña.** Cola, fechas y horario; debajo están los contadores (total, abandonadas,
    terminadas), la duración de las llamadas, las llamadas que se están marcando y los agentes con
-   su estado (**Libre**, en llamada o **No logon** si no han iniciado sesión).
+   su estado (**Libre**, en llamada o **Sin sesión** si no han iniciado sesión).
 
 **Llamadas conectadas** cuenta las llamadas que están en curso en ese momento.
 
@@ -125,13 +125,74 @@ Para seguir a todos los agentes y colas a la vez, vea [Monitoreo en vivo](11-mon
    **Llamada entrante** y **Llamada saliente**, con su hora y duración. En las llamadas salientes, el
    detalle dice el número y cómo terminó, por ejemplo **(Exitosa)**.
 
+## Paso 8. Ver las llamadas de cada hora
+
+![Llamadas por hora](../img/callcenter/cc-rep-08-por-hora.png)
+
+1. **Hora.** Una fila por cada hora del día, de **00:00** a **23:00**.
+2. **Una columna por cola.** Las llamadas que entraron a cada cola en esa hora, por ejemplo la cola
+   **500**.
+3. **Todas.** La suma de todas las colas. Al final de la tabla está la fila **Total**.
+
+## Paso 9. Ver las llamadas por hora en una gráfica
+
+![Gráfico Llamadas por hora](../img/callcenter/cc-rep-09-grafico.png)
+
+1. **Gráfica.** Una barra por hora para **Todas**, **Completadas** y **Abandonadas**; así se ven de
+   un vistazo las horas con más llamadas.
+2. **Una columna por cola.** Debajo está la misma tabla de **Llamadas por hora**.
+
+## Paso 10. Revisar cuánto esperan los clientes
+
+![Tiempo de Espera](../img/callcenter/cc-rep-10-espera.png)
+
+1. **Llamadas por segundos de espera.** Cuántas llamadas esperaron de 0 a 10 segundos, de 11 a 20,
+   y así hasta **61 >** (más de un minuto). En el ejemplo, 26 llamadas esperaron 10 segundos o menos.
+2. **Tiempo promedio de espera.** En segundos, por cola.
+3. **Espera mayor.** La espera más larga del periodo, en segundos.
+
+## Paso 11. Ver cuántas llamadas se atendieron
+
+![Éxito de Llamadas Entrantes](../img/callcenter/cc-rep-11-exito.png)
+
+1. **Exitosas.** Las llamadas que contestó un agente; en el ejemplo, 31.
+2. **Abandonadas.** Las que colgó el cliente antes de que lo atendieran; en el ejemplo, 4.
+3. **Tiempo de espera.** El tiempo total que esperaron los clientes de esa cola. La última columna
+   dice el **Total de llamadas**.
+
+## Paso 12. Ver cada pausa con su hora
+
+![Detalle de Pausas por Agente](../img/callcenter/cc-rep-12-pausas-agente.png)
+
+1. **Nombre de la pausa.** Cuál tomó el agente, por ejemplo **Comida**.
+2. **Desde.** Fecha y hora en que empezó; **Hasta** dice cuándo terminó.
+3. **Duración.** Cuánto duró cada pausa. La fila **Total** suma todas.
+
+## Paso 13. Ver el resumen de un agente
+
+![Información de Agentes](../img/callcenter/cc-rep-13-info-agentes.png)
+
+1. **Datos de conexión.** Primera conexión y última desconexión del agente en el periodo.
+2. **Tiempo de conexión.** Cuánto tiempo estuvo en sesión; debajo, el **Número de conexiones**.
+3. **Llamadas entrantes.** Cuántas atendió, cuántas por hora y cuánto tiempo pasó en ellas. Al final
+   está el **Motivo de no disponibilidad**, con sus pausas.
+
+## Paso 14. Ver el uso de las troncales
+
+![Troncales por hora](../img/callcenter/cc-rep-14-troncales.png)
+
+1. **Periodo de tiempo.** Una fila por cada hora con llamadas.
+2. **Ingresadas.** Las llamadas que llegaron por la troncal en esa hora; **Contestadas** dice
+   cuántas se atendieron.
+3. **Abandonadas.** Las que colgaron antes de ser atendidas. La fila **TOTAL** suma el día.
+
 ## Cómo comprobar
 
 - En **Detalle de Llamadas**, el total coincide con la suma de **Llamadas por Agente** más las
   abandonadas (que no tienen agente).
 - Descargue el reporte en **CSV** y ábralo: tiene las mismas filas que la tabla.
 - En **Monitoreo de Campaña**, cuando un agente inicia sesión en la consola, su fila pasa de
-  **No logon** a **Libre**.
+  **Sin sesión** a **Libre**.
 
 ## Si algo falla
 

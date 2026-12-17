@@ -1,0 +1,24 @@
+{
+ "id": "cc-rep-09-grafico",
+ "area": "callcenter",
+ "title": "Gráfico Llamadas por hora",
+ "url": "/index.php?menu=graphic_calls",
+ "wait": {
+  "selector": "#idformgrid"
+ },
+ "actions": [
+  {
+   "wait_ms": 1500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#graphic-calls-chart",
+   "label": "Gráfica"
+  },
+  {
+   "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(2)",
+   "label": "Una columna por cola"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "cc-rep-11-exito",
+ "area": "callcenter",
+ "title": "Éxito de Llamadas Entrantes",
+ "url": "/index.php?menu=ingoings_calls_success",
+ "wait": {
+  "selector": "#idformgrid"
+ },
+ "actions": [
+  {
+   "wait_ms": 1500
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(2)",
+   "label": "Exitosas"
+  },
+  {
+   "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(3)",
+   "label": "Abandonadas"
+  },
+  {
+   "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(4)",
+   "label": "Tiempo de espera"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "cc-guion-02-tabla",
+  "area": "callcenter",
+  "title": "Editor de guion: insertar tabla",
+  "image": "callcenter/cc-guion-02-tabla.png",
+  "size": [
+    780,
+    310
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#rows",
+      "label": "Filas",
+      "box": [
+        137,
+        25,
+        99,
+        38
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#columns",
+      "label": "Columnas",
+      "box": [
+        383,
+        25,
+        99,
+        38
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#width",
+      "label": "Ancho",
+      "box": [
+        137,
+        77,
+        99,
+        38
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "#border",
+      "label": "Borde",
+      "box": [
+        137,
+        129,
+        99,
+        38
+      ]
+    },
+    {
+      "number": 5,
+      "selector": "#padding",
+      "label": "Relleno",
+      "box": [
+        137,
+        181,
+        99,
+        38
+      ]
+    },
+    {
+      "number": 6,
+      "selector": "input[type=button]",
+      "label": "Insertar tabla",
+      "box": [
+        105,
+        233,
+        168,
+        38
+      ]
+    }
+  ],
+  "url": "/modules/queues/themes/default/richtext/insert_table.htm"
+}

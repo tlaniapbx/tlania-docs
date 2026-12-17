@@ -1,0 +1,50 @@
+{
+ "id": "cc-guion-01-enlace",
+ "area": "callcenter",
+ "title": "Editor de guion: insertar enlace",
+ "url": "/modules/queues/themes/default/richtext/insert_link.htm?selectionText=",
+ "wait": {
+  "selector": "#url"
+ },
+ "actions": [
+  {
+   "fill": [
+    "#url",
+    "https://www.ejemplo.com/promociones"
+   ]
+  },
+  {
+   "fill": [
+    "#linkText",
+    "Promociones de diciembre"
+   ]
+  },
+  {
+   "select": [
+    "#linkTarget",
+    "_blank"
+   ]
+  },
+  {
+   "wait_ms": 300
+  }
+ ],
+ "boxes": [
+  {
+   "selector": "#url",
+   "label": "Dirección"
+  },
+  {
+   "selector": "#linkText",
+   "label": "Texto"
+  },
+  {
+   "selector": "#linkTarget",
+   "label": "Abrir en"
+  },
+  {
+   "selector": "input[type=submit]",
+   "label": "Insertar enlace"
+  }
+ ]
+}

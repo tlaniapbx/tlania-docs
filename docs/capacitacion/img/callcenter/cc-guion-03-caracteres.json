@@ -1,0 +1,25 @@
+{
+  "id": "cc-guion-03-caracteres",
+  "area": "callcenter",
+  "title": "Editor de guion: caracteres especiales",
+  "image": "callcenter/cc-guion-03-caracteres.png",
+  "size": [
+    660,
+    445
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "table",
+      "label": "Caracteres especiales",
+      "box": [
+        0,
+        0,
+        660,
+        425
+      ]
+    }
+  ],
+  "url": "/modules/queues/themes/default/richtext/insert_special_char.htm"
+}

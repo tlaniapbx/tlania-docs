@@ -1,0 +1,58 @@
+{
+  "id": "cc-guion-01-enlace",
+  "area": "callcenter",
+  "title": "Editor de guion: insertar enlace",
+  "image": "callcenter/cc-guion-01-enlace.png",
+  "size": [
+    900,
+    300
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#url",
+      "label": "Dirección",
+      "box": [
+        161,
+        61,
+        603,
+        38
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#linkText",
+      "label": "Texto",
+      "box": [
+        161,
+        113,
+        603,
+        38
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#linkTarget",
+      "label": "Abrir en",
+      "box": [
+        161,
+        166,
+        233,
+        31
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "input[type=submit]",
+      "label": "Insertar enlace",
+      "box": [
+        236,
+        212,
+        186,
+        38
+      ]
+    }
+  ],
+  "url": "/modules/queues/themes/default/richtext/insert_link.htm?selectionText="
+}

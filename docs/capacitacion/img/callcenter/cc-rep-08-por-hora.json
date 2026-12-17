@@ -1,0 +1,47 @@
+{
+  "id": "cc-rep-08-por-hora",
+  "area": "callcenter",
+  "title": "Llamadas por hora",
+  "image": "callcenter/cc-rep-08-por-hora.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(1)",
+      "label": "Hora",
+      "box": [
+        281,
+        244,
+        539,
+        44
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(2)",
+      "label": "Una columna por cola",
+      "box": [
+        820,
+        244,
+        220,
+        44
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#idformgrid table.tlania-standard-table thead th:nth-child(3)",
+      "label": "Todas",
+      "box": [
+        1040,
+        244,
+        293,
+        44
+      ]
+    }
+  ],
+  "url": "/index.php?menu=calls_per_hour"
+}

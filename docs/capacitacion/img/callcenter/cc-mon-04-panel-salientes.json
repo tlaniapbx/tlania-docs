@@ -1,0 +1,58 @@
+{
+  "id": "cc-mon-04-panel-salientes",
+  "area": "callcenter",
+  "title": "Panel de Campañas Salientes",
+  "image": "callcenter/cc-mon-04-panel-salientes.png",
+  "size": [
+    1366,
+    900
+  ],
+  "redactions": 0,
+  "boxes": [
+    {
+      "number": 1,
+      "selector": "#outgoingShiftFilterPanel",
+      "label": "Horario",
+      "box": [
+        280,
+        179,
+        1054,
+        58
+      ]
+    },
+    {
+      "number": 2,
+      "selector": "#outgoingStatsTable",
+      "label": "Contadores del día",
+      "box": [
+        280,
+        249,
+        1054,
+        115
+      ]
+    },
+    {
+      "number": 3,
+      "selector": "#outgoingActiveCallsContainer",
+      "label": "Llamadas activas",
+      "box": [
+        290,
+        483,
+        512,
+        240
+      ]
+    },
+    {
+      "number": 4,
+      "selector": "#outgoingAgentsContainer",
+      "label": "Agentes",
+      "box": [
+        812,
+        483,
+        512,
+        240
+      ]
+    }
+  ],
+  "url": "/index.php?menu=rep_outgoing_campaigns_panel"
+}
