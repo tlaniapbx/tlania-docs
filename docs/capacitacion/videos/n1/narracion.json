@@ -1,0 +1,475 @@
+{
+ "leccion": "N1 · Qué es el Call Center y cómo se prepara",
+ "serie": "TLANIA Capacitación",
+ "pantalla": {
+  "url": "https://central.lab.invalid/",
+  "ancho": 1440,
+  "alto": 810,
+  "ignorarHttps": true
+ },
+ "marca": {
+  "acento": "#0E6E8C",
+  "brillo": "#4CC3E6",
+  "revista": "TLANIA",
+  "seccion": "Capacitación",
+  "edicion": "N1",
+  "edicionSub": "Edición 0.1.0-beta.2",
+  "cenefa": "img/cenefa-serie-n.png"
+ },
+ "lectura": {
+  "cps": 15,
+  "minimo": 3.5,
+  "extra": 1.5
+ },
+ "pausaEntreSegmentos": 0.5,
+ "segmentos": [
+  {
+   "id": "a1",
+   "texto": "Centro de llamadas: qué es el Call Center y cómo se prepara.",
+   "tarjeta": {
+    "tipo": "portada",
+    "etiqueta": "Serie N · Centro de llamadas",
+    "titulo": "Qué es el Call Center y cómo se prepara",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Encienda el marcador y conecte la consola de los agentes."
+   }
+  },
+  {
+   "id": "a2",
+   "texto": "Hola, soy Tania. En este número: qué es el Call Center, cómo se ajusta el marcador y los usuarios ECCP.",
+   "tarjeta": {
+    "etiqueta": "En este número",
+    "titulo": "Hola, soy Tania",
+    "tania": "img/tania-saluda.png",
+    "puntos": [
+     {
+      "texto": "Qué es el Call Center",
+      "cue": "qué es"
+     },
+     {
+      "texto": "La configuración del marcador",
+      "cue": "cómo se ajusta"
+     },
+     {
+      "texto": "Los usuarios ECCP",
+      "cue": "marcador"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b1",
+   "texto": "El Call Center convierte la central en un centro de atención telefónica: un grupo de personas, los agentes, atiende las llamadas.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Lección 1 de 3 · Centro de llamadas",
+    "titulo": "El Call Center",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Un equipo que atiende o hace llamadas."
+   }
+  },
+  {
+   "id": "b2",
+   "texto": "Las llamadas entran por una cola, o la central las marca sola desde una lista de números: eso es una campaña.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Lección 1 de 3 · Centro de llamadas",
+    "titulo": "El Call Center",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Un equipo que atiende o hace llamadas."
+   }
+  },
+  {
+   "id": "b3",
+   "texto": "Por ejemplo, Ventas llama cada mañana a una lista de clientes: la central marca y pasa a un agente libre solo las llamadas que alguien contesta.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Lección 1 de 3 · Centro de llamadas",
+    "titulo": "El Call Center",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Un equipo que atiende o hace llamadas."
+   }
+  },
+  {
+   "id": "c1",
+   "texto": "El Call Center es un paquete adicional. Cuando está instalado aparece el menú Call Center en la barra de la izquierda."
+  },
+  {
+   "id": "c2",
+   "texto": "1. Consola de Agente: con ella cada agente inicia sesión, recibe las llamadas y toma pausas."
+  },
+  {
+   "id": "c3",
+   "texto": "2 y 3. Llamadas Salientes: las campañas que marcan una lista. Llamadas Entrantes: las colas y campañas que atienden lo que llega."
+  },
+  {
+   "id": "c4",
+   "texto": "4 y 5. Opciones de Agente: los agentes, los usuarios ECCP y las extensiones callback. Pausas: comida, capacitación y otras."
+  },
+  {
+   "id": "c5",
+   "texto": "6 y 7. Formularios: las preguntas que el agente llena en la llamada. Reportes: los informes y el monitoreo en vivo."
+  },
+  {
+   "id": "c6",
+   "texto": "8. Configuración: los ajustes del marcador y su botón para detenerlo o iniciarlo."
+  },
+  {
+   "id": "b4",
+   "texto": "El marcador es el programa de la central que marca las campañas, reparte las llamadas a los agentes y da servicio a la Consola de Agente.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Importante",
+    "titulo": "¿Qué es el marcador?",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "En inglés, dialer."
+   }
+  },
+  {
+   "id": "b5",
+   "texto": "Si el marcador está detenido, nada de esto funciona.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Importante",
+    "titulo": "¿Qué es el marcador?",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "En inglés, dialer."
+   }
+  },
+  {
+   "id": "d1",
+   "texto": "Aquí se ajusta cómo trabaja el marcador, y se detiene o se vuelve a iniciar.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Lección 2 de 3 · Centro de llamadas",
+    "titulo": "Configuración del Call Center",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Configuración"
+   }
+  },
+  {
+   "id": "d2",
+   "texto": "Por ejemplo, si los agentes se levantan sin tomar una pausa, aquí decide cuántos minutos sin actividad espera antes de cerrar su sesión.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Lección 2 de 3 · Centro de llamadas",
+    "titulo": "Configuración del Call Center",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Configuración"
+   }
+  },
+  {
+   "id": "d3",
+   "texto": "Los valores de fábrica sirven para casi cualquier oficina. Cambie solo lo que necesite y anote el valor anterior.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Consejo",
+    "titulo": "Antes de cambiar algo",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "Anote el valor anterior."
+   }
+  },
+  {
+   "id": "e1",
+   "texto": "Paso 1. Abra Call Center, Configuración."
+  },
+  {
+   "id": "e2",
+   "texto": "Paso 2. En Tiempo máximo de inactividad del agente escriba 30. Son minutos sin llamadas y sin estar en pausa."
+  },
+  {
+   "id": "e3",
+   "texto": "Paso 3. Pulse Guardar. La página vuelve a cargar con el valor nuevo."
+  },
+  {
+   "id": "e4",
+   "texto": "Paso 4. El cambio aplica a cada agente la próxima vez que inicie sesión en la Consola de Agente."
+  },
+  {
+   "id": "f1",
+   "texto": "Cómo comprobar que funciona: vuelva a abrir Call Center, Configuración."
+  },
+  {
+   "id": "f2",
+   "texto": "El campo que cambió muestra el valor nuevo: 30."
+  },
+  {
+   "id": "f3",
+   "texto": "A la derecha, Estado actual dice En ejecución. Si dice Detenido, pulse Iniciar."
+  },
+  {
+   "id": "f4",
+   "texto": "Con el marcador detenido no salen las llamadas de las campañas y la Consola de Agente no se conecta. Deténgalo solo cuando nadie trabaje.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Importante",
+    "titulo": "Detener el marcador",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "Solo cuando nadie esté trabajando."
+   }
+  },
+  {
+   "id": "h1",
+   "texto": "ECCP es el protocolo con el que otro programa, como un sistema de ventas, se conecta al marcador.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Lección 3 de 3 · Centro de llamadas",
+    "titulo": "Usuarios ECCP",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Opciones de Agente › Usuarios ECCP"
+   }
+  },
+  {
+   "id": "h2",
+   "texto": "Si la oficina conecta su sistema de ventas para que los agentes trabajen desde ahí, ese sistema necesita su propio usuario ECCP.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Lección 3 de 3 · Centro de llamadas",
+    "titulo": "Usuarios ECCP",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Opciones de Agente › Usuarios ECCP"
+   }
+  },
+  {
+   "id": "h3",
+   "texto": "La lista trae de fábrica el usuario agentconsole, el de la Consola de Agente. Si nadie conecta otro programa, no hace falta crear ninguno.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Lección 3 de 3 · Centro de llamadas",
+    "titulo": "Usuarios ECCP",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Opciones de Agente › Usuarios ECCP"
+   }
+  },
+  {
+   "id": "h4",
+   "texto": "No cambie ni borre agentconsole. Si lo borra, la Consola de Agente lo vuelve a crear la siguiente vez que un agente inicia sesión.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Importante",
+    "titulo": "No toque agentconsole",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "Lo usa la Consola de Agente."
+   }
+  },
+  {
+   "id": "i1",
+   "texto": "Paso 1. Abra Call Center, Opciones de Agente y después Usuarios ECCP.",
+   "semilla": 77
+  },
+  {
+   "id": "i2",
+   "texto": "En la lista está agentconsole, el usuario de la Consola de Agente."
+  },
+  {
+   "id": "j1",
+   "texto": "Paso 2. Pulse Nuevo usuario ECCP.",
+   "semilla": 7
+  },
+  {
+   "id": "j2",
+   "texto": "Nombre de usuario: el que usará el otro programa para conectarse, por ejemplo crm-ventas."
+  },
+  {
+   "id": "j3",
+   "texto": "La contraseña es obligatoria. Escríbala otra vez en el campo de abajo."
+  },
+  {
+   "id": "j4",
+   "texto": "Arriba están Guardar y Cancelar. Cancelar regresa a la lista sin crear nada."
+  },
+  {
+   "id": "j5",
+   "texto": "Pulse Guardar: el usuario se crea y regresa a la lista."
+  },
+  {
+   "id": "j6",
+   "texto": "El usuario nuevo aparece en la lista. Entregue el nombre y la contraseña a quien configura el otro programa."
+  },
+  {
+   "id": "j7",
+   "texto": "Para cambiar la contraseña después, pulse Modificar, escriba la nueva dos veces y pulse Aplicar cambios."
+  },
+  {
+   "id": "j8",
+   "texto": "Para borrar un usuario, márquelo aquí y pulse Eliminar. Antes, la central pregunta: Cancelar no borra nada."
+  },
+  {
+   "id": "k1",
+   "texto": "El otro programa se conecta con ese nombre y esa contraseña. Con una contraseña distinta, la conexión se rechaza.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Cómo comprobar que funciona",
+    "titulo": "La conexión",
+    "tania": "img/tania-pulgar.png",
+    "bajada": "Mismo nombre, misma contraseña."
+   }
+  },
+  {
+   "id": "r1",
+   "texto": "Resumen. El Call Center convierte la central en un centro de atención telefónica.",
+   "tarjeta": {
+    "numero": "04",
+    "etiqueta": "Resumen",
+    "titulo": "Lo que vimos",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Call Center: agentes, colas y campañas",
+      "cue": "centro de atención"
+     },
+     {
+      "texto": "Configuración: el marcador"
+     },
+     {
+      "texto": "Usuarios ECCP: otros programas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r2",
+   "texto": "En Configuración se ajusta el marcador, que debe decir En ejecución.",
+   "tarjeta": {
+    "numero": "04",
+    "etiqueta": "Resumen",
+    "titulo": "Lo que vimos",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Call Center: agentes, colas y campañas"
+     },
+     {
+      "texto": "Configuración: el marcador",
+      "cue": "marcador"
+     },
+     {
+      "texto": "Usuarios ECCP: otros programas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r3",
+   "texto": "Y los usuarios ECCP conectan otros programas; agentconsole no se toca.",
+   "tarjeta": {
+    "numero": "04",
+    "etiqueta": "Resumen",
+    "titulo": "Lo que vimos",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Call Center: agentes, colas y campañas"
+     },
+     {
+      "texto": "Configuración: el marcador"
+     },
+     {
+      "texto": "Usuarios ECCP: otros programas",
+      "cue": "ECCP"
+     }
+    ]
+   }
+  },
+  {
+   "id": "z1",
+   "texto": "En el próximo video: agentes, pausas y formularios.",
+   "tarjeta": {
+    "tipo": "portada",
+    "etiqueta": "En el próximo video",
+    "titulo": "N2 · Agentes, pausas y formularios",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Dé de alta a su equipo y lo que anotará en cada llamada."
+   }
+  },
+  {
+   "id": "z2",
+   "texto": "Toda la colección en tlaniapbx.com/capacitacion.",
+   "tarjeta": {
+    "tipo": "portada",
+    "etiqueta": "Toda la colección",
+    "titulo": "tlaniapbx.com/capacitacion",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Guías en PDF y videos de cada tema."
+   }
+  }
+ ],
+ "voz": {
+  "modelo": "eleven_v4",
+  "voz": "dDJkKxQsJztk8WtH6HIX",
+  "nombre": "Tania",
+  "idioma": "es",
+  "estabilidad": 0.5,
+  "similitud": 0.75,
+  "pausa": 0.4,
+  "decir": {
+   "DHCPv6": "de hache ce pe ve seis",
+   "DHCP": "de hache ce pe",
+   "IPv6": "i pe ve seis",
+   "GRUB": "grub",
+   "UEFI": "u e efe i",
+   "BIOS": "bíos",
+   "admin123": "admin uno dos tres",
+   "amportal": "am portal",
+   "PJSIP": "pe jota sip",
+   "DAHDI": "dadi",
+   "DAHDi": "dadi",
+   "IAX": "i a equis",
+   "VmX": "vi eme equis",
+   "WebRTC": "web erre te ce",
+   "Snom": "esnom",
+   "Aastra": "astra",
+   "FXS": "efe equis ese",
+   "wss": "uve doble ese ese",
+   "ws": "uve doble ese",
+   "ringallv2": "ring ol ve dos",
+   "Webmail": "güeb meil",
+   "Linphone": "lin fon",
+   "softphone": "sóftfon",
+   "secret": "sícret",
+   "UDP": "u de pe",
+   "https": "hache te te pe ese",
+   "Registrar": "réyistrar",
+   "Proxy": "próxi",
+   "Fail2Ban": "feil tu ban",
+   "iPhone": "ai fon",
+   "macOS": "mac o ese",
+   "endpoint": "endpoint",
+   "Endpoint": "endpoint",
+   "CSV": "ce ese ve",
+   "XML": "equis eme ele",
+   "QR": "cu erre",
+   "GSWave": "ge ese güeiv",
+   "MAC": "mac",
+   "iax2": "i a equis dos",
+   "pjsip": "pe jota sip",
+   "Secret": "sícret",
+   "Tech": "tec",
+   "Display": "displéi",
+   "Name": "neim",
+   "User": "iúser",
+   "Extension": "exténshon",
+   "DID": "di ai di",
+   "CallerID": "coler ai di",
+   "DTMF": "de te eme efe",
+   "CID": "ce i de",
+   "CDR": "ce de erre",
+   "IVR": "i ve erre",
+   "WAV": "uav",
+   "MP3": "eme pe tres",
+   "MacLeod": "mac laud",
+   "CC": "ce ce",
+   "BY": "bai",
+   "default": "difólt",
+   "none": "non",
+   "wav": "uav",
+   "BLF": "be ele efe",
+   "prim": "prim",
+   "ECCP": "e ce ce pe",
+   "agentconsole": "éjent consol",
+   "crm-ventas": "ce erre eme ventas",
+   "Call Center": "col center"
+  },
+  "motor": "local"
+ }
+}

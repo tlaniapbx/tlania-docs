@@ -9,7 +9,7 @@ una central de laboratorio, narrado por Tania con la voz local y con subtítulos
 
 | Video | Estado |
 |---|---|
-| [N1 · Qué es el Call Center y cómo se prepara](N1-centro-de-llamadas.md) | pendiente |
+| [N1 · Qué es el Call Center y cómo se prepara](N1-centro-de-llamadas.md) | aprobado |
 | [N2 · Agentes, pausas y formularios](N2-agentes-pausas-formularios.md) | pendiente |
 | [N3 · Campañas entrantes y salientes](N3-campanas-entrantes-y-salientes.md) | pendiente |
 | [N4 · La consola del agente](N4-consola-del-agente.md) | pendiente |
