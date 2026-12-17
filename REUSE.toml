@@ -84,6 +84,14 @@ precedence = "closest"
 SPDX-FileCopyrightText = ["2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>", "NOASSERTION"]
 SPDX-License-Identifier = "GPL-3.0-or-later AND OFL-1.1 AND GPL-2.0-or-later"
 
+# Fuentes de los videos de capacitación (guion, narración, escenas y generador del guion), copiadas sin cambios
+# del paquete de videos de Tlania al aprobarse cada toma. Los MP4 van en releases de GitHub, no en el repositorio.
+[[annotations]]
+path = "docs/capacitacion/videos/*/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
 # --- UL-058, decisión del propietario D-B (2026-12-04): historial solo de Tlania; no existe repositorio de origen
 # con el que compararlo: son archivos creados por Tlania (empaquetado, CI y documentación). Licencia del
 # repositorio y titular de Tlania. Registro: tlania-distro docs/legal/LICENSE-POLICY.md, sección 6.
