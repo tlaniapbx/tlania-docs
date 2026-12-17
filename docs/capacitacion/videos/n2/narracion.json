@@ -1,0 +1,706 @@
+{
+ "leccion": "N2 · Agentes, pausas y formularios",
+ "serie": "TLANIA Capacitación",
+ "pantalla": {
+  "url": "https://central.lab.invalid/",
+  "ancho": 1440,
+  "alto": 810,
+  "ignorarHttps": true
+ },
+ "marca": {
+  "acento": "#0E6E8C",
+  "brillo": "#4CC3E6",
+  "revista": "TLANIA",
+  "seccion": "Capacitación",
+  "edicion": "N2",
+  "edicionSub": "Edición 0.1.0-beta.2",
+  "cenefa": "img/cenefa-serie-n.png"
+ },
+ "lectura": {
+  "cps": 15,
+  "minimo": 3.5,
+  "extra": 1.5
+ },
+ "pausaEntreSegmentos": 0.5,
+ "segmentos": [
+  {
+   "id": "a1",
+   "texto": "Centro de llamadas: agentes, pausas y formularios.",
+   "tarjeta": {
+    "tipo": "portada",
+    "etiqueta": "Serie N · Centro de llamadas",
+    "titulo": "Agentes, pausas y formularios",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Dé de alta a su equipo y lo que anotará en cada llamada."
+   }
+  },
+  {
+   "id": "a2",
+   "texto": "Hola, soy Tania. En este número: los agentes, las extensiones callback, las pausas y los formularios del Call Center.",
+   "tarjeta": {
+    "etiqueta": "En este número",
+    "titulo": "Hola, soy Tania",
+    "tania": "img/tania-saluda.png",
+    "puntos": [
+     {
+      "texto": "Agentes",
+      "cue": "agentes"
+     },
+     {
+      "texto": "Extensiones callback",
+      "cue": "extensiones"
+     },
+     {
+      "texto": "Pausas",
+      "cue": "pausas"
+     },
+     {
+      "texto": "Formularios",
+      "cue": "formularios"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b1",
+   "texto": "Un agente es una persona que atiende llamadas en el Call Center.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Lección 1 de 4 · Centro de llamadas",
+    "titulo": "Agentes",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Opciones de Agente › Agentes"
+   }
+  },
+  {
+   "id": "b2",
+   "texto": "Cada agente tiene un número y una contraseña con los que inicia sesión en la Consola de Agente.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Lección 1 de 4 · Centro de llamadas",
+    "titulo": "Agentes",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Opciones de Agente › Agentes"
+   }
+  },
+  {
+   "id": "b3",
+   "texto": "Por ejemplo, la Oficina Ejemplo da de alta al agente 8001, Ventas turno mañana, para la persona que llama a los clientes por la mañana.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Lección 1 de 4 · Centro de llamadas",
+    "titulo": "Agentes",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Opciones de Agente › Agentes"
+   }
+  },
+  {
+   "id": "b4",
+   "texto": "Un agente de esta pantalla es una cuenta propia del Call Center.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Importante",
+    "titulo": "¿Agente o extensión callback?",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "Una cuenta propia, o la extensión del teléfono."
+   }
+  },
+  {
+   "id": "b4b",
+   "texto": "Si prefiere que la extensión del teléfono sea el agente, use las Extensiones Callback.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Importante",
+    "titulo": "¿Agente o extensión callback?",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "Una cuenta propia, o la extensión del teléfono."
+   }
+  },
+  {
+   "id": "c1",
+   "texto": "Paso 1. Abra Call Center, Opciones de Agente y después Agentes."
+  },
+  {
+   "id": "c2",
+   "texto": "1. Nuevo agente abre el formulario para crear un agente."
+  },
+  {
+   "id": "c3",
+   "texto": "2. Eliminar borra el agente marcado; sus llamadas siguen en los reportes. 3. Desconectar cierra su sesión en la Consola de Agente."
+  },
+  {
+   "id": "c4",
+   "texto": "4. Mostrar Filtro muestra solo los agentes en un estado: Todos, Conectado, Desconectado o Por reparar."
+  },
+  {
+   "id": "c5",
+   "texto": "5. Aquí se marca el agente para Eliminar o Desconectar. 6. La palomita en Configurar indica que el agente está en orden."
+  },
+  {
+   "id": "c6",
+   "texto": "7. Estado: Conectado si tiene la sesión abierta, Desconectado si no. 8. Editar cambia su nombre o sus contraseñas."
+  },
+  {
+   "id": "d1",
+   "texto": "Paso 2. Pulse Nuevo agente.",
+   "min": 4.5
+  },
+  {
+   "id": "d2",
+   "texto": "1. Número de agente: solo dígitos, por ejemplo 8002. Es el número con el que inicia sesión y no puede repetirse."
+  },
+  {
+   "id": "d3",
+   "texto": "2. Nombre: el que verá en la lista y en los reportes, por ejemplo Ventas turno tarde."
+  },
+  {
+   "id": "d4",
+   "texto": "3 y 4. La contraseña del agente para iniciar sesión, y la misma contraseña otra vez."
+  },
+  {
+   "id": "d5",
+   "texto": "5 y 6. La contraseña ECCP la usan los programas que se conectan por ECCP. Puede dejarla vacía: la central crea una al azar."
+  },
+  {
+   "id": "d6",
+   "texto": "7. Guardar crea el agente y regresa a la lista. 8. Cancelar regresa a la lista sin crear nada."
+  },
+  {
+   "id": "d7",
+   "texto": "Pulse Guardar.",
+   "min": 4.5
+  },
+  {
+   "id": "e1",
+   "texto": "Cómo comprobar que funciona: el agente nuevo aparece en la lista con la palomita en Configurar."
+  },
+  {
+   "id": "e2",
+   "texto": "Su estado es Desconectado. Cuando inicie sesión en la Consola de Agente, cambia a Conectado."
+  },
+  {
+   "id": "f1",
+   "texto": "Cada agente se guarda en la base del Call Center y en la configuración de Asterisk. Si no coinciden, la lista dice Por reparar.",
+   "figura": {
+    "img": "img/cc-agentes-03-reparar.png"
+   }
+  },
+  {
+   "id": "f2",
+   "texto": "Pulse Por reparar y confirme: la central corrige el agente, y la lista vuelve a mostrar la palomita.",
+   "figura": {
+    "img": "img/cc-agentes-03-reparar.png"
+   }
+  },
+  {
+   "id": "h1",
+   "texto": "Una extensión callback convierte una extensión que ya existe en un agente del Call Center.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Lección 2 de 4 · Centro de llamadas",
+    "titulo": "Extensiones Callback",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Opciones de Agente › Extensiones Callback"
+   }
+  },
+  {
+   "id": "h2",
+   "texto": "La persona inicia sesión en la Consola de Agente con su extensión y recibe las llamadas en su propio teléfono.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Lección 2 de 4 · Centro de llamadas",
+    "titulo": "Extensiones Callback",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Opciones de Agente › Extensiones Callback"
+   }
+  },
+  {
+   "id": "h3",
+   "texto": "Por ejemplo, en la Oficina Ejemplo la extensión 103, Ventas, se registra como extensión callback.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Lección 2 de 4 · Centro de llamadas",
+    "titulo": "Extensiones Callback",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Opciones de Agente › Extensiones Callback"
+   }
+  },
+  {
+   "id": "h4",
+   "texto": "Antes de empezar: la extensión debe existir en la central.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Antes de empezar",
+    "titulo": "La extensión debe existir",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "Créela primero en la PBX."
+   }
+  },
+  {
+   "id": "i1",
+   "texto": "Paso 1. Abra Call Center, Opciones de Agente, Extensiones Callback."
+  },
+  {
+   "id": "i2",
+   "texto": "1. Nueva extensión de callback abre el formulario. 2. Eliminar la quita: la extensión sigue en la central, solo deja de ser agente."
+  },
+  {
+   "id": "i3",
+   "texto": "3. Desconectar cierra su sesión. 4. Estado: Conectado o Desconectado. 5. Editar cambia su nombre o sus contraseñas."
+  },
+  {
+   "id": "j1",
+   "texto": "Paso 2. Pulse Nueva extensión de callback.",
+   "min": 4.5
+  },
+  {
+   "id": "j2",
+   "texto": "1. Elija la extensión. La lista solo ofrece las que todavía no están registradas; aquí, la 104."
+  },
+  {
+   "id": "j3",
+   "texto": "2. Nombre: el que verá en la lista y en los reportes, por ejemplo Soporte."
+  },
+  {
+   "id": "j4",
+   "texto": "3 y 4. La contraseña para iniciar sesión en la Consola de Agente, dos veces."
+  },
+  {
+   "id": "j5",
+   "texto": "5 y 6. La contraseña ECCP puede quedar vacía: la central crea una al azar."
+  },
+  {
+   "id": "j6",
+   "texto": "7. Guardar registra la extensión y regresa a la lista. 8. Cancelar regresa sin registrar nada."
+  },
+  {
+   "id": "j7",
+   "texto": "Pulse Guardar.",
+   "min": 4.5
+  },
+  {
+   "id": "k1",
+   "texto": "Cómo comprobar que funciona: la extensión aparece en la lista con el estado Desconectado."
+  },
+  {
+   "id": "k2",
+   "texto": "Y ya no se ofrece en Nueva extensión de callback."
+  },
+  {
+   "id": "l1",
+   "texto": "Las pausas son los tipos de descanso que un agente puede tomar: comida, capacitación, trámite.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Lección 3 de 4 · Centro de llamadas",
+    "titulo": "Pausas",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Pausas"
+   }
+  },
+  {
+   "id": "l2",
+   "texto": "Mientras un agente está en pausa no recibe llamadas, y el tiempo queda en los reportes con el nombre de la pausa.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Lección 3 de 4 · Centro de llamadas",
+    "titulo": "Pausas",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Pausas"
+   }
+  },
+  {
+   "id": "l3",
+   "texto": "Por ejemplo, la Oficina Ejemplo crea la pausa Comida para la hora de comida de sus agentes.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Lección 3 de 4 · Centro de llamadas",
+    "titulo": "Pausas",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Pausas"
+   }
+  },
+  {
+   "id": "m1",
+   "texto": "Paso 1. Abra Call Center, Pausas."
+  },
+  {
+   "id": "m2",
+   "texto": "1. Crear nueva pausa abre el formulario para crear una pausa."
+  },
+  {
+   "id": "m3",
+   "texto": "2. Activar vuelve a poner en uso la pausa marcada. 3. Desactivar la retira sin borrarla."
+  },
+  {
+   "id": "m4",
+   "texto": "4. Aquí se marca la pausa. 5. Estado: Activo o Inactivo. 6. Editar pausa cambia su nombre o su descripción."
+  },
+  {
+   "id": "m5",
+   "texto": "La pantalla no tiene una opción para borrar pausas, y una pausa inactiva no se puede editar.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Importante",
+    "titulo": "Las pausas no se borran",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "Se activan o se desactivan."
+   }
+  },
+  {
+   "id": "n1",
+   "texto": "Paso 2. Pulse Crear nueva pausa.",
+   "min": 4.5
+  },
+  {
+   "id": "n2",
+   "texto": "1. Nombre de la pausa: el que elige el agente al tomarla, por ejemplo Capacitación. Es obligatorio y no puede repetirse."
+  },
+  {
+   "id": "n3",
+   "texto": "2. Descripción: una explicación breve, por ejemplo Curso o reunión de capacitación."
+  },
+  {
+   "id": "n4",
+   "texto": "3. Guardar crea la pausa, ya activa, y regresa a la lista. 4. Cancelar regresa sin crear nada."
+  },
+  {
+   "id": "n5",
+   "texto": "En este video pulsamos Cancelar, porque una pausa no se puede borrar. Usted pulse Guardar para crearla."
+  },
+  {
+   "id": "o1",
+   "texto": "Cómo comprobar que funciona: la pausa aparece en la lista con el estado Activo, como Comida."
+  },
+  {
+   "id": "p1",
+   "texto": "Los formularios son las preguntas que el agente llena durante una llamada de campaña.",
+   "tarjeta": {
+    "numero": "04",
+    "etiqueta": "Lección 4 de 4 · Centro de llamadas",
+    "titulo": "Formularios",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Formularios › Diseñador de Formularios"
+   }
+  },
+  {
+   "id": "p2",
+   "texto": "Por ejemplo, los datos del cliente, el producto que le interesa o una fecha para volver a llamar.",
+   "tarjeta": {
+    "numero": "04",
+    "etiqueta": "Lección 4 de 4 · Centro de llamadas",
+    "titulo": "Formularios",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Formularios › Diseñador de Formularios"
+   }
+  },
+  {
+   "id": "p3",
+   "texto": "Cada formulario se asigna después a una campaña. La Oficina Ejemplo crea la Encuesta de ventas para sus llamadas de ventas.",
+   "tarjeta": {
+    "numero": "04",
+    "etiqueta": "Lección 4 de 4 · Centro de llamadas",
+    "titulo": "Formularios",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Formularios › Diseñador de Formularios"
+   }
+  },
+  {
+   "id": "q1",
+   "texto": "Paso 1. Abra Call Center, Formularios y después Diseñador de Formularios.",
+   "min": 6.5
+  },
+  {
+   "id": "q2",
+   "texto": "1. Crear nuevo formulario abre el diseñador con un formulario vacío."
+  },
+  {
+   "id": "q3",
+   "texto": "2 y 3. Activar y Desactivar: un formulario inactivo no se puede editar. 4. Eliminar lo borra, después de preguntar."
+  },
+  {
+   "id": "q4",
+   "texto": "5. La lista muestra solo los formularios activos; con Mostrar Filtro puede ver también los inactivos."
+  },
+  {
+   "id": "q5",
+   "texto": "6. Aquí se marca el formulario. 7. Editar lo abre en el diseñador; solo aparece en los formularios activos."
+  },
+  {
+   "id": "r1",
+   "texto": "Paso 2. Pulse Crear nuevo formulario.",
+   "min": 4.5
+  },
+  {
+   "id": "r2",
+   "texto": "1. Nombre del formulario, por ejemplo Encuesta turno tarde. Es obligatorio."
+  },
+  {
+   "id": "r3",
+   "texto": "2. Descripción: una explicación breve, por ejemplo Preguntas para las llamadas de la tarde."
+  },
+  {
+   "id": "r4",
+   "texto": "3. En la última fila escriba el nombre del campo, el texto que verá el agente: Nombre del cliente."
+  },
+  {
+   "id": "r5",
+   "texto": "4. Tipo: cómo se captura el dato. Tipo texto es una línea, por ejemplo el nombre del cliente."
+  },
+  {
+   "id": "r6",
+   "texto": "5. Pulse el botón más: el campo se agrega al formulario y se abre otra fila vacía."
+  },
+  {
+   "id": "r7",
+   "texto": "Otro campo: Producto de interés, de Tipo lista, una lista de opciones para elegir."
+  },
+  {
+   "id": "r8",
+   "texto": "6. Escriba cada opción a la izquierda y pulse >> para pasarla a la lista: Paquete básico y Paquete empresarial."
+  },
+  {
+   "id": "r9",
+   "texto": "Para quitar una opción, márquela en la lista y pulse <<."
+  },
+  {
+   "id": "s1",
+   "texto": "Pulse el botón más para agregar el campo."
+  },
+  {
+   "id": "s2",
+   "texto": "Y un campo de Tipo fecha: Fecha de seguimiento, cuándo volver a llamar."
+  },
+  {
+   "id": "s3",
+   "texto": "8. Los campos aparecen en el orden de la columna Orden. 9. El botón menos quita ese campo del formulario."
+  },
+  {
+   "id": "s4",
+   "texto": "10. Guardar guarda el formulario y sus campos y regresa a la lista. 11. Cancelar regresa sin guardar."
+  },
+  {
+   "id": "s5",
+   "texto": "Pulse Guardar.",
+   "min": 4.5
+  },
+  {
+   "id": "t1",
+   "texto": "Cómo comprobar que funciona: el formulario aparece en la lista con el estado Activo."
+  },
+  {
+   "id": "t2",
+   "texto": "Para verlo como lo verá el agente, abra Formularios, Vista Previa de Formularios."
+  },
+  {
+   "id": "t3",
+   "texto": "Pulse Vista previa en su fila.",
+   "min": 4.5
+  },
+  {
+   "id": "t4",
+   "texto": "La vista previa muestra el nombre, la descripción y los campos en orden. Lo que escriba ahí no se guarda."
+  },
+  {
+   "id": "y1",
+   "texto": "Resumen. Los agentes son cuentas del Call Center con número y contraseña.",
+   "tarjeta": {
+    "numero": "05",
+    "etiqueta": "Resumen",
+    "titulo": "Lo que vimos",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Agentes: número y contraseña",
+      "cue": "agentes"
+     },
+     {
+      "texto": "Extensiones callback"
+     },
+     {
+      "texto": "Pausas: activar y desactivar"
+     },
+     {
+      "texto": "Formularios para cada llamada"
+     }
+    ]
+   }
+  },
+  {
+   "id": "y2",
+   "texto": "Las extensiones callback hacen agente a una extensión que ya existe.",
+   "tarjeta": {
+    "numero": "05",
+    "etiqueta": "Resumen",
+    "titulo": "Lo que vimos",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Agentes: número y contraseña"
+     },
+     {
+      "texto": "Extensiones callback",
+      "cue": "callback"
+     },
+     {
+      "texto": "Pausas: activar y desactivar"
+     },
+     {
+      "texto": "Formularios para cada llamada"
+     }
+    ]
+   }
+  },
+  {
+   "id": "y3",
+   "texto": "Las pausas se activan o se desactivan; la pantalla no las borra.",
+   "tarjeta": {
+    "numero": "05",
+    "etiqueta": "Resumen",
+    "titulo": "Lo que vimos",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Agentes: número y contraseña"
+     },
+     {
+      "texto": "Extensiones callback"
+     },
+     {
+      "texto": "Pausas: activar y desactivar",
+      "cue": "pausas"
+     },
+     {
+      "texto": "Formularios para cada llamada"
+     }
+    ]
+   }
+  },
+  {
+   "id": "y4",
+   "texto": "Y los formularios preparan las preguntas que el agente llena en cada llamada.",
+   "tarjeta": {
+    "numero": "05",
+    "etiqueta": "Resumen",
+    "titulo": "Lo que vimos",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Agentes: número y contraseña"
+     },
+     {
+      "texto": "Extensiones callback"
+     },
+     {
+      "texto": "Pausas: activar y desactivar"
+     },
+     {
+      "texto": "Formularios para cada llamada",
+      "cue": "formularios"
+     }
+    ]
+   }
+  },
+  {
+   "id": "z1",
+   "texto": "En el próximo video: campañas entrantes y salientes.",
+   "tarjeta": {
+    "tipo": "portada",
+    "etiqueta": "En el próximo video",
+    "titulo": "N3 · Campañas entrantes y salientes",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Reparta las llamadas que llegan y marque listas de clientes."
+   }
+  },
+  {
+   "id": "z2",
+   "texto": "Toda la colección en tlaniapbx.com/capacitacion.",
+   "tarjeta": {
+    "tipo": "portada",
+    "etiqueta": "Toda la colección",
+    "titulo": "tlaniapbx.com/capacitacion",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Guías en PDF y videos de cada tema."
+   }
+  }
+ ],
+ "voz": {
+  "modelo": "eleven_v4",
+  "voz": "dDJkKxQsJztk8WtH6HIX",
+  "nombre": "Tania",
+  "idioma": "es",
+  "estabilidad": 0.5,
+  "similitud": 0.75,
+  "pausa": 0.4,
+  "decir": {
+   "DHCPv6": "de hache ce pe ve seis",
+   "DHCP": "de hache ce pe",
+   "IPv6": "i pe ve seis",
+   "GRUB": "grub",
+   "UEFI": "u e efe i",
+   "BIOS": "bíos",
+   "admin123": "admin uno dos tres",
+   "amportal": "am portal",
+   "PJSIP": "pe jota sip",
+   "DAHDI": "dadi",
+   "DAHDi": "dadi",
+   "IAX": "i a equis",
+   "VmX": "vi eme equis",
+   "WebRTC": "web erre te ce",
+   "Snom": "esnom",
+   "Aastra": "astra",
+   "FXS": "efe equis ese",
+   "wss": "uve doble ese ese",
+   "ws": "uve doble ese",
+   "ringallv2": "ring ol ve dos",
+   "Webmail": "güeb meil",
+   "Linphone": "lin fon",
+   "softphone": "sóftfon",
+   "secret": "sícret",
+   "UDP": "u de pe",
+   "https": "hache te te pe ese",
+   "Registrar": "réyistrar",
+   "Proxy": "próxi",
+   "Fail2Ban": "feil tu ban",
+   "iPhone": "ai fon",
+   "macOS": "mac o ese",
+   "endpoint": "endpoint",
+   "Endpoint": "endpoint",
+   "CSV": "ce ese ve",
+   "XML": "equis eme ele",
+   "QR": "cu erre",
+   "GSWave": "ge ese güeiv",
+   "MAC": "mac",
+   "iax2": "i a equis dos",
+   "pjsip": "pe jota sip",
+   "Secret": "sícret",
+   "Tech": "tec",
+   "Display": "displéi",
+   "Name": "neim",
+   "User": "iúser",
+   "Extension": "exténshon",
+   "DID": "di ai di",
+   "CallerID": "coler ai di",
+   "DTMF": "de te eme efe",
+   "CID": "ce i de",
+   "CDR": "ce de erre",
+   "IVR": "i ve erre",
+   "WAV": "uav",
+   "MP3": "eme pe tres",
+   "MacLeod": "mac laud",
+   "CC": "ce ce",
+   "BY": "bai",
+   "default": "difólt",
+   "none": "non",
+   "wav": "uav",
+   "BLF": "be ele efe",
+   "prim": "prim",
+   "ECCP": "e ce ce pe",
+   "Call Center": "col center",
+   "callback": "col bak",
+   "Callback": "col bak",
+   ">>": "flechas",
+   "<<": "flechas"
+  },
+  "motor": "local"
+ }
+}
