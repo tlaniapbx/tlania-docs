@@ -260,6 +260,7 @@ palabras que se usan en toda la guía ([Glosario](00-antes-de-empezar/04-glosari
 - [Grabar llamadas y escucharlas](19-recetas/07-grabar-llamadas.md)
 - [Conectar un teléfono o softphone a una extensión](19-recetas/08-conectar-un-telefono.md)
 - [Respaldar y restaurar la central](19-recetas/09-respaldar-y-restaurar.md)
+- [Centro de atención: atender a los clientes y llamarlos con una campaña](19-recetas/10-centro-de-atencion.md)
 
 ### [El PBX: diagnóstico y estado](20-si-algo-falla/00-si-algo-falla.md)
 
