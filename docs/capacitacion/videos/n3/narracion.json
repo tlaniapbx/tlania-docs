@@ -1,0 +1,681 @@
+{
+ "leccion": "N3 · Campañas entrantes y salientes",
+ "serie": "TLANIA Capacitación",
+ "pantalla": {
+  "url": "https://central.lab.invalid/",
+  "ancho": 1440,
+  "alto": 810,
+  "ignorarHttps": true
+ },
+ "marca": {
+  "acento": "#0E6E8C",
+  "brillo": "#4CC3E6",
+  "revista": "TLANIA",
+  "seccion": "Capacitación",
+  "edicion": "N3",
+  "edicionSub": "Edición 0.1.0-beta.2",
+  "cenefa": "img/cenefa-serie-n.png"
+ },
+ "lectura": {
+  "cps": 15,
+  "minimo": 3.5,
+  "extra": 1.5
+ },
+ "pausaEntreSegmentos": 0.5,
+ "segmentos": [
+  {
+   "id": "a1",
+   "texto": "Centro de llamadas: campañas entrantes y salientes.",
+   "tarjeta": {
+    "tipo": "portada",
+    "etiqueta": "Serie N · Centro de llamadas",
+    "titulo": "Campañas entrantes y salientes",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Reparta las llamadas que llegan y marque listas de clientes."
+   }
+  },
+  {
+   "id": "a2",
+   "texto": "Hola, soy Tania. En este número: las campañas entrantes, que reparten las llamadas que llegan, y las salientes, que marcan listas de clientes.",
+   "tarjeta": {
+    "etiqueta": "En este número",
+    "titulo": "Hola, soy Tania",
+    "tania": "img/tania-saluda.png",
+    "puntos": [
+     {
+      "texto": "Campañas entrantes",
+      "cue": "entrantes"
+     },
+     {
+      "texto": "Campañas salientes",
+      "cue": "salientes"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b1",
+   "texto": "En una campaña entrante, los agentes del Call Center atienden las llamadas que entran a una cola.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Lección 1 de 2 · Centro de llamadas",
+    "titulo": "Llamadas entrantes",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Llamadas Entrantes"
+   }
+  },
+  {
+   "id": "b2",
+   "texto": "El agente ve un guion, lo que debe decir, y un formulario para anotar los datos.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Lección 1 de 2 · Centro de llamadas",
+    "titulo": "Llamadas entrantes",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Llamadas Entrantes"
+   }
+  },
+  {
+   "id": "b3",
+   "texto": "Por ejemplo, la Oficina Ejemplo atiende la cola 500 Ventas con la campaña Atención a clientes.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Lección 1 de 2 · Centro de llamadas",
+    "titulo": "Llamadas entrantes",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Llamadas Entrantes"
+   }
+  },
+  {
+   "id": "b4",
+   "texto": "Antes de empezar: la cola debe existir en la central, con los agentes del Call Center como agentes fijos, y necesita un formulario activo.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Antes de empezar",
+    "titulo": "Una cola y un formulario",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "La cola, con los agentes como agentes fijos."
+   }
+  },
+  {
+   "id": "b5",
+   "texto": "En Agentes fijos escriba el número del agente con una A delante y coma cero al final: A8001,0 es el agente 8001.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Antes de empezar",
+    "titulo": "Una cola y un formulario",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "La cola, con los agentes como agentes fijos."
+   }
+  },
+  {
+   "id": "c1",
+   "texto": "Paso 1. Reserve la cola para el Call Center: abra Call Center, Llamadas Entrantes, Colas."
+  },
+  {
+   "id": "c2",
+   "texto": "1. Seleccionar una cola la reserva para las campañas entrantes. 2 y 3. Activar o Desactivar la cola marcada, y Cambiar estado."
+  },
+  {
+   "id": "c4",
+   "texto": "4. Aquí se marca la cola. 5. Estado: Activa o Inactiva. 6. Editar cambia el guion de la cola."
+  },
+  {
+   "id": "d1",
+   "texto": "Pulse Seleccionar una cola.",
+   "min": 4.5
+  },
+  {
+   "id": "d2",
+   "texto": "1. Cola. Solo aparecen las colas de la central que todavía no están reservadas; aquí, la 501 Cobranza."
+  },
+  {
+   "id": "d3",
+   "texto": "2. Guion: lo que el agente debe decir al contestar, por ejemplo un saludo. Es obligatorio.",
+   "min": 7.5
+  },
+  {
+   "id": "d4",
+   "texto": "La barra da formato al texto. Enlace, carácter especial y tabla abren una ventana pequeña; si no se abre, permita las ventanas emergentes."
+  },
+  {
+   "id": "d6",
+   "texto": "3. Guardar reserva la cola y regresa a la lista. 4. Cancelar regresa a la lista sin guardar."
+  },
+  {
+   "id": "d7",
+   "texto": "Aquí pulsamos Cancelar: la 501 es la cola de las llamadas salientes, y una cola reservada para llamadas entrantes no sirve en una campaña saliente."
+  },
+  {
+   "id": "e1",
+   "texto": "Paso 2, opcional. Cargue los clientes: abra Llamadas Entrantes, Clientes."
+  },
+  {
+   "id": "e3",
+   "texto": "4. Formato: un archivo CSV, que puede guardar desde una hoja de cálculo. Cada renglón lleva el teléfono, la cédula o el RFC, el nombre y el apellido."
+  },
+  {
+   "id": "e4",
+   "texto": "2. Archivo: elija el CSV. 3. Subir lo carga, después de preguntar. 5. Descargar contactos descarga todos los clientes."
+  },
+  {
+   "id": "e5",
+   "texto": "1. Resultado: cuántos clientes se agregaron y cuántos se actualizaron. Si la cédula o el RFC ya existe, se actualizan sus datos.",
+   "figura": {
+    "img": "img/cc-clientes-01-cargar.png"
+   }
+  },
+  {
+   "id": "f1",
+   "texto": "Paso 3. Cree la campaña: abra Llamadas Entrantes, Campañas Entrantes."
+  },
+  {
+   "id": "f2",
+   "texto": "1. Crear nueva campaña. 2 y 3. Activar o Desactivar y Cambiar estado. 4. Eliminar borra la campaña marcada, después de preguntar."
+  },
+  {
+   "id": "f3",
+   "texto": "5. Aquí se marca la campaña. 6. Pulse su nombre para editarla."
+  },
+  {
+   "id": "g1",
+   "texto": "Pulse Crear nueva campaña.",
+   "min": 4.5
+  },
+  {
+   "id": "g2",
+   "texto": "1. Nombre, por ejemplo Atención turno tarde. Es obligatorio."
+  },
+  {
+   "id": "g3",
+   "texto": "2 y 3. Inicio y Fin: elija el primer y el último día con el calendario. Después del fin, la campaña ya no recibe llamadas.",
+   "min": 9
+  },
+  {
+   "id": "g5",
+   "texto": "4. Hora de inicio, por ejemplo 14:00. 5. Hora de fin, por ejemplo 20:00.",
+   "min": 7
+  },
+  {
+   "id": "g6",
+   "texto": "6. Formularios disponibles: marque uno, 7. y pulse >> para pasarlo a 8. Formularios elegidos. Debe haber al menos uno."
+  },
+  {
+   "id": "g8",
+   "texto": "9. URL externa, opcional: una página que se abre en la Consola de Agente con cada llamada."
+  },
+  {
+   "id": "g9",
+   "texto": "10. Cola: la cola reservada en el paso 1, por ejemplo 500 Ventas."
+  },
+  {
+   "id": "g10",
+   "texto": "11. Guion: lo que el agente debe decir en esta campaña. Es obligatorio.",
+   "min": 7.5
+  },
+  {
+   "id": "g12",
+   "texto": "12. Guardar guarda la campaña y regresa a la lista; 13. Cancelar regresa sin guardar. Pulse Guardar.",
+   "min": 4.5
+  },
+  {
+   "id": "h1",
+   "texto": "Cómo comprobar que funciona: la campaña aparece en la lista con el estado Activa, su rango de fechas, su horario y su cola."
+  },
+  {
+   "id": "h2",
+   "texto": "La cola aparece en Colas con el estado Activa. Para recibir llamadas, el agente inicia sesión en la Consola de Agente."
+  },
+  {
+   "id": "i1",
+   "texto": "En una campaña saliente, la central marca sola una lista de números y pasa cada llamada contestada a un agente libre.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Lección 2 de 2 · Centro de llamadas",
+    "titulo": "Llamadas salientes",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Llamadas Salientes"
+   }
+  },
+  {
+   "id": "i2",
+   "texto": "Por ejemplo, la Oficina Ejemplo cobra sus pagos pendientes con la campaña Cobranza diciembre, atendida por la cola 501 Cobranza.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Lección 2 de 2 · Centro de llamadas",
+    "titulo": "Llamadas salientes",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Llamadas Salientes"
+   }
+  },
+  {
+   "id": "i3",
+   "texto": "Antes de empezar: una cola y un formulario, igual que en las entrantes, y una troncal para marcar a la calle.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Antes de empezar",
+    "titulo": "Una cola, un formulario y una troncal",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "La cola no puede estar reservada para llamadas entrantes."
+   }
+  },
+  {
+   "id": "i5",
+   "texto": "Importante: una campaña activa, con números cargados y dentro de su horario, empieza a marcar de inmediato.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Importante",
+    "titulo": "Una campaña activa marca de inmediato",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "Las campañas nuevas se crean inactivas."
+   }
+  },
+  {
+   "id": "i6",
+   "texto": "Las campañas nuevas se crean inactivas: actívela solo cuando la lista de números y la de No Llamar estén revisadas.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Importante",
+    "titulo": "Una campaña activa marca de inmediato",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "Las campañas nuevas se crean inactivas."
+   }
+  },
+  {
+   "id": "j1",
+   "texto": "Paso 1, opcional: la URL externa. Abra Call Center, Llamadas Salientes, URLs Externos."
+  },
+  {
+   "id": "j2",
+   "texto": "Una URL externa abre otra aplicación web, como el sistema de clientes, en la Consola de Agente cuando entra una llamada."
+  },
+  {
+   "id": "j3",
+   "texto": "1. Nueva URL agrega una. 2. Plantilla: la dirección que se abrirá. 3. Editar cambia la URL o la desactiva."
+  },
+  {
+   "id": "k1",
+   "texto": "Pulse Nueva URL.",
+   "min": 4.5
+  },
+  {
+   "id": "k2",
+   "texto": "1. Plantilla de URL: la dirección. Puede llevar datos de la llamada entre llaves: PHONE es el número del cliente; AGENT_NUMBER, el del agente.",
+   "min": 8
+  },
+  {
+   "id": "k4",
+   "texto": "2. Descripción: el nombre con el que aparece al elegirla en una campaña, por ejemplo Ficha del cliente."
+  },
+  {
+   "id": "k5",
+   "texto": "3. Abrir URL en: ventana nueva, ventana emergente, marco incrustado o JSONP; las versiones al colgar la abren al terminar la llamada."
+  },
+  {
+   "id": "k7",
+   "texto": "4. Guardar crea la URL. Aquí pulsamos Cancelar: la Oficina Ejemplo ya tiene su Ficha del cliente, y la pantalla no borra URLs."
+  },
+  {
+   "id": "l1",
+   "texto": "Paso 2. Los números de la Lista de No Llamar nunca se marcan, aunque vengan en el archivo de una campaña."
+  },
+  {
+   "id": "l2",
+   "texto": "Abra Llamadas Salientes, Lista de No Llamar."
+  },
+  {
+   "id": "l3",
+   "texto": "Pulse Agregar para escribir un número o subir un archivo.",
+   "min": 4.5
+  },
+  {
+   "id": "l4",
+   "texto": "1. Subir archivo carga muchos números de una vez. 2. Agregar nuevo número escribe uno solo."
+  },
+  {
+   "id": "l5",
+   "texto": "3. Número: solo dígitos, sin espacios ni guiones, por ejemplo 5550009004.",
+   "min": 6.5
+  },
+  {
+   "id": "l6",
+   "texto": "4. Guardar lo agrega; si el número ya estaba, no se duplica. Pulse Guardar."
+  },
+  {
+   "id": "l7",
+   "texto": "Un aviso confirma que se agregó. Pulse Cancelar para volver a la lista.",
+   "min": 6
+  },
+  {
+   "id": "l8",
+   "texto": "El número aparece en la lista. 1. Agregar agrega más. 2. Eliminar quita los números marcados, después de pedir confirmación."
+  },
+  {
+   "id": "l9",
+   "texto": "Marque el número de prueba, pulse Eliminar y acepte la confirmación.",
+   "min": 6
+  },
+  {
+   "id": "l10",
+   "texto": "El número de prueba ya no está en la lista."
+  },
+  {
+   "id": "m1",
+   "texto": "Paso 3. Abra Llamadas Salientes, Campañas."
+  },
+  {
+   "id": "m2",
+   "texto": "Pulse Crear nueva campaña.",
+   "min": 4.5
+  },
+  {
+   "id": "m3",
+   "texto": "1. Llene el nombre como en una campaña entrante, por ejemplo Cobranza enero."
+  },
+  {
+   "id": "m4",
+   "texto": "El rango de fechas, con el botón del calendario: elija el primer día y después el último, por ejemplo del 4 al 29 de enero.",
+   "min": 8.5
+  },
+  {
+   "id": "m5",
+   "texto": "Y el horario diario: la hora de inicio y la de fin, por ejemplo de 9:00 a 18:00.",
+   "min": 6
+  },
+  {
+   "id": "m6",
+   "texto": "2. Formulario: páselo a la lista de elegidos con >>."
+  },
+  {
+   "id": "m7",
+   "texto": "3. Troncal: por dónde salen las llamadas, por ejemplo PJSIP/trunk2. Con Por plan de marcado siguen las rutas de salida de la central."
+  },
+  {
+   "id": "m8",
+   "texto": "4. Máx. de canales: cuántas llamadas hace a la vez; 0 es sin límite. Contexto se deja en from-internal."
+  },
+  {
+   "id": "m9",
+   "texto": "5. Cola: la cola cuyos agentes atienden, la 501 Cobranza. No se ofrecen las colas reservadas para llamadas entrantes."
+  },
+  {
+   "id": "m10",
+   "texto": "6. Intentos: cuántas veces vuelve a marcar un número que no contestó, por ejemplo 3."
+  },
+  {
+   "id": "m11",
+   "texto": "Y el guion, lo que el agente debe decir, como en la campaña entrante.",
+   "min": 6.5
+  },
+  {
+   "id": "m12",
+   "texto": "Pulse Guardar: la central crea la campaña y regresa a la lista.",
+   "min": 4.5
+  },
+  {
+   "id": "m13",
+   "texto": "La campaña nueva queda en la lista como Inactiva: todavía no marca."
+  },
+  {
+   "id": "n1",
+   "texto": "Paso 4. Cargue los números: pulse Cargar contactos en la fila de la campaña.",
+   "min": 6
+  },
+  {
+   "id": "n2",
+   "texto": "1. Codificación: deje UTF-8, salvo que su archivo use otra."
+  },
+  {
+   "id": "n3",
+   "texto": "2. Archivo de llamadas: un CSV con el teléfono en la primera columna. Puede llevar más datos, con sus títulos en la primera línea."
+  },
+  {
+   "id": "n5",
+   "texto": "3. Guardar carga los números y regresa a la lista.",
+   "min": 4.5
+  },
+  {
+   "id": "o1",
+   "texto": "Paso 5. 1. Crear nueva campaña agrega otra. 2 y 3. Activar o Desactivar la campaña marcada, y Cambiar estado."
+  },
+  {
+   "id": "o2",
+   "texto": "4. Purgar llamadas pendientes borra de la campaña marcada los números que aún no se marcan; pide confirmación."
+  },
+  {
+   "id": "o3",
+   "texto": "5. Para borrar una campaña, márquela y pulse Eliminar; la central pide confirmación."
+  },
+  {
+   "id": "o4",
+   "texto": "6. Cargar contactos agrega más números. Datos CSV, a su lado, descarga los resultados de las llamadas."
+  },
+  {
+   "id": "p1",
+   "texto": "Cómo comprobar que funciona: la campaña aparece en la lista con su troncal, su cola y el número de llamadas cargadas."
+  },
+  {
+   "id": "p2",
+   "texto": "Llamadas pendientes es menor que Total de llamadas si algún número está en la Lista de No Llamar: aquí, uno de los dos."
+  },
+  {
+   "id": "p3",
+   "texto": "Al activarla, dentro de su horario y con un agente en sesión, la central empieza a marcar. Aquí la dejamos inactiva."
+  },
+  {
+   "id": "y1",
+   "texto": "Resumen. Una campaña entrante empieza por reservar la cola, con su guion.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Resumen",
+    "titulo": "Lo que vimos",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Reservar la cola y su guion",
+      "cue": "reservar"
+     },
+     {
+      "texto": "Campaña entrante"
+     },
+     {
+      "texto": "URL externa y No Llamar"
+     },
+     {
+      "texto": "Campaña saliente, inactiva"
+     }
+    ]
+   }
+  },
+  {
+   "id": "y2",
+   "texto": "La campaña lleva fechas, horario, formulario, cola y guion.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Resumen",
+    "titulo": "Lo que vimos",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Reservar la cola y su guion"
+     },
+     {
+      "texto": "Campaña entrante",
+      "cue": "fechas"
+     },
+     {
+      "texto": "URL externa y No Llamar"
+     },
+     {
+      "texto": "Campaña saliente, inactiva"
+     }
+    ]
+   }
+  },
+  {
+   "id": "y3",
+   "texto": "La URL externa abre otra aplicación, y la Lista de No Llamar evita marcar esos números.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Resumen",
+    "titulo": "Lo que vimos",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Reservar la cola y su guion"
+     },
+     {
+      "texto": "Campaña entrante"
+     },
+     {
+      "texto": "URL externa y No Llamar",
+      "cue": "No Llamar"
+     },
+     {
+      "texto": "Campaña saliente, inactiva"
+     }
+    ]
+   }
+  },
+  {
+   "id": "y4",
+   "texto": "Y la campaña saliente se crea inactiva: actívela cuando sus listas estén revisadas.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Resumen",
+    "titulo": "Lo que vimos",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Reservar la cola y su guion"
+     },
+     {
+      "texto": "Campaña entrante"
+     },
+     {
+      "texto": "URL externa y No Llamar"
+     },
+     {
+      "texto": "Campaña saliente, inactiva",
+      "cue": "inactiva"
+     }
+    ]
+   }
+  },
+  {
+   "id": "z1",
+   "texto": "En el próximo video: la consola del agente.",
+   "tarjeta": {
+    "tipo": "portada",
+    "etiqueta": "En el próximo video",
+    "titulo": "N4 · La consola del agente",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Atender, pausar, transferir y agendar desde el navegador."
+   }
+  },
+  {
+   "id": "z2",
+   "texto": "Toda la colección en tlaniapbx.com/capacitacion.",
+   "tarjeta": {
+    "tipo": "portada",
+    "etiqueta": "Toda la colección",
+    "titulo": "tlaniapbx.com/capacitacion",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Guías en PDF y videos de cada tema."
+   }
+  }
+ ],
+ "voz": {
+  "modelo": "eleven_v4",
+  "voz": "dDJkKxQsJztk8WtH6HIX",
+  "nombre": "Tania",
+  "idioma": "es",
+  "estabilidad": 0.5,
+  "similitud": 0.75,
+  "pausa": 0.4,
+  "decir": {
+   "DHCPv6": "de hache ce pe ve seis",
+   "DHCP": "de hache ce pe",
+   "IPv6": "i pe ve seis",
+   "GRUB": "grub",
+   "UEFI": "u e efe i",
+   "BIOS": "bíos",
+   "admin123": "admin uno dos tres",
+   "amportal": "am portal",
+   "PJSIP": "pe jota sip",
+   "DAHDI": "dadi",
+   "DAHDi": "dadi",
+   "IAX": "i a equis",
+   "VmX": "vi eme equis",
+   "WebRTC": "web erre te ce",
+   "Snom": "esnom",
+   "Aastra": "astra",
+   "FXS": "efe equis ese",
+   "wss": "uve doble ese ese",
+   "ws": "uve doble ese",
+   "ringallv2": "ring ol ve dos",
+   "Webmail": "güeb meil",
+   "Linphone": "lin fon",
+   "softphone": "sóftfon",
+   "secret": "sícret",
+   "UDP": "u de pe",
+   "https": "hache te te pe ese",
+   "Registrar": "réyistrar",
+   "Proxy": "próxi",
+   "Fail2Ban": "feil tu ban",
+   "iPhone": "ai fon",
+   "macOS": "mac o ese",
+   "endpoint": "endpoint",
+   "Endpoint": "endpoint",
+   "CSV": "ce ese ve",
+   "XML": "equis eme ele",
+   "QR": "cu erre",
+   "GSWave": "ge ese güeiv",
+   "MAC": "mac",
+   "iax2": "i a equis dos",
+   "pjsip": "pe jota sip",
+   "Secret": "sícret",
+   "Tech": "tec",
+   "Display": "displéi",
+   "Name": "neim",
+   "User": "iúser",
+   "Extension": "exténshon",
+   "DID": "di ai di",
+   "CallerID": "coler ai di",
+   "DTMF": "de te eme efe",
+   "CID": "ce i de",
+   "CDR": "ce de erre",
+   "IVR": "i ve erre",
+   "WAV": "uav",
+   "MP3": "eme pe tres",
+   "MacLeod": "mac laud",
+   "CC": "ce ce",
+   "BY": "bai",
+   "default": "difólt",
+   "none": "non",
+   "wav": "uav",
+   "BLF": "be ele efe",
+   "prim": "prim",
+   "Call Center": "col center",
+   "A8001,0": "a ocho mil uno coma cero",
+   ">>": "flechas",
+   "<<": "flechas",
+   "URL": "u erre ele",
+   "URLs": "u erre eles",
+   "RFC": "erre efe ce",
+   "UTF-8": "u te efe ocho",
+   "PJSIP/trunk2": "pe jota sip trunk dos",
+   "from-internal": "from internal",
+   "PHONE": "fon",
+   "AGENT_NUMBER": "eiyent namber",
+   "5550009004": "cinco cinco cinco, cero cero cero, nueve cero cero cuatro",
+   "14:00": "catorce horas",
+   "20:00": "veinte horas",
+   "9:00": "nueve",
+   "18:00": "dieciocho horas",
+   "JSONP": "yeison pe",
+   "Máx.": "Máximo"
+  },
+  "motor": "local"
+ }
+}
