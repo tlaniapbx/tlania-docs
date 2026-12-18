@@ -1,0 +1,691 @@
+{
+ "leccion": "K10 · Receta: centro de atención",
+ "serie": "TLANIA Capacitación",
+ "pantalla": {
+  "ancho": 1440,
+  "alto": 810,
+  "ignorarHttps": true
+ },
+ "marca": {
+  "acento": "#17735E",
+  "brillo": "#2FCCA5",
+  "revista": "TLANIA",
+  "seccion": "Capacitación",
+  "edicion": "K10",
+  "edicionSub": "Edición 0.1.0-beta.2",
+  "cenefa": "img/cenefa-serie-k.png"
+ },
+ "lectura": {
+  "cps": 15,
+  "minimo": 3.5,
+  "extra": 1.5
+ },
+ "pausaEntreSegmentos": 0.5,
+ "segmentos": [
+  {
+   "id": "a1",
+   "texto": "Recetas: centro de atención.",
+   "tarjeta": {
+    "tipo": "portada",
+    "etiqueta": "Serie K · Recetas",
+    "titulo": "Centro de atención",
+    "tania": "img/tania-traje-completo.png",
+    "bajada": "Una cola con agentes y una campaña de salida, de principio a fin."
+   }
+  },
+  {
+   "id": "a2",
+   "texto": "Hola, soy Tania. Hoy, una receta: un centro de atención que contesta a los clientes en una cola, los llama con una campaña, y cómo comprobarlo.",
+   "tarjeta": {
+    "etiqueta": "En este número",
+    "titulo": "Hola, soy Tania",
+    "tania": "img/tania-saluda.png",
+    "puntos": [
+     {
+      "texto": "Atender a los clientes en una cola",
+      "cue": "contesta"
+     },
+     {
+      "texto": "Llamarlos con una campaña",
+      "cue": "campaña"
+     },
+     {
+      "texto": "Cómo comprobarlo",
+      "cue": "comprobarlo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b1",
+   "texto": "El agente 8001, Ventas turno mañana, contesta a los clientes con la campaña Atención a clientes, en la cola 500 Ventas.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Receta · Call Center",
+    "titulo": "Centro de atención",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "Qué logra"
+   }
+  },
+  {
+   "id": "b2",
+   "texto": "Cuando la central marca la lista de Cobranza diciembre, en la cola 501, le pasa al mismo agente cada llamada que contestan.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Receta · Call Center",
+    "titulo": "Centro de atención",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "Qué logra"
+   }
+  },
+  {
+   "id": "b3",
+   "texto": "El supervisor lo sigue todo en vivo y en los reportes.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Receta · Call Center",
+    "titulo": "Centro de atención",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "Qué logra"
+   }
+  },
+  {
+   "id": "e1",
+   "texto": "Antes de empezar: la extensión 103, con un teléfono conectado. Es el teléfono del agente; vea el video K7.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Antes de empezar",
+    "titulo": "Lo que necesita",
+    "tania": "img/tania-soporte-tecnico.png",
+    "puntos": [
+     {
+      "texto": "Extensión 103 con teléfono · K7",
+      "cue": "103"
+     },
+     {
+      "texto": "Troncal a la calle · K4"
+     },
+     {
+      "texto": "La lista de clientes en CSV"
+     }
+    ]
+   }
+  },
+  {
+   "id": "e2",
+   "texto": "Una troncal para marcar a la calle, como en la receta del video K4.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Antes de empezar",
+    "titulo": "Lo que necesita",
+    "tania": "img/tania-soporte-tecnico.png",
+    "puntos": [
+     {
+      "texto": "Extensión 103 con teléfono · K7"
+     },
+     {
+      "texto": "Troncal a la calle · K4",
+      "cue": "troncal"
+     },
+     {
+      "texto": "La lista de clientes en CSV"
+     }
+    ]
+   }
+  },
+  {
+   "id": "e3",
+   "texto": "Y en un archivo CSV, la lista de clientes a llamar.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Antes de empezar",
+    "titulo": "Lo que necesita",
+    "tania": "img/tania-soporte-tecnico.png",
+    "puntos": [
+     {
+      "texto": "Extensión 103 con teléfono · K7"
+     },
+     {
+      "texto": "Troncal a la calle · K4"
+     },
+     {
+      "texto": "La lista de clientes en CSV",
+      "cue": "CSV"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p1",
+   "texto": "1. Revise que el marcador esté en marcha, como en el video N1.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Los pasos 1 a 5",
+    "titulo": "Preparar el Call Center",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Marcador en marcha · N1",
+      "cue": "marcador"
+     },
+     {
+      "texto": "Agente 8001 · N2"
+     },
+     {
+      "texto": "Colas 500 y 501, A8001,0 · C4a y N3"
+     },
+     {
+      "texto": "Pausa Comida · N2"
+     },
+     {
+      "texto": "El formulario · N2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "texto": "2. Dé de alta al agente 8001, como en el video N2.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Los pasos 1 a 5",
+    "titulo": "Preparar el Call Center",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Marcador en marcha · N1"
+     },
+     {
+      "texto": "Agente 8001 · N2",
+      "cue": "agente 8001"
+     },
+     {
+      "texto": "Colas 500 y 501, A8001,0 · C4a y N3"
+     },
+     {
+      "texto": "Pausa Comida · N2"
+     },
+     {
+      "texto": "El formulario · N2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "texto": "3. Cree las colas 500 Ventas y 501 Cobranza, con el agente fijo A8001,0. Videos C4a y N3.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Los pasos 1 a 5",
+    "titulo": "Preparar el Call Center",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Marcador en marcha · N1"
+     },
+     {
+      "texto": "Agente 8001 · N2"
+     },
+     {
+      "texto": "Colas 500 y 501, A8001,0 · C4a y N3",
+      "cue": "colas"
+     },
+     {
+      "texto": "Pausa Comida · N2"
+     },
+     {
+      "texto": "El formulario · N2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "texto": "4. Cree la pausa Comida. Está en el video N2.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Los pasos 1 a 5",
+    "titulo": "Preparar el Call Center",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Marcador en marcha · N1"
+     },
+     {
+      "texto": "Agente 8001 · N2"
+     },
+     {
+      "texto": "Colas 500 y 501, A8001,0 · C4a y N3"
+     },
+     {
+      "texto": "Pausa Comida · N2",
+      "cue": "pausa"
+     },
+     {
+      "texto": "El formulario · N2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "texto": "5. Cree el formulario que llenará el agente, también en el video N2.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Los pasos 1 a 5",
+    "titulo": "Preparar el Call Center",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Marcador en marcha · N1"
+     },
+     {
+      "texto": "Agente 8001 · N2"
+     },
+     {
+      "texto": "Colas 500 y 501, A8001,0 · C4a y N3"
+     },
+     {
+      "texto": "Pausa Comida · N2"
+     },
+     {
+      "texto": "El formulario · N2",
+      "cue": "formulario"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p6",
+   "texto": "6. Reserve la cola 500 y cree la campaña entrante Atención a clientes. Video N3.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Los pasos 6 a 9",
+    "titulo": "Campañas y consola",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Campaña Atención a clientes · N3",
+      "cue": "Atención a clientes"
+     },
+     {
+      "texto": "Campaña Cobranza diciembre · N3"
+     },
+     {
+      "texto": "El agente en la consola · N4"
+     },
+     {
+      "texto": "Monitoreo y reportes · N5"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7",
+   "texto": "7. Campaña saliente Cobranza diciembre en la cola 501: cargue los números y actívela. Video N3.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Los pasos 6 a 9",
+    "titulo": "Campañas y consola",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Campaña Atención a clientes · N3"
+     },
+     {
+      "texto": "Campaña Cobranza diciembre · N3",
+      "cue": "Cobranza diciembre"
+     },
+     {
+      "texto": "El agente en la consola · N4"
+     },
+     {
+      "texto": "Monitoreo y reportes · N5"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p8",
+   "texto": "8. El agente inicia sesión en la consola con la extensión 103 y atiende las llamadas. Video N4.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Los pasos 6 a 9",
+    "titulo": "Campañas y consola",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Campaña Atención a clientes · N3"
+     },
+     {
+      "texto": "Campaña Cobranza diciembre · N3"
+     },
+     {
+      "texto": "El agente en la consola · N4",
+      "cue": "consola"
+     },
+     {
+      "texto": "Monitoreo y reportes · N5"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p9",
+   "texto": "9. El supervisor abre Monitoreo de Agentes y, al final del día, Detalle de Llamadas. Video N5.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Los pasos 6 a 9",
+    "titulo": "Campañas y consola",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Campaña Atención a clientes · N3"
+     },
+     {
+      "texto": "Campaña Cobranza diciembre · N3"
+     },
+     {
+      "texto": "El agente en la consola · N4"
+     },
+     {
+      "texto": "Monitoreo y reportes · N5",
+      "cue": "Monitoreo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "k1",
+   "texto": "Use una cola distinta para cada campaña: una cola reservada para llamadas entrantes no se puede usar en una campaña saliente.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Consejo",
+    "titulo": "Una cola para cada campaña",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "Entrante en la 500, saliente en la 501."
+   }
+  },
+  {
+   "id": "f0",
+   "texto": "Así se ve al terminar: la consola del agente con una llamada.",
+   "tarjeta": {
+    "numero": "04",
+    "etiqueta": "Cómo se ve al terminar",
+    "titulo": "Consola de Agente",
+    "tania": "img/tania-pulgar.png"
+   }
+  },
+  {
+   "id": "f1",
+   "texto": "Uno, el estado: Conectado a la llamada, con su tiempo. Dos, Información: la campaña, el número y los datos del cliente.",
+   "figura": {
+    "img": "img/cc-cons-04-consola.png"
+   }
+  },
+  {
+   "id": "f2",
+   "texto": "Tres, el guion que el agente lee al cliente. Cuatro, el formulario que llena durante la llamada.",
+   "figura": {
+    "img": "img/cc-cons-04-consola.png"
+   }
+  },
+  {
+   "id": "f3",
+   "texto": "Cinco a ocho: Colgar, Poner en espera, Transferir a otra extensión, y Guardar datos del formulario.",
+   "figura": {
+    "img": "img/cc-cons-04-consola.png"
+   }
+  },
+  {
+   "id": "c1",
+   "texto": "Con el agente en la consola, llame a la cola 500 desde otra extensión: en Información aparece Atención a clientes.",
+   "tarjeta": {
+    "numero": "05",
+    "etiqueta": "Comprobar",
+    "titulo": "Cómo comprobar que funciona",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Cola 500: Atención a clientes",
+      "cue": "cola 500"
+     },
+     {
+      "texto": "Cobranza diciembre en la consola"
+     },
+     {
+      "texto": "Detalle de Llamadas: las dos, Exitosa"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c2",
+   "texto": "En el horario de Cobranza diciembre, cuando contestan, la consola muestra la campaña con el número y el nombre del cliente.",
+   "tarjeta": {
+    "numero": "05",
+    "etiqueta": "Comprobar",
+    "titulo": "Cómo comprobar que funciona",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Cola 500: Atención a clientes"
+     },
+     {
+      "texto": "Cobranza diciembre en la consola",
+      "cue": "Cobranza diciembre"
+     },
+     {
+      "texto": "Detalle de Llamadas: las dos, Exitosa"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c3",
+   "texto": "En Detalle de Llamadas: una Entrante en la cola 500 y una Saliente en la 501, del agente 8001, las dos Exitosa.",
+   "tarjeta": {
+    "numero": "05",
+    "etiqueta": "Comprobar",
+    "titulo": "Cómo comprobar que funciona",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Cola 500: Atención a clientes"
+     },
+     {
+      "texto": "Cobranza diciembre en la consola"
+     },
+     {
+      "texto": "Detalle de Llamadas: las dos, Exitosa",
+      "cue": "Detalle de Llamadas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c4",
+   "texto": "Si una llamada llega sin campaña, guion ni formulario, revise el horario: fuera de él, la llamada entra a la cola, pero sin campaña.",
+   "tarjeta": {
+    "numero": "05",
+    "etiqueta": "Importante",
+    "titulo": "Revise el horario de la campaña",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "Fuera del horario, la llamada entra sin campaña."
+   }
+  },
+  {
+   "id": "r1",
+   "texto": "Resumen. Una cola para cada campaña: la 500 entrante y la 501 saliente.",
+   "tarjeta": {
+    "numero": "06",
+    "etiqueta": "Resumen",
+    "titulo": "Lo que vimos",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Una cola para cada campaña",
+      "cue": "cola"
+     },
+     {
+      "texto": "El agente: consola con la 103"
+     },
+     {
+      "texto": "El supervisor: monitoreo y reportes"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r2",
+   "texto": "El agente atiende en la consola, con la extensión 103.",
+   "tarjeta": {
+    "numero": "06",
+    "etiqueta": "Resumen",
+    "titulo": "Lo que vimos",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Una cola para cada campaña"
+     },
+     {
+      "texto": "El agente: consola con la 103",
+      "cue": "agente"
+     },
+     {
+      "texto": "El supervisor: monitoreo y reportes"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r3",
+   "texto": "Y el supervisor lo sigue en el monitoreo y en los reportes.",
+   "tarjeta": {
+    "numero": "06",
+    "etiqueta": "Resumen",
+    "titulo": "Lo que vimos",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Una cola para cada campaña"
+     },
+     {
+      "texto": "El agente: consola con la 103"
+     },
+     {
+      "texto": "El supervisor: monitoreo y reportes",
+      "cue": "supervisor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "z1",
+   "texto": "En el próximo video: el diagnóstico para el técnico.",
+   "tarjeta": {
+    "tipo": "portada",
+    "etiqueta": "En el próximo video",
+    "titulo": "L1 · Diagnóstico",
+    "tania": "img/tania-traje-completo.png",
+    "bajada": "Dónde mirar cuando algo falla."
+   }
+  },
+  {
+   "id": "z2",
+   "texto": "Toda la colección en tlaniapbx.com/capacitacion.",
+   "tarjeta": {
+    "tipo": "portada",
+    "etiqueta": "Toda la colección",
+    "titulo": "tlaniapbx.com/capacitacion",
+    "tania": "img/tania-traje-completo.png",
+    "bajada": "Guías en PDF y videos de cada tema."
+   }
+  }
+ ],
+ "voz": {
+  "modelo": "eleven_v4",
+  "voz": "dDJkKxQsJztk8WtH6HIX",
+  "nombre": "Tania",
+  "idioma": "es",
+  "estabilidad": 0.5,
+  "similitud": 0.75,
+  "pausa": 0.4,
+  "decir": {
+   "DHCPv6": "de hache ce pe ve seis",
+   "DHCP": "de hache ce pe",
+   "IPv6": "i pe ve seis",
+   "GRUB": "grub",
+   "UEFI": "u e efe i",
+   "BIOS": "bíos",
+   "admin123": "admin uno dos tres",
+   "amportal": "am portal",
+   "PJSIP": "pe jota sip",
+   "DAHDI": "dadi",
+   "DAHDi": "dadi",
+   "IAX": "i a equis",
+   "VmX": "vi eme equis",
+   "WebRTC": "web erre te ce",
+   "Snom": "esnom",
+   "Aastra": "astra",
+   "FXS": "efe equis ese",
+   "wss": "uve doble ese ese",
+   "ws": "uve doble ese",
+   "ringallv2": "ring ol ve dos",
+   "Webmail": "güeb meil",
+   "Linphone": "lin fon",
+   "softphone": "sóftfon",
+   "secret": "sícret",
+   "UDP": "u de pe",
+   "https": "hache te te pe ese",
+   "Registrar": "réyistrar",
+   "Proxy": "próxi",
+   "Fail2Ban": "feil tu ban",
+   "iPhone": "ai fon",
+   "macOS": "mac o ese",
+   "endpoint": "endpoint",
+   "Endpoint": "endpoint",
+   "CSV": "ce ese ve",
+   "XML": "equis eme ele",
+   "QR": "cu erre",
+   "GSWave": "ge ese güeiv",
+   "MAC": "mac",
+   "iax2": "i a equis dos",
+   "pjsip": "pe jota sip",
+   "Secret": "sícret",
+   "Tech": "tec",
+   "Display": "displéi",
+   "Name": "neim",
+   "User": "iúser",
+   "Extension": "exténshon",
+   "DID": "di ai di",
+   "CallerID": "coler ai di",
+   "DTMF": "de te eme efe",
+   "CID": "ce i de",
+   "CDR": "ce de erre",
+   "IVR": "i ve erre",
+   "WAV": "uav",
+   "MP3": "eme pe tres",
+   "MacLeod": "mac laud",
+   "CC": "ce ce",
+   "BY": "bai",
+   "default": "difólt",
+   "none": "non",
+   "wav": "uav",
+   "BLF": "be ele efe",
+   "prim": "prim",
+   "Call Center": "col center",
+   "A8001,0": "a ocho mil uno coma cero",
+   "N1": "ene uno",
+   "N2": "ene dos",
+   "N3": "ene tres",
+   "N4": "ene cuatro",
+   "N5": "ene cinco",
+   "C4a": "ce cuatro a",
+   "K4": "ka cuatro",
+   "K7": "ka siete",
+   "L1": "ele uno"
+  },
+  "motor": "local"
+ }
+}
