@@ -189,7 +189,8 @@ Para seguir a todos los agentes y colas a la vez, vea [Monitoreo en vivo](11-mon
 ## Cómo comprobar
 
 - En **Detalle de Llamadas**, el total coincide con la suma de **Llamadas por Agente** más las
-  abandonadas (que no tienen agente).
+  abandonadas (que no tienen agente) y las salientes que se conectaron pero no se completaron
+  (llamadas muy cortas o colgadas): **Llamadas por Agente** solo cuenta las que se completaron.
 - Descargue el reporte en **CSV** y ábralo: tiene las mismas filas que la tabla.
 - En **Monitoreo de Campaña**, cuando un agente inicia sesión en la consola, su fila pasa de
   **Sin sesión** a **Libre**.
