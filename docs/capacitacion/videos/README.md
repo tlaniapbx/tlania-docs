@@ -13,7 +13,7 @@ una central de laboratorio, narrado por Tania con la voz local y con subtítulos
 | [N2 · Agentes, pausas y formularios](N2-agentes-pausas-formularios.md) | en revisión |
 | [N3 · Campañas entrantes y salientes](N3-campanas-entrantes-y-salientes.md) | en revisión |
 | [N4 · La consola del agente](N4-consola-del-agente.md) | en revisión |
-| [N5 · Reportes, monitoreo y fallas](N5-reportes-y-monitoreo.md) | pendiente |
+| [N5 · Reportes, monitoreo y fallas](N5-reportes-y-monitoreo.md) | en revisión |
 | [K10 · Receta: centro de atención](K10-receta-centro-de-atencion.md) | pendiente |
 
 ## Qué se guarda aquí

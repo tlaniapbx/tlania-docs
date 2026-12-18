@@ -1,0 +1,721 @@
+{
+ "leccion": "N5 · Reportes, monitoreo y fallas",
+ "serie": "TLANIA Capacitación",
+ "pantalla": {
+  "url": "https://central.lab.invalid/",
+  "ancho": 1440,
+  "alto": 810,
+  "ignorarHttps": true
+ },
+ "marca": {
+  "acento": "#0E6E8C",
+  "brillo": "#4CC3E6",
+  "revista": "TLANIA",
+  "seccion": "Capacitación",
+  "edicion": "N5",
+  "edicionSub": "Edición 0.1.0-beta.2",
+  "cenefa": "img/cenefa-serie-n.png"
+ },
+ "lectura": {
+  "cps": 15,
+  "minimo": 3.5,
+  "extra": 1.5
+ },
+ "pausaEntreSegmentos": 0.5,
+ "segmentos": [
+  {
+   "id": "a1",
+   "texto": "Centro de llamadas: reportes, monitoreo y fallas.",
+   "tarjeta": {
+    "tipo": "portada",
+    "etiqueta": "Serie N · Centro de llamadas",
+    "titulo": "Reportes, monitoreo y fallas",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Vea en vivo cómo va el equipo y qué hacer si algo falla."
+   }
+  },
+  {
+   "id": "a2",
+   "texto": "Hola, soy Tania. En este número: los reportes del Call Center, cómo filtrarlos y descargarlos, el monitoreo en vivo y qué hacer si algo falla.",
+   "tarjeta": {
+    "etiqueta": "En este número",
+    "titulo": "Hola, soy Tania",
+    "tania": "img/tania-saluda.png",
+    "puntos": [
+     {
+      "texto": "Reportes",
+      "cue": "reportes"
+     },
+     {
+      "texto": "Filtrar y descargar",
+      "cue": "filtrarlos"
+     },
+     {
+      "texto": "Monitoreo en vivo",
+      "cue": "monitoreo"
+     },
+     {
+      "texto": "Si algo falla",
+      "cue": "falla"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b1",
+   "texto": "Los reportes muestran lo que pasó: las llamadas de cada agente, la espera de los clientes, las sesiones, las pausas y las campañas.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Lección 1 de 3 · Centro de llamadas",
+    "titulo": "Reportes del Call Center",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Reportes"
+   }
+  },
+  {
+   "id": "b2",
+   "texto": "Por ejemplo, al final del día el supervisor revisa cuántas llamadas atendió el agente 8001, Ventas turno mañana, en cada campaña.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Lección 1 de 3 · Centro de llamadas",
+    "titulo": "Reportes del Call Center",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Reportes"
+   }
+  },
+  {
+   "id": "b3",
+   "texto": "Antes de empezar: debe haber llamadas atendidas por agentes; sin ellas, los reportes salen vacíos.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Antes de empezar",
+    "titulo": "Llamadas y marcador",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "Sin llamadas atendidas, los reportes salen vacíos."
+   }
+  },
+  {
+   "id": "b4",
+   "texto": "Los reportes leen lo que guarda el marcador: su servicio debe estar en marcha.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Antes de empezar",
+    "titulo": "Llamadas y marcador",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "Sin llamadas atendidas, los reportes salen vacíos."
+   }
+  },
+  {
+   "id": "c1",
+   "texto": "Están en Call Center, Reportes. El menú tiene 17 reportes; todos se pueden filtrar por fechas y descargar."
+  },
+  {
+   "id": "c2",
+   "texto": "Los reportes en vivo, como Monitoreo de Agentes, se actualizan solos; los demás muestran el día de hoy hasta que se cambia el filtro."
+  },
+  {
+   "id": "d1",
+   "texto": "Paso 1. Filtrar un reporte. Todos los reportes con tabla filtran igual; por ejemplo, Detalle de Llamadas."
+  },
+  {
+   "id": "d2",
+   "texto": "1. Mostrar Filtro abre y cierra la franja del filtro."
+  },
+  {
+   "id": "d3",
+   "texto": "2. Fecha de inicio: el primer día del reporte; la Fecha de fin es el último. Escriba la fecha o use el calendario."
+  },
+  {
+   "id": "d4",
+   "texto": "3. Tipo: Entrante, Saliente o cualquier tipo. Al cambiarlo, el reporte se actualiza; aquí elegimos Entrante.",
+   "min": 11
+  },
+  {
+   "id": "d5",
+   "texto": "4. No. de agente: solo las llamadas de un agente, por ejemplo 8001, Ventas turno mañana."
+  },
+  {
+   "id": "d6",
+   "texto": "5. Estado: solo las llamadas Exitosa, Abandonada, Fallida, y otras."
+  },
+  {
+   "id": "d7",
+   "texto": "6. Filtro aplicado: lo que el reporte está filtrando. La x de cada aviso quita ese filtro."
+  },
+  {
+   "id": "d8",
+   "texto": "Pulse Filtrar para aplicar las fechas. El encabezado de la tabla dice el total de llamadas."
+  },
+  {
+   "id": "e1",
+   "texto": "Paso 2. Descargar un reporte. 1. Descargar abre el menú: se descarga lo que muestra la tabla, con el filtro aplicado."
+  },
+  {
+   "id": "e2",
+   "texto": "2. CSV, texto separado por comas. 3. Hoja de cálculo, para Excel o LibreOffice Calc. 4. PDF, listo para imprimir."
+  },
+  {
+   "id": "e3",
+   "texto": "El archivo se llama como el reporte, con la fecha y la hora."
+  },
+  {
+   "id": "f1",
+   "texto": "Paso 3. Abra Llamadas por Agente. 1. Tipo: cada agente tiene una fila para las llamadas Entrante y otra para las Saliente."
+  },
+  {
+   "id": "f2",
+   "texto": "2. Total: la suma de todos los agentes. 3. Campañas entrantes: la gráfica de llamadas contestadas por agente; abajo, la de salientes."
+  },
+  {
+   "id": "g1",
+   "texto": "Paso 4. Tiempo de Sesión. 1. Cola entrante: solo los agentes de una cola. 2. Tipo: Detallado, cada sesión; General, una fila por agente."
+  },
+  {
+   "id": "g2",
+   "texto": "3. Consultar aplica el filtro. 4. Total: el tiempo de sesión y de llamadas; Servicio dice qué parte de la sesión pasó en llamadas."
+  },
+  {
+   "id": "h1",
+   "texto": "Paso 5. Reporte de Pausas. 1. Una columna por pausa, por ejemplo Comida, con el tiempo de cada agente. 2. Total: la suma de todos."
+  },
+  {
+   "id": "i1",
+   "texto": "Paso 6. Monitoreo de Campaña sigue una campaña en vivo. 1. Campaña: elija una, por ejemplo Atención a clientes."
+  },
+  {
+   "id": "i2",
+   "texto": "2. Datos de la campaña: cola, fechas y horario; debajo, los contadores, las llamadas que se marcan y los agentes con su estado."
+  },
+  {
+   "id": "j1",
+   "texto": "Paso 7. Recorrido del Agente. 1. Agente: uno, o Todos los agentes. 2. Incluir espera: Sí agrega las pausas de tipo espera."
+  },
+  {
+   "id": "j2",
+   "texto": "3. Los eventos en orden: sesiones, pausas y llamadas, con su hora y duración. En las salientes, el número y cómo terminó."
+  },
+  {
+   "id": "k1",
+   "texto": "Paso 8. Llamadas por hora. 1. Una fila por hora del día. 2. Una columna por cola, por ejemplo la 500. 3. Todas: la suma de las colas."
+  },
+  {
+   "id": "k2",
+   "texto": "Paso 9. Gráfico Llamadas por hora: una barra por hora para Todas, Completadas y Abandonadas. Debajo, la misma tabla."
+  },
+  {
+   "id": "k3",
+   "texto": "Paso 10. Tiempo de Espera. 1. Las llamadas por segundos de espera: de 0 a 10, de 11 a 20, y así; aquí, 26 esperaron 10 o menos."
+  },
+  {
+   "id": "k4",
+   "texto": "2. Tiempo promedio de espera, en segundos, por cola. 3. Espera mayor: la más larga del periodo."
+  },
+  {
+   "id": "k5",
+   "texto": "Paso 11. Éxito de Llamadas Entrantes. 1. Exitosas: las que contestó un agente, aquí 31. 2. Abandonadas: aquí 4."
+  },
+  {
+   "id": "k6",
+   "texto": "3. Tiempo de espera: el total que esperaron los clientes de esa cola. La última columna dice el total de llamadas."
+  },
+  {
+   "id": "k7",
+   "texto": "Paso 12. Detalle de Pausas por Agente. 1. Nombre de la pausa. 2. Desde: cuándo empezó; Hasta, cuándo terminó. 3. Duración."
+  },
+  {
+   "id": "k8",
+   "texto": "Paso 13. Información de Agentes. 1. Datos de conexión. 2. Tiempo de conexión y número de conexiones. 3. Llamadas entrantes."
+  },
+  {
+   "id": "k9",
+   "texto": "Paso 14. Troncales por hora. 1. Una fila por cada hora con llamadas. 2. Ingresadas y Contestadas. 3. Abandonadas."
+  },
+  {
+   "id": "l1",
+   "texto": "Cómo comprobar: descargue el reporte en CSV y ábralo. Tiene las mismas filas que la tabla.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Cómo comprobar",
+    "titulo": "Los reportes",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "La descarga, igual que la tabla."
+   }
+  },
+  {
+   "id": "m1",
+   "texto": "Las pantallas de monitoreo muestran lo que pasa ahora: qué hace cada agente y cuántas llamadas esperan. Se actualizan solas.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Lección 2 de 3 · Centro de llamadas",
+    "titulo": "Monitoreo en vivo",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Reportes"
+   }
+  },
+  {
+   "id": "m2",
+   "texto": "Por ejemplo, el supervisor ve que el agente 8001 pasa de disponible a en llamada cuando contesta, y a en pausa cuando sale a comer.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Lección 2 de 3 · Centro de llamadas",
+    "titulo": "Monitoreo en vivo",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Reportes"
+   }
+  },
+  {
+   "id": "m3",
+   "texto": "Antes de empezar: debe haber agentes en las colas y, para los paneles, una campaña activa. El marcador debe estar en marcha.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Antes de empezar",
+    "titulo": "Agentes, campaña y marcador",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "El marcador, en marcha."
+   }
+  },
+  {
+   "id": "n1",
+   "texto": "Paso 1. Abra Monitoreo de Agentes. 1. Horario del turno: Desde y Hasta limitan los totales; pulse Aplicar. Por omisión, todo el día."
+  },
+  {
+   "id": "n2",
+   "texto": "2. Estado actual: en llamada, disponible, en pausa con su nombre, o DESCONECTADO si no ha iniciado sesión; con el tiempo en ese estado."
+  },
+  {
+   "id": "n3",
+   "texto": "3. Total de llamadas que atendió el agente en ese horario. A la derecha, el tiempo en sesión, en llamadas, en pausas y en espera."
+  },
+  {
+   "id": "n4",
+   "texto": "4. Total de la cola: la suma de sus agentes. Si un agente está en varias colas, aparece en cada una."
+  },
+  {
+   "id": "o1",
+   "texto": "Paso 2. Monitoreo Llamadas Entrantes. 1. Llamadas en espera: clientes en la cola, sin agente. 2. Abandonadas: colgaron antes."
+  },
+  {
+   "id": "o2",
+   "texto": "3. Contestadas: las que un agente atiende ahora. 4. Ingresadas: todas las que entraron hoy. Terminadas: las atendidas que ya colgaron."
+  },
+  {
+   "id": "p1",
+   "texto": "Paso 3. Panel de Campañas Entrantes. 1. Horario, igual que en el paso 1. 2. Contadores del día: total, en cola, conectadas, abandonadas."
+  },
+  {
+   "id": "p2",
+   "texto": "3. Llamadas activas: las que todavía no tienen agente. 4. Agentes: cada uno con su campaña y su estado: Libre, Ocupado o Sin sesión."
+  },
+  {
+   "id": "p3",
+   "texto": "Solo cuentan las llamadas que llegan dentro del horario de la campaña: una llamada fuera de él entra a la cola, pero no sale en el panel."
+  },
+  {
+   "id": "p4",
+   "texto": "El Panel de Campañas Salientes tiene las mismas partes; ahí, Llamadas activas muestra los números que el marcador está marcando."
+  },
+  {
+   "id": "q1",
+   "texto": "Cómo comprobar: con Monitoreo de Agentes abierto, inicie sesión con el 8001 en la consola. Sin recargar, pasa de DESCONECTADO a disponible.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Cómo comprobar",
+    "titulo": "El monitoreo",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "El estado cambia sin recargar."
+   }
+  },
+  {
+   "id": "r1",
+   "texto": "Casi todo en el Call Center depende del marcador. Lo primero es revisar si está en marcha.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Lección 3 de 3 · Centro de llamadas",
+    "titulo": "Si algo falla",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Primero, el marcador."
+   }
+  },
+  {
+   "id": "s1",
+   "texto": "Paso 1. Con el marcador detenido, las pantallas del Call Center muestran un aviso que termina en Connection refused.",
+   "figura": {
+    "img": "img/cc-falla-01-aviso.png"
+   }
+  },
+  {
+   "id": "s2",
+   "texto": "1. Aviso de error: el monitoreo y los paneles se quedan sin datos. En la consola, Ingresar dice No se puede iniciar la sesión del agente.",
+   "figura": {
+    "img": "img/cc-falla-01-aviso.png"
+   }
+  },
+  {
+   "id": "s3",
+   "texto": "Para arreglarlo, abra Call Center, Configuración. Aquí, Estado actual dice En ejecución: el marcador está en marcha."
+  },
+  {
+   "id": "s4",
+   "texto": "Si dice Detenido, este botón dice Iniciar: púlselo y recargue la pantalla del aviso. Si vuelve a detenerse, avise al técnico."
+  },
+  {
+   "id": "t1",
+   "texto": "Paso 2. Si no le llegan llamadas al agente: que no esté en pausa, que su teléfono esté conectado y que esté en la cola como A8001,0.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Paso 2",
+    "titulo": "Buscar lo que le pasa",
+    "tania": "img/tania-soporte-tecnico.png",
+    "puntos": [
+     {
+      "texto": "No le llegan llamadas",
+      "cue": "no le llegan"
+     },
+     {
+      "texto": "Llega sin campaña"
+     },
+     {
+      "texto": "La saliente no marca"
+     },
+     {
+      "texto": "Vuelve a llamar al cliente"
+     },
+     {
+      "texto": "Reportes vacíos"
+     },
+     {
+      "texto": "Muchas pestañas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t2",
+   "texto": "Si la llamada llega sin campaña, guion ni formulario: la campaña está inactiva, o la llamada llegó fuera de su horario.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Paso 2",
+    "titulo": "Buscar lo que le pasa",
+    "tania": "img/tania-soporte-tecnico.png",
+    "puntos": [
+     {
+      "texto": "No le llegan llamadas"
+     },
+     {
+      "texto": "Llega sin campaña",
+      "cue": "sin campaña"
+     },
+     {
+      "texto": "La saliente no marca"
+     },
+     {
+      "texto": "Vuelve a llamar al cliente"
+     },
+     {
+      "texto": "Reportes vacíos"
+     },
+     {
+      "texto": "Muchas pestañas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t3",
+   "texto": "Si la campaña saliente no marca: que esté Activa, en sus fechas y su horario, con números sin llamar y un agente en sesión en su cola.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Paso 2",
+    "titulo": "Buscar lo que le pasa",
+    "tania": "img/tania-soporte-tecnico.png",
+    "puntos": [
+     {
+      "texto": "No le llegan llamadas"
+     },
+     {
+      "texto": "Llega sin campaña"
+     },
+     {
+      "texto": "La saliente no marca",
+      "cue": "no marca"
+     },
+     {
+      "texto": "Vuelve a llamar al cliente"
+     },
+     {
+      "texto": "Reportes vacíos"
+     },
+     {
+      "texto": "Muchas pestañas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t4",
+   "texto": "Si la central vuelve a llamar a un cliente, el agente colgó antes del Umbral de llamada corta; el marcador lo reintenta hasta completar los Intentos.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Paso 2",
+    "titulo": "Buscar lo que le pasa",
+    "tania": "img/tania-soporte-tecnico.png",
+    "puntos": [
+     {
+      "texto": "No le llegan llamadas"
+     },
+     {
+      "texto": "Llega sin campaña"
+     },
+     {
+      "texto": "La saliente no marca"
+     },
+     {
+      "texto": "Vuelve a llamar al cliente",
+      "cue": "vuelve a llamar"
+     },
+     {
+      "texto": "Reportes vacíos"
+     },
+     {
+      "texto": "Muchas pestañas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t5",
+   "texto": "Si los reportes salen vacíos, revise las fechas del filtro. Si el monitoreo no cambia, recargue la página y revise el marcador.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Paso 2",
+    "titulo": "Buscar lo que le pasa",
+    "tania": "img/tania-soporte-tecnico.png",
+    "puntos": [
+     {
+      "texto": "No le llegan llamadas"
+     },
+     {
+      "texto": "Llega sin campaña"
+     },
+     {
+      "texto": "La saliente no marca"
+     },
+     {
+      "texto": "Vuelve a llamar al cliente"
+     },
+     {
+      "texto": "Reportes vacíos",
+      "cue": "vacíos"
+     },
+     {
+      "texto": "Muchas pestañas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t6",
+   "texto": "Con muchas pestañas de monitoreo abiertas, otras páginas de la central tardan en abrir: cierre las que no use.",
+   "tarjeta": {
+    "numero": "03",
+    "etiqueta": "Paso 2",
+    "titulo": "Buscar lo que le pasa",
+    "tania": "img/tania-soporte-tecnico.png",
+    "puntos": [
+     {
+      "texto": "No le llegan llamadas"
+     },
+     {
+      "texto": "Llega sin campaña"
+     },
+     {
+      "texto": "La saliente no marca"
+     },
+     {
+      "texto": "Vuelve a llamar al cliente"
+     },
+     {
+      "texto": "Reportes vacíos"
+     },
+     {
+      "texto": "Muchas pestañas",
+      "cue": "pestañas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "u1",
+   "texto": "Cómo comprobar que funciona: Configuración dice En ejecución, y Monitoreo de Agentes muestra la tabla de agentes, sin aviso de error."
+  },
+  {
+   "id": "y1",
+   "texto": "Resumen. Los reportes se filtran por fechas, tipo, agente y estado, y se descargan en CSV, hoja de cálculo o PDF.",
+   "tarjeta": {
+    "numero": "04",
+    "etiqueta": "Resumen",
+    "titulo": "Lo que vimos",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Reportes: filtrar y descargar",
+      "cue": "filtran"
+     },
+     {
+      "texto": "Monitoreo en vivo"
+     },
+     {
+      "texto": "Si algo falla: el marcador"
+     }
+    ]
+   }
+  },
+  {
+   "id": "y2",
+   "texto": "El monitoreo en vivo muestra qué hace cada agente y cuántas llamadas esperan en cada cola.",
+   "tarjeta": {
+    "numero": "04",
+    "etiqueta": "Resumen",
+    "titulo": "Lo que vimos",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Reportes: filtrar y descargar"
+     },
+     {
+      "texto": "Monitoreo en vivo",
+      "cue": "monitoreo"
+     },
+     {
+      "texto": "Si algo falla: el marcador"
+     }
+    ]
+   }
+  },
+  {
+   "id": "y3",
+   "texto": "Y si algo falla, revise primero el marcador, en Call Center, Configuración.",
+   "tarjeta": {
+    "numero": "04",
+    "etiqueta": "Resumen",
+    "titulo": "Lo que vimos",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Reportes: filtrar y descargar"
+     },
+     {
+      "texto": "Monitoreo en vivo"
+     },
+     {
+      "texto": "Si algo falla: el marcador",
+      "cue": "marcador"
+     }
+    ]
+   }
+  },
+  {
+   "id": "z1",
+   "texto": "En el próximo video: la receta del centro de atención.",
+   "tarjeta": {
+    "tipo": "portada",
+    "etiqueta": "En el próximo video",
+    "titulo": "K10 · Receta: centro de atención",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Una cola con agentes y una campaña de salida, de principio a fin."
+   }
+  },
+  {
+   "id": "z2",
+   "texto": "Toda la colección en tlaniapbx.com/capacitacion.",
+   "tarjeta": {
+    "tipo": "portada",
+    "etiqueta": "Toda la colección",
+    "titulo": "tlaniapbx.com/capacitacion",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Guías en PDF y videos de cada tema."
+   }
+  }
+ ],
+ "voz": {
+  "modelo": "eleven_v4",
+  "voz": "dDJkKxQsJztk8WtH6HIX",
+  "nombre": "Tania",
+  "idioma": "es",
+  "estabilidad": 0.5,
+  "similitud": 0.75,
+  "pausa": 0.4,
+  "decir": {
+   "DHCPv6": "de hache ce pe ve seis",
+   "DHCP": "de hache ce pe",
+   "IPv6": "i pe ve seis",
+   "GRUB": "grub",
+   "UEFI": "u e efe i",
+   "BIOS": "bíos",
+   "admin123": "admin uno dos tres",
+   "amportal": "am portal",
+   "PJSIP": "pe jota sip",
+   "DAHDI": "dadi",
+   "DAHDi": "dadi",
+   "IAX": "i a equis",
+   "VmX": "vi eme equis",
+   "WebRTC": "web erre te ce",
+   "Snom": "esnom",
+   "Aastra": "astra",
+   "FXS": "efe equis ese",
+   "wss": "uve doble ese ese",
+   "ws": "uve doble ese",
+   "ringallv2": "ring ol ve dos",
+   "Webmail": "güeb meil",
+   "Linphone": "lin fon",
+   "softphone": "sóftfon",
+   "secret": "sícret",
+   "UDP": "u de pe",
+   "https": "hache te te pe ese",
+   "Registrar": "réyistrar",
+   "Proxy": "próxi",
+   "Fail2Ban": "feil tu ban",
+   "iPhone": "ai fon",
+   "macOS": "mac o ese",
+   "endpoint": "endpoint",
+   "Endpoint": "endpoint",
+   "CSV": "ce ese ve",
+   "XML": "equis eme ele",
+   "QR": "cu erre",
+   "GSWave": "ge ese güeiv",
+   "MAC": "mac",
+   "iax2": "i a equis dos",
+   "pjsip": "pe jota sip",
+   "Secret": "sícret",
+   "Tech": "tec",
+   "Display": "displéi",
+   "Name": "neim",
+   "User": "iúser",
+   "Extension": "exténshon",
+   "DID": "di ai di",
+   "CallerID": "coler ai di",
+   "DTMF": "de te eme efe",
+   "CID": "ce i de",
+   "CDR": "ce de erre",
+   "IVR": "i ve erre",
+   "WAV": "uav",
+   "MP3": "eme pe tres",
+   "MacLeod": "mac laud",
+   "CC": "ce ce",
+   "BY": "bai",
+   "default": "difólt",
+   "none": "non",
+   "wav": "uav",
+   "BLF": "be ele efe",
+   "prim": "prim",
+   "Call Center": "col center",
+   "PDF": "pe de efe",
+   "LibreOffice Calc": "libre ofis calc",
+   "Excel": "éxcel",
+   "Connection refused": "conécshon refiúsd",
+   "A8001,0": "a ocho mil uno coma cero",
+   "DESCONECTADO": "desconectado"
+  },
+  "motor": "local"
+ }
+}
