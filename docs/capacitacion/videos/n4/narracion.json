@@ -1,0 +1,580 @@
+{
+ "leccion": "N4 · La consola del agente",
+ "serie": "TLANIA Capacitación",
+ "pantalla": {
+  "url": "https://central.lab.invalid/",
+  "ancho": 1440,
+  "alto": 810,
+  "ignorarHttps": true
+ },
+ "marca": {
+  "acento": "#0E6E8C",
+  "brillo": "#4CC3E6",
+  "revista": "TLANIA",
+  "seccion": "Capacitación",
+  "edicion": "N4",
+  "edicionSub": "Edición 0.1.0-beta.2",
+  "cenefa": "img/cenefa-serie-n.png"
+ },
+ "lectura": {
+  "cps": 15,
+  "minimo": 3.5,
+  "extra": 1.5
+ },
+ "pausaEntreSegmentos": 0.5,
+ "segmentos": [
+  {
+   "id": "a1",
+   "texto": "Centro de llamadas: la consola del agente.",
+   "tarjeta": {
+    "tipo": "portada",
+    "etiqueta": "Serie N · Centro de llamadas",
+    "titulo": "La consola del agente",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Atender, pausar, transferir y agendar desde el navegador."
+   }
+  },
+  {
+   "id": "a2",
+   "texto": "Hola, soy Tania. En este número: cómo inicia sesión el agente, cómo atiende y toma pausas, cómo transfiere y cómo agenda una llamada.",
+   "tarjeta": {
+    "etiqueta": "En este número",
+    "titulo": "Hola, soy Tania",
+    "tania": "img/tania-saluda.png",
+    "puntos": [
+     {
+      "texto": "Iniciar sesión",
+      "cue": "sesión"
+     },
+     {
+      "texto": "Atender y pausar",
+      "cue": "atiende"
+     },
+     {
+      "texto": "Transferir",
+      "cue": "transfiere"
+     },
+     {
+      "texto": "Callback y agendar",
+      "cue": "agenda"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b1",
+   "texto": "Es la pantalla del agente: con ella inicia sesión, recibe las llamadas de la cola, ve los datos del cliente y el guion, y llena el formulario.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Lección 1 de 1 · Centro de llamadas",
+    "titulo": "Consola de Agente",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Consola de Agente"
+   }
+  },
+  {
+   "id": "b2",
+   "texto": "Por ejemplo, el agente 8001, Ventas turno mañana, atiende desde la extensión 103 las llamadas de la campaña Atención a clientes.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Lección 1 de 1 · Centro de llamadas",
+    "titulo": "Consola de Agente",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Call Center › Consola de Agente"
+   }
+  },
+  {
+   "id": "b3",
+   "texto": "Antes de empezar: el agente debe existir y estar en la cola como agente fijo, y necesita un teléfono en su extensión.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Antes de empezar",
+    "titulo": "Agente, cola, campaña y teléfono",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "El agente, fijo en la cola; la campaña, activa."
+   }
+  },
+  {
+   "id": "b4",
+   "texto": "La campaña debe estar Activa y dentro de su horario; fuera de él, la llamada llega al agente sin campaña, guion ni formulario.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Antes de empezar",
+    "titulo": "Agente, cola, campaña y teléfono",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "El agente, fijo en la cola; la campaña, activa."
+   }
+  },
+  {
+   "id": "c1",
+   "texto": "Paso 1. Inicie sesión: abra Call Center, Consola de Agente."
+  },
+  {
+   "id": "c2",
+   "texto": "1. Número de agente: elija su agente, por ejemplo Agent/8001, Ventas turno mañana."
+  },
+  {
+   "id": "c3",
+   "texto": "2. Extensión: la del teléfono que usará, por ejemplo PJSIP/103."
+  },
+  {
+   "id": "c4",
+   "texto": "3. Contraseña: la contraseña del agente, no la de la extensión.",
+   "min": 6
+  },
+  {
+   "id": "c5",
+   "texto": "4. Inicio de sesión de callback: déjela sin marcar para un agente como el 8001."
+  },
+  {
+   "id": "c6",
+   "texto": "5. Ingresar inicia la sesión: la central llama a su extensión. Conteste el teléfono y no cuelgue; mientras espera, oye música."
+  },
+  {
+   "id": "c7",
+   "texto": "Si la contraseña no es correcta, aparece Contraseña de agente incorrecta. Aquí no pulsamos Ingresar, para no llamar a la extensión de prueba."
+  },
+  {
+   "id": "d1",
+   "texto": "Con la sesión abierta: 1. Estado. Dice No hay llamada activa mientras espera, con el tiempo en ese estado.",
+   "figura": {
+    "img": "img/cc-cons-02-libre.png"
+   }
+  },
+  {
+   "id": "d2",
+   "texto": "2. Turno: con Desde, Hasta y Aplicar elige las horas; los contadores suman el tiempo en sesión, en pausa y en espera.",
+   "figura": {
+    "img": "img/cc-cons-02-libre.png"
+   }
+  },
+  {
+   "id": "d3",
+   "texto": "3. Iniciar pausa, en el paso 3. 4. Terminar sesión: deja de recibir llamadas y vuelve la pantalla de inicio.",
+   "figura": {
+    "img": "img/cc-cons-02-libre.png"
+   }
+  },
+  {
+   "id": "e1",
+   "texto": "Paso 2. Cuando entra una llamada de la cola, el teléfono la conecta sola. 1. Estado: Conectado a la llamada, con la duración.",
+   "figura": {
+    "img": "img/cc-cons-04-llamada.png"
+   }
+  },
+  {
+   "id": "e2",
+   "texto": "2. Información: la campaña, el número que llama y el Contacto, si el número está en la lista de clientes.",
+   "figura": {
+    "img": "img/cc-cons-04-llamada.png"
+   }
+  },
+  {
+   "id": "e3",
+   "texto": "Si el número coincide con un solo cliente, la central lo enlaza sola y Confirmar contacto queda gris.",
+   "figura": {
+    "img": "img/cc-cons-04-llamada.png"
+   }
+  },
+  {
+   "id": "e4",
+   "texto": "3. Guion: lo que el agente debe decir. 4. Formulario: las preguntas de la campaña; la fecha se escribe como 2026-12-20 o con el calendario.",
+   "figura": {
+    "img": "img/cc-cons-04-llamada.png"
+   }
+  },
+  {
+   "id": "e5",
+   "texto": "5. Colgar termina la llamada. 6. Poner en espera: el cliente oye música, y el botón cambia a Quitar espera.",
+   "figura": {
+    "img": "img/cc-cons-04-llamada.png"
+   }
+  },
+  {
+   "id": "e6",
+   "texto": "7. Transferir, en el paso 4. 8. Guardar datos guarda las respuestas del formulario. Agendar llamada es para campañas salientes.",
+   "figura": {
+    "img": "img/cc-cons-04-llamada.png"
+   }
+  },
+  {
+   "id": "f1",
+   "texto": "Paso 3. Para tomar una pausa, pulse Iniciar pausa. 1. Tipo de pausa: elija la pausa, por ejemplo Comida.",
+   "figura": {
+    "img": "img/cc-cons-03-pausa.png"
+   }
+  },
+  {
+   "id": "f2",
+   "texto": "2. Iniciar pausa. Mientras dura, no le llegan llamadas y el botón dice Terminar pausa; púlselo para volver a recibir llamadas.",
+   "figura": {
+    "img": "img/cc-cons-03-pausa.png"
+   }
+  },
+  {
+   "id": "g1",
+   "texto": "Paso 4. Durante una llamada, pulse Transferir. 1. Transferencia a ciegas: pasa la llamada sin hablar antes con la otra extensión.",
+   "figura": {
+    "img": "img/cc-cons-05-transferir.png"
+   }
+  },
+  {
+   "id": "g2",
+   "texto": "2. Transferencia asistida: primero habla usted con la otra extensión. 3. Transferir a agente cambia la casilla por la lista de agentes.",
+   "figura": {
+    "img": "img/cc-cons-05-transferir.png"
+   }
+  },
+  {
+   "id": "g3",
+   "texto": "4. Extensión: solo el número, por ejemplo 104. 5. Transferir: a ciegas, la consola queda libre para la siguiente llamada.",
+   "figura": {
+    "img": "img/cc-cons-05-transferir.png"
+   }
+  },
+  {
+   "id": "g4",
+   "texto": "En la asistida, el cliente oye música y la central marca a la extensión. Mientras suena, Colgar cambia a Cancelar transferencia.",
+   "figura": {
+    "img": "img/cc-cons-06-cancelar.png"
+   }
+  },
+  {
+   "id": "g5",
+   "texto": "1. Usted sigue Conectado a la llamada. 2. Cancelar transferencia deja de marcar y lo regresa con el cliente.",
+   "figura": {
+    "img": "img/cc-cons-06-cancelar.png"
+   }
+  },
+  {
+   "id": "g6",
+   "texto": "Cuando la otra persona contesta, hable con ella. 1. La llamada con el cliente sigue en espera.",
+   "figura": {
+    "img": "img/cc-cons-07-completar.png"
+   }
+  },
+  {
+   "id": "g7",
+   "texto": "2. Completar transferencia une al cliente con la otra extensión, y la consola queda libre para la siguiente llamada.",
+   "figura": {
+    "img": "img/cc-cons-07-completar.png"
+   }
+  },
+  {
+   "id": "h1",
+   "texto": "Paso 5. Una extensión callback atiende con su propio teléfono: la central no la llama, la agrega a la cola y le pasa las llamadas.",
+   "figura": {
+    "img": "img/cc-cons-08-cola.png"
+   }
+  },
+  {
+   "id": "h2",
+   "texto": "Antes, en PBX, Colas, abra la cola, por ejemplo 500 Ventas. 1. Miembros Dinámicos: escriba P103,0, la letra P, la extensión y la penalidad.",
+   "figura": {
+    "img": "img/cc-cons-08-cola.png"
+   }
+  },
+  {
+   "id": "h3",
+   "texto": "Pulse Enviar y Aplicar Cambios. Sin la P, la 103 solo entra a la cola con *45 desde el teléfono, no desde la consola.",
+   "figura": {
+    "img": "img/cc-cons-08-cola.png"
+   }
+  },
+  {
+   "id": "h4",
+   "texto": "Luego, en Call Center, Configuración, pulse Detener e Iniciar para que el marcador lea el cambio."
+  },
+  {
+   "id": "h5",
+   "texto": "Después, en la Consola de Agente: 1. Inicio de sesión de callback. Márquela: el formulario cambia a los datos de la extensión."
+  },
+  {
+   "id": "h6",
+   "texto": "2. Extensión de callback, por ejemplo PJSIP/103, Ventas. 3. Contraseña: la de la extensión callback.",
+   "min": 7
+  },
+  {
+   "id": "h7",
+   "texto": "4. Ingresar: la consola se abre y la extensión entra a la cola. Al pulsar Terminar sesión, sale de la cola."
+  },
+  {
+   "id": "h8",
+   "texto": "Una extensión no puede ser a la vez la de un agente y una callback: aparece La extensión ya está siendo usada por otro agente."
+  },
+  {
+   "id": "i1",
+   "texto": "Paso 6. En una llamada de campaña saliente, el agente puede pedir que se vuelva a llamar al cliente: pulse Agendar llamada.",
+   "figura": {
+    "img": "img/cc-cons-10-agendar.png"
+   }
+  },
+  {
+   "id": "i2",
+   "texto": "1. Número de teléfono: ya trae el del cliente; cámbielo si el cliente dio otro. 2. Nombres: el nombre del cliente.",
+   "figura": {
+    "img": "img/cc-cons-10-agendar.png"
+   }
+  },
+  {
+   "id": "i3",
+   "texto": "3. Llamar al final de la campaña: el número vuelve a la lista y lo llama cualquier agente. 4. Agendar por fecha muestra las fechas y horas.",
+   "figura": {
+    "img": "img/cc-cons-10-agendar.png"
+   }
+  },
+  {
+   "id": "i4",
+   "texto": "5. Fecha de inicio y de fin: los días en que se puede llamar, no antes de hoy. 6. Hora de inicio y de fin, por ejemplo de 10:00 a 13:00.",
+   "figura": {
+    "img": "img/cc-cons-10-agendar.png"
+   }
+  },
+  {
+   "id": "i5",
+   "texto": "7. Agendar con el mismo agente: la llamada le llega a usted. 8. Agendar lo guarda; Cerrar lo cancela.",
+   "figura": {
+    "img": "img/cc-cons-10-agendar.png"
+   }
+  },
+  {
+   "id": "j1",
+   "texto": "Cómo comprobar que funciona: después de Ingresar, su teléfono suena; al contestar, la consola dice No hay llamada activa.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Cómo comprobar",
+    "titulo": "Que funciona",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "Sesión, llamada, pausa y agenda."
+   }
+  },
+  {
+   "id": "j2",
+   "texto": "Una llamada a la cola aparece con la campaña, el guion y el formulario. Con Iniciar pausa, el botón cambia a Terminar pausa.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Cómo comprobar",
+    "titulo": "Que funciona",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "Sesión, llamada, pausa y agenda."
+   }
+  },
+  {
+   "id": "j3",
+   "texto": "Después de Agendar, el marcador vuelve a llamar en el horario elegido, y la llamada aparece en Reportes, Detalle de Llamadas.",
+   "tarjeta": {
+    "numero": "01",
+    "etiqueta": "Cómo comprobar",
+    "titulo": "Que funciona",
+    "tania": "img/tania-soporte-tecnico.png",
+    "bajada": "Sesión, llamada, pausa y agenda."
+   }
+  },
+  {
+   "id": "y1",
+   "texto": "Resumen. El agente inicia sesión con su número, su extensión y su contraseña, y contesta la llamada de la central.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Resumen",
+    "titulo": "Lo que vimos",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Iniciar sesión: agente y extensión",
+      "cue": "sesión"
+     },
+     {
+      "texto": "Atender, guardar datos y pausar"
+     },
+     {
+      "texto": "Transferir a ciegas o asistida"
+     },
+     {
+      "texto": "Callback y agendar"
+     }
+    ]
+   }
+  },
+  {
+   "id": "y2",
+   "texto": "Atiende con el guion y el formulario, guarda los datos y toma pausas.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Resumen",
+    "titulo": "Lo que vimos",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Iniciar sesión: agente y extensión"
+     },
+     {
+      "texto": "Atender, guardar datos y pausar",
+      "cue": "Atiende"
+     },
+     {
+      "texto": "Transferir a ciegas o asistida"
+     },
+     {
+      "texto": "Callback y agendar"
+     }
+    ]
+   }
+  },
+  {
+   "id": "y3",
+   "texto": "Transfiere a ciegas, o asistida, hablando antes con la otra extensión.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Resumen",
+    "titulo": "Lo que vimos",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Iniciar sesión: agente y extensión"
+     },
+     {
+      "texto": "Atender, guardar datos y pausar"
+     },
+     {
+      "texto": "Transferir a ciegas o asistida",
+      "cue": "Transfiere"
+     },
+     {
+      "texto": "Callback y agendar"
+     }
+    ]
+   }
+  },
+  {
+   "id": "y4",
+   "texto": "Y la extensión callback atiende con su propio teléfono; en las campañas salientes, el agente agenda llamadas.",
+   "tarjeta": {
+    "numero": "02",
+    "etiqueta": "Resumen",
+    "titulo": "Lo que vimos",
+    "tania": "img/tania-pulgar.png",
+    "puntos": [
+     {
+      "texto": "Iniciar sesión: agente y extensión"
+     },
+     {
+      "texto": "Atender, guardar datos y pausar"
+     },
+     {
+      "texto": "Transferir a ciegas o asistida"
+     },
+     {
+      "texto": "Callback y agendar",
+      "cue": "agenda"
+     }
+    ]
+   }
+  },
+  {
+   "id": "z1",
+   "texto": "En el próximo video: los reportes y el monitoreo.",
+   "tarjeta": {
+    "tipo": "portada",
+    "etiqueta": "En el próximo video",
+    "titulo": "N5 · Reportes, monitoreo y fallas",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Vea en vivo cómo va el equipo y qué hacer si algo falla."
+   }
+  },
+  {
+   "id": "z2",
+   "texto": "Toda la colección en tlaniapbx.com/capacitacion.",
+   "tarjeta": {
+    "tipo": "portada",
+    "etiqueta": "Toda la colección",
+    "titulo": "tlaniapbx.com/capacitacion",
+    "tania": "img/tania-agente-diadema.png",
+    "bajada": "Guías en PDF y videos de cada tema."
+   }
+  }
+ ],
+ "voz": {
+  "modelo": "eleven_v4",
+  "voz": "dDJkKxQsJztk8WtH6HIX",
+  "nombre": "Tania",
+  "idioma": "es",
+  "estabilidad": 0.5,
+  "similitud": 0.75,
+  "pausa": 0.4,
+  "decir": {
+   "DHCPv6": "de hache ce pe ve seis",
+   "DHCP": "de hache ce pe",
+   "IPv6": "i pe ve seis",
+   "GRUB": "grub",
+   "UEFI": "u e efe i",
+   "BIOS": "bíos",
+   "admin123": "admin uno dos tres",
+   "amportal": "am portal",
+   "PJSIP": "pe jota sip",
+   "DAHDI": "dadi",
+   "DAHDi": "dadi",
+   "IAX": "i a equis",
+   "VmX": "vi eme equis",
+   "WebRTC": "web erre te ce",
+   "Snom": "esnom",
+   "Aastra": "astra",
+   "FXS": "efe equis ese",
+   "wss": "uve doble ese ese",
+   "ws": "uve doble ese",
+   "ringallv2": "ring ol ve dos",
+   "Webmail": "güeb meil",
+   "Linphone": "lin fon",
+   "softphone": "sóftfon",
+   "secret": "sícret",
+   "UDP": "u de pe",
+   "https": "hache te te pe ese",
+   "Registrar": "réyistrar",
+   "Proxy": "próxi",
+   "Fail2Ban": "feil tu ban",
+   "iPhone": "ai fon",
+   "macOS": "mac o ese",
+   "endpoint": "endpoint",
+   "Endpoint": "endpoint",
+   "CSV": "ce ese ve",
+   "XML": "equis eme ele",
+   "QR": "cu erre",
+   "GSWave": "ge ese güeiv",
+   "MAC": "mac",
+   "iax2": "i a equis dos",
+   "pjsip": "pe jota sip",
+   "Secret": "sícret",
+   "Tech": "tec",
+   "Display": "displéi",
+   "Name": "neim",
+   "User": "iúser",
+   "Extension": "exténshon",
+   "DID": "di ai di",
+   "CallerID": "coler ai di",
+   "DTMF": "de te eme efe",
+   "CID": "ce i de",
+   "CDR": "ce de erre",
+   "IVR": "i ve erre",
+   "WAV": "uav",
+   "MP3": "eme pe tres",
+   "MacLeod": "mac laud",
+   "CC": "ce ce",
+   "BY": "bai",
+   "default": "difólt",
+   "none": "non",
+   "wav": "uav",
+   "BLF": "be ele efe",
+   "prim": "prim",
+   "Call Center": "col center",
+   "Agent/8001": "eiyent ocho mil uno",
+   "PJSIP/103": "pe jota sip ciento tres",
+   "P103,0": "pe ciento tres coma cero",
+   "*45": "asterisco cuarenta y cinco",
+   "RFC": "erre efe ce",
+   "2026-12-20": "dos mil veintiséis, guion, doce, guion, veinte",
+   "10:00": "diez",
+   "13:00": "trece horas",
+   "callback": "col bac"
+  },
+  "motor": "local"
+ }
+}
